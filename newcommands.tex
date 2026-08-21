@@ -1,0 +1,364 @@
+\newcommand{\Kernel}{\text{null}}
+\newcommand{\Rfree}{R_f} 
+\newcommand{\Rsf}{r_{\SDF e}}
+\newcommand{\RetOp}{\mathbf{R}}
+\providecommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Real}{\mathbb{Real}}
+\newcommand{\SDF}{m}
+\newcommand{\Sec}{\R^N}
+\newcommand{\Ret}{\mathcal S}  
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\sharpesym}{s} 
+\newcommand{\NMV}{\text{NMV}}
+\newcommand{\GMV}{\text{GMV}}
+\newcommand{\AUM}{\text{AUM}}
+
+
+
+\newcommand{\fraclarge}{q_L}
+\newcommand{\fracsmall}{q_S}
+\newcommand{\hitlarge}{p_L}
+\newcommand{\hitsmall}{p_S}
+ 
+\DeclareMathOperator{\tracemath}{trace}
+\newcommand{\teps}{\tilde \epsilon} 
+%-------------------------
+% GENERAL MODIFIERS
+%-------------------------
+\newcommand{\trace}[1]{{\tracemath}\left( #1 \right)}
+\newcommand{\EST}[1]{\hat{#1}} 
+\newcommand{\TIL}[1]{\tilde{#1}} 
+\newcommand{\VEC}[1]{\mathbf{#1}} 
+% \newcommand{\VEC}[1]{\boldsymbol{#1}} %math bold cursive 
+\newcommand{\VECG}[1]{\boldsymbol{#1}} 
+%-------------------------
+% BOLD
+%-------------------------
+\newcommand{\port}{\VEC{w}}
+\newcommand{\hatport}{\hat\port}
+\newcommand{\tildeport}{\tilde\port}
+\newcommand{\portw}{\VEC{w}}
+\newcommand{\portv}{\VEC{v}} 
+\newcommand{\portu}{\VEC{u}}
+\newcommand{\bA}{{\VEC{A}}}
+\newcommand{\bB}{{\VEC{B}}}
+\newcommand{\bC}{{\VEC{C}}}
+\newcommand{\bD}{{\VEC{D}}}
+\newcommand{\bE}{{\VEC{E}}}
+\newcommand{\bF}{{\VEC{F}}}
+\newcommand{\bG}{{\VEC{G}}}
+\newcommand{\bH}{{\VEC{H}}}
+\newcommand{\bI}{{\VEC{I}}}
+\newcommand{\bJ}{{\VEC{J}}}
+\newcommand{\bK}{{\VEC{K}}}
+\newcommand{\bP}{{\VEC{P}}}
+\newcommand{\bQ}{{\VEC{Q}}}
+\newcommand{\bR}{{\VEC{R}}}
+\newcommand{\bS}{{\VEC{S}}}
+\newcommand{\bU}{{\VEC{U}}}
+\newcommand{\bV}{{\VEC{V}}}
+\newcommand{\bW}{{\VEC{W}}}
+\newcommand{\bX}{{\VEC{X}}}
+\newcommand{\bY}{{\VEC{Y}}}
+\newcommand{\bZ}{{\VEC{Z}}}
+\newcommand{\ba}{{\VEC{a}}}
+\newcommand{\bb}{{\VEC{b}}} 
+\newcommand{\bc}{{\VEC{c}}}
+\newcommand{\bd}{{\VEC{d}}}
+\newcommand{\be}{{\VEC{e}}}
+\newcommand{\bff}{{\VEC{f}}}
+\newcommand{\bgg}{{\VEC{g}}}
+\newcommand{\bl}{{\VEC{l}}}
+\newcommand{\bh}{{\VEC{h}}}
+\newcommand{\bp}{{\VEC{p}}}
+\newcommand{\br}{{\VEC{r}}}
+\newcommand{\bs}{{\VEC{s}}}
+\newcommand{\btt}{{\VEC{t}}}
+\newcommand{\bu}{{\VEC{u}}}
+\newcommand{\bv}{{\VEC{v}}}
+\newcommand{\bw}{{\VEC{w}}} 
+\newcommand{\bx}{{\VEC{x}}}
+\newcommand{\by}{{\VEC{y}}}
+\newcommand{\bz}{{\VEC{z}}} 
+\newcommand{\vone}{{\VEC{e}}}
+\newcommand{\bone}{{\VEC{1}}}
+\newcommand{\balpha}{{\VECG{\alpha}}}
+\newcommand{\bbeta}{{\VECG{\beta}}}
+\newcommand{\bfeta}{{\VECG{\eta}}}
+\newcommand{\bgamma}{{\VECG{\gamma}}}
+\newcommand{\bdelta}{{\VECG{\delta}}}
+\newcommand{\btheta}{{\VECG{\theta}}}
+\newcommand{\bepsilon}{{\VECG{\epsilon}}}
+\newcommand{\blambda}{{\VECG{\lambda}}}
+\newcommand{\bmu}{{\VECG{\mu}}} 
+\newcommand{\bnu}{{\VECG{\nu}}}
+\newcommand{\brho}{{\VECG{\rho}}}
+\newcommand{\btau}{{\VECG{\tau}}}
+\newcommand{\bphi}{{\VECG{\phi}}}
+\newcommand{\bpsi}{{\VECG{\psi}}} 
+\newcommand{\bGamma}{{\VECG{\Gamma}}}
+\newcommand{\bDelta}{{\VECG{\Delta}}}
+\newcommand{\bLambda}{{\VECG{\Lambda}}}
+\newcommand{\bTheta}{{\VECG{\Theta}}}
+\newcommand{\bPhi}{{\VECG{\Phi}}}
+\newcommand{\bPsi}{{\VECG{\Psi}}}
+\newcommand{\bxi}{{\VECG{\xi}}}
+\newcommand{\bzeta}{{\VECG{\zeta}}}
+
+
+\newcommand{\hatbff}{\hat{\bff}}
+\newcommand{\hatbb}{\hat{\bb}}
+\newcommand{\hatbr}{\hat{\br}}
+\newcommand{\hatbA}{\hat{\bA}}
+\newcommand{\hatbB}{\hat{\bB}}
+\newcommand{\hatbC}{\hat{\bC}}
+\newcommand{\hatbD}{\hat{\bD}}
+\newcommand{\hatbU}{\hat{\bU}}
+\newcommand{\hatbV}{\hat{\bV}}
+\newcommand{\hatbW}{\hat{\bW}}
+\newcommand{\hatbX}{\hat{\bX}}
+\newcommand{\hatbY}{\hat{\bY}} 
+\newcommand{\hatbZ}{\hat{\bZ}} 
+\newcommand{\hatbDelta}{\hat{\VECG \Delta}}
+\newcommand{\hatbLambda}{\hat{\bLambda}}
+\newcommand{\hatbSigma}{\hat{\VECG \Sigma}}
+\newcommand{\hatbalpha}{\hat{\balpha}}
+\newcommand{\hatbbeta}{\hat{\bbeta}}
+\newcommand{\hatbgamma}{{\hat{\VECG \gamma}}}
+\newcommand{\hatbdelta}{{\hat{\VECG \delta}}}
+\newcommand{\hatbtheta}{{\hat{\VECG \theta}}}
+\newcommand{\hatbepsilon}{\hat{\VECG \epsilon}}
+\newcommand{\hatbfeta}{\hat{\VECG \eta}}
+\newcommand{\hatbmu}{{\hat\bmu}}
+\newcommand{\tildebalpha}{{\hat{\VECG \alpha}}}
+\newcommand{\tildebbeta}{{\tilde{\VECG \beta}}}
+\newcommand{\tildebepsilon}{{\tilde{\VECG \epsilon}}}
+\newcommand{\tildeba}{\tilde{\ba}}
+\newcommand{\tildebb}{\tilde{\bb}}
+\newcommand{\tildebff}{\tilde{\bff}}
+\newcommand{\tildebB}{\tilde{\bB}}
+\newcommand{\tildebU}{\tilde{\bU}}
+\newcommand{\tildebV}{\tilde{\bV}}
+\newcommand{\tildebW}{\tilde{\bW}}
+\newcommand{\tildebX}{\tilde{\bX}}
+\newcommand{\tildebY}{\tilde{\bY}}
+\newcommand{\tildebZ}{\tilde{\bZ}}
+\newcommand{\tildebr}{\tilde{\br}}
+\newcommand{\tildebs}{\tilde{\bs}}
+\newcommand{\tildebu}{\tilde{\bu}}
+\newcommand{\tildebv}{\tilde{\bv}}
+\newcommand{\tildebw}{\tilde{\bw}}
+\newcommand{\tildebx}{\tilde{\bx}}
+\newcommand{\tildeby}{\tilde{\by}}
+\newcommand{\tildebz}{\tilde{\bz}}
+
+\newcommand{\bSigma}{{\VECG{\Sigma}}}
+\newcommand{\bOmega}{{\VECG{\Omega}}} 
+\newcommand{\COV}{{\bOmega}} 
+%\newcommand{\hatCOV}{{\hat\bOmega}}
+\newcommand{\hatCOV}{\hat{\VECG \Omega}} 
+\newcommand{\hatCOVret}{\hat{\VECG \Omega}_\br} 
+\newcommand{\hatCOVfac}{\hat{\VECG \Omega}_\bff} 
+\newcommand{\hatCOVeps}{\hat{\VECG \Omega}_\bepsilon} 
+\newcommand{\tildeCOVret}{\tilde{\VECG \Omega}_\br} 
+\newcommand{\tildeCOVfac}{\tilde{\VECG \Omega}_\bff} 
+\newcommand{\tildeCOVeps}{\tilde{\VECG \Omega}_\bepsilon} 
+\newcommand{\COVret}{\VECG{\Omega}_\br} 
+\newcommand{\COVfac}{\VECG{\Omega}_\bff} 
+\newcommand{\COVeps}{\VECG{\Omega}_\bepsilon} 
+
+%-------------------------
+% CAL
+%-------------------------
+\newcommand{\calA}{{\mathcal{A}}}
+\newcommand{\calB}{{\mathcal{B}}}
+\newcommand{\calD}{{\mathcal{D}}}
+\newcommand{\calF}{{\mathcal{F}}}
+\newcommand{\calL}{{\mathcal{L}}}
+\newcommand{\calQ}{{\mathcal{Q}}}
+\newcommand{\calS}{{\mathcal{S}}}
+\newcommand{\calU}{{\mathcal{U}}}
+\newcommand{\calV}{{\mathcal{V}}}
+\newcommand{\calX}{{\mathcal{X}}}
+\newcommand{\calY}{{\mathcal{Y}}}
+\newcommand{\calZ}{{\mathcal{Z}}}
+\newcommand{\positives}{{\mathcal{P}}}
+\newcommand{\corr}{\text{cor}}
+\newcommand{\eqnperiod}{\;.}
+\newcommand{\eqncomma}{\;,}
+\newcommand{\variance}{\text{var}}
+\newcommand{\cov}{\text{cov}}
+\newcommand{\hadamard}{\circ}
+
+%-------------------------
+% TILDE AND HAT
+%-------------------------
+\newcommand{\tr}{\tilde r} 
+\newcommand{\tu}{\tilde u} 
+\newcommand{\tv}{\tilde v} 
+\newcommand{\tw}{\tilde w} 
+\newcommand{\tA}{\tilde A} 
+\newcommand{\tB}{\tilde B} 
+\newcommand{\tU}{\tilde U} 
+\newcommand{\tV}{\tilde V}  
+\newcommand{\tD}{\tilde D} 
+\newcommand{\tLambda}{\tilde{\Lambda}} 
+\newcommand{\tsigma}{\tilde{\sigma}}
+\newcommand{\hr}{\hat{r}} 
+\newcommand{\hf}{\hat{f}} 
+\newcommand{\hg}{\hat{g}} 
+
+\DeclareMathOperator{\suchthat}{{s.}{t.}} 
+\newcommand{\etal}{\emph{et al.}}
+
+
+\DeclareMathOperator{\vecmath}{vec}
+\newcommand{\vecmat}{\vecmath} 
+
+\DeclareMathOperator{\msemath}{MSE}
+\newcommand{\mse}{\msemath} 
+
+\DeclareMathOperator{\qlikemath}{QLIKE}
+\newcommand{\qlike}{\qlikemath} 
+
+\DeclareMathOperator{\qlikedistmath}{QDIST}
+\newcommand{\qlikedist}{\qlikedistmath} 
+
+\DeclareMathOperator{\operatormath}{op}
+\newcommand{\operator}{\operatormath} 
+
+\DeclareMathOperator{\sharpemath}{SR}
+\providecommand{\sharpe}{\sharpemath}  
+
+\DeclareMathOperator{\simmath}{sim}
+\newcommand{\cossim}{\simmath} 
+
+\DeclareMathOperator{\distmath}{dist}
+\newcommand{\dist}{\distmath} 
+ 
+\DeclareMathOperator{\sdvmath}{stdev}
+\newcommand{\sdv}{\sdvmath}  
+
+%\DeclareMathOperator{\turnmath}{turn}
+%\newcommand{\turn}{\turnmath}  
+ 
+\newcommand{\memph}[1]{\text{\emph{#1}}}
+\newcommand{\negatives}{\mathcal{N}} 
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+%\newcommand{\opnorm}[1]{\norm{#1}_{\operator}}
+\newcommand{\opnorm}[1]{\norm{#1}_{2}}
+\newcommand{\proj}{\text{proj}} 
+\newcommand{\sign}[1]{\text{sgn} \left(#1 \right)}
+\newcommand{\diag}[1]{\diagmath\left(#1 \right)}  
+\newcommand{\dg}[1]{\text{dg} \left(#1 \right)}
+\DeclareMathOperator{\diagmath}{diag}
+\newcommand{\optimal}{^\star}
+%
+\newcommand{\transpose}
+{'}
+%{^\top}
+%{^\mathsf{T}}
+%
+\newcommand{\var}{\text{var}}
+\newcommand{\rademacher}{\hat R}
+
+\newcommand{\inv}{^{-1}} 
+\newcommand{\eqdist}{\stackrel{d}{=}}
+\newcommand{\refpar}[1]{(\ref{#1})}
+\newcommand{\exdiff}[1]{{(#1)}}
+\newcommand{\similar}[2]{{\text{sim}\left( #1, #2\right)}}
+\newcommand{\Image}[1]{\text{Im}\left[#1]\right)}
+\newcommand{\VARIMAX}{\texttt{VARIMAX}}
+\DeclareRobustCommand{\starsection}{\texorpdfstring{\ensuremath{\star}}{*}}
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+
+% boxes
+%\DeclareFloatingEnvironment{example}
+\DeclareFloatingEnvironment{procedure} 
+\DeclareFloatingEnvironment{insight} 
+\DeclareFloatingEnvironment{FAQ} 
+\DeclareFloatingEnvironment{introbox}
+\DeclareFloatingEnvironment{takeaway}
+
+
+%\newenvironment{exampleenv}[1]
+%{
+%	\begin{example}[!htbp]
+%	\begin{tcolorbox}[sharp corners, colback=blue!0!white, colframe=white!60!black]
+%	\caption{#1} 
+%	\rule{\textwidth}{0.4pt}
+%}
+%{
+%	\end{tcolorbox}
+%	\end{example}
+%}
+\newenvironment{procedureenv}[1]
+{
+	\begin{procedure}[!htbp]
+	\begin{tcolorbox}[sharp corners, colback=blue!10!white, colframe=blue!40!black]
+	\caption{\emph{#1}} 
+	\rule{\textwidth}{0.4pt}
+}
+{
+	\end{tcolorbox}
+	\end{procedure}
+}
+\newenvironment{insightenv}[1]
+{
+	\begin{insight}[!htbp]
+	\begin{tcolorbox}[sharp corners, colback=red!10!white, colframe=red!40!black]
+	\caption{\emph{#1}} 
+	\rule{\textwidth}{0.4pt}
+}
+{
+	\end{tcolorbox}
+	\end{insight}
+}
+\newenvironment{faqenv}[1]
+{
+	\begin{FAQ}[!htbp]
+	\begin{tcolorbox}[sharp corners,colback=green!10!white, colframe=green!40!black]
+	\caption{\emph{#1}} 
+	\rule{\textwidth}{0.4pt}
+}
+{
+	\end{tcolorbox}
+	\end{FAQ}
+}
+\newenvironment{introboxenv}
+{
+	\begin{introbox}[!htbp]
+	\begin{tcolorbox}[sharp corners] 
+		{\centering \textbf{The Questions}\\} 
+	\rule{\textwidth}{0.4pt}
+}
+{
+	\end{tcolorbox}
+	\end{introbox}
+}
+\newenvironment{takeawayenv}
+{
+	\begin{takeaway}[!htbp]
+	\begin{tcolorbox}[colframe=white!60!black, sharp corners] 
+ 		{\centering \textbf{The Takeaways}\\} 
+	\rule{\textwidth}{0.4pt}
+}
+{
+	\end{tcolorbox}
+	\end{takeaway}
+}
+
+
+
+% amsthm-compatible declarations (bold headings, italic bodies).
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{assumption}{Assumption}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{exercise}{Exercise}[chapter]
+\newtheorem{exer}{Exercise}[chapter]
+\newtheorem{example}{Example}[chapter]

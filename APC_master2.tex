@@ -1,0 +1,107 @@
+%% Run LaTeX on this file several times to get Table of Contents,
+%% cross-references, and citations.
+\documentclass[11pt]{book}
+%\documentclass{book}
+\usepackage{Wiley-AuthoringTemplate}
+%% packages used to customize
+\usepackage{tabularx}
+\usepackage{textcomp}
+\usepackage{pdfpages}   
+\usepackage{tcolorbox}
+\usepackage{newfloat}
+% boxes
+\DeclareFloatingEnvironment{takeaway}
+\DeclareFloatingEnvironment{procedure} 
+\DeclareFloatingEnvironment{insight}  
+\newenvironment{procedureenv}[1]
+{
+	\begin{procedure}[!htbp]
+	\begin{tcolorbox}[sharp corners,colback=blue!10!white,colframe=blue!40!black]
+	\caption{#1} 
+	\rule{\textwidth}{0.4pt}
+}
+{
+	\end{tcolorbox}
+	\end{procedure}
+}
+\newenvironment{insightenv}[1]
+{
+	\begin{insight}[!htbp]
+	\begin{tcolorbox}[sharp corners,colback=red!10!white,colframe=red!40!black]
+	\caption{#1} 
+	\rule{\textwidth}{0.4pt}
+}
+{
+	\end{tcolorbox}
+	\end{insight}
+}
+\newenvironment{takeawayenv}
+{
+	\begin{takeaway}
+	\begin{tcolorbox}[sharp corners] 
+}
+{
+	\end{tcolorbox}
+	\end{takeaway}
+}
+%
+
+\usepackage{hyperref}
+\hypersetup{
+  linkcolor  = blue,
+  citecolor  = blue,
+  urlcolor   = blue,
+  colorlinks = true,
+}
+% special fonts
+\usepackage{libertinus}
+\usepackage{libertinust1math} 
+%\usepackage{mathptmx}
+%\usepackage{mathpazo} 
+%\captionof{procedure}{Procedure}
+\usepackage[authoryear]{natbib} % for name-date citation comment the below line
+%\usepackage[numbers]{natbib}% for numbered citation comment the above line
+
+%%********************************************************************%%
+%%       The below macro controls the numbering of section heads      %%
+%% 0= no section numbers, 1= section, 2= subsection, 3= subsubsection %%
+\setcounter{secnumdepth}{3}
+%%********************************************************************%%
+
+%%**********************************************************************%%
+%%  The below macro controls the number of section heads displayed in   %%
+%%			Table of Contents?				%%
+%% 0= chapter, 1= section, 2= subsection, 3= subsubsection titles.	%%
+\setcounter{tocdepth}{2}
+%%**********************************************************************%%
+
+%%\includeonly{fm}
+
+\makeindex% for index generation
+
+\include{bookpreamble} 
+\begin{document}
+\frontmatter
+\include{fm}
+\mainmatter 
+\include{chapter_intro}
+\include{chapter_problemstatement}
+\include{chapter_tour_wiley} 
+\include{chapter_factorintro_wiley} 
+\include{chapter_factoradvanced_wiley} 
+\include{chapter_portfolioconstruction_wiley}
+\include{chapter_hedging_wiley}
+\include{chapter_limits_wiley}
+\include{chapter_performance_wiley}
+\include{chapter_losses_wiley}
+\include{chapter_leverage_wiley}
+\include{chapter_risk_wiley}
+\include{chapter_FAQs_wiley} 
+\include{appendix_thematicfactors_wiley}
+\backmatter 
+\bibliography{../bibliography} 
+\bibliographystyle{plainnat}
+
+\latexprintindex
+
+\end{document}

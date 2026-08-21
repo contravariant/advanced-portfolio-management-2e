@@ -1,0 +1,110 @@
+% Compile with pdfLaTeX + Bibliography + Index
+\documentclass[12pt,a5paper,footinclude=true,headinclude=true]{book}   
+\usepackage[T1]{fontenc}  
+\usepackage{pdfpages} 
+\usepackage{amsthm}
+\usepackage[square]{natbib}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb} 
+\usepackage{parskip}
+\usepackage{dramatist}
+\usepackage{enumitem}
+\usepackage{bigstrut}
+\usepackage{csquotes}
+\usepackage{xspace}% Prints a trailing space in a smart way. 
+\usepackage{booktabs} % For nicely typeset tabular material
+% For graphics / images
+\usepackage{graphicx}
+\usepackage{lscape}
+\usepackage[most]{tcolorbox}
+\usepackage{makeidx}
+\usepackage{microtype}
+\usepackage{wrapfig}
+\usepackage{adjustbox}
+\usepackage[left=.8in,right=.8in,top=.8in,bottom=.8in]{geometry}  
+\usepackage[nottoc,numbib]{tocbibind} % include bibliography in TOC
+\usepackage[format=plain,
+            labelfont=it,
+            textfont=it]{caption}
+%%--------------------------------
+%%-- TOC with hyperlinks
+%\usepackage{hyperref}
+%\hypersetup{
+%  linkcolor  = blue,
+%  citecolor  = blue,
+%  urlcolor   = blue,
+%  colorlinks = true,
+%} 
+\usepackage{libertinus}
+\usepackage{libertinust1math} 
+%--------------------------------
+% This makes fancy headers and footers
+%\usepackage{fancyhdr}
+%\pagestyle{fancy}
+%\fancyhf{}
+%\renewcommand{\chaptermark}[1]{\markboth{#1}{} }
+%\renewcommand{\sectionmark}[1]{ \markright{#1}{} }
+%\fancyhead[LE,RO]{\thechapter}
+%\fancyhead[LE,RO]{\emph{Chapter \thechapter}}
+%\fancyhead[RE,LO]{\emph{\leftmark}} 
+%\fancyfoot[CE,CO]{-\thepage-}
+%-------------------------------- 
+\setcitestyle{authoryear,open={(},close={)}}
+\parskip 2ex 
+\include{bookpreamble}
+% wiley only
+\newcommand{\botrule}{\toprule}
+\newcommand{\source}[1]{\textbf{#1}}
+
+\makeindex
+\begin{document}
+%\pagenumbering{gobble}
+\includepdf[pages={1}]{wileycover.pdf}
+\title{Advanced Portfolio Management: a Quant's Guide for Fundamental Investors\\$ $\\
+\small{
+%	P[publisher=Wiley Finance] =0.99\\
+	E[publication date]= Jun, 2021\\
+	E[n.pages]=250\\$ $ \\
+	\it Preliminary and incomplete\\
+	Do not distribute\\ 
+	Send comments to {paleologo@gmail.com}}
+}
+\author{Giuseppe A. Paleologo}
+\maketitle
+	\pagenumbering{arabic} 
+	\tableofcontents
+%    \include{chapter_intro}
+%    \include{chapter_problemstatement}
+%    \include{chapter_tour}  
+%    \include{chapter_factorintro}  
+%    \include{chapter_factoradvanced}  
+%    \include{chapter_portfolioconstruction} 
+%    \include{chapter_hedging}
+%    \include{chapter_limits} 
+%	 \include{chapter_performance} 
+%    \include{chapter_losses} 
+%    \include{chapter_leverage}
+%    \include{chapter_risk}
+%    \include{chapter_FAQs}
+%    \include{appendix_thematicfactors}
+    
+\include{chapter_intro}
+\include{chapter_problemstatement}
+\include{chapter_tour_wiley} 
+\include{chapter_factorintro_wiley} 
+\include{chapter_factoradvanced_wiley} 
+\include{chapter_portfolioconstruction_wiley}
+\include{chapter_hedging_wiley}
+\include{chapter_limits_wiley}
+\include{chapter_performance_wiley}
+\include{chapter_losses_wiley}
+\include{chapter_leverage_wiley}
+\include{chapter_risk_wiley}
+\include{chapter_FAQs_wiley} 
+\include{appendix_thematicfactors_wiley}
+\bibliography{../bibliography} 
+\bibliographystyle{plainnat}
+\printindex
+
+\end{document} 

@@ -1,0 +1,57 @@
+\section{Tail Risk for Idiosyncratic Returns}
+
+\begin{table}[h!bt] \caption{\label{tab:idio_alphas}Idiosyncratic tail exponents, with their 95\% confidence intervals.}{\begin{tabular}{lll}  \topruleSector  & $\alpha$ (left tail) & $\alpha$ (right tail) \\   \midrule
+     Consumer & 2.7  & 2.8 \\     Energy & 3.4 & 3.4 \\     Finance & 3.00   & 3.1 \\     Healthcare & 2.4   & 2.5  \\     Industrials & 2.8  & 2.9 \\     Technology & 2.5  & 2.8 \\    \botrule\end{tabular}
+}{}\end{table}
+
+This is a very short description of probability distributions with polynomial tails. The following references cover the material in increasing order of mathematical sophistication: \citep{nair2021}, \citep{embrechts1997}, \citep{resnick2007}, and \citep{foss2013}.
+
+We are concerned with real-valued random variables $\xi$ whose tails behave 
+\begin{align*}
+P(\xi > x) =&\left(\frac{x_{\text{m}}}{x}\right)^\alpha \quad \text{for all $x \ge x_{\text{m}}$}\\
+P(\xi\le x) =&\left(-\frac{x_{\text{m}}}{x}\right)^\alpha \quad \text{for all $x \le -x_{\text{m}}$}
+\end{align*}  
+We call $F(x)=P(\xi\le x)$ the Cumulative Distribution Function, and $\bar F(x)=P(\xi > x)$ the Complementary Cumulative Distribution Function.
+
+We use as a measure of risk the conditional Value-at-Risk (cVaR). For a random variable $\xi$ and $p\in(0,1)$ with continuous Cumulative Distribution Function $F$, the cVaR is defined as its expected value of the variable conditional on it being smaller than its $p$th quantile.
+\begin{align*}
+	cVaR_p(\xi)=&E[-\xi|\xi\le F^{-1}(p)] 
+\end{align*}
+For a portfolio with left-tail power tail, this is equal to 
+$$
+cVaR(\xi)= \frac{x_{\text{m}}\alpha}{(\alpha-1)p^{1/\alpha}} 
+$$ 
+One property of such a distribution is \emph{scale invariance}\index{Scale Invariance of a Distribution}. Let $t>0$ and consider the scaled random variable $t\xi$. 
+
+\begin{align*}
+P(t\xi\ge x) =&\left(\frac{tx_{\text{m}}}{x}\right)^\alpha \quad \text{for all $x \ge tx_{\text{m}}$}\\
+P(t\xi\le x) =&\left(-\frac{tx_{\text{m}}}{x}\right)^\alpha \quad \text{for all $x \le -tx_{\text{m}}$}
+\end{align*}   
+
+The following result is proved in \citep{embrechts1997}, Lemma 1.3.1: let $\xi_1, \xi_2$ be independent random variables with tail densities 
+$$\bar F_{i}(x)=x_{\text{m},i}^\alpha/x^\alpha$$
+Then the CCDF of the sum $\xi_1+\xi_2$ for $x\rightarrow \infty$ takes the form
+%
+$$\bar F_{12}(x)=x_{\text{m},12}^\alpha/x^\alpha$$
+where $x_{\text{m},12}^\alpha=(x_{\text{m},1}^\alpha+x_{\text{m},2}^\alpha)$.
+ By extension, the sum of $n$ independent random variables with parameters $x_i$ and common exponent $\alpha$ has a CCDF with parameter $x_{\text{m},\text{sum}}^\alpha=\sum_i x_{\text{m},i}^\alpha$.
+ 
+We now make an explicit assumption on the distribution of idiosyncratic return. Let $\xi$ be a random variable with tail exponent $\alpha$, constant $L_\xi$, and unit variance. We assume that the idiosyncratic return $\epsilon_i$  on date $s$ is distributed as $\sigma_{is}\xi_{is}$, where $\sigma_{is}$ is the idiosyncratic volatility of the return, and $\xi_{is}$ is an independent copy of $\xi$. An informal way of saying this is that idiosyncratic returns are independent across dates and assets, and differ only by a scaling factor, the idiosyncratic volatility. 
+
+If we hold a position $w_i$ in asset $i$, the idiosyncratic volatility of the position is $|w_i|\sigma_i$ (we drop the time index $s$) and the tail distribution of the position's PnL is
+\begin{align*}
+P(w_i\epsilon_i \ge x) =&\left(\frac{|w_i|\sigma_i x_{\text{m}}}{x}\right)^\alpha &&\text{for all $x \ge |w_i|\sigma_i x_{\text{m}}$}\\
+P(w_i\epsilon_i \le x) =&\left(-\frac{|w_i|\sigma_i x_{\text{m}}}{x}\right)^\alpha && \text{for all $x \le -|w_i|\sigma_i x_{\text{m}}$}
+\end{align*}  
+The tail probabilities of the portfolio's PnL $\bepsilon\transpose\bw$ are given by
+\begin{align*}
+P(\bepsilon\transpose\bw \ge x) = &\left(\frac{K}{x}\right)^\alpha & &x  \rightarrow \infty \\
+P(\bepsilon\transpose\bw\le x) =&\left(-\frac{K}{x}\right)^\alpha & &x  \rightarrow -\infty
+\end{align*}  
+with $K^\alpha=\sum_i (|w_i|\sigma_i x_{\text{m}})^\alpha$.
+The cVaR of the portfolio is
+%
+$$
+cVaR(\bepsilon\transpose\bw)= \frac{(\sum_i (|w_i|\sigma_i )^\alpha)^{1/\alpha} x_{\text{m}}\alpha}{(\alpha-1)p^{1/\alpha}} = cVaR(\xi) ||\Omega_\bepsilon^{1/2}\bw||_\alpha
+$$ 
+%

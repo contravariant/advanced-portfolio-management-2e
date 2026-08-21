@@ -1,0 +1,627 @@
+%\appendix
+\chapter{\starsection\starsection Appendix}
+\section{Essential Risk Model Formulas}
+Here we collect the most important equations and identities. 
+ 
+ \subsection{Factor Model}
+ We have $n$ assets, $m$ factors. Time is discrete. The master equation of returns according to factor models is
+ $$\mathbf r_t= \balpha+\bB_t \mathbf f_t+ \bepsilon_t$$
+ where
+\begin{itemize} 
+	\item[$\mathbf r_t$]: $n$-dimensional vector of asset total returns;
+	\item[$\balpha$]: $n$-dimensional vector of expected returns;
+	\item[$\bepsilon _t$]: $n$-dimensional vector of asset idio returns;
+	\item[$\mathbf f_t$]: $m$-dimensional vector of factor returns;
+	\item[$ \bB_t$]: $n\times m$ matrix of factor loadings.
+\end{itemize}
+In all models, $m$ is much smaller than $n$.
+The vectors $\mathbf f_t$ and $\bepsilon_t$ and multivariate normal random variables with covariance matrices $ \COV_{f, t}\in R^{m\times m}$ and $\COV_{\epsilon, t}\in R^{n\times n}$:  $\mathbf f_t\sim N(0,  \COV_{f,t})$, $\bepsilon_t\sim N(0,  \COV_{ \bepsilon,t})$; in applications $ \COV_\epsilon$ is sparse and often diagonal. It follows that the asset covariance matrix is the sum of a low-rank matrix and a sparse one:
+\begin{align*}
+\bOmega_{r,t}= \bB_t{\bOmega}_{f,t}  \bB_t\transpose +\COV_{\epsilon,t}	
+\end{align*} 
+
+\subsection{Factor{-\penalty0\hskip0pt\relax}Mimicking Portfolios}\label{ssc:factorestimation}
+In the case of fundamental model, we are given the loadings matrix $B$ and estimate the factor returns. The estimation problem is a weighted least-squares:
+\begin{align*}
+\min \, & (\mathbf r- \bB \mathbf f)\transpose  \bW  (\mathbf r- \bB\mathbf f)\\
+\text{s.t.}\, & \bff \in\R^m
+\end{align*}
+The matrix $\bW$ is diagonal and positive definite. If we knew the idiosyncratic covariance matrix $\bOmega_\epsilon$ in advance, then setting $\bW=\bOmega_\epsilon\inv$ results in an unbiased estimator $\mathbf f$ with the lowest estimation error. Since we do not know this matrix in advance, in practical applications a proxy for the inverse of the idiosyncractic variances are the weights $W_{ii}=(\text{market cap}_i)^{1/2}$, where the market cap of the stock is averaged over a number of days (say, 21 trading days). The solution is given by
+%
+\begin{align*}
+\hat\bff=&(\bB\transpose \bW \bB)\inv \bB \bW \br\\
+%
+\hat\bepsilon =&(I -  \bB(\bB\transpose \bW \bB)\inv  \bB\transpose \bW) \br
+\end{align*}
+  The estimated vector return $\hat f_i$ is equal to the scalar product of the $i$th row of the matrix  
+  \begin{align*}
+  \bV\transpose:=(\bB\transpose \bW \bB)\inv  \bB\transpose \bW  
+  \end{align*}
+   and the return vector. We can interpret the matrix row as a vector of portfolio weights; this portfolio has return ${\hat f}_i$. It is called the \emph{factor-mimicking portfolio}\index{Factor-Mimicking Portfolios} $\bv_i$ for factor $i$; we denote $\bV$ the matrix whose $i$th column is $\bv_i$. It can be shown that this portfolio is the solution of an optimization problem: find the minimum-variance portfolio that has unit exposure to factor $i$ and zero exposure to any other factor. This portfolio is the best tracking portfolio of the factor, because its returns are $\bv_i\transpose\br= f_i+\text{\emph{(noise with the smallest possible volatility)}}$. The noise term should not be ignored. To estimate it, we make the assumption that $\bW=\Omega_\epsilon\inv$. Then 
+  \begin{align}
+  	\hat\bff= &(\bB\transpose \bOmega_\epsilon\inv  \bB)\inv  \bB\transpose \bOmega_\epsilon\inv   \br \notag \\
+  	=&(\bB\transpose \bOmega_\epsilon\inv  \bB)\inv  \bB\transpose \bOmega_\epsilon\inv   (\bB\bff+\epsilon)\notag\\
+  %	=&(\bB\transpose \bOmega_\epsilon\inv  \bB)\inv  \bB\transpose \bOmega_\epsilon\inv   (\bB\bff+\epsilon)\notag\\
+  	=& \bff + (\bB\transpose \bOmega_\epsilon\inv  \bB)\inv  \bB\transpose \bOmega_\bepsilon\inv  \bepsilon\notag\\
+  \Rightarrow	\bOmega_{\hat\bff}=&\bOmega_\bff + (\bB\transpose \bOmega_\epsilon\inv \bB)\inv  \label{eq:factormimickingvariance}
+  \end{align}
+%
+\subsection{Percentage Idio Variance} 
+ Given a portfolio $\mathbf w\in \R^n$, define the factor exposures $\mathbf b= \bB\transpose \mathbf w$.
+ \begin{align*}
+ \mathbf w\transpose  \COV_r \mathbf w = & \mathbf  b\transpose  \COV_\bff \mathbf b & + & & \mathbf w\transpose \COV_{\bepsilon} \mathbf w\\
+	& {\emph{(factor var)}} & + & &{\emph{(idio var)}}
+\end{align*}
+The percentage idio variance is
+\begin{align*}
+	\frac{\mathbf w\transpose \COV_\epsilon \mathbf w}{\mathbf b\transpose  \COV_\bff \mathbf b + \mathbf w\transpose \COV_\epsilon \mathbf w}
+\end{align*}
+\subsection{Betas}
+Consider a benchmark with weights $\mathbf v\in\R^n$ for its components. The weights are positive and sum to one. The predicted beta of a portfolio $\bv\in\R^n$ to the benchmark is
+\begin{align*}
+\beta(\mathbf w, \mathbf v)=\frac{\mathbf w\transpose  \COV_r \mathbf v}{ {\mathbf v\transpose  \COV_r \mathbf v} }	
+\end{align*}
+\subsection{Marginal Contribution to Factor Risk}
+The marginal contribution to factor risk is defined as the derivative of factor risk with respect to asset $i$. It is equal to
+%[check]
+\begin{align*}
+\text{MCFR}_i:=& \frac{\partial}{\partial w_i} \sqrt{\mathbf{w}\transpose   \bB \COV_\bff   \bB\transpose \mathbf{w}} \\
+=& \frac{[  \bB \COV_\bff  \mathbf b]_i}{\sqrt{ \bff \transpose \COV_\bff \mathbf{b} }}
+\end{align*}
+\section{Diversification}\label{ssc:diversification}
+To illustrate the relationship between Information Ratio, diversification and hitting rate, we consider the following setting:
+\begin{itemize}
+ \item We have two periods. Investment occurs in the first period and returns are realized in the second one.
+ \item We invest in $N$ stocks. The NMV invested in stock $i$ is $w_i$. 
+ \item We assume, for the sake of simplicity, that stocks have normally distributed residual returns $r_i$ with identical volatility $\sigma$.
+ \item  There is a ``hitting probability'' $p$, which is the probability of guessing correctly the sign of the daily return of a stock: $p=P(r_i w_i > 0)$.
+\end{itemize}
+The expected idiosyncratic PnL of the portfolio is
+\begin{align*}
+E\left(\sum_{i=1}^N r_i w_i\right)= & \sum_{i=1}^N  |w_i| \times E|r_i| \times  P\left(\sign{w_i r_i > 0} - \sign{w_i r_i < 0}\right) \\
+=&  E|r_i| (2p-1)\sum_i E |w_i|\\
+=& \sigma\sqrt{\frac{2}{\pi}} (2p-1)\sum_i |w_i|
+\end{align*}
+The expected volatility of the portfolio is
+\begin{align*}
+\left(\sum_{i=1}^N	w_i^2 \sigma^2\right)^{1/2}&=\sigma\left(\sum_{i=1}^N	 w_i^2  \right)^{1/2}
+\end{align*}
+%The Daily Information Ratio is
+\begin{align*}
+IR =(2p-1)\sqrt{\frac{2}{\pi}}\frac{\sum_i  |w_i|}{\left(\sum_{i=1}^N	 w_i^2  \right)^{1/2}}=(2p-1)\sqrt{\frac{2}{\pi}}\sqrt{N_\text{eff}}
+\end{align*}
+And the annualized IR is $(2p-1)\sqrt{N_\text{eff}}\sqrt{2\times 252/\pi} \simeq 12.6 \times (2p-1)\sqrt{N_\text{eff}}$.
+%
+The quantity $N_{\text{eff}}$ is the \emph{effective number of stocks}\footnote{Below\index{Vector Norm} we denote norm $||\bx||_a:=(\sum_i |x_i|^a)^{1/a}$.}:
+\begin{align}\label{eq:effectivestocks}
+N_{\text{eff}}=\frac{(\sum_i |w_i|)^2}{\sum_{i=1}^N	 w_i^2  } =\frac{||\bw||_1^2}{||\bw||_2^2}
+\end{align}
+To get some intuition we express the portfolio positions as weights relative to the GMV of the portfolio: $\hat w_i= w_i/GMV$. All $x_i$ are between 0 and 1, and sum to 1. A well-known measure of concentration of the vector $x_i$ is the Herfindahl index\index{Herfindahl Index} $H:=\sum_i \hat x_i^2$. When the portfolio consists of only one stock the index is equal to $1$; when the portfolio has identically sized positions the index is equal to $1/N$. The effective number of stocks is equal to the inverse of the Herfindahl index:
+$$N_e=\frac{1}{H(\mathbf{w})}$$
+and therefore ranges between 1 and $N$. 
+
+The formula generalizes to the case where stocks have no identical idio volatilities. In that case we replace $w_i$ with $\sigma_i w_i$, the dollar idio vol allocated to stock $i$.
+\section{Mean-Variance Formulations}
+The objective of this section is to summarize basic results in mean-variance optimization, and to assess the impact of uncertainty of alphas on the solutions. We use these results in simple asset allocation problems (e.g., determine the size of market exposure in an ideal portfolio), and for alpha sizing analysis.
+\subsection{Mean-Variance Portfolios}\label{ssc:mvo}
+Consider the usual factor model, with excess returns $\balpha$ and covariance matrix $\COV_\br=\bB\bOmega_f\bB\transpose+\bOmega_\bepsilon$. The mean-variance problem is:
+ \begin{align*}
+%	\max\, & E[(\alpha+\bB \bff+\epsilon)\transpose \bx]-\frac{1}{2\rho} \var[(\alpha+ \bB  \bff + \bepsilon)\transpose \bx]\\
+	\max\,   \balpha\transpose x-\frac{1}{2\rho} \bx\transpose\COV_\br  \bx &\\
+	\text{which is solved by }
+	\bx &= \rho  \COV_\br\inv \balpha &
+\end{align*}
+There is a more intuitive interpretation of the solution. Let $\bV$ be a diagonal matrix containing the asset volatilies, and let $\bC$ be the asset correlation matrix. Then the asset covariance matrix is $\COV_\br=\bV\bC\bV$ and $\COV_\br\inv=\bV\inv \bC\inv \bV\inv$, so we can rewrite the solution as
+$$
+\bV\bx=\rho \bC\inv (\bV\inv \balpha)
+$$
+$\bV\bx$ is the vector of the optimal dollar volatilities $\bv$ allocated to the assets. $V\inv\alpha$ is the vector of the Sharpe Ratios $\bs$ of the individual assets. Therefore
+$$\bv=\rho \bC\inv \bs$$
+\emph{
+If the assets are uncorrelated, then the optimal dollar volatility allocation is proportional to the sharpe ratios of the assets.
+}
+
+The simplest application of this formula is in the case of two uncorrelated assets. For example, the first asset is the portfolio held by a portfolio manager, and the second is a market index. Ratio of the optimal dollar volatility of the market index to the dollar portfolio volatility is
+$$
+\frac{\text{\emph{market var}}}{\text{\emph{total var}}}=\frac{s_m^2}{s_m^2+s_p^2}=\frac{1}{1+(s_p/s_m)^2}
+$$
+This is the formula we show in Section \ref{ssc:marketrisklimit}. We extend this formula to Gross Market Values. If $\sigma_m, \sigma_p$ are the percentage volatilities for market and portfolio respectively, then
+\begin{align*}
+ \frac{g_m}{g_p}   =  \frac{\sigma_p s_m}{\sigma_m s_p}\; \text{from which} \;\frac{g_m}{g_p+g_m}   =  \frac{1}{1+\dfrac{\sigma_m s_p}{\sigma_p s_m}}
+\end{align*}
+\subsection{A Robust Mean-Variance Formulation}\label{ssc:robustmvo}
+As we mentioned in Chapter \ref{ch:hedging}, in practice Mean-Variance Optimization does not produce the performance we would expect. To remedy MVO's shortcomings, Robust Portfolio Optimization relaxes the assumptions of the basic theory. Developed over the past 20 years, this is still an active area of research. I refer the reader to the monograph \citep{fabozzi2007a} and the surveys \citep{kolm2014, xidonas2020}. Here we follow the simple approach of \citep{stubbs2005} to justify the empirical observation that using a shrinked covariance matrix outperforms the na\"ive approach. \index{Optimization} 
+Let $\balpha \sim N(\mu_\balpha,\bOmega_\balpha)$. The mean-variance optimization problem now has an additional term generated by alpha's randomness:
+\begin{align*}
+	\max\, & E[(\balpha+\bB\bff \epsilon)\transpose \bx]-\frac{1}{2\rho} \text{stdev}[(\alpha+\bB\bff +\bepsilon)\transpose \bx]
+\end{align*}
+This is equal to
+\begin{align*}
+	\max\, & \mu_\alpha\transpose \bx-\frac{1}{2\rho}\bx\transpose(\bOmega_\balpha+\COV_\br) \bx
+\end{align*}
+Hence the solution is given by	
+\begin{align*}
+	\bx &= \rho (\bOmega_\balpha+\COV_\br)\inv \bmu_\balpha
+\end{align*} 
+And the optimum is
+\begin{align*}
+	\frac{\rho}{2}\mu_\alpha\transpose (\bOmega_\balpha+\COV_\br)\inv \bmu_\balpha  \end{align*}
+ If $\bOmega_\balpha=\tau^2 I$, then the solution is given by $\bx = \rho (\COV_\br + \tau^2 I)\inv \bmu_\balpha$. If we add the constraint $\bB\transpose\bx=0$ (no factor risk), the solution simplifies to
+ $$x_i=\frac{[\bmu_\balpha]_i}{[\sigma_\bepsilon]_i^2+\tau^2}$$
+ For $\tau=0$, this gives the MVO sizing rule; for $\tau\rightarrow\infty$ this gives the equal-sized  rule.
+ 
+% DON'T INCLUDE BUT DON'T DELETE FOR NOW. 
+% Two observations. First we, compare this to the expected value of the objective function if we ignore the randomness of alphas. In that case, we solve for a realized value of $\balpha$
+%\begin{align*}
+%	\max\, & \alpha\transpose \bx- \frac{1}{2\rho} \bx\transpose\COV_\br \bx\Rightarrow \bx^\star(\balpha) = \rho\COV_\br\inv \balpha
+%\end{align*}
+% And the expected value of the objective function is
+% \begin{align*}
+%E_\balpha\left[\bmu_\balpha \bx^\star(\balpha) - \frac{1}{2\rho} (\bx^\star(\balpha) )\transpose \COV_\br  (\bx^\star(\balpha))\right]= \rho \bmu_\balpha\transpose \COV_\br\inv   \bmu_\balpha - \frac{\rho}{2}(\bOmega_\alpha^{1/2})\transpose\COV_\br(\bOmega_\alpha^{1/2})
+% \end{align*}
+ 
+It is possible to obtain the same solution starting from different assumptions. The first one is the linear Ledoit-Wolf shrinked covariance matrix approach \citep{ledoit2003b}. The second one is the assumption that the excess returns are uncertain but bound to lie within an ellipsoid centered at $\bmu_\balpha$. The optimization problem aims to maximize the worst-case mean-variance:
+\begin{align*} 
+	\max_\bx\, & \min_\balpha\balpha\transpose \bx-\frac{1}{2\rho} x\transpose\COV_\br \bx\\
+	\suchthat\,& (\balpha -\bmu_\alpha)\transpose(\balpha-\bmu_\alpha) \le L
+\end{align*}
+\section{Proportional-Rule Formulations}\label{sec:proprule}
+Let $\alpha$ be the vector of expected returns and let $g$ be a target GMV. We want to find the holdings that are closest (in euclidean distance) to $\alpha$, having zero factor risk:
+\begin{align*} 
+	\min\, & (\balpha-\bx)\transpose (t\balpha-\bx)\\
+	\suchthat\,& \bB\transpose \bx=0  
+\end{align*}
+For a given $t$ and ignoring the constraint on the gross market value, the solution is given by 
+$$\bx=(I- \bB(\bB\transpose\bB)\inv \bB\transpose)\balpha$$
+Note that the formula for $\bx$ is the formulas for the residuals $\eta$ of the linear regression $t\balpha =\bB\transpose \beta +\bx$. $\bx$ is a modified $\alpha$, in which we have eliminated all collinearity with factor loadings. For more information of this classic problem in optimization and functional analysis and its relationship to regression, see Ch.3 and 4 of \citep{luenberger1969}.
+We then can scale the vector such that a GMV requirement is satisfied:
+$$\bw =\frac{\text{GMV}}{\sum_i|x_i|}\bx$$
+A variant of this problem is the one in which we require the predicted volatility of the portfolio to meet a certain target $\sigma^2$, instead of the GMV: $bx\transpose\bOmega_\epsilon \bx = \sigma^2$; note that $\bx\transpose\COV_\br \bx=\bx\transpose\bOmega_\epsilon \bx$, because the factor risk component of the portfolio is zero.
+%%
+$$\bw =\frac{\sigma}{\sqrt{\bx\transpose \Omega_\epsilon \bx}}\bx$$
+%
+\section{Generating Custom Factors}\label{sec:customfactors}
+We have a new data source that allows us to create a new ``characteristic'' for each stock in our coverage. Our objective is to determine whether it has any informative value for our alpha. Let  $\mathbf{c}_t\in \R^n$ be the \emph{characteristic vector} at time $t$; $c_{t,i}$ is the characteristic of asset $i$ available at close of date $t-1$. We also call this the \emph{custom loading} vector of the assets.
+
+The steps for testing the loadings are:
+\begin{enumerate}
+    \item Feature generation;
+    \item Return estimation;
+    \item PnL attribution;
+    \item Evaluation of incremental performance.
+\end{enumerate}  
+
+\textbf{Feature Generation}. This is the process that takes as input the raw data and outputs a meaningful characteristic vector $\mathbf c_t$. In part, feature generation is an art. For example, an observation by Eugene Fama is that many financial ratios use market cap or similar measures of size to normalize the raw data. If the numerator (raw data) has lower turnover than the denominator (market cap), this characteristic behaves like an inverse of the size factor. In order to make the denominator more stable, a useful practice is to take the equal-weighted average of the denominator over a rolling period (usually 21 days); a similar reasoning applies to normalization by Average Daily Trading Volume (averaging here is usually longer, e.g., 63 days). Some transformations that should be considered at this stage are:
+\begin{itemize}
+	\item \emph{normalization}: by market cap, trading volume, or  other firm-specific quantity (e.g., enterprise value, total debt, assets);
+	\item \emph{interaction}: we can multiply raw characteristics with the loadings of a different factor, or take the asset-wise maximum of the loadings with this factor. A very common application of this transformation is the multiplication of the custom loadings by industry or sector proxies, so that the only non-zero terms are the ones belonging to a sector of interest.
+	\item \emph{cross-sectional transformations}. These transformations are usually monotonic. Most common transformations are
+	\begin{itemize}
+	\item logarithmic transformation: only the order of magnitude of a quantity matters: $y=\log(x)$. The size factor is an example;
+	\item square-root transformation: $y=\sqrt x$. Trading volume terms sometimes use this form;
+	\item square transformation: $y=x^2$. Non-linear versions of factors (like non-linear beta) are based on this transformation;
+	\item Box-Cox transformation: for some $\lambda >0$,
+	$$y=\frac{x^\lambda -1 }{\lambda}$$
+	 of which the previous three instances are special cases (log transformation as limit case $\lambda\rightarrow 0$).
+	 \item  ranking: $y=\sum_{i=1}^N  H(x - x_i)/N$, where $N$ is the number of assets and $H(x):=0$ if $x<0$, 1 otherwise. $y$ is uniformly distributed and taking bounded values in $(0, 1)$.
+	 \item  arctan transformation: $y=\arctan(x)$. Like ranking, this maps the raw data to a bounded interval $(-1,1)$.
+	\end{itemize}
+	\item \emph{Time-series transformations} are also important. Among these, we highlight three:
+	\begin{itemize}
+	\item Changes in loadings/trends: $y_t=x_t - x_{t-1}$.
+	\item Changes vs average levels: $y_t=x_t - n\inv\sum_{i=1}^n x_{t-i}$.
+	\item Term structure, in which we generalize the change transformation by computing non-overlapping changes in $x_t$, say, past-day change, past-month change excluding past day change, and past-year change excluding past month. Momentum is a prominent example.
+	\end{itemize} 
+	\item \emph{Standardize characteristics}. Let $\mu_t$ be the average loading, and $\sigma_t$ its standard deviation. The standardized loadings are $(c_{t,i}-\mu_t)/\sigma_t$. 
+    This is not a strictly necessary step, but it has two benefits. First, standardization helps interpreting the loadings. Second, if we standardize, the estimated custom factor return can be interpreted as the custom factor return in excess of the market: the factor return is the same whether or not we include an intercept in the regression below. This intercept can be interpreted as the return of a factor, whose loadings are identically equal to one for every asset.
+ \end{itemize} 
+\textbf{Return Estimation}. The returns of the thematic factor are estimated against total returns and residual returns
+    \begin{align*}
+     \mathbf r_t= & g^{tot}_t  \mathbf c_t +  \bfeta^{tot}_t\\
+     \bepsilon_t= & g^{res}_t \mathbf c_t +  \bfeta^{res}_t
+    \end{align*}
+    The estimation is performed using weighted least squares, similar to Section \ref{ssc:factorestimation}. We focus on idiosyncratic return estimation. The estimand $g_t^{res}$ is the custom factor return. We solve the problem
+    \begin{align*}
+    \min\, &(\bepsilon_t- g_t^{res} \mathbf c_t)\transpose  \bW_t (\bepsilon_t- g_t^{res} \mathbf c_t)\\
+    \suchthat \, & g_t^{res}\in\R
+    \end{align*}  
+    The solution in closed form is
+    \begin{align*}
+        g_t^{res}=\frac{\mathbf{c}_t\transpose  \bW_t \bepsilon_t}{ \mathbf{c}_t\transpose  \bW_t \mathbf{c}_t}
+    \end{align*}
+    We have a sequence of factors $g_1, \ldots, g_t$, which we can use for risk prediction and performance attribution (briefly described below).
+    Similarly, we have
+    \begin{align*}
+        g_t^{tot}=\frac{\mathbf{ c}_t\transpose  \bW_t \mathbf r_t}{ \mathbf{c}_t\transpose  \bW_t \mathbf {c}_t}
+    \end{align*}
+    It is possible to reconcile the two regressions resulting in $g_t^{res},g_t^{tot}$, in the sense that it is possible to obtain $g_t^{res}$ as the result of the estimation against total returns, $r_t=  g^{res}_t  \mathbf {\tilde c}_t +  \bfeta^{tot}_t$, with a special choice of the characteristic vector. The idea is to apply a final transformation, the \emph{orthogonalization}\index{Orthogonalization} on $\mathbf c$, by regressing it on by the columns of the matrix $ \bB_t$ and taking the residuals as loading vector, i.e., the component of $\mathbf c_t$ that is not explained by the columns of the matrix $ \bB_t$. Specifically, we perform two steps (dropping the time subscript for brevity):
+    \begin{enumerate}
+    \item regress $\mathbf c =  \bB  a+ \mathbf {\tilde c} $ with weight matrix $ \bW$;
+    \item regress $\mathbf r =  \tilde g   \mathbf {\tilde c}  +  \bfeta^{tot}$ with weight matrix $ \bW$.
+    \end{enumerate}
+    The output of the first regression is 
+    $$ {\tilde \mathbf c}  = ( \bB-  \bB ( \bB \transpose \mathbf{W} \bB )\inv  \bB\transpose \mathbf{W})\mathbf c$$
+    Recall that $\bepsilon =( \bB-  \bB \transpose\mathbf{W} ^2  \bB )\inv  \bB\transpose  \mathbf{W} ) \mathbf{r} $. Therefore
+    \begin{align*}
+     \mathbf{ c} \transpose  \bW  \bepsilon =& \mathbf c\transpose  [ \bW( \bB-  \bB ( \bB \transpose  \bW \bB )\inv  \bB\transpose  \bW)\mathbf r]\\
+     =& [\mathbf c\transpose  ( \bB-  \bB ( \bB \transpose  \bW \bB )\inv  \bB\transpose \bW )]  \mathbf r\\
+     =& \mathbf{ \tilde c} \transpose  \bW  \mathbf r \\
+     %
+     %
+     \mathbf{ \tilde c} \transpose  \bW  \mathbf {\tilde c} =& \mathbf c\transpose ( \bB-  \bB ( \bB \transpose  \bW \bB )\inv  \bB\transpose  \bW)   \bW( \bB-  \bB ( \bB \transpose  \bW \bB )\inv  \bB\transpose  \bW)\mathbf c\\ 
+     =& \mathbf{  c} \transpose  \bW  \mathbf c \\
+    \end{align*}
+It follows that
+    \begin{align}\label{eq:fmp}
+        \tilde g =\frac{\mathbf{ \tilde c}\transpose  \bW \mathbf r}{ \mathbf{\tilde c}\transpose  \bW \mathbf{\tilde c}}=\frac{ \bc\transpose  \bW \bepsilon}{ \mathbf{c}\transpose  \bW \mathbf {c}}=g^{\text{res}}
+    \end{align}
+Hence the regression of residual returns is just a modified regression against total returns.
+
+Lastly, we can interpret Equation (\ref{eq:fmp}) as 
+$$\tilde g = \bx\transpose \br$$
+where
+$$\bx=\frac{\bW \tilde\bc}{{\tilde \bc\transpose  \bW \mathbf{\tilde c}}}$$
+is the portfolio that has the return of the custom factor.
+\subsection{Interpretation and Use}
+Custom factors can be used both for risk decomposition and performance attribution. We focus on the latter, since this is the main use case. Attribution follows the same procedure in all cases above. First, compute the exposure of the portfolio to the custom factor. If $w_{t,i}$ is the net market value of the portfolio at close of day $t-1$, the exposure at time is $w_t\transpose c_t$, or $w_t\transpose \beta_t$; the attributed PnL is either $w_t\transpose c_t g_t$ (for characteristic custom factors) or  $w_t\transpose \beta_t h_t$ (for time-series custom factors).
+For idiosyncratic return attribution, the interpretation is very similar between the cross-sectional and time-series based procedures. The PnL is what can be explained in excess of the risk model factor model explanation of PnL. For total return attribution, the explanations of cross-sectional and time-series differ slightly. Cross-sectional PnL attribution provides the strategy's PnL that has not been explained by market return; Time-series PnL attribution also attributes to the custom factor some of the market return to the factor. 
+% 
+
+\section{Optimization Formulations}\label{sec:optimization}
+
+\subsection{Equal-Sized Portfolio with Constraints on Participation Rate}\label{ssc:equalsizedportfolio}
+This subsection describes the liquidity-aware equal-sized portfolio optimization formulation presented in subsection \ref{sec:selectionsizingtiming}. The sides of the stocks $s_{t,i}=1/-1$ and the GMV $G_t$ of the portfolio at time $t$ are inputs, derived from the strategy we are analyzing.
+
+Let: 
+\begin{itemize}
+	\item[$s_{t,i}$:]the sign of stock $i$ on date $t$, 1/-1 for long/short respectively;
+	\item[$v_i$:]the average daily trading volume of asset $i$;
+	\item[$p$:]the maximum participation rate;
+	\item[$G_t$:]the target GMV on date $t$. Alternative parameter: $\tilde\sigma_t$ the target idio portfolio idiosyncratic volatility on date $t$;
+	\item[$\sigma_f$:]the maximum factor risk;
+	\item[$ \bx_t$:]the portfolio vector at time $t$;
+	\item[$\mathbf b_t$:]the vector of factor exposures for portfolio $ \bx_t$.
+	\item[$| \bx|$:] the sum of the absolute values of the elements of $ \bx$: $\sum_i |x_i|$.
+\end{itemize} 
+The equal-sized solution problem is a sequence of problems for each period $t=1,\ldots, T$, as follows:
+\begin{align*}
+\text{OPT:}
+	\min\, &  | \bx_t -z \mathbf s_t| &\text{\small\emph{(minimize distance from ideal portfolio)}}\\
+	\text{s.t.}\,& |[ \bx_{t}- \bx_{t-1}]_i| \le p v_i  &\text{\small\emph{(do not exceed participation rate)}}\\
+	& \mathbf b_t\transpose \mathbf \bOmega_{f_t} \mathbf b_t \le \sigma_f^2  &\text{\small\emph{(do not exceed max factor risk)}}\\  
+	& \mathbf b_t =  \bB_t\transpose  \bx_t  &\text{\small\emph{(meet factor exposure identity)}}\\
+	& | \bx_{t}| = G_t &\text{\small\emph{(meet GMV requirement)}}\\
+		& z \ge 0 &\text{\small\emph{(scale ideal portfolio by $z$)}}
+\end{align*}
+This is a convex optimization problem that is solvable with commercial solvers.
+The formulation above targets dynamic GMV, not portfolio variance, or idiosyncratic portfolio variance. It is not possible to add a constraint of the form $\sum_i \sigma_i^2 x_{t,i}^2=\sigma^2$ because the feasible region is non-convex when we add this constraint, resulting in a problem that is difficult to solve and whose solution would be hard to interpret. A workaround is to iterate for different values of the GMV parameter $G_t$, until the constraint $\sum_i \sigma_i^2 x_{t,i}^2=\sigma^2_t$ is satisfied.
+
+The procedure is then the following:
+\begin{procedureenv}{alpha testing}
+\begin{enumerate}
+	\item \textbf{inputs}: $s_t, G_t \,(\text{or $\sigma_t$}), \sigma_f, \COV_{f_t}, p$.
+	\item set $x_0=0$.
+	\item for $t=1,\ldots, T-1$, solve OPT using $ \bx_{t-1}$ as input and obtain $ \bx_t$ as output.
+	\item \textbf{outputs}: performance metrics (PnL, returns, Sharpe Ratio) on the time series $ \bx_1\transpose \mathbf r_1,\ldots,  \bx_{T-1}\transpose \mathbf r_{T-1}$.
+\end{enumerate}
+\end{procedureenv}
+\section{Tactical Portfolio Optimization}\label{ssc:tacticaloptimization}
+Let:
+\begin{enumerate}
+    \item[$\bw$:] starting portfolio.
+    \item [$\bx$:] traded portfolio. 
+    \item [$\bC$:] matrix of custom factor loadings. These could include short interest, hedge fund ownership data, ESG loadings, yield sensitivity.
+    \item [$TC$:] market impact model. 
+    $$TC(x)=\kappa\sum_i \sigma_i^\beta(|x_i|/v_i)^\gamma$$ 
+    where $v_i$ is the average daily trading volume (in dollars), $\sigma_i$ the volatility, $\beta\simeq 1$, $\gamma\simeq 3/2$ and $\kappa >0$ a region-calibrated constant.
+    \item [$\bl^\bb, \bu^\bb$:] lower and upper bounds on factor exposures (usually, but not always, $\bl^b=-\bu^b$).
+    \item [$\bl^\bc, \bu^\bc$:] lower and upper bounds on custom exposures (usually, but not always, $\bl^c=-\bu^c$).
+    \item[$\bd$:] vector of idiosyncratic volatility.
+    \item [$\sigma_f, \sigma_t$:] upper bounds for factor risk and total risk respectively.
+    \item [$g$:] lower bound on ``edge'' or on GMV. 
+    \item [$E$:] maximum tracking error between initial and final portfolio.
+\end{enumerate}
+The optimization problem we solve is:
+\begin{align*}
+    \min \,& TC(\bx) & \\
+    \suchthat\,& \bv=\bw+\bx & \text{\emph{(final portfolio)}}\\
+    & ||\bx||\le E^2 & \text{\emph{(maximum tracking error)}}\\
+    & \bw+\bx \ge \by & \text{\emph{(ancillary variable for gmv)}}\\
+    & -(\bw+\bx) \ge \bz & \text{\emph{(ancillary variable for gmv)}}\\
+    & \bb=\bB\transpose \bv & \text{\emph{(final exposures)}}\\
+    & \bc=\bC\transpose \bv & \text{\emph{(final custom exposures)}}\\
+    & \bb\transpose\bOmega_\bff \bb \le \sigma^2_f & \text{\emph{(final factor risk bound)}}\\ 
+    & \bl^b \le \bb\le \bu^b & \text{\emph{(final exposure bounds)}} \\
+    & \bl^c\le \bc \le \bu^c & \text{\emph{(final custom exposure bounds)}}  \\
+    &\sum_i(y_i+z_i)\ge g & \text{\emph{(minimum GMV)}}\\
+    & \by\ge 0 &  \\
+    & \bz\ge 0 &  
+\end{align*} 
+\subsection*{Variants} 
+As alternative formulations, allow the user to select as objective function to be one of two:
+    \begin{enumerate} 
+        \item ``distance'' from starting portfolio, defined as $\bx\transpose \bx$.
+        \item``idio tracking error'', defined as $\bx\transpose \bOmega_\epsilon \bx$.
+    \end{enumerate}   
+\section{Hedging Formulations}\label{ssc:basicoptimization}\index{Hedging}
+Let $\bw\in\R^p$ be a portfolio with $p$ usually much smaller than $n$, the universe of investable assets, with factor exposures $\bb$. The goal of hedging is to remove from the portfolio the factor return component $\bb \transpose\bff$. 
+
+We consider several alternatives. In these formulations, we will ignore transaction costs, because the focus here is on understanding the essential properties of hedging, and transaction costs can be included in the implementation phase. 
+
+\textbf{Internal Hedging}. One option is to hedge the portfolio by trading only the assets in the core portfolio itself; we call this \emph{internal hedging}\index{Hedging!Internal}. Our objective is to change the original portfolio as little as possible. Let $\bOmega\in\R^{p\times p}$ a positive-definite matrix; and let $\tilde \bB\in \R^{p\times m}$ a matrix that is the subset of rows of $\bB$ corresponding to the $p$ assets of $\bw$, We solve
+\begin{align*}
+\text{INTERNAL:}\min \, & \bh\transpose \bOmega \bh &\text{\emph{(minimize size of hedge book)}}\\
+\suchthat \,& \tilde\bB\transpose(\bw+\bh)=0 &\text{\emph{(no combined factor exposure)}}
+\end{align*}
+When $\bOmega$ is the identity matrix, the objective function is just the square of the euclidean distance between the two vectors; when it is the asset covariance matrix, it is the \emph{tracking error}\index{tracking error} between the initial and final portfolios; a measure of volatility-adjusted distance. The problem has solution
+$$
+\bh^\star=-\bOmega\inv\tilde\bB(\tilde\bB\transpose\bOmega\inv \tilde\bB)\inv \tilde\bB\transpose\bw=-\bOmega\inv\bB(\tilde\bB\transpose\bOmega\inv\tilde\bB)\inv\bb
+$$
+The resulting combined portfolio $\bw+\bh$ has zero factor risk but, unless the original portfolio has zero factor exposures, it changes the individual positions of the core portfolio. When $\bOmega$ is the identity matrix, the portfolio contains the entire investment universe (i.e., we allow trading all assets in the universe, including those we don't own), and the portfolio is proportional to the alpha signals, i.e. $\bw=\balpha$, the combined portfolio is
+$$
+\bw+\bh^\star=(I- \bB(\bB\transpose \bB)\inv \bB\transpose)\balpha
+$$ 
+This is the first step in Procedure \ref{proc:sizealphas2}; in other words, $\bx^\star$ is the vector of residuals of a regression of $\bw$ on the columns of $\bB$.\\
+
+\textbf{External Hedging}. 
+The hedging problem is one in which we want to minimize risk by trading factor-mimicking portfolios, while constraining the size of the hedge book. Since the factor-mimicking portfolios\footnote{Defined in Section \ref{ssc:factorestimation}.} (FMPs) are the columns of $\bV$, the hedge book takes the form $\bh:=\bV\bx$; $x_i$ is the number of units of the ``factor $i$ synthetic asset that we are buying for hedging purposes''. A constraint on $\bh$ takes the form $\bh\transpose D\bh \le L$, where $\bD$ is a positive-definite matrix that induces a distance in $\R^n$. If $\bD=\bOmega_\br$, then we are imposing a requirement on the volatility of the hedging portfolio; if $\bD=I$, then we are imposing a constraint on the deviation of the final portfolio $\bw+\bh$ from the initial one, $\bw$. This can be interpreted as a requirement that the original sizing positions of the portfolio be not  excessively altered by the hedge book.
+\begin{align*}
+\text{EXTERNAL:}\min \, & (\bw+\bh)\transpose \COV_\br (\bw+\bh) & \text{\emph{(minimize total risk)}}\\
+\suchthat \,& \bh\transpose \bD\bh \le L & \text{\emph{(constraint on max hedge size or tracking error)}}\\
+&\bh= \bV \bx & \text{\emph{(linking hedging exposures to hedge portfolio)}}\\
+& \bx\in \R^m &\\
+& \bh\in \R^n &
+\end{align*}
+It is important to minimize \emph{total risk}, and not just factor risk. Factor-mimicking portfolios contain idiosyncratic risk, and this risk should not be ignored.
+In applications, there will be a penalty for transaction costs, and additional linear constraints, e.g., of the form $|b_i+x_i|\le E_i$ on maximum individual factor exposures of the combined book. We ignore these constraints, to illustrate the properties of the optimal hedge in an ideal environment of frictionless market. We ``price out'' the inequality constraint as a penalty in the objective function and solve
+\begin{align}
+\min \, & (\bw+ \bV \bx)\transpose \COV_\br (\bw+\bV \bx) +\lambda \bx\transpose\bV\transpose \bD\bV \bx \label{eq:optimbase}	\\ 
+\suchthat\,& \bx\in \R^m \notag
+\end{align}
+where $\lambda > 0$ is a penalty constant. 
+%
+%From this formulation we can derive the ``ideal'' hedging solution, i.e., the one in which we hold a portfolio $x^\star$ of factor-mimicking portfolio equal and opposite to the native exposures $\bff:=B\transpose \bw$ of the original portfolio. To see this, first set $\lambda=0$, i.e., eliminate the constraint on hedge size. secondly, define $\bOmega_\br:=B\Omega_\bff B\transpose+\bOmega_\bepsilon$, and make the assumption that $||\bV\transpose\bOmega_\bepsilon\bV||\simeq 0$; i.e., that factor-mimicking portfolios have negligible idiosyncratic variance. Then $(\bw+ \bV \bx)\transpose \COV_\br (\bw+\bV \bx)=(\bb-\bx)\transpose\Omega_\bff (\bb-\bx)+\bw\transpose \bOmega_\bepsilon\bw$, which is minimized by $\bx^\star=-\bff$. Summarizing: by solving problem \ref{eq:optimbase}, with no constraint on the hedge book size, and assuming that the factor-mimicking portfolios have low idiosyncratic variance, we find that the optimal hedging portfolio is given by exactly neutralizing the factor exposures with FMPs.
+ 
+ The first-order condition for the problem is
+\begin{align*}
+	\bV\transpose (\bB\bOmega_\bff \bB\transpose+\bOmega_\bepsilon)(\bw+\bV \bx)+\lambda  \bV\transpose \bD\bV \bx =0
+\end{align*}  
+which is solved for
+\begin{align}\label{eq:hedgesolution}
+	\bx^\star=-[\bOmega_\bff+ (\bB\transpose\bOmega_\bepsilon\inv\bB)\inv +  \lambda\bV\transpose \bD \bV ]\inv (\bOmega_\bff \bb+\bV\transpose \bOmega_\epsilon\bw)
+\end{align}
+This solution seems involved, but it covers a lot of ground. Let us consider a few cases.
+\begin{itemize}
+	\item when the factor portfolios are ``pure'' (i.e., they have no idiosyncratic risk), and the tracking error constraint is loose (i.e., for large values of $L$), then we are in the ideal regime. As per as Eq. (\ref{eq:factormimickingvariance}), the covariance matrix of idiosyncratic returns for the factor-mimicking portfolios is $(\bB\transpose\bOmega_\bepsilon\inv\bB)\inv$, and it is negligible compared to $\bOmega_\bff$, we can ignore it in Eq. (\ref{eq:hedgesolution}). When $L$ is large, $\lambda$ is small, so we can ignore the term $\lambda\bV\transpose \bD \bV$. Finally $\bV\inv\bOmega_\bepsilon\bw$ is the vector of covariances of the factor-mimicking portfolios with the core portfolio. If the factor portfolio have negligible idio vol, then this term can also be ignored. After all of these simplifications, the optimal hedge is $\bx^\star=-\bb$. This is the ``na\"ive'' hedge.
+	\item Let us keep the assumption of low idio covariance between factor-mimicking portfolios and the core portfolio; this is a realistic assumption. But now let us admit the case that the factors are impure and that the tracking error constraint is binding. This use case is the most likely to occur in practice. After factoring out $\bOmega_\bff$, the optimal solution becomes
+%
+\begin{align}\label{eq:hedgesolution2}
+	\bx^\star=& -[\bOmega_\bff+ (\bB\transpose\bOmega_\bepsilon\inv\bB)\inv +  \lambda\bV\transpose \bD \bV ]\inv \bOmega_\bff \bb \\
+	\simeq& [-I+ \bOmega_\bff\inv((\bB\transpose\bOmega_\bepsilon\inv\bB)\inv +  \lambda\bV\transpose \bD \bV)]\bb \notag
+\end{align}
+ Where the approximate inequality is a first-order expansion of the Neumann series. We deviate from ``na\"ive'' hedging.  To a first approximation, we always hedge \emph{less} than in the ``na\"ive'' hedge in the following sense: the optimal hedge is $\bx^\star=(-I+\bOmega_\bff\inv \bH)\bb$, where $\bH=(\bB\transpose\bOmega_\bepsilon\inv\bB)\inv +  \lambda\bV\transpose \bD \bV$ is a positive definite matrix that has norm smaller than one. The factor variance of the ``na\"ive'' hedge is $\bb\transpose \bOmega_\bff\bb$ and of the optimal hedge is $(\bx^\star)\transpose \bOmega_\bff\bx^\star$. We show that $(\bx^\star)\transpose \bOmega_\bff\bx^\star< \bb\transpose \bOmega_\bff\bb$; this follows from
+ \begin{align*}
+(\bx^\star)\transpose \bOmega_\bff\bx^\star = & \bb\transpose \bOmega_\bff\bb  - 2 \bb\transpose \bH\transpose \bb +\text{\emph{(second-order term)}}< \bb\transpose \bOmega_\bff\bb
+ \end{align*}
+  %
+	\item Let us stay in the regime of pure factor-mimicking portfolios. When $L$ is very low, meaning that the hedge book is forced to remain small, the penalization constant $\lambda$ is high. In this limit we have
+\begin{align}\label{eq:hedgesolution3}
+	\bx^\star=-\frac{1}{\lambda} (\bV\transpose \bD \bV)\inv\bOmega_\bff \bb
+\end{align}
+The hedge is smaller as the tracking error constraint becomes more binding.
+\end{itemize}
+This analysis serves two purposes. First, Equations (\ref{eq:hedgesolution}, \ref{eq:hedgesolution2}, \ref{eq:hedgesolution3}) are useful as first numerical approximations to hedge solutions. It is easy to maintain closed-form solutions when we add quadratic market impacts and linear constraints. Second, it shows that the optimal hedge is not the opposite of the exposures, as is commonly believed. Even when we do not have size constraints on the hedge book ($L \gg 0$ or $\lambda=0$), we may have a factor-mimicking portfolio with a high percentage idio volatility; in that case we don't want to hedge fully. Additionally, when we have constraints on the hedge book size, then obviously we will hedge less than the core portfolio factor exposures, and Eq. (\ref{eq:hedgesolution}) tells us how.
+
+A revised version of the original problem, with transaction costs and linear constraints is below.
+%
+\begin{align*}
+\text{EXTERNAL':}\min \, & (\bw+\bh)\transpose \COV_\br (\bw+\bh) & \text{\emph{(minimize total risk)}}\\
+\suchthat \,& \bh\transpose \bD\bh \le L & \text{\emph{(constraint on max hedge size or tracking error)}}\\
+&\bh= \bV \bx +\bv & \text{\emph{(linking hedging exposures to hedge portfolio)}}\\
+& TCOST(\bh-\bh_0)\le C & \text{\emph{(impact from trading $\bh-\bh_0$)}}\\
+& \bv\transpose\bv \le M & \text{\emph{(constraint on max deviation or tracking error from FMPs)}}\\
+& A\transpose (\bw+\bh) \le \bc & \text{\emph{(additional linear constraints)}}\\
+& \bx\in \R^m &\\
+& \bv\in \R^n &\\
+& \bh\in \R^n &
+\end{align*}
+There are equivalent formulations, which I omit for the sake of brevity, in which we minimize market impact subject to an upper bound on total risk. The current formulation relies on three inputs, set by the decision maker:
+\begin{enumerate}
+	\item[$C$:] maximum transaction cost;
+	\item[$L$:] maximum tracking error (or 2-norm) of the hedge book;
+	\item[$M$:] the maximum deviation, measured as volatility or 2-norm, from a pure FMP-based hedge.
+\end{enumerate}
+If $L$ and $C$ are large enough to be non-binding, and if $M=0$, then the optimal hedging is the same as a pure FMP-based hedge. In practice, it is useful to explore the performance of the hedged portfolio varying all three parameters.
+%%
+%We use the following notation:
+%\begin{itemize}
+%	\item[$\bx^0$:]the vector of initial positions;
+%	\item[$\mathbf\alpha$:] set of expected returns for the interval during which the optimized portfolio is invested. Assets used for hedging have $\alpha=0$;
+%	\item[$v_i$:]the average daily trading volume of asset $i$;
+%	\item[$\sigma_i$:] the predicted volatility of asset $i$;
+%	\item[$\kappa$:] a positive constant, the output of the estimation of a market impact model;
+%	\item[$\gamma$:] a constant in the range $[3/2, 2]$, of the estimation of a market impact model;
+%	\item[$\mathcal J$:] a subset of factor indices on which we impose exposure constraints;
+%	\item[$M$:] maximum single-position size;
+%	\item[$L_j$:] maximum factor exposure tolerated for factors $j\in\mathcal J$;
+%	\item[$\sigma_f$:] maximum acceptable factor risk;
+%	\item[$g$:] minimum gmv.
+%\end{itemize}  
+
+ 
+\section{Optimal Event Trading}\label{sec:optimaltrading}
+Consider a single asset with price $P(t)$. We assume that the asset is infinitely divisible (we can buy arbitrarily small amounts of it) and that it can be shorted at zero cost in arbitrary amounts. The investor holds $x(t)$ dollars worth of the asset. The trading volume is varying over time. We assume it is constant: ``time'' in this section refers to ``volume time'': the total traded volume in a time interval is proportional to the interval length.\footnote{Volume time can be computed based on realized or forecasted trading volume $v(t)$. Let $V(t)=\int_0^t v(s)ds$, and define $\tau=V(t)$. The volume traded in the interval $[\tau, \tau+\delta]$ is constant. It is equal to the volume traded in the interval $[V\inv(\tau), V\inv(\tau)+(V\inv)'(\tau)\delta]$, which is 
+$$V'(V\inv(\tau))\times 	[(V\inv)'(\tau)\delta]=V'(V\inv(\tau))\times\left[\frac{\delta}{V'(V\inv(\tau))}\right]=\delta$$} Therefore, physical time intervals in which volume is high correspond to longer intervals in volume time. The return process in the interval $[0,T]$ is
+\begin{align*}
+dP(t)=&P(t)[\alpha(t)dt +   \sigma dB(t)]\\
+P(0)=&1
+\end{align*} 
+We make two assumptions:
+\begin{enumerate}
+	\item \emph{Alpha curve}: The function $\alpha(t)$ is known in $[0,T]$. 
+	\item \emph{Quadratic transaction costs}: The transaction costs associated to trading a dollar amount $v$ of the stock are proportional to $v^2$. We write
+\begin{align}
+	TC(v):=\frac{\kappa^2}{2} v^2
+\end{align}
+%\item {(Variance Risk Aversion)}: The investor is risk averse, and her utility has a penalty term of the form 
+%\begin{align}
+%	\frac{\rho}{2}  x^2
+%\end{align}
+%where $\rho$ is a risk tolerance constant  and $x$ the dollar amount held.
+\end{enumerate}
+The general problem is
+\begin{align*}
+	\max_x \,& \int_0^T \left( \alpha(t) x(t) -\frac{\kappa^2}{2} \dot x^2 (t)  -\frac{\rho\sigma^2}{2} x^2(t) \right) dt  \\
+		\suchthat \; & x(0)=0 \\
+	&x(T) = 0
+\end{align*}
+where
+\begin{itemize}
+	\item $\alpha x$ is the expected return;
+	\item  $({\kappa^2}/{2}) \dot x^2$ is the transaction cost;
+	\item $({\rho\sigma^2}/{2}) x^2$ is the risk aversion term.
+\end{itemize} 
+Before producing examples and analytical processes, we discuss the model assumptions and their limits. 
+We assume that the function $\alpha$ is known by the investor. This seems a reasonable assumption, since the investor does have a view of the stock returns over the horizon. However, we do not model two important components of the investor's information. First, the investor may have different conviction for the stock alpha at a given time. If the stock has an earning announcement, then the $\alpha$ view on that date will be stronger than for preceding days. The second assumption we make is that no new information is acquired during the investment and $\alpha$ is not updated based on the information. However, new information arrives all the time, both in the form of company-specific news and market participant information. The stock may experience a run-up, and this run-up may be interpreted as other investors acting on the same information contained in $\alpha$. In this event, we would either need to update $\alpha$, or model the investment problem in an altogether different way.
+The assumption of quadratic transaction costs is also an idealization. Transaction cost models usually include a linear term and a polynomial one, which has an exponent between 2/3 and 2. The assumption is not unrealistic because the exponent estimated from empirical data is closer to 2, and the linear term is much smaller than the polynomial one. We also make the assumption that $\kappa$ is constant. This seems acceptable, so long as market conditions do not change; typical horizons for this problem are a month or less.  
+
+\textbf{Optimal Policy}. Write the objective function as 
+ 
+\begin{align*}
+\int_0^T  L(t, x, \dot x) dt, \; \text{where}\; L(t, x, \dot x)  := \alpha x-  \frac{\kappa^2}{2}\dot x^2 - \frac{\rho^2\sigma^2}{2} x^2
+\end{align*}
+The Euler-Lagrange equation is
+\begin{align*}
+	\partial_x L - \frac{d}{dt} \partial_{\dot x} L = 0, \;\text{i.e.,} \; \kappa^2 \ddot x = -\alpha + \rho^2\sigma^2 x
+\end{align*}
+%
+%The optimal solution must satisfy
+%\begin{align*}
+%	\kappa^2 \ddot x = -\alpha + \rho^2\sigma^2 x
+%\end{align*}
+This is a non-homogeneous linear ordinary differential equation.
+Let us define  
+\begin{align*}
+a:= &\alpha/\kappa^2\\
+b:=&\rho\sigma/\kappa\\ 
+F(t):=& \int_0^t \frac{a(\zeta)e^{b\zeta}}{2b} d\zeta\\
+G(t):=& \int_0^t \frac{a(\zeta)e^{-b\zeta}}{2b} d\zeta
+\end{align*} 
+The solution is given by
+\begin{align*}   
+x(t)=& e^{-bt} (F(t) + c)-e^{bt} (G(t) + c)\\ 
+c=&\frac{e^{-bT} F(T) - e^{bT} G(T)}{e^{bT}-e^{-bT}}  
+\end{align*}  
+The trading rate $\dot x$ is more instructive, and is equal to
+\begin{align*}
+\dot x(t)=& e^{-bt} [\dot F(t) -bF(t)-bc]-e^{bt} [\dot G(t) + bG(t)+bc]\\ 
+\end{align*}
+The formulas hold for any forecasted time-varying alpha. We are interested in the special case of \emph{event-based return}: 
+$$\alpha(t)=\alpha_0\delta(t-t_0),$$
+where $\delta(\cdot)$ is Dirac's delta\footnote{Dirac's delta $\delta(\cdot)$ is a generalized function equal to $0$ for $x\ne 0$ and such that $\int_{-\infty}^\infty \delta(x)dx=1$. An associated function is Heavyside' function $\theta(\cdot)$, which is equal to $0$ for $x<0$ and to $1$ for $x\ge 0$.}. There is a single event, e.g. an earning announcement. In this case
+\begin{align*} 
+F(t)=& \frac{\alpha_0 e^{bt_0}}{2\sigma\rho\kappa} \theta(t - t_0) =K_F \theta(t - t_0)\\
+G(t)=& \frac{\alpha_0 e^{-bt_0}}{2\sigma\rho\kappa} \theta(t - t_0) = K_G \theta(t - t_0)\\
+c=&  \frac{e^{-bT}K_F    - e^{bT} K_G } {e^{bT}-e^{-bT}}  \\
+\dot x(t)=&  e^{-bt}\left(\frac{\alpha_0 e^{bt_0}}{2\sigma\rho\kappa} \delta(t-t_0) -bF -bc  \right) -\\
+& e^{bt}\left(\alpha_0 \frac{e^{-bt_0}}{2\sigma\rho\kappa} \delta(t-t_0) + bG+bc \right)\\
+%=& e^{-bt}\left( -bF -bc  \right) -  e^{bt}\left(  bG+bc \right)  \\
+=& -be^{-bt}\left( F +c  \right) -  be^{bt}\left(  G+c \right)  \\
+=&\begin{cases}
+	-bc(e^{-bt} +e^{bt}) & \text{if}\; t\le t_0\\
+ -be^{-bt}\left( K_F +c  \right) -  be^{bt}\left(  K_G+c \right)  & \text{if}\; t > t_0
+\end{cases}
+\end{align*}  
+Note that  $K_G=e^{-2bt_0}K_F$. and $c <0$. As an example, assume that $\alpha_0>0$. The trading policy is to trade on the side of $\alpha_0$ up to the event. The trade is not linear. After $t_0$, trading is in the opposite direction:  
+\begin{align*}
+	K_G=&e^{-2bt_0}K_F\\
+	K_F+c\ge &K_G+c\\
+		=& K_G({e^{bT} - e^{-bT}}) - (e^{-bT}K_F - e^{bT} K_G )\\
+		=& K_G e^{bT}[1 - e^{-2b(T-t_0)}]\\
+		\ge &0
+\end{align*}
+so that both terms in the formula for $t\ge t_0$ are negative. 
+
+% [SPECIAL CASE: RISK-NEUTRAL]
+%There are two instructive special cases. 
+%
+%\textbf{Risk-Insensitive Investor}. The first one is that of the investor that does not care about risk, $\rho\rightarrow 0$,  in which case $c\rightarrow -(\alpha_0/2\sigma\rho\kappa)(1-t_0/T)$.
+%the formula simplifies:
+%\begin{align*}
+%	\dot x(t) =&\begin{cases}
+%	-bc  & \text{if}\; t\le t_0\\
+%    -2bc-b \left( K_F +  K_G \right)  & \text{if}\; t\ge t_0
+%\end{cases}\\
+%=&\begin{cases}
+%	\dfrac{\alpha_0}{ 2\kappa^2}\left( 1-\dfrac{t_0}{T} \right)  & \text{if}\; t\le t_0\\
+%	$ $ & \\
+% -\dfrac{\alpha_0}{ \kappa^2}\dfrac{t_0}{T} & \text{if}\; t\ge t_0
+%\end{cases}
+%\end{align*}
+%The investor builds the position at constant participation rate until event time, and then divests at constant participation rate, so that at time $T$ it is liquidated. The position size is $0$ at $t=0$, and at event date $t_0$ is
+%\begin{align}\label{eq:eventriskneutral}
+%\dfrac{\alpha_0}{ 2\kappa^2}\dfrac{(T-t_0)t_0}{T}
+%\end{align}
+% This shows that the size at event time is proportional to $\alpha_0$, inversely proportional to the transaction cost constant, and it is highest when $t_0=T/2$. The existence of a liquidation horizon $T$ is arbitrary, in the sense that there is no intrinsic requirement for it to be finite. If we had patience, since there is no risk penalty for holding the stock after $t_0$, we could liquidate the stock at an arbitrarily small rate. When $T\rightarrow\infty$, the optimal position size does not depend on $T$ any more and approaches $\alpha_0 t_0/2\kappa^2$: the further in the future the event, the larger the position and its expected profitability. This special case is intuitive but unrealistic. Holding a zero-return position after the event is undesirable, and we should assume $\rho>0$. 
+ 
+Since there is no natural liquidation horizon $T$, it is useful to consider for practical applications the case $T\rightarrow\infty$. 
+
+\textbf{Optimal Policy with Long-Horizon Liquidation}. In this limit we have $c\rightarrow -K_G$, and
+\begin{align*} 
+x(t)=& e^{-bt} (F(t)-K_G)-e^{bt} (G(t) -K_G)	\\ 
+	=& \begin{cases}
+		 \dfrac{\alpha_0}{b\kappa^2} e^{-bt_0}\sinh ({bt}) &  \text{if}\;  t\le t_0\\
+		$ $ &\\
+		 \dfrac{\alpha_0 }{b\kappa^2}\sinh(bt_0) e^{-bt}&  \text{if}\;  t > t_0
+	\end{cases}
+\end{align*} 
+The optimal policy is to build the position and then to liquidate it, at a fast rate right after the event, and then more and more slowly.
+The optimal position at event date $t_0$ is
+$$x(t_0)=\dfrac{\alpha_0}{2b\kappa^2} (1-e^{-2bt_0})$$
+
+The optimal trading rate is
+\begin{align*}
+\dot x(t)  
+	=& \begin{cases}
+		\dfrac{\alpha_0 e^{-bt_0}}{\kappa^2} \cosh(bt)  &  \text{if}\;  t\le t_0\\
+		$ $ & \\
+		-\dfrac{\alpha_0 }{\kappa^2}\sinh(bt_0)e^{-bt} &  \text{if}\;  t > t_0
+	\end{cases}
+\end{align*}   
+Just prior to the event and after the event the trading rate is identical in size but opposite in direction:
+\begin{align*} 
+	\text{trading rate just before $t=t_0$}: &  \dfrac{\alpha_0}{2\kappa^2} (1+e^{-2bt_0})\\
+	\text{trading rate just after $t=t_0$}: &   -\dfrac{\alpha_0}{2\kappa^2} (1+e^{-2bt_0})
+\end{align*}
+\textbf{Optimal Policy with Long-Horizon Liquidation and Risk-Neutral Investor}. In the limit $\rho \rightarrow 0$, we have
+\begin{align} 
+x(t) \simeq & \begin{cases}
+		 \dfrac{\alpha_0}{\kappa^2}  t  &  \text{if}\;  t\le t_0\\
+		$ $ &\\
+		 \dfrac{\alpha_0 t_0}{\kappa^2} (1-t)&  \text{if}\;  t > t_0
+	\end{cases} \label{eq:lineartrading}
+\end{align} 
+
+% 
+%Let $p_{\text{hit}}$ be the hitting probability, defined in Section \ref{ssc:diversification}.
+%The expected PnL from a single position $w_i$ is given by 
+%$$PnL_i= (2 p_{\text{hit}}-1) |w_i|$$
+%hence the expected PnL of the portfolio is
+%$$PnL_i= (2 p_{\text{hit}} -1) \sum_i|w_i|$$ 
+%We can then define the \emph{tail-risk-to-profitability ratio} as the ratio of tail loss (VaR) of a portfolio and its expected PnL. This takes a simple form:
+%\begin{align*}
+%	\text{\emph{(tail-risk-to-profitability)}}=& \frac{VaR_\xi }{2p_{\text{hit}} - 1}  \frac{\left( \sum_i|w_i| ^{\alpha-1} \right)^{1/(\alpha-1)} }{\sum_i|w_i|} \\
+%	=&\frac{VaR_\xi}{2p_{\text{hit}} - 1} \frac{||\bw||_{\alpha-1}}{||\bw||_1}
+%\end{align*}
+%We do not know $VaR_\xi$ and $p_{\text{hit}}$ with any degree of accuracy, but this is not important. What matters  is that the constant $K:={VaR_\xi}/2p_{\text{hit}}$ does not depend on the portfolio composition, and is a constant for a PM with a fixed $p_{\text{hit}}$. So we can write
+%\begin{align*}
+%	\text{\emph{(tail-risk-to-profitability)}}=K \frac{||\bw||_{\alpha-1}}{||\bw||_1}
+%\end{align*}
+%The tail index of idiosyncratic returns is 4, as per the analysis in the previous section; if we choose this value of $\alpha$, then we obtain
+%\begin{align*}
+%	\text{\emph{(tail-risk-to-profitability)}}=K \frac{||\bw||_3}{||\bw||_1}
+%\end{align*}
+%\begin{itemize}
+%\item This ratio is useful to compare the tail risk of idiosyncratic returns over time for a single PM because, for a single PM, the hitting probability and the VaR-to-vol ratio do not change over time. 
+%\item The formula can also be applied to collection of PMs or of strategies, but in that case the user of the formula will have to estimate the values of $(p_{\text{hit}})_i$, $\kappa_i$, and extend the model to the case of correlated strategies
+%\end{itemize}

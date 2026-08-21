@@ -1,0 +1,177 @@
+%
+\chapter{Set Limits to Risk}\label{ch:limits}
+\chaptermark{Limits}
+\section{Setting an Upper Limit on Factor Risk}\label{ssc:factorrisklimit}
+The analysis so far is about principles, tools and processes. However, we have not discussed parameters and guidelines. Among them, perhaps the most important decision regards the amount of factor risk to hold in the portfolio. We could express this decision by requiring that factor return volatility be no more than a maximum percentage of the volatility of the portfolio. However, usually the guideline is expressed by practitioners in a different way.
+ Factor returns and idiosyncratic returns are uncorrelated; as we saw in the previous chapter, the variance of their sum (i.e., the variance of the portfolio's returns) is equal to the sum of the individual variances (Variances of independent returns ``add up''; volatilities don't). So, we say that factor \emph{variance} should not be more than a certain percentage of the portfolio variance. For example, say that the annual volatility of your portfolio is \$10m and the limit of total variance is $20\%$. Then the maximum factor return variance is $0.2*(\$10m)^2=\$20m^2$  (yes, squared million \$). The maximum factor volatility is \$4.5m.
+ 
+  What should be the right percentage? There are not right answers, only trade-offs; let us make them explicit. The intuition is that, if you allow too much factor variance in your portfolio, your risk-adjusted performance will degrade, because you have no control over a fraction of your PnL. And a lower risk-adjusted performance means, among other things, a lower leverage ratio (I will go over this in detail in a later question). Beyond the intuition, we should try to understand the relationship between idio variance percentage and risk-adjusted performance. We introduce a few definitions:
+\begin{itemize}
+	\item The \emph{\% idio variance} $p$ is the ratio between a portfolio's idio variance and total variance:
+	\begin{align*}
+	p=\frac{\text{\emph{idio var}}}{\text{\emph{total var}}}	
+	\end{align*}
+	\item The \emph{Information Ratio} (IR) is the ratio between a portfolio's expected idiosyncratic PnL and its idio volatility. 
+\end{itemize}
+We \emph{assume} that a fundamental portfolio manager has no skill in factors. This is not true a priori; but empirically, most PMs have no skill in factors whatsoever; and a few have \emph{very} moderate skills in having exposures to industries or sectors. So we'll go with this and say that the expected total PnL of a portfolio is just equal to its idio PnL. On the contrary, the volatility of a portfolio is lower than its idio vol alone. Given these assumptions, the relationship between IR, SR and $p$ is 
+\begin{align*} 
+	\frac{\text{\emph{Information Ratio}}-\text{\emph{Sharpe Ratio}}}{\text{\emph{Information Ratio}}}=1-\sqrt{\text{\emph{\% idiovar}}}
+\end{align*}
+So the Sharpe Ratio  degrades when there is factor risk. By how much?  Table \ref{tab:sharpedecay} and Figure \ref{fig:sharpedecay} provide some numerical examples. The rule of thumb is that \emph{for every 5 points reduction in idio variance, you experience of a relative reduction in performance of about 2.5 points}. I.e., for the same volatility budget, you will experience a PnL 2.5\% lower, on average. Another way to see this: a lower $p$ means that you can have lower leverage, since your SR is reduced.
+\begin{table}[ht]
+\centering
+
+\begin{tabular}{cc}
+\hline\hline
+\multicolumn{1}{c}{idiovar (\%)} & \multicolumn{1}{c}{IR degradation (\%)} \\ 
+\hline 
+              95     &   2.5  \\
+              90     &   5.1  \\       
+              85     &   7.8  \\     
+              80     &   10.6 \\    
+              75     &   13.4 \\   
+ \hline \hline           
+\end{tabular}
+\caption{\label{tab:sharpedecay}Risk-adjusted losses for keeping a percentage of idio variance below 100\% of total variance.\vspace{.2in}}
+\end{table}
+
+\begin{figure}
+  \includegraphics[width=\linewidth]{figures/sharpedecay}
+    \caption{\label{fig:sharpedecay}Relationship between percentage idio var and risk-adjusted performance degration.}
+\end{figure}
+Given all of this, what is not to like about a 100\% idio variance? At least three things.
+\begin{itemize}
+	\item First, keeping a book at 100\% idio is costly. It has a \emph{cognitive cost} to size the positions so that all sources of systematic risk are neutralized. And it has a \emph{financial cost}, in that it requires more trading, and therefore higher trading costs. For a large portfolio, these costs can exceed 5\% of the total PnL. We ignored them in our analysis.
+	\item Secondly,  keeping a book at 100\% may interfere with sizing decisions. If the PM believes she has significant sizing skills, and she finds that adjusting the portfolio affects the pristine sizes to a large extent, then she will give away idiosyncratic PnL. Otherwise stated: we assumed that idio PnL did not depend on factor PnL, but in reality it does, somewhat.
+	\item Lastly: by keeping the book at 100\%, we may be precisely wrong, rather than approximately right. We assumed that the we have a risk model telling us the ``true'' factor risk of the portfolio. Real-world models are far, \emph{far} from the truth. Even state-of-the-art models can predict widely different percentage idio variances for a portfolio, typically 5-10 points, and they all claim to be right! And they all claim to be 5\% better than the previous generation. We may be managing to noise \emph{just a bit}. 
+\end{itemize}
+Given all these considerations, what is the right $p$? If you are really targeting idio returns, and have access to a good risk model, it's hard to argue against a $p$ lower than 75\%, especially if the factor risk is originated by well-known, uncontroversial factors, like market, long-term momentum, volatility factor, and (at least) sector factors. Provided that you have little or no exposure to these vanilla factors and are above 75\%, ask yourself these questions:
+\begin{itemize}
+	\item Do you \emph{need} to leverage your strategy very high? The higher the leverage, the lower the tolerance for factor risk.
+	\item Do you have narrow portfolios (few stocks)? Narrow portfolios are harder to manage to a high $p$.
+	\item Do you have widely different levels of conviction in your positions and/or sizing skill? The stronger your belief in your sizing, the fewer the degrees of freedom in managing to a high $p$.
+	\item Do you have access to tools like optimizers and quantitative experts to help with portfolio construction? If so, your cognitive costs are reduced and you can afford a higher $p$.
+	\item Do you trade in illiquid stocks? If so, the cost of managing to the book to a high $p$ could be prohibitive, and the risk model itself may be less accurate.
+	\item Do you always make money, irrespective of portfolio construction? If so, you don't really need to care about $p$. But I want to be your best friend forever.
+\end{itemize}
+\section{Setting a Limit on Market Exposure}\label{ssc:marketrisklimit}
+ If you are running a portfolio with few stocks and/or have mediocre Sharpe, you should have some exposure to the market. If you have a broad portfolio (over a thousand stocks) and a Sharpe of 1.5 or more, then you are better off running market-neutral. There are two competing considerations at play:
+\begin{enumerate}
+	\item Portfolio managers express their fundamental views, and is only natural that they are occasionally slightly long or short the market. This exposure is just a consequence of their fundamental views, and forcing them to be market-neutral would distort their sizes and/or take too much effort;
+	\item The market has positive Sharpe, and we should be exposed to it. If we want to be cynical, we are being paid a healthy slope for returns that an investor could buy elsewhere for for just a few bps.
+\end{enumerate}
+ The first one is easier to dispel. For starters, it is very easy to stay market neutral. Even if you have some illiquid stocks, it is trivial when you have more than 20 stocks in your portfolio. Oftentimes, the exposure comes from a lack of conviction in the shorts. Sometimes you, the PM, come from a long-only shop. Whichever the reason, if you believe in betting on relative value, and cover enough stocks, managing market-neutral is consistent with this idea and is easy. If you happen to have some temporary market exposure, that can be hedged inexpensively.
+ 
+ The second one is trickier. The approach I recommend is to characterize the ``best'' proportion of market exposure. If you receive a volatility budget, then your goal is to maximize the risk-adjusted performance, because this allows you to achieve the highest possible PnL. When you are allowed to have market exposure, you are allowed to invest in two assets. The first one is your portfolio in market-neutral form, which has Sharpe Ratio $\text{Sharpe}_{\textit{port}}$; the other is the market, with Sharpe Ratio $\text{Sharpe}_m$. The two have nearly uncorrelated returns.
+ 
+ The optimal ratio can be expressed in various forms\footnote{The proof of this is in the Appendix, \ref{ssc:mvo}.}:
+\begin{itemize}
+	\item The optimal percentage variance allocated to the market is 
+	$$ 
+		\frac{\text{\emph{market variance}}}{\text{\emph{total variance}}}=\frac{1}{1+ \left(\dfrac{\text{\sharpe}_{\emph{port}}}{\text{\sharpe}_m}\right)^2}
+	$$	
+	The higher your Sharpe, the lower the exposure to the market.
+	Example: if your portfolio has Sharpe 1.5 and you assume that the market has Sharpe 0.5, then the market variance should be $1/(1+3^2)=1/10$ of the total variance. For a large portfolio, typically the aggregation of many PM portfolios, the portfolio Sharpe Ratio is higher; a Sharpe of 2 yields a ratio of 5.9\% and of 3 a ratio of 2.7\%.
+	\item Your portfolio has an annualized dollar volatility, as a percentage of GMV, equal to $\sigma_{\textit{port}}$ and the market has an annualized percent volatility $\sigma_m$. The total variance is equal to the sum of the portfolio variance and of the market variance. The optimal percentage GMV allocated to the market is
+\begin{align*}
+ \frac{GMV_{m}}{GMV_{total}}   =  \frac{1}{1+\dfrac{\sigma_m \times\text{\sharpe}_{\emph{port}} }{\sigma_{\emph{port}} \times \text{\sharpe}_m  }}
+\end{align*}
+%	\begin{align*} 
+%		\dfrac{GMV_m}{GMV_\text{total}}= 
+%	\frac{\sigma_{\textit{port}}}{\sigma_m}\times \frac{\text{\sharpe}_{\textit{port}} }{\text{\sharpe}_m}
+%	\end{align*}
+ \end{itemize}
+Let us consider a numerical example: $\sigma_{\textit{port}}=3\%$, $\sigma_m=15\%$,  $\text{Sharpe}_m=0.5$, $\text{Sharpe}_w=1.5$. The ratio is 6.25\%.
+
+If we consider a large portfolio, then $\sigma_{\textit{port}}$ is smaller\footnote{For a portfolio that has no factor risk and stocks with identical idio vol, the formula $\sigma_{\textit{port}}=\sigma_\text{stock}/\sqrt{\text{no.stocks}}$ is a first approximation.}. For 1,000 stocks, and assuming percentage idio of a stock 20\$,  $\sigma_{\textit{port}}=0.6\%$. Assume $\text{Sharpe}_w=2$. Then
+${GMV_m}/{GMV_\text{total}}= 1\%$. 	
+
+
+Summing up: A small portfolio maximizing Sharpe Ratio can have a small net exposure to the market. A large portfolio composed of multiple portfolios managed by different PMs has higher Sharpe Ratio and lower volatility and should run essentially market-neutral. As a consequence the PMs contributing to this portfolio should run market neutral as well.
+
+In addition to considerations of Sharpe maximization, there are independent considerations related to the mandate of the fund. For example, if the fund promises returns uncorrelated to the market, the optimal vol and GMV allocated to the market is zero by necessity.
+  
+\section{Setting an Upper Limit on Single-Stock Holdings}
+A portfolio, by definition, is composed by several assets. For a moment, let's pause and consider \emph{why} do we invest in many assets. There are, after all, commodity traders who invest in a limited number of assets. What should a fundamental investor be any different? Why not specialize in a single company? There are many possible reasons. There are limits to the knowledge of a single company, and being long and short a single asset may not be profitable enough. On the other side, companies in the same industries enjoy similarities, so that there are increasing returns to scale in covering and trading them as a group. Moreover, a diverse coverage enables a manager to compare their relative strengths and trade pairs or baskets. Perhaps, the most important reason is \emph{diversification}. Bets ``average out''. The risk of $n$ independent bets is lower than the risk of any one bet. If conviction is identical across stocks, then the optimal sizing yields a diversified portfolio; this was the subject of Section \ref{ssc:riskbasedsizing}. This is not the whole story, though. Imagine the case of a PM with an abnormal conviction in one stock. According to some sizing criterion followed by the PM, the position in the stock is 40\% of the portfolio's GMV. Should this be allowed? Common sense suggest not, although there are hedge funds  allowing this concentration level, or more. As it is often the case, there are no wrong answers, only trade-offs. Upper limits on single stocks stem from two separate considerations. First, stock are not infinitely liquid. In the course of a distressing event, you may want to reduce the size of your portfolio; in certain cases, you may \emph{have} to cut to meet certain limits imposed by the fund administrator, like maximum volatility limits or stop-loss limits. In extreme cases, you may have to cut to meet prime broker margin requirements on your portfolio. Stock liquidity itself is not independent of distress conditions: it is lower when people need it the most. However, a first approximation of asset liquidity is its average daily trading volume (ADTV), expressed in dollars/day, usually measured over 30 days to six months. The liquidity of a position can then be measured in units of its ADTV; if a holding is \$20m, and its ADTC is \$10m/day, then we say that the position is ``2 day volume''. In turn, this value tells us what is the expected number of days needed to liquidate the position: if we trade every day a maximum of, say, 4\% of total trading volume, than to trade out of a two day-volume position will take 50 trading days. This horizon has to be contrasted with the investment horizon of the trader, and also with other constraints set by the risk manager. For example, if the fund's assets can be entirely redeemed at one month's notice, then a liquidation interval of 50 days is too long, and the investment manager will require a stricter per stock liquidity limit, always expressed as a percentage of ADTV.
+
+The second consideration is that portfolio managers are not gods, despite their best intentions\footnote{``Prometheus'' originates from Ancient Greek \emph{pro-manthano}, ``[I] learn in advance''. H 		e is the Saint Protector of overconfident portfolio managers.}. Their theses are unprofitable in almost 50\% of cases. The limit on a single position takes into account the low signal-to-noise ratio embedded in investment theses and teases out the most out of it by forcing a large  number of effective bets at any given time. Consider the extreme example of a trader whose only skill is to predict (imperfectly) whether each stock that he covers will have a positive or negative idiosyncratic return in the following month, but without any ability to predict the return magnitude. In this case, the right thing to do is to size equally all the positions in the portfolio. At the other extreme is a PM who, when he is right about the direction of the return, guesses the size of the return exactly. How should he size the positions? The answer to this question is not obvious. In order to be well-defined, it requires additional assumptions; however, we can imagine that the sizing will be, if not proportional to the expected return, certainly not uniform. One way to quantify the trade-off between concentration and sizing skill is to consider the minimum number of bets that can be placed in the portfolio. If the portfolio manager has an investment universe of 100 stocks, and a maximum single-stock limit of 20\% of GMV, then the smallest number of stocks in the portfolio is 5. Let us denote $\alpha_c$ (for ``Concentrated'') the expected return in these high-conviction positions. Here we are considering idio returns, which are uncorrelated. Let's make another simplifying assumption: the stocks have all the same volatility $\sigma$. Then the volatility of the portfolio is $(GMV/5)\times \sqrt{5}\sigma$. The realized return is $GMV\times \alpha_c$. The Sharpe Ratio is the ratio of the two:
+\begin{align*}
+	\text{Sharpe}_c=\frac{GMV\times \alpha_c}{(GMV/\sqrt{5})\times\sigma}=\sqrt{5}\times \frac{\alpha_c}{\sigma}
+\end{align*}
+Compare now to the case where we impose a limit of 1\% GMV, i.e., we enforce complete diversification. The realized return of such low-conviction stocks is lower: $\alpha_d$ (for ``diversified'') is lower than $\alpha_c$. The same calculation as above gives a Sharpe Ratio
+ \begin{align*}
+	\text{Sharpe}_d= \sqrt{100}\times \frac{\alpha_d}{\sigma}
+\end{align*}
+The question is whether $\text{Sharpe}_c > \text{Sharpe}_d$. This is the case only if $\alpha_c > \alpha_d\sqrt{100/5} $. Is our best ideas alpha four and a half times as good as the undifferentiated alpha? Then, a limit of 20\% GMV is justified. We can generalize the formula a bit
+$$\alpha_c > \alpha_d\sqrt{\text{(\# stocks in the universe)}/(1/ \text{(max percentage)}}$$
+Then break-even value for the single-stock limit is
+$$
+\text{max percentage}=\left(\frac{\alpha_c}{\alpha_d}\right)^2\times \frac{1}{\text{\# stocks in the universe}}
+$$
+This is quite insightful: The larger the ratio between realized returns for high-conviction stocks and low-conviction ones, the more concentrated the portfolio can be. We call this the \emph{Conviction Profitability Ratio} or CPR. The more stocks under coverage, the less concentrated the portfolio: you can put 50\% of your capital in a 20-stock portfolio; in a 200-stock portfolio, maybe not. In Table \ref{tab:idioconcentration} I report some values for some combinations of the parameters. 
+\begin{table}[ht]
+\centering
+\begin{tabular}{crc}
+\hline\hline
+\multicolumn{1}{c}{$\alpha_c/\alpha_d$} & \multicolumn{1}{c}{\# stocks}  & \multicolumn{1}{c}{Max Size} \\ 
+\hline 
+   1.0 & 50  & 2.0\% \\
+   1.5 & 50  & 4.5\% \\   2.0 & 50  & 8.0\% \\      1.0 & 100 & 1.0\% \\ 
+   1.5 & 100 & 2.2\% \\   2.0 & 100 & 4.0\% \\     1.0 & 150 & 0.7\% \\ 
+   1.5 & 150 & 1.5\% \\    2.0 & 150 & 2.7\% \\  
+\hline \hline      
+\end{tabular}
+% library(data.table)
+% x <- as.data.table(expand.grid(a=c(1, 1.5, 2), s=50*1:3))[, m:= 100*a^2/s]
+\caption{\label{tab:idioconcentration}Single-Stock Limit, based on coverage breadth and ratio between returns for high- vs low-conviction stocks.\vspace{.2in}}
+\end{table}
+The number of stocks in the universe is known, the Conviction Profitability Ratio much less so. However, you may be surprised to know that for most PM it is one \emph{or less}, and that even the best PMs don't exceed 2. A 100-stock portfolio with a Conviction Profitability Ratio of 2 results in a 4\% GMV limit. I would emphasize that the definitions of $\alpha_c$ and $\alpha_d$ should rely on some empirical evidence. In its absence, portfolio managers often overestimate their sizing skills. We devote Section \ref{ssc:sizing} to the measure of this important dimension of performance.
+
+In this section we have employed limits on GMV. An alternative, but equivalent, approach, is to use dollars of idiosyncratic volatility, and to take into account the fact that the volatility of stocks varies across one portfolio manager's universe. While this is certainly possible, my view is that the benefits of a more complex approach are limited for two reasons. First, as we saw in Section \label{ssc:riskbasedsizing}, the na\"ive assumption that expected return of a position is proportional to idio volatility is not quite confirmed in practice. We would need to perform a more careful analysis. The second objection to developing a complex model is that the CPR is measurable but, for any PM, it has a wide range; This error band in turn drives the range of possible single-stock limits. There is no need to be fine-tune the formula when there is such a dominant and  irreducible source of uncertainty.  
+\section{Setting an Upper Limit on Single-Factor Exposures}\label{ssc:signlefactorexposures}
+We have seen what a reasonable limit of factor risk should be in Section \ref{ssc:factorrisklimit}, and what a reasonable limit should be on market risk in Section \ref{ssc:marketrisklimit}; or any risk-premium carrying factor, if you believe in their existence. We have been silent about the remaining factors. We consider a few options.
+\begin{itemize}
+	\item \textbf{Keep the Factor Exposures to Zero}. Like becoming  vegan or running the New York marathon, this is a tempting option until you actually try it. Every factor exposure constraint reduces your degrees of freedom. With fifteen style factors and 80 assets, you have effectively a portfolio of sixty five assets. This is not too terrible, except for the fact that managing a portfolio would require solving a linear system of equations every time you want to add or change and investment idea. Moreover, if you did not take into account transaction costs, you would likely trade excessively. You can include transaction costs, but this would require using a portfolio optimizer. At this point, the cognitive cost of managing the portfolio has exceeded the benefits of reducing unwanted risk. Moreover, we have a learned in Section \ref{ssc:factorrisklimit} that the costs of holding a small amount of factor risk are tolerable. Which brings us to the next option.
+	\item  \textbf{Keep Factor Risk Within a Certain Range}. This seems all that is needed. It controls the volatility of unwanted returns, and it allows for a certain wiggle room for factor exposures to change without having to micro-manage them. There is a problem, however. Portfolio managers are not gods, but neither are risk managers or the risk model providers. You can ask a good model to describe an important aspect of reality, not the whole of it. Reality is not stationary, and factors don't have always the same distribution. You are playing a coin-tossing game in which a fair coin can be suddenly replaced by a biased one. Out of metaphor, the short interest factor that as of today has a volatility of 1\% annualized, may experience a run-up of 1\% \emph{in a single week}. The volatilities predicted by the risk  model occasionally break. When they break, they do so spectacularly. This does not mean that the risk model is useless. A good quantitative model shows a way out even when it fails. In this case the way out is to control exposures, and not risk, to protect the portfolio from extreme, unforeseeable returns.
+	\item  \textbf{Keep Factor Exposures Within a Certain Range}. We don't know when extreme returns occur but, for any factor, we can have an estimate of their size. First, by looking at their history. The largest drawdown is a starting point to model worst-case events. Risk tolerance also plays a role, together with expert judgement. Assume, for example, that a partial ban on shorts becomes permanent in certain countries; or that margin requirements become stricter. In this case, history becomes less relevant, and we may want to consider a slightly lenient worst-case. The output of this analysis is a subjective worst-case return estimate for a factor over a certain horizon; say, $r_\text{factworst}=-5\%$ over a month. Another input in the analysis is the maximum percent $r_\text{portloss}$ loss that is tolerable from this factor. Then, the dollar exposure limit $b_{\max}$ on the factor is such that $b_{\max} r_\text{factworst} = \text{GMV}r_\text{portloss}$. Then, the upper bound on the percentage exposure is 
+	 $$
+	 \frac{b_{\max}}{GMV}=\frac{r_\text{portloss}}{r_\text{factworst}}
+	 $$
+	This is a simple limit. It is static: it does not depend on the portfolio's predicted risk; or on the factor's volatility. It is stricter if we have low tolerance for losses, or if the factor has large extreme returns. It is never going to be binding for many factors. The reason is that, for factors that exhibit high volatility like the market factor, or certain industry factors, the bound on total factor risk kicks in, and forces the exposures to be low. For other factors with low volatility and low extreme returns, the limit is high, because the denominator  ${r_\text{factworst}}$ is small. Finally, there are a few factors with low predicted volatility but high tail risk. This cast of character can change, depending on how you construct the model. Short Interest, Hedge Fund Ownership, Liquidity, and even some value factors can occasionally constraint your portfolio. I close this section with a statement not based on hard empirical data, but on witnessing a large number of episodes: discipline in maintaining these limits will be well rewarded.
+		\end{itemize} 
+%
+
+\section{An Optimized Portfolio}
+\newpage
+\section{Take-Away Messages}
+\begin{drama}
+  \ex{ 
+    \begin{enumerate}
+        \item  Generate your convictions using fundamental research.
+        \item  Turn them into position using a proportional of vol scaling rule.
+        \item  Measure portfolio risk decomposition, and update your portfolio keeping in mind factor risk.
+        \item Keep in mind the following checklist in day-to-day management:
+        	\begin{itemize}
+        		\item add/update an idea in the portfolio \emph{pro-forma}.
+        		\item Check the change in \%idio var.
+        		\item If there is a sizable change, identify the source(s) of factor risk, e.g., industry, country, style.
+        		\item Identify the stocks that are largest marginal contributors to risk and update their position, compatibly with your fundamental conviction.
+        	\end{itemize}
+
+        \item Set risk limits on \%idio, style and factor variance that are compatible with your investment style, and operate within them.
+        \item Don't go below 70\% idio var; and almost never below 50\%.
+        \item Keep a single-position GMV limit, increasing in your ability to select high-conviction names, and decreasing in the number of stocks in your portfolio.
+        \item Keep a single-factor exposure limit, based on your loss tolerance and the worst-case factor returns.
+    \end{enumerate}  
+  }
+\end{drama} 
+%%
+%\chapter{The Second Step in Portfolio Construction}\label{ch:investmentprocess}
+%\section{Determine Your Coverage}
+%\section{Understand Your Risk Tolerance}
+%\section{Turn Convictions into Positions}
+%\section{Monitor Your Performance Over Time}
+%\section{Take-Home Messages (2pp)} 
+%%
+%
+% 

@@ -1,0 +1,71 @@
+\chapter{Frequently Asked Questions}
+ %chapter three
+ \begin{introboxenv} 
+\begin{itemize}
+\item\emph{What you will learn here}: Everything you wanted 
+%
+\item\emph{Why do you need it}: If you are starting a fund, this is perhaps the most important decision you take. It will determine whether the fund can meet its return and risk goals.
+%
+\item\emph{When will you need this}: You will need this chapter only when you decide to start a fund; and when your fund undergoes structural changes, like an increase in the number of PMs, geographical coverage, breadth, or investment style.
+\end{itemize}
+\end{introboxenv}
+
+ \begin{itemize}
+ 	\item[Q:] \emph{I have seen models where the beta factor is scaled so that the cap-weighted mean across all assets is zero. How does this change the risk model, compared to a model that contains the ``raw'' historical market beta?}
+ 	\item[A:] In the first model, the betas\index{Beta!Centered} are ``centered'' (or de-meaned). The benchmark (assuming you are using a cap-weighted benchmark) has beta equal to zero. A portfolio with positive centered beta has an \emph{excess beta} compared to the benchmark. In the second model (``raw'' betas), the beta exposure of the portfolio is equal to its realized historical beta. Correspondingly: if you use the centered betas, the factor returns of this factor will be in excess of the market return; whereas in the case of the raw betas, the factor returns will be very close to the market returns. The \emph{interpretation} of the factor differs and the risk of the beta factor, for any portfolio, is different for the two models. However, the \emph{total} factor risk of the model doesn't change. Performance attribution in the two models will also assign different PnL to the two factors. However, the total factor PnL is the same in the two models. 
+ 	\item[Q:] \emph{How can two models with different versions of the factors (e.g., z-scored vs raw) be different for specific factors and equivalent in the aggregate?}\index{Risk Model!Equivalent}
+ 	\item[A:] On an intuitive level, the characteristics in the two models contain the same information, so it makes sense that operationally they are equivalent. On a more rigorous level, try the following experiment in excel: perform a univariate linear regression (i.e., one dependent variable, one independent variable, and the intercept). Take note of the R squared of the regression. Now, replace the first variable by its centered version and repeat the regression. You will see that the regression coefficients have changed, but the R squared hasn't. The predictive power of the regression doesn't change if you mix and match the variables. The sample principle is at work in a factor model.
+ 	 \item[Q:] \emph{What is the unit of measure of the loadings? Of the exposures? Of the portfolio volatility?}
+ 	\item[A:] Loadings are pure, dimensionless numbers. Exposures are numbers times positions in local currency; so they are in currency units. Volatility is in currency \emph{or} in percentages. A \$10m annualized volatility means that the annual range of variation of the portfolio is \$10m; this number is independent of the Gross Market Value of the portfolio. An annualized volatility of 10\% for a portfolio with a gross market value of \$1b means that the annual range of variation is 10\% $\times$ \$1b, or \$100m.
+ 	\item[Q:] \emph{How do I convert the annualized volatility of a portfolio into a weekly or a monthly volatility?}\index{Volatility!Change of horizon}
+ 		\item[A:] Recall that the variance of independent random variable sum up. The annual variance of a portfolio is the sum of the weekly variances: variance (yearly)= variance(week 1) + variance(week 2) + \ldots + variance(week 52) =  52 $\times$ variance(weekly). The volatility is the square root of the variance, therefore 
+ 		$$\text{\emph{(yearly volatility)}}=\sqrt{52}\times \text{\emph{(weekly volatility)}}$$
+ 		The weekly volatility is the annual volatility divided by $\sqrt{52}$. There are approximately 252 trading days in a year; by a similar reasoning, the daily volatility is the annual volatility divided by $\sqrt{252}$. Formulas for monthly, quarterly or multi-year vol are derived similarly.
+ 		%
+  	\item[Q:] \emph{Is the daily volatility equal to the average absolute daily return?}\index{Volatility!vs. absolute deviation}
+  	\item[A:] No. If we assume that a return  $r$ is normally distributed with standard deviation $\sigma$ and mean zero, the absolute return follows the distribution of a \emph{folded normal distribution}\index{Folded Normal Distribution}. The expected value is given by \citep{leone1961} by
+  	\begin{align*}
+  	\text{\emph{(average absolute daily return)}}=&\sqrt{\frac{2}{\pi}}	\times \text{\emph{(daily volatility)}}\\
+  	\simeq & 0.8 \times \text{\emph{(daily volatility)}}
+  	\end{align*}
+  	so it is slightly smaller than the daily volatility. In practice, since we saw that both factor returns and idiosyncratic returns are heavy-tailed, the average absolute daily return is smaller than 80\% of the daily volatility; see Section xx on return behavior. 		% 
+  	\item[Q:] \emph{Why can't I estimate expected returns from historical returns using some law of large numbers? If I use hourly returns instead of daily returns to increase the size of my dataset, can I get more accurate estimate?}\index{Returns!Means from Historical Data}
+  	\item[A:] You can't hope to increase the accuracy of your historical estimates from historical data. Say that the returns of a stock are normally distributed, have expected annualized returns $\alpha$ and annualized volatility equal to $\sigma$. If you split one year in $n$ intervals (252 for daily returns; 1640 for hourly returns; 9800 for 10-minute returns), then the expected return in one period is $\alpha/n$ and the volatility is $\sigma/\sqrt{n}$ (as we have see from the previous question about volatility scaling). When you take the average of the $n$ returns, the expected value of the per-period return is $\alpha/n$; the standard error of the estimate is equal to the standard error of the return around the mean (i.e., $\sigma/\sqrt{n}$) divided by the square root of the number of observations, as you may recall from introductory statistics. Hence the estimation error is 
+  	$$(\sigma/\sqrt{n})/\sqrt{n}=\sigma/n$$
+  	So our 95\% confidence interval for the expected return is
+  	$$\frac{\alpha}{n}  \pm 1.96\frac{\sigma}{n}=\frac{1}{n}(\alpha \pm 1.96\sigma)$$
+  	The greater the value of $n$, the smaller the value, as expected. But the relative size of the error doesn't depend on $n$! The signal-to-noise ratio, defined as the ratio of the expected value of the estimate to its standard error, is $\alpha/\sigma$; and it is reasonable to expect $\alpha$ to be much smaller than $\sigma$. Even if we have a very large number of observations, the accuracy does not improve. The problem is that, as we increase the number of observations $n$, we have to estimate a fainter signal: not $\alpha$, but $\alpha/n$.
+  	%
+  	\item[Q:] \emph{How do I convert the Sharpe Ratio computed on daily returns to an Annualized Sharpe?}\index{Sharpe Ratio!Change of Horizon}
+  	\item[A:] From the earlier question: the annualized volatility of a strategy is equal to $\sqrt{252}\times \text{\emph{(daily volatility)}}$. The annualized return of a strategy is ${252}\times \text{\emph{(daily return)}}$. Putting the two together:
+  	\begin{align*}
+  		\text{\emph{Sharpe}}_{\text{annualized}}=&\frac{\text{\emph{(annualized return)}}}{\text{\emph{(annualized volatility)}}}\\
+  		=& \frac{252 \times \text{\emph{(daily return)}}}{
+  		\sqrt{252} \times \text{\emph{(annualized volatility)}}}\\
+  		=& \sqrt{252} \frac{ \text{\emph{(daily return)}}}{
+  	  \text{\emph{(daily volatility)}}}\\
+  	    =& \sqrt{252}\times\text{\emph{Sharpe}}_{\text{daily}}
+  	\end{align*}
+ 		%
+ 	A similar calculation holds for conversion from weekly to annual: 
+ 	$$\text{\emph{Sharpe}}_{\text{annualized}}=\sqrt{52}\times\text{\emph{Sharpe}}_{\text{weekly}}$$
+ 	\item[Q:] \emph{Your model predicts a volatility that is 50\% my current realized volatility. But I have been given by my hedge fund a risk budget based on predicted volatility. It is very difficult for me to make money!}
+ 	\item[A:] Usually this is occurring in the aftermath of a large volatility event: think September 2008, November 2016, or March 2020. Volatility models still rely on recent history; and if history shows a big spike in returns, it takes at least three to six months for a model suited for fundamental investors to return to normal levels. If the underestimation occurs in ``normal'' times, then there could be issues with the model specification.
+ 	\item[Q:] \emph{Your model predicts the wrong market beta.}\index{Beta!To the Market}
+ 	\item[A:] There could be several reasons for this. First, the predicted beta might not be to your regional benchmark, but to a custom benchmark based on the estimation universe of the risk model. Sometimes this is not made sufficiently clear. My preference is to enable to PM with her favorite benchmark, provided that it satisfies a few requirements: it has to be sufficiently broad and representative of the market; and it has to be sufficiently liquid, via an ETF or a future, or both. 
+ 	Secondly, the beta is estimated with respect to a risk model, which in turn may not be adequate for the purpose. For example, using a global model (i.e., representing all tradable world assets) to estimate the beta of a European portfolio to the STOXX50 is not advisable. Better choose a European model.
+ 	\item[Q:] \emph{Your model predicts a beta that is different from the Bloomberg beta.}\index{Beta!Historical vs. Predicted}
+ 	\item[A:] The Bloomberg beta (\emph{BETA <GO>}) is a historical beta. It is estimated by performing a linear univariate regression of an asset returns against the benchmark returns. All the observations are equal weighted. The model beta is estimated based on the model's factor covariance matrix and is a \emph{predicted beta}. The factor covariance matrix and the idiosyncratic volatilities are estimated using more sophisticated methods than equal weighting. The historical beta is a less accurate measure of forward-looking sensitivity for several reasons. First, while the risk model is also based on historical data, it weights past observations using a weighting scheme that discounts observations further in the past, and is optimal for the forecast horizon of interest (e.g.) two months out. Historical betas are equal-weighted, with no horizon optimization. Second, both factor and idio volatilities are estimated separately, with different weighting schemes. Third, modelers apply several advanced adjustments for the estimates that capture time-series dependencies and changes in volatility regimes. Taken together, these methods make a difference.
+ 	 \item[Q:] \emph{My performance attribution shows different values from the ones I see in my order management system or performance reports from Treasury. Why?}\index{Performance Attribution}
+ 	\item[A:]  There may several reasons for this. First, your PnL is displayed in a specific currency; for simplicity, let us assume dollars. If you are invested in non-US stocks, your PnL in these stocks is the sum of PnL in local currency and of Exchange-Rate Return PnL. If the latter is not perfectly hedged and not displayed as a separate line item, you will see a discrepancy. Secondly, the attribution is computed based on daily returns, based on market close prices and positions. Orders, however, happen intraday. As an extreme case, take the scenario where you open and close a position intraday. Attribution will attribute zero PnL to this stock. This discrepancy is usually categorized as a ``trading PnL''.
+  	\item[Q:] \emph{I am long a stock which went up 4\% today. Its beta is 1 and the market was up only 1\%. So why do I have negative idiosyncratic PnL in this stock?}
+ 	\item[A:]  Because other factors played against the stock. For example, say that the stock is an energy stock, and a) the energy sector gained 5\% in a single day (it has happened); b) the style factors had negligible returns. Then your stock would have a negative idio PnL, since market and industry factor contributed 6pts to its returns. Sometimes there is more than one factor at play; by summing their contribution you can reconcile total and idiosyncratic PnL.
+  	\item[Q:] \emph{When I run any kind of ``what if'' analysis and find that my hypothetical strategy has a Sharpe Ratio smaller or greater by x\%, how significant are these differences? When I measure Sharpe over a longer period of time, should I give it a higher confidence level?}
+ 	\item[A:] This is a deep and still-open question.\index{Sharpe Ratio haircut} I have two overlapping answers. The first one is that, as Portfolio Manager with a deep expertise in your field, your analysis is confirmatory (or dis-confirmatory). You believe that credit card transactional data give you a better estimate of quarterly revenues; add this information to a stock's score, and then check the result. This is very different from an exploratory analysis, where you try many combinations. Secondly, there are ways to assign a ``Sharpe haircut'' to a backtested strategy. This is a quantitative topic and you could work with a quantitative analyst to establish some selection principle; standard references are \citep{white2000, hansen2005, romano2005, harvey2015, harvey2015a, harvey2016}. 
+    \item[Q:] \emph{I know linear algebra and statistics and want to learn more about the details of the estimation process. Can you recommend a reference?}
+ 	\item[A:] The short survey paper  \citep{connor2010a} (also available online) is a good starting point. The book by the same authors \emph{et al.} \citep{connor2010} is suitable for self-study and as a reference. The collections \citep{jurczenko2015, litterman2003} are also useful.  
+ \end{itemize}  
+ % 
+
+
+

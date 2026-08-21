@@ -1,0 +1,50 @@
+\chapter*{Preface to the Second Edition}
+\addcontentsline{toc}{chapter}{{Preface to the Second Edition}}
+The first edition of this book appeared in August 2021 but was conceived and drafted during the COVID epidemic. For a book written in a state of stupor, both metaphorical and literal (my mixology skills greatly improved in 2020), it was generously received. For this, I am grateful to my past readers. However, soon after its publication, it became painfully clear that the book was far, \emph{far} from perfect. Typos; outright numerical mistakes; a couple of analytical mistakes. And besides this: too much was left unsaid about what makes a good portfolio manager. This second edition is meant to transmigrate the original content from the circles of Hell to, at least,  the terraces of Purgatory, if not the spheres of Paradise (that's the third edition. Don't hold your breath). What's new and better, to deserve such a level-up? For once, mistakes were fixed, if only to give room to subtler ones. Secondly, I have rewritten several sections, and introduced ``insight'' and ``procedure'' boxes to make the treatment more concrete. An additional rationale for these inserts is that they make it straightforward to convert them to code, with the help of AI. Lastly, I have added new sections:
+\begin{enumerate} 
+	\item Separating the concepts ``Investing vs Trading''.
+	\item More details on scenario analysis and stress-testing analysis.
+	\item More explanations about factor models. 
+	\item More on Crowding and Momentum, and explain it as factor-of-factors.
+	\item The relationship between alpha decay and turnover.  
+	\item Trading around events and measuring timing skills. Factor ``seasonality''. Market impact and its relevance to trading behavior and capacity. Alpha curve duration and freshness of an idea. 
+	\item Use effective heuristics for alpha sizing. Add a section on long-only.
+	\item Manage factor risk. 
+	\item How to think about diversification. Introduce a chapter of stress testing analysis.
+	\item Understand your performance. ``Why am I making money in a stock but the residual returns are negative?''. Factors that matter and factors that don't (rotation). Maximal attribution. Introduce relative performance. Timing skills: its measurement and elusiveness 
+	\item A new chapter on ``portfolio management for allocators''. Leverage, netting, within a team and a fund. Pod vs center books. Adverse selection.
+	\item A new chapter ``Quantitative Research for fundamental managers''. Including: ``Investing vs Trading''. factor loadings; the fallacy of intersecting factor loadings. The sources of alphas. Combining and reconciling forecasts.
+	\item New chapter: Epilogue with robust heuristics.
+\end{enumerate}
+As a result, this edition might at last deserve the adjective ``advanced'' in its title. Things in it are more complicated, for a reason. Discretionary portfolio managers are already quantitatively minded. A major goal of the book is to bridge the gap between discretionary investors and quantitative concepts that will serve them well. To avoid any loss ends, appendices at the end of each chapters make these concepts more precise. These will help their possible implementations.
+A nice bonus, for which I thank the publisher, is that the book is now in color, and has more pictures! It's also longer and heavier. An unintended consequence is that now you can just buy it, skip reading it, and just gift it for graduation ceremonies, wedding presents, or for placement on dentists' coffee tables. That's ok. But I'd like it better if you read it.
+
+\chapter{For Whom? Why? And How?}\label{ch:foreword}
+\markboth{For Whom? Why? And How?}{For Whom? Why? And How?}
+%\addcontentsline{toc}{chapter}{{Introduction: For Whom? Why? And How?}} % probably useless
+I wrote this book for equity fundamental analysts and portfolio managers, present and future. I am addressing the reader directly: I am talking to \emph{you}, the investor who is deeply in the weeds of the industry and the companies you cover, investigating possible mispricings or unjustified divergences in valuation between two companies. You, the reader, are obsessed with your work and want to be better at it. If you are reading this, and think, \emph{that's me!}, rest assured: yes, it's probably you. You were the undergraduate in Chemical Engineering from Toronto who went from a summer job at a liquor store to founding an \$8B hedge fund. The deeply thoughtful Norwegian pension fund manager who kept extending our meeting asking questions.  The successful energy portfolio manager who interviewed me for my first hedge fund job, and the new college graduate from a large state university in Pennsylvania taking a job as an associate in a financials team.
+
+I imagine that these readers are at different stages in their careers. Since the companies they cover are fundamentally different, they do think in different ways. But they all share a feature: they all have valuable trading ideas but realize that having good ideas is useless without the knowledge of how to turn them into money. This is the objective of portfolio construction and risk management: how to put together a portfolio of holdings that will be profitable over time and will survive adversities. This book is a short, incomplete guide toward investment enlightenment.           
+ 
+ There is a second group of readers who will benefit from this book: the quantitative researchers who are, more and more, essential members of fundamental teams. There is not a strict separation between PMs and quantitative researchers. The quantitive researchers will find the appendix useful, if they want to implement programmatically the advanced tools the book describes. 
+ 
+\section{What You Will Find Here}
+The book introduces a few themes, and then revisits them by adding details. You will learn how  to:
+\begin{enumerate}
+	\item \emph{Separate stock-specific return drivers from the investment environment's return drivers};
+	\item \emph{Size your positions};
+    \item \emph{Understand your performance};
+    \item \emph{Measure and decompose risk};  
+    \item \emph{Hedge the risk you don't want};
+    \item \emph{Use diversification to your advantage};
+    \item \emph{Manage losses};
+    \item \emph{Set your leverage}.
+\end{enumerate}
+The approach I follow is to offer recommendations and best practices that are motivated by theory and confirmed by empirical evidence and successful practice. While I rely heavily on the framework of factor modeling, I believe that even a reader that does not currently have access to a risk model can still get a lot out of it. Day-to-day, several portfolio managers run very successful books without checking their factor risk decomposition every minute. The reason is that \emph{they have converted insights into effective heuristics}. Wherever I can, I will flesh out these rules of thumb, and explain how and when they work. 
+
+ \section{Asterisks; Or, How to Read This Book}
+ The mathematical requirements are minimal. Having taken an introductory course in Statistics should give the tools necessary to follow the text. Different readers have different objectives. Some want to get the gist of a book. Time is precious, only the thesis matters, its defense doesn't. Gettysburg address: This new nation was conceived in Liberty, and dedicated to the proposition that all men are created equal. Hamlet: revenge is a futile pursuit. Moby Dick: \emph{please}, don't hunt whales. To the CliffsNotes-oriented reader, to the secret agent perusing a book between Martinis: there is hope. Just read the sections that are not marked by a ``$\star$''. Then there is the detail-oriented reader. 
+ 
+ If you always collect all the trophies when playing a video game, or if you felt compelled to finish \emph{War and Peace} in high school and didn't regret it: please read all the chapters and sections marked by ``$\star$'', but skip the double-starred chapter ``$\star\star$''. You will learn the ``Why'' of things, not only the ``How''. These sections contain empirical tests and more advanced material and their results are not used in the remainder of the book. Finally, for the quantitative researcher and the risk manager, there is the double-starred appendix. Think of this as eleven on the volume knob of a guitar amplifier, as the Chuck Norris Guide to Portfolio Construction. If you can read it, you should.
+ \section{Acknowledgements}
+I thank Qontigo (formerly Axioma) for making available its US risk model; special thanks to Chris Canova and Sebastian Ceria. Samantha Enders, Purvi Patel and Bill Falloon at Wiley guided the book composition from the first phone call to its publication. The following people read the book and provided  corrections and feedback: Ashish Bajpai, Victor Bomers, Omer Cedar, Phil Durand, Fran\c{c}ois Drouin, Ross Fabricant, Tom Fleming, Izabella Goldenberg, Ernesto Guridi, Dimitrios Margaritis, Chris Martin, Michael Medeiros, Gurraj Singh Sangha, Ashutosh Singh, David Stemerman, Thomas Twiggs, Davide   Vetrale, and Bernd Wuebben. I also owe much to people with whom I discussed -- and from whom I learned about -- several of these topics. Although they are too many to mention them all, Ravi Aggarwal, Brandon Haley, Gustav Rydbeck, Fabian Blohm, Costis Maglaras, Sai Muthialu, Vishal Soni and Samer Takriti and, again, Sebastian Ceria have taught me most of what I know. All remaining errors are mine.

@@ -1,0 +1,47 @@
+% book example for classicthesis.sty
+\documentclass[11pt]{book} % KOMA-Script book
+
+%- WILEY
+\usepackage{Wiley-AuthoringTemplate}  
+\usepackage[authoryear]{natbib}% for name-date citation comment the below line
+%\usepackage[numbers]{natbib}% for numbered citation comment the above line
+%%********************************************************************%%
+%%       The below macro controls the numbering of section heads      %%
+%% 0= no section numbers, 1= section, 2= subsection, 3= subsubsection %%
+\setcounter{secnumdepth}{3}
+%%********************************************************************%% 
+%%  The below macro controls the number of section heads displayed in   %%
+%%			Table of Contents?				%%
+%% 0= chapter, 1= section, 2= subsection, 3= subsubsection titles.	%%
+\setcounter{tocdepth}{2}
+%%**********************************************************************%%
+\begin{document} 
+%\includepdf[pages={1}]{figures/cover.pdf}
+
+\frontmatter
+\include{fm}
+\mainmatter
+
+%\title{A Grimoire\\ of Portfolio Management\\ for Fundamental Investors\\$ $\\
+%\small{\it Preliminary and incomplete\\
+%Do not distribute\\ 
+%%Do not discuss with anyone\\ Not even your\\ Mom
+%}}
+%\author{Giuseppe A. Paleologo\\ \emph{paleologo@gmail.com}}
+%\maketitle 
+%	\pagenumbering{arabic}
+%	\tableofcontents 
+%    \include{chapter_0}
+%    \include{chapter_02}
+%    \include{chapter_1} 
+%    \include{chapter_2} 
+%    \include{chapter_3} 
+%    \include{chapter_4}
+%    \include{chapter_5}
+%    \include{chapter_6}
+%    \include{appendix-thematicfactors}
+%\bibliography{../bibliography} 
+%\bibliographystyle{plainnat}
+%\printindex
+
+\end{document} 

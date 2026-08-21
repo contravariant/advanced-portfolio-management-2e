@@ -1,0 +1,93 @@
+\documentclass[12pt,letterpaper]{gappybook}
+  
+\emergencystretch=3em
+\usepackage[authoryear]{natbib} 
+\geometry{
+ reset,
+ letterpaper,
+ total={182mm,230mm},
+ left=15mm,
+ top=30mm,
+ }
+ 
+\hypersetup{
+    colorlinks,
+    citecolor=purple,
+    filecolor=orange,
+    linkcolor=blue,
+    urlcolor=orange
+}
+\usepackage{adjustbox}
+\usepackage{caption}   % better captions 
+%-------------
+
+\usepackage{graphicx} 
+\usepackage{newfloat}
+\usepackage{fancybox}
+\usepackage{xcolor} 
+\usepackage{makeidx}   % allows index generation  
+\usepackage[nottoc]{tocbibind}
+\usepackage[shortcuts]{extdash} % breakable hyphens 
+\usepackage{lettrine}
+\usepackage{setspace}
+%% these are optional
+%\usepackage{algorithm} 
+% \usepackage{algorithmic}
+% \usepackage{chapterbib} 
+% \usepackage{biblatex}
+% \usepackage{psfrag}    
+% \usepackage{booktabs}
+% \usepackage{multicol}  
+% \usepackage{mathptmx} % times 
+%\usepackage{palatino,mathpazo} % palatino   
+%
+\usepackage{textcomp}
+
+  
+  
+\setcounter{secnumdepth}{2}
+% \settocdepth{subsection} 
+
+% Keep APC's established notation and add any commands from the shared
+% latex_old command file that APC has not already defined.
+\input{newcommands.tex}
+\def\gappyProjectCommandsLoaded{}
+\input{shared_newcommands.tex}
+\makeindex
+
+\begin{document}
+
+\title{Advanced Portfolio Management\\ \large{2nd edition}}
+\author{Giuseppe A. Paleologo}
+\date{}
+\maketitle
+%\textcolor{blue}{\textbf{Email}}: \verb!paleologo@gmail.com!\\ 
+%\maketitle
+%	\begin{figure}[ht!]
+%  	\centering
+%  		\includegraphics[width=0.5\textwidth]{figures/EQIcover.pdf}  
+%	\end{figure} 
+\newpage
+\setcounter{tocdepth}{2}
+\tableofcontents 
+\include{chapter_newmaterial}
+\include{chapter_intro}
+\include{chapter_problemstatement}
+\include{chapter_tour_wiley_edited} 
+\include{chapter_factorintro_wiley} 
+\include{chapter_factoradvanced_wiley} 
+\include{chapter_portfolioconstruction_wiley}
+\include{chapter_hedging_wiley}
+\include{chapter_limits_wiley}
+\include{chapter_performance_wiley}
+\include{chapter_losses_wiley}
+\include{chapter_leverage_wiley}
+%\include{chapter_risk_wiles}
+%\include{chapter_FAQs_wiley} 
+\include{appendix_thematicfactors_wiley}
+  
+\bibliographystyle{apalike}  
+\bibliography{bibliography}
+\printindex
+\end{document}
+ 

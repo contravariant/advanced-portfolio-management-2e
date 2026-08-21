@@ -1,0 +1,345 @@
+\chapter{Understand Your Performance}\label{ch:performance} 
+\chaptermark{Performance}
+% \begin{figure} 
+%  \includegraphics[width=\linewidth]{figures/drake_meme}
+%    \caption{Performance attribution: if Drake is OK with this, you should too.}
+%  \label{fig:performanceattribution_meme}
+%\end{figure}
+\section{Factor}
+The Earth rotates around the Sun at a speed of 67,000mph. When I go out for my occasional run, my own speed is in the tens of thousands of miles per hour. Should I take credit for this amazing performance? I wouldn't be completely lying if I bragged about this with friends (which I do); but it would be more transparent if I mentioned that my speed record is in \emph{the frame reference of the Sun}. In this frame of reference, my speed is indistinguishable from Husain Bolt's. This factoid obscures the vast difference in skill between the two of us. To really understand the difference, \emph{we need to change the frame of reference}. Another way to interpret the decomposition of returns is a method to change the frame of reference in investing. Total returns -- and a portfolio's total PnL -- live in the sun's frame of reference. It is easy to fool ourselves with the belief that we beat birds, airplanes and supermen at their own game. Idiosyncratic returns and PnL live in the Earth's frame of reference. If we want to compare our performance to that of our peers, or to our own very own past performance, we need to movie to this frame. Factor-based performance attribution makes it  possible.  
+\subsection{Factor PnL and Idiosyncratic PnL}
+We have met factor attribution before, for example in Section \ref{sec:managingfactorrisk}. Consider a concrete example of a PM running a US net-long portfolio (400 long by 100 short). In Fig. \ref{fig:performanceattribution1} we show the total PnL and its components: market+industry factor PnL, style factor PnL, and idio PnL. The Total PnL has a Sharpe Ratio of 1.56. This may be interpreted as a sign of skill, but it of course mainly attributable to the market, something that could be noted from the time-series attribution of the strategy. Although not many strategies report their time-series performance attribution, they do report their ``beta'' and their under/outperformance to the benchmark. However, if we only look at the total PnL net of market and industry we are missing a deeper truth. Consider Figure \ref{fig:performanceattribution2}. The returns net of market are now mediocre. The idiosyncratic PnL, however, is excellent, with a Sharpe Ratio of 2.4. The Style PnL nullifies the gains in idiosyncratic PnL. This is good news. Style PnL is not destiny; a recurring theme in this book is that factor risk and PnL can be managed. To this effect, let us go one level down. In Figure \ref{fig:performanceattribution3} we can see that the cause of the PnL is momentum. The factor exposures of the portfolio are in Table \ref{tab:factorexposures}, and they confirm that momentum is responsible for a large percentage of factor variance. In order to reduce the undesired Momentum exposure, we need to go down one level, and check the single-stock exposure to momentum and other risk characteristics. Table \ref{tab:assetfactorexposures} has the data we need. We can reduce Momentum exposure and momentum risk while also reducing factor risk. We can increase some positions, like DATA, because we are long and the stock has a negative loading. Its Marginal Contribution to Factor Risk is also negative, so buying more of it reduces overall factor risk. The same applies to WMT: we can grow the position (i.e., shorting more) and improve the risk profile of the book. In other instances, the best action is to actively reduce the position, as in the case of IBM, FB, and ADBE. Summing up, we have several options that allow us to keep the GMV unchanged by growing the GMV of some positions and by reducing others. Finally, the trading decisions must be compatible with the fundamental decisions of the portfolio manager.
+%   
+\begin{figure} 
+  \includegraphics[width=\linewidth]{figures/perfattribution1}
+    \caption{Performance Attribution example.}
+  \label{fig:performanceattribution1}
+\end{figure} 
+%
+ \begin{figure} 
+  \includegraphics[width=\linewidth]{figures/perfattribution2}
+    \caption{Performance Attribution example.}
+  \label{fig:performanceattribution2}
+\end{figure}
+%
+ \begin{figure} 
+  \includegraphics[width=\linewidth]{figures/perfattribution3}
+    \caption{Performance Attribution example.}
+  \label{fig:performanceattribution3}
+\end{figure}
+%
+The steps are as follows:
+\begin{enumerate}
+	\item Start at the top level, by looking at percentage of idiosyncratic variance and at the performance attribution of your strategy
+	\item if it is low\footnote{For guidance regarding acceptable levels of factor risk, see Section \ref{ssc:factorrisklimit}.}, identify the group of factors responsible for it.
+	\item Identify the largest factor or factors responsible for the low percentage; and include factors that have exposures exceeding the single-factor exposures, as discussed in Section \ref{ssc:signlefactorexposures}.
+	\item Finally, identify the trades by asset that both reduce overall factor risk and the specific factor exposure. Choose trades compatibly with your fundamental convictions, and with your goals to reduce or increase the Gross Market Value of the portfolio.
+\end{enumerate}
+What we have left out are corner scenarios that make the choice of trades too time-consuming or the trade basket very expensive to trade. This can happen when the factor risk does not come from a single factor, or that the single-stock trades compatible with our goals are too few. These cases are not very frequent, and my recommendation is to run a portfolio optimization. Using an optimizer falls beyond the daily operation of a PM; however a quantitative research can help implement templates, which can then be used by the PM with little effort. I include some standard optimization formulations in the Appendix \ref{sec:optimization}.
+
+\begin{table}
+\centering
+\begin{tabular}{rrr}
+%
+  \hline\hline
+  Factor  & Exposure (\$mm)& \%Factor Variance   \\ 
+  \hline
+\emph{Momentum} & 124  & 30\\ 
+\emph{Value} & -15   & 9\\ 
+\emph{Liquidity} & 48  & 7.3\\ 
+ \ldots & \ldots  & \ldots\\ 
+  \hline\hline%
+\end{tabular} 
+%
+\caption{\label{tab:factorexposures}Portfolio Factor exposures.} 
+\end{table}
+%
+\begin{table}
+\centering
+\begin{adjustbox}{angle=90}
+\begin{tabular}{rrrrrr}
+% x = c(-22, 24, 4, 35, 17, 8, -14)
+% B=cbind(c(-0.8, 1.2, -0.05, 1.6, 0.9, 7.3, 0.2), (-3:3)/7)
+% Omega=diag(c(.04^2, .05^2))
+% b=t(B) %*% x
+% MCFR = (B %*% Omega %*% b)/sqrt(t(b) %*% Omega %*% b)[,]
+
+  \hline\hline
+  Stock  & NMV (\$mm) & Loading  & Exposure (\$mm) & MCFR & Action \\ 
+  \hline
+\emph{IBM} & -22  & -0.8 &  	17.6 & -0.03 & COVER \\ 
+\emph{FB} & 24   & 1.2 & 28.8 & 0.05 & REDUCE \\ 
+\emph{XOM} & 4  & -.05 & -0.2 & 0.0 & DO NOT TRADE\\ 
+\emph{MSFT} & 35  & 1.6 &  56.0 & 0.06 & REDUCE\\ 
+\emph{ADBE} & 17 & 0.9 & 15.3 & 0.04 & REDUCE\\ 
+\emph{DATA} & 8  & -0.7 &  -5.8 & -0.29 & BUY\\ 
+\emph{WMT} & -14  & 0.2 & -2.8 & 0.01  & SELL SHORT \\ 
+ \ldots & \ldots  & \ldots &\ldots &\ldots&\ldots\\ 
+  \hline\hline
+\end{tabular}
+\end{adjustbox}
+
+\caption{\label{tab:assetfactorexposures}Asset Factor loadings, exposures and marginal contributions to factor risk.} 
+\end{table}
+%
+%\subsection{Use your edge, hedge the rest [**TO DO**]}
+%
+\section{Idiosyncratic}
+If managing factor risk well was sufficient to be a great fundamental investor, I'd be managing a portfolio right now, not writing this book. The simple fact is that factors can find infinite ways to mar your performance, but cannot tell you how to be profitable. To make further progress, we need to understand idiosyncratic performance. You may ask: \emph{What, exactly, is there to understand?} Isn't this the product of our insight, generating beautiful uncorrelated returns with the rest of the universe? Even the single-stock idio PnLs in a portfolio are uncorrelated from each other. To this sensible question I can only answer that \emph{things are not as simple as they seem}.
+%\footnote{You can give this answer in any context, at any time: it always succeeds in making you look smarter for the following five minutes.}
+ We will look into several innocent-looking questions:
+\begin{itemize}
+	\item Even if stock idiosyncratic returns are uncorrelated, there is the non-negligible aspect that you are taking different levels of risk in each one of them. We discussed sizing already in Section \ref{ssc:riskbasedsizing}. There, we assumed that our alphas are reliable. Here, we analyze the realized performance of our portfolio to determine whether we have any skill in sizing.
+	\item It is convenient to think of portfolios as a sequence of static objects: here is my portfolio today and its daily PnL; tomorrow is another day. However portfolios live in time, and the investment ideas that they embody change slowly every day. It is important to understand how ideas decay over time. 
+	\item Combining the previous two points, we decompose performance into three components: selection, sizing and timing. These three dimensions are a powerful summary of our investment style and edge.
+	\item Finally, we touch upon the topic of portfolio diversification, and its relationship with hit rate.
+	\end{itemize}
+\subsection{The Three Sources of Performance: Selection, Sizing and Timing} 
+
+\subsection{Sizing}\label{ssc:sizing}\index{Performance!Sizing}
+Your historical strategy is a list of dates, tickers and net market values. The net market value is the end of day value for a ticker on a given date. As a toy example, we consider a handful of ticker over two days, as shown in Table \ref{tab:date_ticker_nmv_tall}. However, it is easier to interpret and modify the strategy if it is representent in a ``wide'' tabular format, as shown in Table \ref{tab:date_ticker_nmv_wide}. Here, the date are columns, the assets are rows, and value in the array is the closing net market value on a date, for an asset.
+%library(tidyverse)
+%library(xtable)
+%library(magrittr)
+%set.seed(123)
+%A <- tibble(
+%  date =  c(rep('2018-01-04',5), rep('2018-01-05',5)),
+%  ticker = rep(c('MRO', 'XOM', 'CVX', 'OXY','WMB'),2),
+%  nmv =  100*rnorm(10)) %>% 
+%  group_by(date) %>%
+%  mutate(nmv=nmv - mean(nmv)) %>%
+%  ungroup %>%
+%  arrange(date, ticker)
+% 
+%xtable(A, digits=0) %>%  
+%  print(include.rownames=F)
+%
+%B1 <- A %>% 
+%  spread(key = date,value = nmv) 
+%
+%B1 %>%
+%  xtable(digits=0)  %>%  
+%  print(include.rownames=F)
+%
+%B2 <- A %>%
+%  group_by(date) %>%
+%  mutate(nmv = sum(abs(nmv))*sign(nmv)/n()) %>% 
+%  spread(key = date,value = nmv) 
+%
+%B2 %>%
+%  xtable(digits=0)  %>%  
+%  print(include.rownames=F)
+%
+%B3 <- A %>% 
+%  mutate(nmv = sum(abs(nmv))*sign(nmv)/n()) %>% 
+%  spread(key = date,value = nmv) 
+%
+%B3 %>%
+%  xtable(digits=0)  %>%  
+%  print(include.rownames=F)
+%  
+\begin{table}[ht]\centering\begin{tabular}{llr}  \hline\hlinedate & ticker & nmv (\$mm) \\   \hline2018-01-04 & CVX & -29 \\   2018-01-04 & MRO & -33 \\   2018-01-04 & OXY & 0 \\   2018-01-04 & WMB & 11 \\   2018-01-04 & XOM & 52 \\   2018-01-05 & CVX & 27 \\   2018-01-05 & MRO & -157 \\   2018-01-05 & OXY & -102 \\   2018-01-05 & WMB & 137 \\   2018-01-05 & XOM & 95 \\    \hline\hline\end{tabular}
+\caption{\label{tab:date_ticker_nmv_tall}A list of position/dates/nmv.} \end{table}
+
+\begin{table}[ht]\centering\begin{tabular}{lrrr}  \hline\hlineticker & 2018-01-04 & 2018-01-05 &  \\   \hline  CVX & 137 & -122 \\   MRO & -75 & 176 \\   OXY & -12 & -64 \\   WMB & -6 & -40 \\   XOM & -42 & 51 \\    \hline\hline\end{tabular}\caption{\label{tab:date_ticker_nmv_wide}A list of position/dates/nmv, rearranged in matrix form.} \end{table}
+The reason for this rearrangement is that it makes it easier to reason about our investment choices. We can perform a ``what if'' analysis, by changing the values in our past allocation, and then compute the impact on performance. A natural transformation is to make the \emph{size} of the investment equal within each date, while keeping the \emph{side} unchanged. CVX was a \$137M long, which is over-size within the portfolio: we reduce it so that it is equal in GMV to WMB, which was a mere \$6M short. We make the equalization so that the GMV of the entire portfolio is unchanged on 1/4/2018. We repeat the procedure for date 1/5/2018. The result is shown in Table \ref{tab:date_ticker_dateequalnmv_wide}. We now have a different strategy, termed cross-sectional-equalized (XSE), one in which we have removed sizing from the equation. We can compute the PnL and the Sharpe Ratio of this equal-sized strategy over, say, the course of 2018. Before we delve into it, there are a few things to keep in mind:
+%
+\begin{table}[ht]\centering\begin{tabular}{lrrr}  \hline\hlineticker & 2018-01-04 & 2018-01-05 &  \\   \hline  CVX & 55 & -91 \\   MRO & -55 & 91 \\   OXY & -55 & -91 \\   WMB & -55 & -91 \\   XOM & -55 & 91 \\    \hline\hline\end{tabular}\caption{\label{tab:date_ticker_dateequalnmv_wide}A list of position/dates/nmv, rearranged in matrix form with equalized net market values within each date.} \end{table}
+
+%
+\begin{enumerate}
+	\item We should not consider all the positions in the portfolio. Some NMVs are likely to be very small and the positions not economically important. These can be instances of stocks that are being liquidated; stocks that are illiquid and that we are reluctant to trade; and finally, stock we may just have forgotten about (not a commendable habit!). In any event, we should set a minimum GMV threshold, based on judgement and economic significant. A threshold of \$1M in a portfolio with 70-80 names with a GMV of \$500M-1B seems sensible; but ultimately it is up to you to decide what minimum GMV represent a conscious investment decision.
+	\item We should analyze only the idiosyncratic performance. An equal-sized portfolio is not built with factor risk in mind, and that is fine. One of the great advantages of factor modeling is the \emph{separation of concerns}: we can focus on idio PnL first and see whether we are any good at it. Say we our equal-sized portfolio is performing well. Then we can build a portfolio that is not too different from the equal-sized portfolio and yet has small factor risk.
+	\item We are ignoring transaction costs. Sometimes, the small positions in the original strategy are not the result of investment conviction but rather stem from the material impossibility to express our idea in the portfolio. For example, our intent was to own \$40M of WMB, but it trades \$20M/day, which is much less than other energy companies in the portfolio. A \$55M in WMB is unrealistic. We will address this in later stages of the analysis. For the time being, let us keep this in mind.
+	\item When the portfolio is comprised of stocks with very different volatilities, NMV is not the best measure of size. In a consumer portfolio, \$10M of a mature staples company does not bear the same risk and payoff of a growth consumer durables firm. A more effective metric is the \emph{dollar idio vol} of the position. The staples company has a percentage idio vol of 15\% and a  dollar idio vol of \$1.5M, while the growth company has a percentage idio of 30\% and a dollar idio of \$3M -- a large difference. 
+	\item Since we have converted the size of a stock from GMV to dollar idio volatility, we may want to convert the size of the portfolio from GMV to idio dollar volatility as well; i.e., we resize the portfolio positions so that they have all the same dollar idio vol, and that the portfolio dollar idio vol is the same as the original portfolio.
+\end{enumerate}
+The last two items in the list above are more demanding to implement, but not so hard that they cannot be set up in an excel spreadsheet, once  a commercial risk model is available.
+%
+%	 
+%\begin{figure} 
+%  \includegraphics[width=\linewidth]{figures/actualvsequal.pdf}
+%    \caption{}
+%  \label{fig:equalsizedperformanceattribution}
+%\end{figure}
+% \begin{figure} 
+%  \includegraphics[width=\linewidth]{figures/actualvsequal.pdf}\\
+%  \includegraphics[width=\linewidth]{figures/actualvsequal_heatmap.pdf}
+%    \caption{Top: Idiosyncratic performance of equal-sized vs actual-sized portfolios. Short and Long sized are shown separately. Bottom: The relative performance of individual stocks over time in the portfolio.}
+%  \label{fig:equalsizedperformanceattribution}
+%\end{figure}
+\begin{figure}[h!]
+  \includegraphics[width=\linewidth]{figures/actualvsequal.pdf}\\
+  \includegraphics[width=\linewidth]{figures/actualvsequal_heatmap.pdf}
+\vspace{.1cm}\centering
+\resizebox{.7\textwidth}{!}{\begin{tabular}{llr}  \hline\hlineportfolio & type & sharpe ratio\\   \hlinelong & raw portfolio & 2.9 \\   long & equal-sized portfolio & 3.4 \\   long \& short & raw portfolio & 3.2 \\   long \& short & equal-sized portfolio & 3.4 \\   short & raw portfolio & 1.9 \\   short & equal-sized portfolio & 1.5 \\    \hline\hline\end{tabular}}
+    \caption{Top: Idiosyncratic performance of equal-sized vs actual-sized portfolios. Short and Long sized are shown separately. Middle: The relative performance of individual stocks over time in the portfolio. Bottom: Risk-adjusted performance of a portfolio vs equal-sized portfolio, aggregate long \& short, and by side.}
+  \label{tab:equalsizedperformanceattribution}\end{figure}	 
+
+The results of this simulation are shown in the top panel of Figure \ref{tab:equalsizedperformanceattribution}. From the charts and the table we can see that the performance of the overall book benefits from more equal sizing. The return is actually lower for the equal-sized book vs actual book, but the Sharpe Ratio is slightly higher. A lower return for the long/short book should hardly come as a surprise. The equal-sized portfolio is more diversified, and therefore has lower volatility; however, a higher Sharpe means that we can scale up the GMV and with the same risk budget, achieve a higher PnL. In my view, the best practice in portfolio sizing is always to think in units of dollar volatility, not GMV; if you follow this advice, then the performance comparison becomes straightforward, since there is no need to scale up the portfolio after the analysis.  
+There are additional insights in these figures. The long side of the book has much higher Sharpe ratio when it is equal sized, whereas the historical short side of the book has much Sharpe Ratio than the equal-sized one. A natural question is a case like this is: why is this happening? Perhaps the PM has a replicable skill in identifying shorts; or, alternatively, the answer could have been that there were a few great shorting opportunities that will never present themselves again. And finally, the luck explanation: the crash of a stock due to the litigation that no one had foreseen; the acquisition offer that was not received favorably by the market; the accounting scandal. A way to identify the large relative winners and losers is via a heatmap graph, as shown in the bottom panel of Figure \ref{tab:equalsizedperformanceattribution}. A blue square tells you that the equal-sized portfolio would have outperformed for that particular stock. The point I want to convey here is that quantitative analysis is helpful in itself, but it is most helpful when it is combined with detailed, qualitative knowledge. The answer to these questions will determine how the PM should size the long and the short ideas in the portfolio. If we take these numbers at face value (and again, we shouldn't!) a possible scenario could be: a) make your longs more uniform and increase the GMV of the long book; b) maintain your sizing in shorts; c) potentially add a short SPX future to counterbalance the increased long positions, and adjust the shorts to reduce exposures to other factors.
+
+Understanding one's sizing skill is very important, and there is even some deep mathematics in it, which is beyond the scope of this book. However, there is one major issue we have not addressed:  liquidity constraints. This was the third item in our list of caveats and it can invalidate the entire analysis, if the strategy has a large gross market value, or if its profitability depends on trading events. Certain portfolios can run several billions of GMV with as few as 50 assets. In this case, building a single position, even in a very liquid name, can take months, and simulating a fully-built position from day one will results in very different, and unrealistic, PnL from what can be achieved. But the portfolio needs not very large, for the sizing/hitting decomposition alone to be inadequate. A significant percentage of the PnL of a fundamental equity portfolio is realized around earnings, i.e., between the day prior to announcement and the day after. The position cannot, and should not built quickly because transaction costs would nullify the alpha in the stock. We devote a section to rules of thumb for this very problem. If that is the case, assuming equal sizes is unrealistic and incorrect. Should we throw away all the beautiful charts I generated for this section? Luckily, no, on two account. First, the idealized analysis is still useful. It shows the selection and sizing skill of a PM when the portfolio size is in itself not a concern. If these skills are there \emph{pro forma} in a paper portfolio, but are not realized in the dollar portfolio, then we can be assured that this has to do with the deployment of the strategy -- maybe its capacity is lower than we thought -- or with the execution of the strategy itself; for example, participation rate may be too high, and thus execution costs.
+
+The second reason not to despair is that there is a way to refine this analysis. The refinement includes the procedure we presented so far as a special case when there are no transaction costs. The idea is simple. We preserve the concept of equal-sized positions; however, we add the constraint that on each day, we cannot trade for each stock more than a given percentage of the daily volume of the stock. This is a realistic constraint; well-managed funds impose such a constraint on PM trading behavior, to keep their transaction costs in check; and moreover, trading at a certain fixed participation rate is the best practice\footnote{This topic deserves a separate treatment, and is covered in detail in Section \ref{ssc:trading} below.}.  
+\begin{figure} 
+\centering
+  \includegraphics[width=0.8\linewidth]{figures/liquidity_trading.pdf}
+    \caption{Liquidity-constrained simulation.}
+  \label{fig:liquidity_trading}
+\end{figure}
+Figure \ref{fig:liquidity_trading} shows the impact of a liquidity constraint on trading. The red line corresponds to lack of transaction costs to achieve a target NMV of \$50M. In we have a max trading limit of \$2.5M/day, then it will take 20 days to built the position up to the target, and 20 to unwind it; this is the blue line. If the stock is more illiquid and we can trade only \$1M/day, then, by the time we have changed our fundamental view about the stock, we have not fully built the position yet; this is the green line. Simulating this portfolio requires some more work. A description of the optimization formulation and of the procedure is in Section \ref{ssc:equalsizedportfolio}\index{Optimization!Equal-sized positions}. 
+%
+\subsection{Timing} \label{ssc:timing}\index{Performance!Timing}
+Intuitively, having ``timing'' skill means to be able to profit from a stocks returns not because it has a positive (or negative) expected return but because we are on the right side of of the stock, both when it has positive \emph{and} negative returns. Identifying trends in a stock's return is a long-term, strategic, skill; timing a stock's return is inherently a short-term tactical skill. By her very nature, a fundamental investor is a strategic thinker. It should not come at a surprise that ``timing'' is hard, and that most investors don't possess this skill. Nevertheless, understanding timing is as important as understanding sizing; at the very least, because having \emph{negative} timing skills can be remedied, similarly to having negative sizing skills. In addition, monitoring timing over time (I know, lame pun) is useful. Are we getting better? Worse? Are our ideas lasting longer? And, most importantly, how can we take action to increase the profitability of our strategy?
+
+
+The core idea behind sizing analysis was to compare the performance of the live portfolio to that of a portfolio in which sizing information was eliminated for each date. We generalize this approach, and equalize positions for each \emph{and} across all dates. In Table \ref{tab:date_ticker_equalnmv_widetime} I go back to our toy portfolio example:
+%
+\begin{table}[ht]\centering\begin{tabular}{lrrr}  \hline\hlineticker & 2018-01-04 & 2018-01-05 &  \\   \hline  CVX & 73 & -73 \\   MRO & -73 & 73 \\   OXY & -73 & -73 \\   WMB & -73 & -73 \\   XOM & -73 & 73 \\    \hline\hline\end{tabular}\caption{\label{tab:date_ticker_equalnmv_widetime}A list of position/date/nmv, rearranged in matrix form.} \end{table}	  
+The positions are equal-sized, across assets and time. We could then compute the performance of the equalized strategy. The cross-sectional-and time-size-equalized (XSTSE) strategy differs from the TSE strategy in one aspect only: in XSTSE, the GMV is identical across dates, in TSE it can differ.
+
+Some notes:
+\begin{itemize}
+	\item The GMV is constant if the number of fundamental ideas doesn't change over time. To a first approximation this is appropriate; and when the number of ideas does change over time, then assuming that the GMV scales with the number of ideas makes intuitive sense.
+	\item As we did for the sizing analysis, we can do constant volatility targeting instead of constant GMV targeting. When performing GMV targeting, we care about returns; when performing volatility targeting, we care about sharpe.
+	\item As we did for the sizing analysis, we can perform a liquidity-aware timing skill analysis.
+\end{itemize}
+ In summary, we can decompose the PnL of an actual strategy by subtracting and summing the PnL of simpler and simpler strategies:
+\begin{align*}
+\text{PnL(AS)} = & [\text{PnL(AS)} - \text{PnL(TSE)}]+ \\
+& [\text{PnL(TSE)} - \text{PnL(XSTSE)}] + \\
+& \text{PnL(XSTSE)}\\
+= & \text{\emph{(sizing PnL)}}+ \\
+ & \text{\emph{(timing PnL)}}+\\
+ &\text{\emph{(base PnL)}} 
+\end{align*}
+There is anecdotal evidence that PMs have at best very little timing skill, moderately-positive-to-moderately-negative sizing skill, and primarily selection skills.
+When you detect positive sizing or timing skill, you should treasure it and nurture it. When you don't, you can improve your performance by equalizing your positions within each date and/or across time. 
+ 
+ 
+\subsection{The Relationship Between Performance and Diversification}\index{Performance!Diversification}
+Diversification is not a skill. It does not come for free, but its blessings are many, and every portfolio manager must count and understand them.  
+
+Say that an investor's portfolio has certain probability of guessing the right side of stock returns, across date and assets: the number dates-asset pairs with either positive idiosyncratic returns and long positions or  negative idiosyncratic returns and short positions, divided by all stock-asset pairs instances in a strategy. This probability is in general greater than 50\%, but not by much. I show in the appendix that the Information Ratio takes the form
+\begin{align*}
+\text{\emph{(Inf.Ratio)}}=& [2\times\text{\emph{(hitting probability)}}-1]\times \\
+& \sqrt{252\times \text{\emph{(effective number of stocks)}}}	
+\end{align*}
+The \emph{effective number of stocks} \index{Effective number of stocks} in the portfolio is equal to the actual number of stocks in the portfolio if the positions are identical, but it is is smaller than that if the positions are concentrated; for the quantitative definition, check the Appendix, \ref{ssc:diversification}. For simplicity, we keep to the case where we have identical positions. The formula highlights two phenomena. First, that diversification is good for risk-adjusted. PnL sums up, but PnL fluctuations average out. A second fact becomes obvious when we consider a few numerical examples: you don't need a high hitting probability to have great performance. Say, that hitting probability is 51\% and the portfolio has a size of 70 stocks. Then the Information Ratio is $(2\times 0.51 - 1)\times\sqrt{252\times 70}=2.6$. This is an excellent IR. If fact, even a hitting probability=50.5\% gives an IR of 1.3. The formula also explains why statistical arbitrage strategies can achieve such high risk-adjusted performances. The number of stocks is in the thousands; if $N_e=3000$, to achieve an IR of 8, it is sufficient to have a hitting probability of 50.5\%. The power of diversification is great. It is not a skill: it is a \emph{skill multiplier}. What is not to like about it? One should take the portfolio breadth to the proverbial 11 (or 11,000). The next paragraph should bring the message home: diversification is central but is not a panacea for fundamental investors. The reason is that we assumed that hitting probabilities are a PM constant, independent of the breadth of coverage. This is not true. Beyond a certain threshold, coverage and breadth increase at the expense of accuracy. This is true whether the PM expands her coverage, or whether she hires additional PMs to cover additional stocks, because in either case the overhead needed to coordinate the effort of the team is at the expense of the time budget used to analyze companies. Finding the optimal breadth, where marginal costs equal marginal benefit, is not straightforward. Year-over-year performance comparisons are confounded by the large variation in hitting probability during the same time interval. We can experience higher Information Ratio \emph{and} smaller breadth! Let us give an example. After the initial ramp-up of a strategy to an effective number of positions of 80 assets, a PM experiences a Sharpe Ratio of 1.4. This corresponds to a hitting probability of 50.5\%. On the following year, she gradually increases coverage over a year to 100; the effective number of positions, averaged during the course of the year, is 90. The increase in Information Ratio, if hitting rate stays constant, would be equal to $\sqrt{90/80}=1.06$; i.e., a change of about 6\%. If the true hitting rate is 50.5\%, the measured hitting rate in not always 50.5\%, because we only observe a finite number of date/asset returns: if observed only one event, the probability would be either 0 or 1! The standard error associated to this yearly hitting rate is 0.33\%. This is comparable to the ``edge'' of 0.5\%. In fact, the probability that because of this fluctuations the PM will observe a lower Information Ratio, even after having increased her breadth, with a very high probability: 46.6\%; almost equal odds. This does not imply that breadth increase is not useful. Increasing coverage from 5 to 50 names is extremely useful; increasing it from 50 to 70 is also useful in the long run, since it yields an IR increase of almost 20\%. If the increase occurs by adding analysts covering the additional 20 stocks, there is no trade-off (provided that the analyst has a hit rate similar to the PM, of course); if the increase occurs by splitting the PM's time among more stocks, the benefit is not as clear-cut. To paraphrase Einstein, the takeaway here is \emph{increase diversification as much as you can, but not more}.
+
+
+\section{Trade Events Efficiently} \label{sec:trading}
+The majority of this book deals with portfolio construction in light of fundamental convictions about the mispricing of an asset. As a portfolio manager, you update your beliefs and modify the portfolio accordingly. The value of a company is not usually related to the occurrence of an event scheduled in advance. This is different from other investing styles and classes where expressing views on future events is central to a strategy. Macro investing, risk arbitrage and index arbitrage, for example, rely on informed views on events. Even fundamental investing, however, has a place for event trading. Earnings announcements constitute an important source of profit for portfolio managers. The share of PnL attributable to returns around earnings varies by sector and by years: financial stocks are less sensitive to earnings \index{Earnings}announcement than biotech and pharma; and in years in which market volatility is low, impact of earnings is proportionally higher. In all cases, indicatively a PM can receive anywhere between 25\% and 50\% of her PnL from earnings-related bets. For this reason, it is important to develop a rational process for positioning and trading around earnings, or at least, to think systematically about the issue.
+
+We consider the simplest case. You, the PM, have developed a thesis regarding the expected return of a stock on earnings date. You expect a 4\% return on that day, which is two weeks away. A few questions:
+\begin{enumerate}
+	\item How big should the position be?
+	\item Should we take into account the risk contribution when sizing the position?
+	\item How should we trade into the event?
+	\item How do transaction costs enter the picture?
+\end{enumerate}
+Some simple heuristics that seem common knowledge are the following:
+\begin{enumerate}
+	\item size at the event should be proportional to expected return;
+	\item size at the event should be smaller if, everything else being equal, transaction costs are higher;
+	\item if the time from thesis formation to the event is shorter, everything else being equal, the size at the event should be smaller because there is less time to build it;
+	\item following the event, the position should be exited, as it consumes the risk and capital budget of the PM.
+\end{enumerate}
+These are sensible rules, but are they based in evidence? And can we formulate some rough quantitative prescription on sizing and trading strategy? The strategy here is to a) formulate a very simple model, which will b) confirm the heuristic rules we just formulated and c) provide simple quantitative estimates useful in real life.
+
+There are building blocks needed to build a successful trade. The first one is the return on the effective date, and it's an easy one to reason about: the expected PnL from this term is simply proportional to the position's size on event date. The second block is the transaction cost from trading. Commissions and the bid-ask spread are a small fraction of this cost; \emph{market impact} is the dominant contributor to transaction costs, when trading for events and otherwise. To understand market impact, think of a stock price of a spring. When you participate in a trade, you pull this spring. When you are done trading, the price goes back to equilibrium, but you don't receive credit for the effort of pulling it in the first place. Out of metaphor, any trade moves the price, if only by a small amount. As you keep trading in the same direction in order to complete the order, the price you pay is the one that was affected by your trading so far. When the trade is complete, the average price you paid is higher than the initial price at the start of the trade. The stock price ``relaxes'' back to its original value. In real life, this sequence of events is masked by noise, and it is difficult to discern it in a single trade. Over many trades, however it is a very robust finding, and you are better off not ignoring it. Are there formulas for the market impact? Everything else being equal, i.e., for a given stock, over a fixed trading horizon, there is plenty of empirical evidence that the cost increases faster than linearly in the dollar amount traded, specifically between $\sqrt{\text{\emph{(trade size)}}^3}$ and $\text{\emph{(trade size)}}^2$. The volatility of the stock and its trading volume play a role too. More volatile stocks have a larger market impact; so do less traded stocks. Based on this information alone, let us attempt a rule-of-thumb rule to guess the best trading size for an event. 
+
+Say that we trade at a constant percentage of volume from now to the event date; and after the event we liquidate at the same rate. We want to find the trading size that maximizes the PnL net of transaction costs. If we use the quadratic impact model, then the problem is
+$$\text{\emph{maximize (expected return) $\times$ (trade size) - constant}} \times 2 \times \text{\emph{(trade size)}}^2$$
+The solution to this problem is that we should trade in proportion to the expected return of the event, and inversely proportionally to $K$. Let's skip all the details, and go directly to a formula that employs the stock parameters you know about: its daily volatility $\sigma$, its daily dollar volume $V$, and the time until the event $T$. If the expected return is denoted by $\alpha$, the optimal trade size is given by
+$$\text{\emph{(optimal trade size)}} = C \times \frac{\alpha \times V \times T}{2\sigma}$$
+The value of $C$ is specific to the market but is independent of the stock. Typical values for the US market range between x and y (to be added). Primary brokers usually estimate impact models for their clients; a good practice is to ask your primary brokers to provide them. Large hedge funds collect their transaction data and have sufficient resources to estimate in-house models.
+The sizing formula is simple, but leaves several questions unanswered. The first one, quite naturally, is: \emph{is this the right thing to do?}. The second question concerns the third building block of trading: risk, which we have so far ignored. How does it affect the picture? The third question: What about liquidating the stock after the event? The back-of-the-envelope calculation is silent on it.
+
+Answering these questions is not easy. If we take as a starting point quadratic t-costs, and the common variance risk penalty, then we can work out the optimal course of action\footnote{The model is described in  detail in the Appendix, Section \ref{sec:optimaltrading}, to a much higher degree of generality than we present in this section, which is great. However, it should be read only by masochistic readers, and at their own risk.}. Here are the major points:
+\begin{itemize}
+\item Trading at constant rate is optimal if you don't care about single-position risk.	This is reassuring, because a) you know are reassured that you are doing the right thing in most cases, since the optimal size is well below the single-position risk limit; b) the risk that you carry \emph{before} the event, as you build the position is even smaller, and no cause for concern.
+\item If you hold a concentrated portfolio, or are trading a few large events, then risk considerations are very important. The heuristic no longer works well. The optimal trade size at event is a ``discounted'' version of the heuristic, where the discount depends on the risk penalty. And trading should not occur at constant rate but at an \emph{increasing} rate going into the event; and liquidation should likewise be faster after the event. The reason for this modification is that you don't want to hold the risk accumulated early in the trade for its entire duration.
+\end{itemize}
+The last bullet point hints at the increased complexity of the problem when the trade is large. Should you find yourself in this situation, the Appendix provides a starting point, which needs to be complemented by healthy amount of simulations and customization to your specific instance.
+
+\section{$\star$Use Alternative Data!} \label{sec:altdata}\index{Alternative Data}\index{Custom Factors} 
+The availability of new data sources is one of the large and persistent trends in business and finance of the two decades. The slogan ``Data is the new oil'' has some truth to it. It is abundant if one has right technology to extract it; it can be transformed in countless new products; and this products create and destroy entire industries. In finance specifically, new data sets that are large (think terabytes to exabytes), alternative in nature (think transactional data or satellite images) and  unstructured (text, images) are becoming available every day. There are dedicated financial providers (for a survey of these providers, \cite{kolanovic2017} and its updated editions is a good reference); conferences like BattleFin showcase the latest products; banks have their own proprietary offerings. They have been adopted first by quantitative strategies, and more recently by fundamental ones. There is no agreed-upon framework for the ingestion and usage of these data. Aside from the technical challenges of ingesting, storing and processing these data, here are some of the challenges that the PM faces:
+\begin{enumerate}
+	\item If Big Data is the answer, what are the questions? What can you use these data for? Alpha? Risk? Tail Risk?
+	\item How do you display and consume the data? What are usable summaries of the data?
+	\item How do you tell whether a new piece of data is useful? All data vendors promise great value added (always in hindsight).
+	\item How do you integrate the data with your fundamental process? 
+\end{enumerate}
+These are open-ended, difficult questions, and the honest answers to most of them is ``we don't know yet''. Bradley Efron, one of the innovators of contemporary Statistics and Machine Learning, summarizes our state of affairs this way in his talk ``The Future of Statistics'':
+%
+\begin{itemize} 
+  \item\emph{19th Century: Large data sets, simple questions}  
+  \item\emph{20th Century: Small data sets, simple questions}  
+  \item\emph{21st Century: Large data sets, complex questions} 
+\end{itemize}  
+``Complex questions'' in finance go beyond alpha and risk. \emph{End-to-end learning} envisions the investment process as ``data in, strategy out'' with, in the middle, automated risk estimation, transaction cost estimation, alpha generation and portfolio optimization \citep{buehler2019}. We are a long way from realizing this vision. In the mean time, we can at least try to take advantage of an existing factor model framework to partially answer them. In order:
+\begin{enumerate}
+	\item Alternative Data are useful primarily for alpha research, past performance attribution, and, secondarily, for risk prediction.
+	\item We compress the information into single-stock characteristics, similarly to factor loadings. Displaying characteristics per stock, and the exposure of the portfolio to these alternative data is analogous to factor models.
+ 	\item We evaluate the usefulness of the additional characteristics	 by estimating their power to predict the residual returns of the model, i.e., the return component that has not been explained by risk factors.
+	\item If the predictive power is sufficiently high, then the characteristics are incorporated in the investment process.
+\end{enumerate}
+This does not come for free. To succeed, cooperation between data scientist and investment analyst is essential. The data scientist contributes technological and statistical know-how, while the investment analyst provides essential domain knowledge and more specifically in the following two sub-process. First, raw data must be screened for their potential contributions to performance metrics that the PM considers relevant. In a few cases, the decision is trivial: for internet merchants in developed markets, the number of quarterly orders or the number and size of credit card transactions are tracking revenues fairly well. In other cases, the data are a piece of a wider puzzle. For example, say that, through a FOIA request, the data scientist can infer government procurement data with large industrial companies. This is useful information to estimate revenues, but it must be combined with preexisting estimates for non-government entities. Secondly, raw data must be converted into meaningful features. In some cases, z-scored levels matter (many factors in risk models are defined this way); in others linear or multiplicative growth rates are more informative. The number of transformations in large, and I list a few of them in \ref{sec:customfactors}. And even more important, \emph{composition} of information matters: some data are only sector-, industry- or country-specific. There are so many choices that generating all possible features from alternative data would be a recipe for confusion and data mining.
+In addition to the proviso that there is no free lunch when using alternative data, please keep in mind that this is only one approach to using it, namely, understanding its value in the cross-section of returns. There many other ways to use alternative data to your advantage, which I am cannot even begin to enumerate, lest the scope of this book spiral out of control. However, this approach is probably more useful than the common approach consisting of offering to PMs easy access to ``clean'' data, without much analytical guidance. You may think that cross-sectional prediction is not enough, and that we should attempt to predict the time-series of returns of a stock based on alternative data. Cross-sectional and time-series prediction are however very closely related, and time-series excess performance can be largely explained by timing the market (see, e.g., \citep{goyal2018})). And, as you will see after performing a timing decomposition as in Section \ref{ssc:timing}\index{Market Timing}, \emph{Timing is Hard}.
+
+We described the process in broad strokes. A formal description of the process (for quantitative analysts implementing it) is in \ref{sec:customfactors}. A detailed flow chart of the process is shown in Figure \ref{fig:customfactorprocess}.
+ \begin{figure} 
+  \centerline{\includegraphics[width=\linewidth]{figures/custom_factor_process}}
+    \caption{Flowchart describing the process connecting alternative data to stock characteristics with potential alpha.}
+  \label{fig:customfactorprocess}\index{Alternative Data!Estimation process}
+\end{figure}
+ Between these two extremes, we provide a familiar example to illustrate the individual steps. The short interest factor\index{Factor!Short interest} is still not included in most commercial risk models. It is of interest to see why. First, prior to March 2007, the SEC required exchange members to require only once a month, not twice, making the data more stale. Secondly, Data Explorers became a prominent data source provider of more frequent, globally source short interest data around the same time. Hence the data have become available only relatively recently, and academic research on short interest is also more recent than that on other factors. Another reason why short interest is not in most model is that its explanatory power of risk is still debated. The factor explains relatively portfolio little risk, and does not pass tests for factor selection. However, Short Interest is an established alternative data source, since heavily shorted stocks have historically underperformed compared to lightly shorted stock. Although the size of this anomaly has become smaller after 2017, Short Interest has been available as an alternative data source to informed portfolio managers for well over a decade. In the light of alternative data, let us see how Short Interest is treated as an alternative data source.
+ \begin{enumerate}
+ 	\item \emph{Feature Generation}: we covered this in \ref{sec:crowding}. Features are borrow rate or short ratio. Sometimes we multiply short interest by a dummy variable representing the sector.
+ 	\item \emph{Feature Transformation}: this step is sometimes omitted, in which case we just use the latest value of the short ratio. In the case of short interest, it is sometimes useful to consider the change vs long-term average, e.g., current short interest against past three-month average.
+ 	\item \emph{Orthogonalization}: this can be interpreted as a ``cleaning stage'': we regress the short interest features against the risk model loadings. Essentially, we try to ``explain'' short interest using the risk model, and then we keep the component that is \emph{not} explained.
+ 	\item \emph{Cross-Sectional Regression}: this step is the same as factor model estimation. The intuition behind this step is to check whether the short-interest loadings and the asset returns are correlated. If they are, then the short-interest return is not zero.
+ 	\item \emph{Performance Metrics}: Finally we explore the performance of short interest. Is the expected return non-zero? What is the Sharpe? Do loadings change all the time, so that they are hard to interpret or invest in?
+  \end{enumerate}
+ \newpage
+ \section{Take-Away Messages}
+ \begin{drama}
+  \ex{ 
+    \begin{enumerate}
+        \item Decompose your PnL time series in factor and idiosyncratic.
+        \item If factor PnL is large, your factor risk is large. You can reduce your future factor risk by optimization, tactical trading (marginally reducing factor risk) or hedging. 
+        \item Decompose Your idio time series into timing, sizing and selection skills. 
+        	\item If you have positive sizing or timing skill, the Force is with you. Don't fight it.
+        	\item If you don't one of them, or both, eliminate their negative impact by equalizing your positions in the appropriate dimension.
+        	\item If your book is large and/or transaction costs are a concern, get help with an automated optimization (as in Appendix \ref{ssc:equalsizedportfolio}).
+        	\item Don't fear optimization. In small doses, it enhances your investment acumen. In large ones, it gives you dependency.
+        	\item Build positions consistently with your alpha horizon and alpha duration. VWAP is a good heuristic. Your current participation rate is probably higher than it should be.
+        	\item Diversify your portfolio as much as you can, but not more than that.
+        	\item Break any of these rules sooner than do anything outright barbarous \citep{orwell1946}.      	 
+    \end{enumerate}  
+  }
+\end{drama} 
+% \begingroup
+%  \pagestyle{empty}
+%  \null
+%  \newpage
+%  \null
+%  \newpage
+%\endgroup
+%\begingroup
+%  \pagestyle{empty}
+%  \null
+%  \newpage
+%  \null
+%  \newpage
+%\endgroup 
+%\section{Take-Home Messages (2pp)} \begingroup
+%  \pagestyle{empty}
+%  \null
+%  \newpage
+%  \null
+%  \newpage
+%\endgroup 
+%

@@ -1,0 +1,93 @@
+\chapter{An Introduction to Multi-Factor Models}\label{ch:multifactor}
+\chaptermark{Multi-Factor Models}
+\section{From One Factor to Many}
+We have seen that alphas do not come from straightforward regressions. What about betas? Is the market beta the beta to end all betas? It turns out that this is just the beginning of the story. The single-beta factor model was proposed independently by Lintner and Mossin and Sharpe, who gave it the now-standard name Capital Asset Pricing Model (CAPM), in the mid-60s. It was immediately put to the test. Initial empirical studies confirmed the model \citep{black1972a, fama1973}. In the mid 1970s, three separate contributions by young researchers set the stage for a second revolution. First, Stephen Ross, then an assistant professor at Yale, extended the CAPM. His starting point is to assume that there is a small number of factors, compared to the number of assets, which act on the returns, not unlike the CAPM. Compare Figure \ref{fig:multi_factor_flowchart} to Figure \ref{fig:single_factor_flowchart}.
+\begin{figure} 
+  \includegraphics[width=\linewidth]{figures/multi_factor_flowchart}
+    \caption{Analogous of Figure \ref{fig:single_factor_flowchart} but for two factors.}
+  \label{fig:multi_factor_flowchart}
+\end{figure}
+\begin{align}
+    r=  \alpha + \beta^1 \times  f_1 + \ldots +  \beta^m \times f_m +   \epsilon & \label{eq:alphabeta2} 
+\end{align}
+That same year, Barr Rosenberg (then an associate professor at Berkeley) and Vinay Marathe \citep{rosenberg1976} proposed that loadings of a stock to a factor be \emph{characteristics}\index{Risk Model!Characteristic} of a stock. For example, we could create a financial ratio like cash flow to price (a profitability measure) for each company, and use it as a factor loading. The interpretation of the ``cash flow to price'' return then is similar to that of the market: when this return is positive, companies with high ratios have, everything else being equal, higher expected returns than companies with low ratios. There is one important difference, though: in the case of the CAPM, we could observe the market factor. Not so for the profitability factor. It is not a macroeconomic time series, nor a portfolio. No one ``sees'' this factor. However, there is a way around this problem. The basic idea is simple and powerful. We can build a ``profitability''portfolio; i.e., a portfolio whose returns are very similar to the true profitability return. We will revisit this idea in this book, because it has applications for fundamental investors too.
+
+The last leg of the multi-factor stool came from Chicago. A Swiss assistant professor, Rolf Banz, then just starting at Northwestern, published part of his thesis \citep{banz1981}. This time, the challenge to the CAPM was empirical: there was evidence that small caps\index{Factor!Size} stocks outperformed large cap stocks; i.e., stocks exhibited different expected returns based on an attribute different than the market beta: market capitalization. Instead of one factor, we have at least two: a market-based one and a market-cap-based one. The formula giving the return of a stock now looks like this.
+%
+\begin{align*}%\label{eq:multifactor}
+    r=\alpha +  \beta^{M} r^M + \beta^{BMS} r^{BMS} + \epsilon 
+\end{align*}
+%
+where ``M'' stands for ''Market'' and ``BMS'' stands for ``Big Minus Small''.
+The study was exceptionally influential\footnote{In an interesting development, this original challenge was itself challenged! Today, the original ``size effect'' is not considered a real effect. A survey is \citep{alquist2018}}. The papers of Ross and Banz together have more academic citations than there are seats in an average soccer stadium. Barr's papers are not nearly as cited, but that is because Rosenberg soon left academia to start a number of successful companies: Barra (now MSCI), Barclay's Global Investors (now part of Blackrock), AXA Rosenberg. Ross and Banz had successful investment careers as well.
+
+Since 1981, there has been an explosion of factors explaining equity returns. Moreover, the factor approach has been applied successfully to other asset classes like government bonds and corporate credit. How are the factors discovered? And where do the betas come from? There are broadly three ways to attack this problem and we already saw two of them:
+\begin{enumerate}
+    \item \emph{The time-series approach}.\index{Risk Model!Time-series} We are surrounded by time-series data. Macroeconomic indicators, interest rates, like inflation, economic growth, employment data, business cycle indicators.  Economic sentiment data, like consumer confidence. Then, there are economic activity data: same-store sales; purchasing manager indices; or international vs. domestic activity. Commodity prices (esp. oil) also affect economic activity. All of these data are factor candidates. You estimate the sensitivity (or beta) of a stock to these factors by performing a time-series regression of the stock return to the time series. The factor returns (the time series) are known; the betas are derived using asset and factor returns.
+    \item \emph{The fundamental approach}.\index{Risk Model!Characteristic} This is the method pioneered by Barr Rosenberg. Each stock has characteristics. These characteristics describe the company and its returns. We have to identify the relevant characteristics, which serve as the betas of the model. We then need to populate these fields for every stock, every characteristic, and every period. In this model, the betas are the primitive information, the factor returns are derived: given the betas and the asset returns, you can estimate the factor returns.
+    \item \emph{The statistical approach}.\index{Risk Model!Statistical} In this method, all that you are given is the time series of asset returns. Both the beta and the factor returns are estimated using the asset returns alone. This may seem magical. Don't we need one or the other? The approach side-steps the problem by choosing betas and returns so as to describe most of the variation in the asset returns.
+\end{enumerate}
+Each of these approaches has its merits and drawbacks, so that none of them dominates all of the other. In fact, risk models often use a mix of two or even three of them. The characteristic model has the benefit of being interpretable by the managers. The industry to which a company belongs, is more like a simple yes/no flag than a time-series beta to an ``industry return''. These models can be extended with new characteristics and perform quite well in practical applications. Because of these two decisive advantages the fundamental (or characteristic) method is by far the most used model by fundamental managers. Yet, the time series model is necessary whenever the data are in the form of time series. In this case, we estimate time series betas. Time-series-based models are more popular in the academic literature than in the real world, both because of interpretability and performance concern. Time-series betas are however used as additional characteristics in fundamental models. Finally, statistical models have the least data requirement of all; and they do perform well. However, beyond the first factor (or at most the second one), they are difficult to interpret. In equity models, factors have hardly any meaning, aside from the first one, which can be viewed as a market factor. And yet, statistical models occasionally find applications for fundamental managers too. They are used as ``second opinions'', and also to check whether the base model (which is almost always a fundamental one) is missing some systematic source of risk. We summarize the pros and cons of the three approaches in Table \ref{tab:modelcomparison}.
+\begin{table}
+\centering
+\begin{tabular}{rrrr}
+%
+  \hline\hline
+  Model  & Data Needs & Performance  & Interpretability \\ 
+  \hline
+\emph{Time Series} & Medium & Low & Medium-High\\ 
+\emph{Fundamental} & High  & High & High\\ 
+\emph{Statistical} & Low & High & Low\\ 
+  \hline\hline
+\end{tabular}
+\caption{\label{tab:modelcomparison}Comparison of different approaches to modeling risk.} 
+\end{table}
+%%
+In the remainder of this chapter, I will focus on fundamental models, since they matter to you the most. And of their many aspects (estimation, performance, and historical development) I will cover just two, but, in my opinion, the most important for you: 
+\begin{itemize}
+    \item First, I provide a list of the most important factors; their interpretation, and why they matter to you. On each of these factors, tens of papers have been written, with explanations, variants and tests. I will skim the surface, and point to a few books that contain a more thorough discussion.
+    \item Second, I believe it's useful to peek inside the black box of model estimation. As a fundamental investor, you will never estimate a model in your life; as a human, you will never paint a Van Gogh, or design a turbine, either, but you will appreciate them more by understanding the design principles that guided their creation. You already know that the inputs to the model are the stock characteristics (for each stock) and the asset returns. The output are many: factor returns, idiosyncratic returns, idiosyncratic volatilities, factor covariances... what are these things, and where do they come from is the subject of the next section.
+\end{itemize}
+%
+\section{$\star$The Machinery of Risk Models}\label{se:characteristic models}
+As we mentioned, the distinctive feature of characteristic models is that they use stock features (or characteristics) as primitives. Characteristics are numerical values: each stock, at each date, and for each characteristic type (the ``factor''), has one specific value. For each date, each factor has an associated return. For example, consider the market beta of a stock as its characteristic. The associated factor is the ``market'', proxied by a weighted portfolio of the traded stocks; and the market return is just the return of that portfolio. For the size factor, the characteristic is the order of magnitude of the market capitalization (e.g., the logarithm of the market cap) of a stock; and so on. Characteristics are intuitive; factor models less so. The goal of this section is to give an intuitive explanation of how factor models are constructed and estimated. As an added bonus, it answers a few Frequently Asked Questions, if you are into that sort of thing.
+
+Perhaps the easiest way to think about a factor model is as a \emph{superposition} of effects on the stocks. A wave breaking on the shore does not have a perfect, sinusoidal shape. It is made of a large wave, and then of a few smaller wave riding on it, and then many  ripples on top of the smaller wave. These effects \emph{sum up}. Similarly, stock returns are the effect of a large shock (the market), then a few smaller ones (sectors, the larger style factors), then a few even smaller ones. And then there are shocks that are specific to the each stock only, and that need to be estimated separately. Like waves, many of these movements have similar amplitude over time. In technical terms, we say that their volatility is persistent. This is a blessing, because it allows us to estimate future volatilities from past ones. In some cases, however, the volatility of a factor is not very persistent: in the case of the short interest, hedge fund holdings or of momentum, the factors experience large returns; you can think of these large returns as the tsunami that will wreak havoc on your portfolio, if you are not prepared for it. We will cover them in detail in the next chapter.
+%***
+There are many steps in the generation of a fundamental risk model. The major tasks involved are:
+\begin{enumerate}
+	\item On each date, in advance of market open, an up-to-date list of characteristics of the stocks are received from data vendors, checked for data integrity, and preprocessed; for example, certain loadings are scaled and centered, so that average of the loadings over a certain investment universe is zero, and their standard deviation is one.
+	\item Factor returns and idiosyncratic returns for the previous day are estimated using a cross-sectional linear regression. This means that the stock returns are the dependent variable (the ``$y$'' in a regression equation) and the matrix of stock characteristics are the independent variables.    The estimates -- the regression coefficients -- are the factor returns. The residuals of the regression are the idiosyncratic returns (or residual returns) of the stock.   
+	\item Once the latest factor and idiosyncratic returns are estimated, we enrich the existing time series of these returns and, using the entire time series, estimate the factor covariance matrix and the individual idiosyncratic volatilities.
+\end{enumerate}
+ \begin{figure}[h!tb] 
+\centerline{\includegraphics[width=1.5\linewidth, angle =90 ]{figures/risk_model_process}}
+    \caption{Steps needed to generate a risk model.}
+  \label{fig:riskmodelprocess}
+\end{figure}
+As a byproduct of the second step, the estimation procedure also generates portfolios, one for each factor. These portfolios have returns equal to the factor returns (hence the term \emph{factor-mimicking portfolios})\index{Factor!Mimicking portfolios}. They play an important role for performance attribution and hedging.\index{Performance Attribution} The process is exemplified in Figure \ref{fig:riskmodelprocess}.
+%
+ These steps are repeated every day.
+  \section{Take-Away Messages}
+\begin{drama}
+  \ex{
+  There are three types of factor models:
+    \begin{enumerate}
+        \item \emph{Fundamental}; 
+        \item \emph{Time Series};
+        \item \emph{Statistical}.
+    \end{enumerate} 
+   Fundamental models rely on characteristics of the individual stocks and commonly used by fundamental investors. They describe two features of returns: 
+   \begin{enumerate}
+   	\item Their \emph{expected returns};
+   	\item Their \emph{Risk}.
+   \end{enumerate} 
+%   They are offered by commercial vendors in many variants. Important factors that are common to many of them are:
+%      \begin{enumerate}
+%      	\item \emph{Market (country, beta, volatility)}
+%        \item \emph{Technical (momentum and reversal)} 
+%        \item \emph{Valuation: Value and Growth} 
+%        \item \emph{Crowding: Short Interest, hedge fund holdings} 
+%    \end{enumerate} 
+  }
+\end{drama}

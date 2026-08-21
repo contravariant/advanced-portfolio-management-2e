@@ -1,0 +1,104 @@
+\chapter{Manage Your Losses}\label{ch:lossmanagement}
+\chaptermark{Loss Management}
+%\begin{figure} 
+%  \includegraphics[width=\linewidth]{figures/andthenisaid_meme}
+%    \caption{The guy in the picture looks like Warren Buffett. Even he takes stop loss seriously. Wait, not Warren Buffett? Too late, I made my point already.}
+%  \label{fig:stoploss_meme}
+%\end{figure}
+To many readers of this book, loss management is the only form of risk management that matters. ``Factors'', ``alpha'', ``optimization'', ``risk limits'': these are all modeling constructs; PnL, on the other side, is tangible. A large loss is a threat to the survival of a fund. A simple evasive strategy is to fly from the threat. In an investment strategy, this means liquidating stock holdings into cash. This is often referred to as a ``stop-loss'' policy. When some threshold is reached, a partial or total liquidation occurs. The rule does not require data or complex models; it is simple; it resonates with human behavior; and it seems \emph{necessary}. Yet, there is no agreement on stop-loss policies. The first section of this chapter is devoted to exploring the arguments in favor and against these policies. The second section connects the design parameters of the policy to the investor's own characteristics and goals. Finally, we look at variants of the rule. 
+\section{How Stop-Loss Works}
+A Portfolio Manager is hired by a hedge fund. The first thing she agrees upon is her budget: how much capital, or how much dollar volatility, she can deploy. The second thing is the loss policy. After the onion of ``recommendations'' and ``portfolio reviews'' is peeled, what is left is an estimate of the maximum tolerable loss, after which the PM's portfolio is liquidated. The PM is also usually liquidated, but sometimes is given a second chance. In its simplest form, a stop-loss policy is just this: how much you can lose before it's over. This is hiding many details, however. The starting date from which losses are estimated, for starters. The most common choice is the high watermark of the strategy; less frequently, losses are measured within a calendar year, and over a 12-month rolling period; throughout the chapter, I focus only on the losses from the high watermark.
+Besides the single-threshold stop-loss rule, there is a two-threshold variant that is also popular. When the first threshold loss is met, the portfolio is reduced in size; a common choice is 50\%. Then if the strategy keeps losing money and reaches a second threshold, the portfolio is finally liquidated. The two-threshold variant is not radically different from the single-threshold one. A prudent portfolio manager would reduce capital as she approaches the liquidation threshold. In an early, important analysis of stop-loss  \citep{grossman1993} shows that, if the PM has the objective to maximize the strategy's expected rate of return while never hitting the loss threshold, then it is optimal to hold a GMV that is at its upper bound on a high watermark, but it is proportionally reduced as the distance to the stop-stop loss threshold is reduced, and is fully liquidated to cash when the threshold is reached\footnote{Two secondary observations: 1. the optimal GMV rule is not exactly proportional, but it is very well approximated by it; 2. since this is an idealized model, the threshold is actually never reached and capital is never set exactly to zero.}. The rationale for the more complex variant is that it enforces this discipline. 
+
+Stop-loss procedures can be further classified into two types:
+\begin{itemize}
+	\item \textbf{Stop-and-Shutdown}. When a portfolio reaches the final loss threshold, it is definitely liquidated and the strategy is shutdown permanently.
+	\item \textbf{Stop-and-Restart}. When a portfolio reaches the final loss threshold, it is  liquidated but the positions are still updated and the pro forma performance of the strategy is still monitored. When it recovers (i.e., has a return exceeding a certain hurdle), the portfolio is capitalized again and starts trading.
+\end{itemize}
+As always, there is not hard separation between these two procedures. Within the same firm, a PM with a long track record is stopped and then restarted, while a new one is not given the benefit of the doubt. 
+\section{Why a Stop-Loss Policy?}
+We review the rationales behind this rule and its drawbacks.
+
+These are the arguments in favor.
+\begin{itemize}
+	\item \textbf{There is the stop-loss that you have, and the one you don't know you have}. The difference between a firm with a stop-loss policy and one without is that you find about the stop-loss policy of the latter when it is too late. But rest assured that they \emph{always} do have one. It may be discretionary; it may be PM-specific; it may be truly inscrutable and non-replicable, but it exists. What is at issue then is whether it should be transparent or not. My experience is that almost all PMs would be in favor of transparency, and almost all hedge fund managers would be against, even though they insist that they don't really have one and this \emph{is good for you}. As a rule of wisdom, don't trust any hedge fund manager who tells you that something is good for you, unless that hedge fund manager is your mother\footnote{Correction: except when your mother asks you to sign a contract. Then don't trust her.}. And because stop-loss rules exist, you may as well understand whether its parameters suit your investment profile or not, which is the subject of the remainder of the chapter.
+	\item \textbf{Stop-loss rules are a partial hedge for the PM call option}. If a PM is paid for performance in full every year, without deferred compensation and any clawbacks\footnote{``Clawbacks'' are conditions according to which a PM's deferred compensation is reduced if she loses money in a year.}, then she holds a call option on the underlying value of her strategy. The strike price is higher than the initial value of the portfolio, because the PM must recover operating costs; and the payoff is not the PnL of the portfolio but a percentage of it, with some kickers for high performance or high risk-adjusted performance. Since the value of the option increases with the volatility of the underlying asset, it is in the interest of the manager to run with the highest possible volatility, independently of her skill. The stop-loss is a constraint that limits the value of this option. If the PM has poor investing skill, her portfolio's PnL will get closer to a threshold. In order to still be able to trade she will reduce her volatility, a phenomenon that is intuitive, confirmed in practice and justified by some theory that will discuss below. By reducing volatility, the value of the call option is reduced.
+		\item \textbf{Stop-losses can be interpreted as a form of portfolio insurance}. Consider the case in which the PM buys full downside insurance in the form of an out-of the money put option on the portfolio value, with notional value equal to the maximum GMV limit. It can be shown that the option can approximately replicated by a combination of the portfolio and cash that is close to the drawdown policy. There are differences between the ``ideal'' policy, the proportional policy, the put policy and the two-threshold policy\footnote{
+		Let the portfolio have high watermark value $S_0$. Having a stop-loss at loss $r$ is equivalent to holding the portfolio and purchasing a put with strike price $K:=S_0(1-r)$. At time $t$ the portfolio has value $S$ and the option has value $V(S)$; the put is equivalent to a cash position and amount 
+		    $$\delta(S)=\frac{\partial V}{\partial S}(S)$$
+		    Hence the effective portfolio size is $S + \delta(S)$.
+		 The policy for Grossman and Zhou is $f=  S_0 (1- r /(S_0-S))$.
+		},
+\begin{figure}
+  \includegraphics[width=\linewidth]{figures/stoploss}
+    \caption{Deployed Capital as a function of drawdown for Grossman-Zhou optimal growth rule, portfolio insurance for two strategies with daily volatilities of 1\% and 3\%, and for a two-threshold policy, as adopted in many hedge funds.}
+  \label{fig:stoploss}
+\end{figure}
+		 and they are shown in Figure \ref{fig:stoploss}. The Grossman-Zhou proportional policy is the most aggressive: it starts reducing immediately. The portfolio insurance policy depends on the volatility of the underlying strategy. A more volatile strategy must reduce earlier, but can hold capital beyond the stop-loss, because greater volatility means that the strategy has greater optionality. A less volatile strategy is ``stiffer'': it reduces later but faster\footnote{Sometimes you'll hear the expression that stop-loss policies have ``negative gamma''. This is a way of saying that the value of the embedded put option, as a function of the underlying, is a convex function: its second derivative with respect to the underlying is negative. This is actually true in the first part of portfolio reduction only, but the initial portfolio reduction is what occurs most often and therefore matters most.}.
+		Finally, the two-threshold policy can be ``tuned'' to approximate any stop-loss curve.
+		\end{itemize}
+In summary: provided that a strict limit to losses always exists, a GMV reduction policy that decreases as the distance from the max loss decreases is both intuitive and justified by some quantitative models.  
+What are the arguments against a stop-loss policy?
+\begin{itemize}
+	\item \textbf{Transaction costs can be significant}. Executing the strategy requires reducing the Gross Market Book independently from fundamental considerations (like an increase or reduction in investment opportunities). As an example, a PM has a turnover of 12/year, measured as the ratio of dollars traded in a year/GMV. He incurs losses and reduces GMV  by 50\% and grows it back 1 month later. The turnover is 11x (the eleven months at normal regime)+ 0.5x (the one month run at 50\% gmv) + 1x (the de- and re-grossing ). This is in increase of 5\%, and a larger increase expressed as transaction costs, because the individual trades in a partial liquidation are much larger than routine trades. Stop-losses don't occur every year; however, the implementation cost of the policy, averaged over the years, is non-negligible and must be assessed (e.g., by simulation).
+		\item \textbf{The opportunity costs can be large}. This is the most important objection to stop-losses. By cutting capital in a drawdown, we are less well-positioned to exploit the recovery phase. We are foregoing PnL. There are papers (mostly theoretical, and with little empirical basis) that show how, if certain assumptions hold, then stop-loss policies will make money for the PM. For example, if current past positive PnL is a predictor of future positive PnL (and vice-versa), then you can imagine how the policy helps: if I am losing money and therefore will lose money, it is better to reduce now to avoid incurring future losses. However, these papers miss the point. Stop-loss exists to ensure survival of a firm, not to improve the performance of a strategy. There is a price to pay. We just need to make sure we are not overpaying, or at least that we understand the trade-off between survivability and the parameters of stop-loss.
+	\end{itemize}
+
+\section{The Costs and Benefits of Stop-Loss}
+
+A shallow stop-loss threshold reduces profitability; a large one is ineffective at managing risk. Is there a ``Goldilocks'' region in which stop-loss reduces risk without affecting performance? To explore this question, I resort to simulation. Consider PMs with a fixed annualized volatility and an annualized dollar volatility. I simulate PMs returns with a range of Sharpe Ratios and a range of stop losses. For each PM and for every simulation , I measure two important metrics:
+\begin{itemize}
+	\item The ratio of the average annual PnL over the entire horizon to the strategy's dollar volatility when the strategy is active. This is not the same as the realized sharpe ratio. If a PM is stopped at the end of year one, and we simulate a period of ten years, the realized volatility of years two to ten is zero, and the PnL is zero. This is misrepresenting the performance of the strategy, so we measure the average PnL over the entire ten year over the \emph{allocated} volatility during the same interval;
+	\item The ratio of stop-loss limit to allocated vol. This measure is natural. We often speak of a ``two sigma'' loss to mean that the dollar loss was equal to twice the dollar volatility allocated to a strategy.
+	\end{itemize} 
+	To make the simulation more comprehensive, I consider two operating horizons: five and ten years; not many PMs operate in the same firm for ten years, but it is important to understand how the horizon affects the results.
+  I consider two stop-loss policies: a single-threshold one (liquidate the strategy at $x\%$ loss) and a two-threshold one (cut capital in half when loss reaches $(x/2)\%$, and liquidate at $x\%$ loss). To approximate heavy-tailed returns, which can matter in this context, returns distribution in the simulation is not Gaussian, but a Student with 6 degrees of freedom. The results are shown in Figure \ref{fig:stoploss_simulation}. 
+\begin{figure}
+  \includegraphics[width=\linewidth]{figures/stoploss_facet}
+    \caption{Impact of stop-loss on performance.}
+  \label{fig:stoploss_simulation}
+\end{figure}
+There is a great deal of useful information in these charts.
+\begin{itemize}
+	\item For a fixed value of the ratio max \% loss to \% annualized vol, the PnL to allocated vol is \emph{always} smaller than the Sharpe Ratio, which is is shown as a horizontal dotted lines. This is intuitive. To control maximum loss there is a loss in risk-adjusted performance.
+	\item The PnL to allocated vol is \emph{always} smaller in the ten-year simulation than in the five-year one. This is also intuitive. When we stop a PM with, say a  Sharpe Ratio equal to one, we forgo a larger PnL in the ten-year case.
+	\item The price of safety is higher for lower-Sharpe PMs than higher Sharpe ones. You can see this in the steeper slope of the curve for high-Sharpe PMs. And this is intuitive. A Sharpe-two PM is not stopped as often as a one-Sharpe PM. 
+	\item The difference between single-threshold and two-threshold stop-loss policies is negligible; a confirmation that the main benefit of the two-threshold policy is to encourage discipline in the liquidation process.
+\end{itemize}
+\begin{figure}
+  \includegraphics[width=\linewidth]{figures/stoploss_efficiency}
+    \caption{Relationship between efficiency of a strategy and stop-loss, based of five-year simulations.}
+  \label{fig:stoploss_efficiency}
+\end{figure} 
+While Figure \ref{fig:stoploss_simulation} is useful to understand the qualitative relationship between the many parameters that, in addition to stop-loss, affect realized performance, it is hard to derive some quantitative recommendations from them. Figure \ref{fig:stoploss_efficiency} addresses this issue. I focus on a five-year interval and on a single-threshold rule; this is closer to the typical tenure of a PM in a firm; and in addition, the Sharpe Ratio of a PM should be re-evaluated on an horizon of three-five years. The graph shows on the y axis, the ratio between the ``realized performance'' used in Figure \ref{fig:stoploss_simulation}, and the true Sharpe Ratio of the PM. We call this ratio the \emph{efficiency} of the stop-loss rule.  On the x axis is the stop-loss threshold, as a fraction of the PM's volatility. As a general rule, the stricter the stop-loss rule, the greater the loss in efficiency; however, the efficiency loss is a) non-linear in the normalized stop-loss threshold; b) depends heavily on the Sharpe Ratio of the PM.
+\begin{table}[ht]
+\centering\begin{tabular}{rrrrrrr}
+\hline\hline
+  & loss/vol &   &   &   &   &  \\   \hlinesharpe & 1 & 1.2 & 1.4 & 1.6 & 1.8 & 2 \\   \hline  0.50 & 0.33 & 0.47 & 0.58 & 0.69 & 0.76 & 0.83 \\   1.00 & 0.47 & 0.62 & 0.75 & 0.85 & 0.90 & 0.93 \\   1.50 & 0.64 & 0.79 & 0.88 & 0.93 & 0.97 & 0.98 \\   2.00 & 0.78 & 0.88 & 0.96 & 0.98 & 0.99 & 1.00 \\    \hline\hline\end{tabular}
+\caption{\label{tab:stoploss_efficiency} Efficiency, for different values of the PM Sharpe Ratio and the loss/vol ratio.\vspace{.2in}}
+\end{table}
+Table \ref{tab:stoploss_efficiency} presents some of the efficiency data. If we set a normalized stop-loss threshold of 1.4, the efficiency is 96\% for a PM with a Sharpe Ratio of 2, but only 58\% for a PM with a Sharpe Ratio of 0.5. In other terms, we can interpret the curves in Figure \ref{fig:stoploss_efficiency} thus: the trade-off is initially steeper for high-Sharpe PMs, as shown by the fact that the purple line has a larger slope than the red one, but the trade-off is less likely to affect the PM, because for typical values of the stop loss thresholds (say, between 150\% and 250\% of the PM's volatility), a high-Sharpe PM is unlikely to be affected, while a low-Sharpe PM will suffer a sizable efficiency loss. 
+What lesson can we draw from this? The price of certain downside protection is high. A PM with a native Sharpe Ratio of 1 and a stop loss equal to 1.5 times her volatility has a realized Sharpe of 0.8. If the firm has four PMs with this performance and uncorrelated returns, the realized Sharpe (before fees) goes from 2 to 1.6.   
+%\newpage
+\section{Take-Home Messages}
+% 
+\begin{drama}
+  \ex{ 
+    \begin{enumerate}
+        \item  Explicit or implicit, stop-loss rules are ubiquitous and necessary. 
+        \item  They serve several purposes:
+        \begin{itemize}
+        	\item As a form of put option to counterveil the call option owned by the PM.
+        	\item As a form of tail portfolio insurance.
+        \end{itemize}
+      	\item Stop-loss rules have two drawbacks:
+      	\begin{itemize}
+      		\item Transaction costs due to trading induced by de-grossing and re-grossing portfolios.
+      		\item Performance degradation due to foregone profits.
+      	\end{itemize}
+      \item Differences between the simple rule of single-threshold and two-threshold stop-loss are small.
+      \item Performance degradation is a bigger concern than transaction costs. Choose the stop-loss threshold for your strategy or for PMs in your firm, based on trade-off curves in the chapters. 
+    \end{enumerate}  
+  }
+\end{drama}  
+

@@ -1,0 +1,483 @@
+
+\chapter{Advanced Topics}
+ 
+\subsection{Q: Now I know what the percentage idio should be at the aggregate level. But what should it be for individual PM books?}\label{q:p_pm}
+\begin{table}[ht]
+\centering
+\caption{PM-level percent idio variances as a function of required top-level percent idiovariances $p$, correlation between factor PnLs $\rho$ and number of portfolio managers $n$, assuming that there is no correlation among idiosyncratic PnLs.\vspace{.2in}}
+\label{tab:pmpercentageidiovar}
+\begin{tabular}{cccc}
+\hline
+\multicolumn{1}{c}{$p$} & \multicolumn{1}{c}{$\rho$}  & \multicolumn{1}{c}{$n$} & \multicolumn{1}{c}{$p_\text{PM}$}\\ 
+\hline \hline
+              75\%        &   10\%  & 5  & 80.7\% \\ 
+              75\%        &   10\%  & 10 & 85.1\% \\ 
+              80\%        &   10\%  & 5  & 84.8\% \\ 
+              80\%        &   10\%  & 10 & 88.4\% \\ 
+              90\%        &   10\%  & 5  & 92.6\% \\ 
+              90\%        &   10\%  & 10 & 94.5\% \\
+              75\%        &   25\%  & 5  & 85.7\% \\ 
+              75\%        &   25\%  & 10 & 90.0\% \\ 
+              80\%        &   25\%  & 5  & 88.9\% \\ 
+              80\%        &   25\%  & 10 & 92.9\% \\ 
+              90\%        &   25\%  & 5  & 94.7\% \\ 
+              90\%        &   25\%  & 10 & 96.7\% \\
+ \hline            
+\end{tabular}
+\end{table} 
+\noindent\shortanswer It can usually be lower than the top-level percentage if you have PMs in the same sector, and higher if you have PMs across different sectors. There is a formula. 
+
+\longanswer Let's make a few assumptions and see where these take us. So let's assume that:
+\begin{itemize}
+	\item The idio PnL of the PMs is correlated and the correlation is $\rho_i$. Zero correlation occurs when you have PMs operating in distinct sectors or with non-overlapping coverages. Positive correlation occurs when you have PMs in the same sectors or have a large coverage overlap.
+	\item The factor PnL of the PMs is correlated, and the correlation is $\rho_f$, usually greater than zero but less than one. This is the usually true.
+	\item PMs have the same total volatility and the same percentage idiovar. 
+\end{itemize}
+Call the percentage idiovar of the PMs $p_\text{PM}$ and say you have $n$ PMs. The right percentage at the PM level, which will give a top level percentage of $p$ is
+ 	\begin{align*}
+ 	\color{blue}
+ 	\boxed{
+		 p_\text{PM}=p\frac{\rho_f	(n-1)+1}{(n-1)[\rho_i+ (\rho_f-\rho_i)p]  +1}
+		 }
+	\end{align*} 
+When the idiosyncratic and factor and idiosyncratic correlations are identical ($\rho_i=\rho_f$) then the top-level and portfolio-manager level percentage idio are identical ($p_\text{PM}=p$). When $\rho_i \ge \rho_f$, then   $p_\text{PM}<p$! This is the case of multiple PMs in the same sector.
+What about the assumptions? PMs are not using all the same volatility. A difference in vol among them makes the effective number of PMs smaller; in the extreme case where a PM uses all the volatility, the number of PMs is effectively one. Hence, the formula we have derived is too conservative. Also the percentage idiovars among PMs are not identical, and neither are the factor return correlations. The impacts of both are small.\\
+ When portfolio managers have uncorrelated factor returns ($\rho=0$) the percentage idiovar is the same at the top level and the PM level. In practice, it is too pessimistic to assume perfect correlation. $\rho_f=0.1$ is a reasonable guess. Table \ref{tab:pmpercentageidiovar} shows the relationship for a few numerical examples assuming that idio returns are uncorrelated among PMs.
+
+ 
+\subsection{Q: You're telling me to run a factor-neutral book, but I [large-HF manager] have been running a successful business for years with 50\% of my variance coming from factors. I call BS!}
+\shortanswer You can have a successful business with a mix of factor and idio risk. You just have to be aware of what you are doing, as it has wide implications for talent acquisition and compensation, risk management, and fund positioning among other hedge fund offerings. 
+
+\longanswer First, the empirical facts: yes, a vast majority of ``relative value'' hedge funds have some market exposure, and wide persistent tilts in factors like long-term momentum and short interest. Some of them are very successful. Second, a well-known theory fact. Suppose that you have identified a number of ``factor portfolios'' with positive Sharpe, in addition to your pure stock-specific recommendations. If you want to get the most out of this information, there is a simple theorem that tells you that you can nicely split the problem in three stages. First, you create an ideal aggregate factor portfolio using only the input factor portfolios; no need to take into account the stock-specific ideas. Say that this factor portfolio has a Sharpe Ratio $s_\text{factor}$. Second, you create a pure idio portofolio ignoring the factor portfolios. And say that this has a Sharpe Ratio $s_\text{idio}$. Finally, you put them together optimally. The Final Sharpe Ratio of the combined portfolio is $\sqrt{s_\text{factor}^2+s_\text{idio}^2}$. And the ``optimal'' percentage idiovar is
+$$\color{blue}
+	\boxed{
+		p= \frac{\left({s_{\text{idio}}}/{s_\text{factor}}\right)^2}{1+ \left({s_\text{idio}}/{s_\text{factor}}\right)^2}
+		}
+	$$	
+	If the Sharpe ratios are the same you run a 50\% idio variance portfolio you get a 41\% improvement in your Sharpe; which is \emph{a lot}. It is definitely possible to construct a global factor portfolio with $s_\text{factor}$ in the range 1.5-2.0; the Sharpe Ratio of an idiosyncratic portfolio ranges between 0.5 and 2.0. These numbers help explain why the percentage idiovar of so many funds is in the 30-60\% range\footnote{One objection I hear often is that managers don't make a conscious decision to have exposures to momentum or short interest, and that they stem from fundamental conviction. Possible, but irrelevant. There is a natural selection process at work: everything else being equal, those who run their portfolio factor-neutral, or even short momentum, have a risk-adjusted performance low enough to cause their extinction.}.
+	
+A few remarks. First, consider the scenario in which your mandate from investors is to maximize your risk-adjusted performance (i.e., total returns). Mixing idiosyncratic ideas and factors can help you attain this goal. \emph{However}:
+\begin{itemize}
+	\item Letting a fundamental portfolio run with some factor exposures in the right direction is an awfully expensive and inefficient way to execute it. And this, for three reasons:
+	\begin{enumerate}
+	\item The factor exposures are grossly sub-optimal. Some factors are over-represented, other are under-represented or inexistent; and the idiosyncratic portfolio is mixed in with the factor one.
+	\item The transaction costs arising from changing exposures and non-optimized portfolios can be very large, especially for large hedge funds.
+	\item Portfolio managers are paid a very rich slope for factor PnL that could be generated by a smaller, more competent, more focused quantitative team.
+	\end{enumerate}
+	\item You will need risk management both at the idiosyncratic level (percolating down to the individual portfolio managers, if you have many) and at the top level, controlling and revising allocation to individual factors.
+	\item Even though designing a performant factor portfolio is possible, it is not easy, especially done at scale. It requires a dedicated and skilled team. This is not market beta which can be cheaply bought, and is not even ``smart'' beta.
+	\item The ideal separation of idio and factor portfolio holds in the absence of transaction costs. With transaction costs, it is more efficient to construct both jointly, especially for large portfolios.
+	\item There are other considerations, such as performance attribution and compensation of alpha and factor PnL.
+	\item Limited partners in the fund should be aware of the existence of systematic returns.
+\end{itemize}	
+The other scenario is cleaner: your goal is to deliver pure alpha, independent of systematic components. Then you should run a factor-neutral portfolio, pure and simple. It is also the natural choice when the number of portfolio managers and their skill are sufficiently high to warrant a high Information Ratio, say above $s_\text{idio}=3$. In this case, if we assume $s_\text{factor}=1.5$, the portfolio should run at $p=80\%$. Having said this, my view is that the second scenario is not attainable in practice. The reason is that a good fraction of the pure alpha produced by portfolio managers is really beta in disguise. For example, a good fraction of the returns of a fund can be explained by factors based on short interest, hedge-fund holdings, skewness, etc. These factors are usually not included in risk models, sometimes by purpose. If they did, they would force the PMs to run neutral these factors and, as a result, to have a much lower PnL. It is preferable to include all sources of risk (\emph{especially} those sources that are priced, i.e., yield a return premium for holding them), and to manage the portfolio accordingly.
+
+\subsection{Q: What should my leverage ratio be, if I run a near-factor-neutral book?}\label{q:leverage}
+\shortanswer it depends on your skill level, the number of stocks in your portfolio, on your percentage idio, on your target expected return, and your maximum tolerated drawdown. If you want higher expected returns you need a higher leverage, everything else being equal:
+\begin{align*}
+\color{blue} \boxed{
+  	\frac{\sqrt \text{no.stocks}}{\text{avg.stock \% vol}}\times \frac{\text{minimum return}}{\sqrt{p} \times \text{Inf Ratio}}\le  \text{allowed leverage}	
+  	}
+\end{align*}
+on the other side, less tolerance for drawdowns limit the amount of leverage.
+\begin{align*}
+\color{blue} \boxed{
+\text{allowed leverage} \le \frac{\sqrt \text{no.stocks}}{\text{avg.stock \% vol}} \times \frac{\text{max drawdown}}{4- \sqrt{p}\times \text{Inf Ratio}} 
+}
+\end{align*}
+The other variables play an important role too. This is the one question where you need to read the long answer.
+
+\longanswer I am going to answer to this question only from a risk perspective. Even through this narrow path, this is a complex answer. How should leverage ratio be defined? What are the drivers of the leverage ratio? We make a few assumptions, which we will revisit later.
+\begin{itemize}
+	\item The portfolio has no factor variance;
+	\item The stocks have all the same percentage idio vol (we use the the symbol $\sigma$;
+	\item The portfolio has Sharpe Ratio $s$;
+	\item All $n$ individual stocks positions have the same invested capital;
+	\item The cost of leverage is zero.
+\end{itemize}
+Define \emph{leverage} as the ratio $L$ of Gross Market Value to AUM:
+\begin{align*}
+	L=\frac{\text{GMV}}{C}
+\end{align*}
+Other definitions differ from this one by a constant (e.g., ratio of Long Market Value to AUM). 
+
+The \emph{ratio of portfolio dollar volatility to GMV} is given by\footnote{Proof in the Appendix.}
+\begin{align*}
+	\frac{\text{single stock percentage idio vol}}{\sqrt{\text{number of stocks}}}=\frac{\sigma}{\sqrt n}
+\end{align*}
+For example, a portfolio with 70 stocks and single stock idio vol of 20\% has a \$vol/GMV=3\%: a portfolio with GMV=\$1B has \$30M of volatility.
+
+The \emph{expected PnL} of a portfolio is given by $\text{sharpe ratio} \times \text{dollar volatility}$.  
+\begin{align*}
+	\text{expected PnL} = s\times \frac{\sigma}{\sqrt n} \times GMV
+\end{align*}
+The \emph{minimum return} is the expected PnL divided by the capital $C$:
+\begin{align*}
+	\text{minimum return} = s\times \frac{\sigma}{\sqrt n} \times \frac{GMV}{L}= s\times \frac{\sigma}{\sqrt n}\times L
+\end{align*}
+so, if we want to achieve at least a minimum return, we have to satisfy the inequality (expected return) $\ge$ (minimum return), and this implies that 
+\begin{align*}
+	L\ge \frac{\sqrt n}{\sigma}\times \frac{\text{minimum return}}{s}
+\end{align*}
+For example, say that $n=100$, $\sigma=20\%$ and $s=1.5$. We target an annualized return of 15\%, then $L\ge 4.2$. Another example: $n=500$, $\sigma=20\%$ and $s=2.5$. We still target 20\% annualized return. Then $L\ge 6.7$. A fund with large breadth, say $n=500$ an mediocre Sharpe Ratio, say $s=1.5$, will be forced to have a high leverage: with these numbers, $L$ must exceed 11.2. The problem of high leverage is the increased risk of high drawdown. Consider annualized return. They are approximately distributed as a normal random variable, with expected value given by $s\times ({\sigma}/{\sqrt n}) \times L$, and with volatility equal to $({\sigma}/{\sqrt n}) \times L$. How much of an annualized loss are we willing to tolerate, and with which probability? This depends on the risk appetite of the fund's investors, and on the track record of the fund itself. Losing 5\% in the first year of life of a fund is more compromising than losing 50\% after a ten-year successful track record. And what should the max probability $p_\text{loss}$ of this loss be? A  reasonable value for $p_\text{loss}$ is 1\%, even better 0.1\%. The formula that bounds the leverage from above is\footnote{Proof in the appendix.}
+\begin{align*}
+   L	 \le   \frac{\sqrt n}{\sigma} \times \frac{\text{max drawdown}}{-F^{-1}(p_\text{dd})-s}
+\end{align*}
+Now we have a floor on the leverage, and a ceiling:
+\begin{align*}
+  \frac{\sqrt n}{\sigma}\times \frac{\text{target return}}{s}\le  L	 \le   \frac{\sqrt n}{\sigma} \times \frac{\text{max drawdown}}{-F^{-1}(p_\text{dd})-s}
+\end{align*}
+%
+%
+\begin{table}[ht]
+\centering
+\caption{Ranges for Leverage Ratio. Assumes probability of drawdown equal to 0.003\% ($F^{-1}(p_{\text{dd}})=-4$) and single-stock idio vol equal to 20\%. Values of max leverage are highlighted in red when there is no feasible range for the leverage than meets both requirements.\vspace{.2in}}
+\label{tab:leverage}
+\begin{tabular}{cccccc}
+\hline
+\multicolumn{1}{c}{stocks} & \multicolumn{1}{c}{Sharpe}  & \multicolumn{1}{c}{target return} & \multicolumn{1}{c}{max dd} & \multicolumn{1}{c}{min leverage} & \multicolumn{1}{c}{max leverage}\\ 
+\hline \hline
+               100        &   1    & 15  & 10 & 7.50 & \color{red}1.67\\ 
+               100        &   1.5  & 15 &  10 & 5.00 & \color{red}2.00\\ 
+               100        &   2    & 15  & 10 & 3.75 & \color{red}2.50\\ 
+               100        &   2.5  & 15 &  10 & 3.00 & \color{blue}3.33\\  
+               100        &   1    & 15  & 15 & 7.50 & \color{red}2.50\\ 
+               100        &   1.5  & 15 &  15 & 5.00 & \color{red}3.00\\ 
+               100        &   2    & 15  & 15 & 3.75 & \color{blue}3.75\\ 
+               100        &   2.5  & 15 &  15 & 3.00 & \color{blue}3.50\\  
+               200        &   1    & 15  & 10 & 10.6 & \color{red}2.36\\ 
+               200        &   1.5  & 15 &  10 & 7.07 & \color{red}2.82\\ 
+               200        &   2    & 15  & 10 & 5.30 & \color{red}3.53\\ 
+               200        &   2.5  & 15 &  10 & 4.24 & \color{blue}4.71\\  
+               200        &   1    & 15  & 15 & 10.6 & \color{red}3.53\\ 
+               200        &   1.5  & 15 &  15 & 7.07 & \color{red}4.24\\ 
+               200        &   2    & 15  & 15 & 5.30 & \color{blue}5.30\\ 
+               200        &   2.5  & 15 &  15 & 4.24 & \color{blue}7.07\\  
+ \hline            
+\end{tabular}
+\end{table} 
+%
+%
+$F^{-1}(p_\text{loss})$ is equal to -2.3 when $p_\text{loss}=1\%$, to -2.6 for $p_\text{loss}=0.5\%$, and to -3.1  $p_\text{loss}=0.1\%$. This is assuming that returns are normal, that the model is accurate, and that the parameter are all estimated without error (including the Sharpe Ratio). A value of -3, or even -4, should be used. The range of feasible leverages is then
+\begin{align*}\color{blue}
+\boxed{
+  	\frac{\sqrt n}{\sigma}\times \frac{\text{minimum return}}{\text{Sharpe Ratio}}\le  L	 \le   \frac{\sqrt n}{\sigma} \times \frac{\text{max dd}}{4-\text{Sharpe Ratio}}}
+\end{align*}
+Let's revisit the assumptions.
+\begin{itemize}
+	\item When investment in individual stocks differs, then the ``effective'' number of stocks is somewhat smaller than the number of stocks in which the fund is invested. It's possible to estimate this, but it would be too technical; assume a reduction of 30-40\%. This affects the upper bound and the lower bound for the leverage ratio equally. In a nutshell, if you have more concentrated portfolios, you have higher expected returns (provided that your Sharpe is not affected), and therefore need less leverage.
+	\item Why did we choose a conservative value for the percentile of the drawdown? In essence because what matters is the difference between this value and the Sharpe Ratio, and \emph{no one knows or cares about your Sharpe Ratio during a drawdown.} There is no way of observe your instantaneous SR. We should allow a large estimation error on the Sharpe Ratio. The value -4 accounts for this error.
+	\item We assumed that the cost of leverage is zero, when it is not, and is likely nonlinear. It is not hard to model the details directly. These result in a haircut on the Sharpe Ratio $s$.
+	\item In Table \ref{tab:leverage}, there are several instances where there is no leverage ratio than meets the requirements. This means that the fund cannot fulfill its commitment to investors. It will die because of poor returns, or because of large drawdowns. The high mortality rate of hedge funds is not a coincidence. To be viable a hedge fund must have a Sharpe such that
+	\begin{align*}
+		\text{Sharpe Ratio} > \frac{4\times \text{target return}}{\text{max drawdown $+$ target return}}
+	\end{align*}
+\end{itemize} 
+One last important point: if we combine the main formula in this answer with that of Question \ref{q:percentidio}, we can understand why it is so important to have a higher percentage idio $p$: because it improves the SR of a portfolio, allowing sufficient leverage. % IR-SR=(1-sqrt(p))IR -> SR=sqrt(p)&IR
+Let us use the IR instead of the Sharpe:
+\begin{align*}
+\color{blue}
+\boxed{
+  	\frac{\sqrt n}{\sigma}\times \frac{\text{target return}}{\sqrt{p} \times \text{Inf Ratio}}\le  L	 \le   \frac{\sqrt n}{\sigma} \times \frac{\text{max drawdown}}{4- \sqrt{p}\times \text{Inf Ratio}}}
+\end{align*}
+ When the percentage idio $p$ increases, you get two benefits: the lower admissible leverage decreases and the highest admissible leverage increases. The fact that the interval is wider gives an additional margin of safety: even if some of the parameters in the formula are inaccurate, it is more likely that you will meet the requirements on returns and drawdown.
+  \subsection{What should my leverage ratio be, if I run a \emph{non}-factor-neutral book?}\label{q:leverage2}
+ 
+ \shortanswer The rationale for the calculations is identical to that of the previous question, but we need to add an additional parameter. Before we had analytical formula relating the volatility of a portfolio to its gross market value: portfolio \$ volatility/GMV=$\sigma/\sqrt n$. When the portfolio has factor exposures (or even exclusively factor exposures), this ratio cannot be obtained from primitive data, so we write it down explicitly:
+ \begin{align*}
+ \color{blue}
+\boxed{
+  	\frac{GMV}{\text{portfolio \$vol}}\times \frac{\text{target return}}{  \text{Sharpe Ratio}}\le  L	 \le   \frac{GMV}{\text{portfolio \$vol}} \times \frac{\text{max drawdown}}{4-  \text{Sharpe Ratio}}}
+\end{align*} 
+As an example, consider factor-based portfolio with a sharpe of 2.5, a portfolio \$ volatility/GMV= 1\%, a target return of 15\%, and a max drawdown of 15\%, then 
+\[
+6\le L \le 10
+\]
+ 
+ 
+ \subsection{Q: My hedge fund is doing well, and am starting to worry about liquidity risk. How should I think about it? What limits should I impose?}
+ \shortanswer I am not sure. At the very least you should have a limit on position size as percentage of ADTV, but this doesn't even fall in the ``approximately right'' class.
+ 
+ \longanswer the reason is that liquidity risk doesn't matter most of the time, but when it does, it is the \emph{only} thing that matters. And, in practice, most funds have not experienced a liquidity crisis in their entire life. A way to quantify this risk is the liquidation cost of the portfolio. At the stock level, this is assumed to be increasing  in the ratio of the position GMVs to Average Daily Trading Volume (ADTV); hence business limit this ratio and report associated liquidation costs. This is inaccurate, to the point of being misleading, for a number of reasons:
+ \begin{enumerate}
+ 	\item ADTV is assumed to be independent of the liquidation event. In reality, liquidation will be more likely when liquidity is scarce, causing an increase in liquidation costs;
+ 	\item Market impacts are correlated among stocks in the same sector. These are usually ignored, thus again underestimating the liquidation costs.
+ \end{enumerate} 
+Where does this leave you? If you are small enough, i.e., with positions that are 50\% of ADTV, you can liquidate your portfolio quickly and cheaply. If you have several positions with GMV equal to 100-200\% of ADTV, for a GMV of \$20B or more, then you either don't have a problem because you are operating in normal times; or you \emph{are} the problem because liquidating your portfolio will cause a contagion: other funds will react by liquidating, propagating the reaction to other funds, or other areas of your portfolios. I don't see easy solutions. There seem to be only two viable strategies. Either ride out drying liquidity, or even exploit it strategically, buying assets other firms are forced to divest; or alternatively, detect the onset of a liquidity crisis and act first. To implement the first one, you need low leverage and/or large cash reserves in order to withstand drawdowns. But low leverage is often not an option if you run a factor-neutral portfolio (see Question \ref{q:leverage}). The alternative is to be proactive. In practice, this means measuring at the very least: i) staleness of sell-side consensus per-stock (e.g., via analysts' ratings) and of buy-side (e.g., via short interest, 13F and broker data); ii) stock performance over the same period; iii) stock liquidity. Given these data, you can predict which stocks are likely to be sold early and suffer from a consequent higher liquidity risk. It's still not a settled subject, and there are no rules of thumb.
+\section{Managing Your Portfolio}
+\subsection{Q: I started at a new shop and they let me keep a net exposure up to 20\%! Should I run the book market-neutral? Or take advantage of this?}\label{q:marketexposure}
+\shortanswer if you are running a portfolio with few stocks and/or have mediocre Sharpe, you should have some exposure. If you have a broad portfolio (over a thousand stocks) and a Sharpe of 1.5 or more, then you are better off running strictly risk-neutral.
+
+\longanswer I have heard two rationales for this rule:
+\begin{itemize}
+	\item Portfolio managers express their fundamental views, and is only natural that they are occasionally slightly long or short the market. This exposure is just a consequence of their fundamental views, and forcing them to be market-neutral would distort their sizes and/or take too much effort;
+	\item The market has positive Sharpe, and we should be exposed to it. If we want to be cynical, we are being paid a healthy slope for returns that an investor could buy elsewhere for for just a few bps.
+\end{itemize}
+ The first one is easier to dispel. For starters, it is very easy to stay market neutral. Even if you have some illiquid stocks, it is trivial when you have more than 20 stocks in your portfolio. Oftentimes, the exposure comes from a lack of conviction in the shorts. Sometimes you, the PM, come from a long-only shop. Whichever the reason, if you believe in betting on relative value, and cover enough stock, managing market-neutral is consistent with this idea and is easy. If you happen to have some temporary market exposure, that can be hedged inexpensively.
+ 
+ The second one is trickier. The approach I recommend is to characterize the ``best'' proportion of market exposure. If you receive a volatility budget, then your goal is to maximize the risk-adjusted performance, because this allows you to achieve the highest possible PnL. When you are allowed to have market exposure, you are allowed to invest in two assets. The first one is your portfolio in market-neutral form, with has Sharpe Ratio $s_w$; the other is the market, with Sharpe Ratio $s_m$. The two have nearly uncorrelated returns.
+ 
+ The optimal ratio can be expressed in various forms:
+\begin{itemize}
+	\item The optimal percentage variance allocated to the market is 
+	$$\color{blue}
+	\boxed{
+		\frac{\text{market variance}}{\text{total variance}}=\frac{1}{1+ \left(\dfrac{\text{Sharpe}_{w}}{\text{Sharpe}_m}\right)^2}
+		}
+	$$	
+	The higher your Sharpe, the lower the exposure to the market.
+	Example: if your portfolio has Sharpe 1.5 and you assume that the market has Sharpe 0.5, then the market variance should be $1/(1+3^2)=1/10$ of the total variance. For a large portfolio, typically the aggregation of many PM portfolios, the portfolio Sharpe Ratio is higher; a Sharpe of 2 yields a ratio of 5.9\% and of 3 a ratio of 2.7\%.
+	\item Your portfolio has a volatility as a percentage of GMV Value equal to $\sigma_w$ and the market has a percent volatility $\sigma_m$. The optimal percentage NMV allocated to the market is
+	\begin{align*}
+	\color{blue}
+	\boxed{
+		\dfrac{GMV_m}{GMV_\text{total}}= 
+	\frac{\sigma_w}{\sigma_m}\times \frac{\text{Sharpe}_w}{\text{Sharpe}_m}
+	}
+	\end{align*} 
+\end{itemize}
+Example: $\sigma_w=0.03$, $\sigma_m=0.15$,  $\text{Sharpe}_m=1.5$, $\text{Sharpe}_w=0.5$. The ratio is 6.7\%.
+
+If we consider a large portfolio, then $\sigma_w$ is smaller\footnote{See formula in Question \ref{q:leverage}:  $\sigma_w=\sigma_\text{stock}/\sqrt{\text{no.stocks}}$.}. For 1,000 stocks, and assuming percentage idio of a stock 20\$,  $\sigma_w=0.6\%$. Assume $\text{Sharpe}_w=2$. Then
+${GMV_m}/{GMV_\text{total}}= 1\%$. 	
+
+
+Summing up: A small portfolio can have a small net exposure to the market. A large portfolio should run essentially market neutral, and as a consequence the PMs contributing to this portfolio should run market neutral as well.
+\subsection{Q: What should the single-stock risk limit be, if any?}
+\shortanswer it should be expressed as max percentage of total idio variance of that stock, and the limit should be ``constant/number of stocks in the portfolio''; the constant could be 10 or 15. The larger the portfolio, the smaller the concentration.
+
+\longanswer first, why should we have single-stock limits at all? Maybe we have only a few great, concentrated ideas, and that is enough. Several Tiger Cubs have very concentrated portfolios: Viking, Third Point. Other funds (Pershing Square, Greenlight, Jana) are concentrated \emph{and} activist, a double-whammy of high volatility at the portfolio level and increased volatility at the single-stock level. Perhaps we should justify the existence of these limits first.
+\begin{itemize}
+	\item If the portfolio manager covers a broad set of stocks, it seems plainly inefficient to have views only on a handful of them, especially when the views are about relative mispricing of comparable firms. Then, the easiest way to require that a sufficient number of ideas are represented is to make sure that no single position is making up all the risk in the portfolio.
+	\item A related point is that the more the stocks in a portfolio, the more diversified the risk. If all stocks had the same percentage idio volatility, and if we invested the same capital in all of them, portfolio volatility would be inversely proportional to the square root of the number of stocks. Expected returns, on the other side, are simply additive, and do not change with diversification.
+\end{itemize}
+As an example, assume that all stocks have the same percentage idio vol $\sigma$. You have 100 positions. One has GMV \$10M, the other 90 have have a GMV of \$1M. The large position is just 10\% of the portfolio GMV. The dollar volatility of the large position is $\sigma\times 10$, and the \emph{combined} dollar volatility of the remaining positions is $\sigma\times \sqrt{90}=\sigma\times 9.5$, less than that of the single large position!
+On the other side of the coin are other equally important considerations
+\begin{itemize}
+	\item First and foremost, the PM has different level of convictions in the stock. The dollar volatility of a position should be proportional to the expected risk-adjusted performance of the stock\footnote{See Equation \ref{eq:sharpe2vol} in the appendix for details.}. This metric will vary widely across stocks! If the PM has some skill in estimating the size of the risk-adjusted performance (and not only its direction), then the single-stock limit should not interfere too much with it.
+	\item Second, not all ideas are monetizable due to transaction costs and idea time horizon. There may not be enough liquidity to size all ideas well. Even if we wanted to size all our positions equally, the portfolio will show some size variation.
+\end{itemize}
+Single-stock limit is not an exact science. There are two major points that could help.
+\begin{enumerate}
+	\item The limit should be expressed either as ``max stock percentage of total idio variance'' or, equivalently, as max ratio of stock dollar volatility and portfolio volatility. This is preferable to max ratio of stock GMV and portfolio GMV. The reason is that single-stock percentage idio vol can vary widely, from 10\% to over 30\%. \$10M of a healthcare service provider don't bear the same risk as \$10M of a small pharma. 
+ 	\item This upper limit should take the form ``constant/${\text{no. stocks covered}}$''. This is maybe not immediately obvious\footnote{Proof in the appendix.}, but it is kind of intuitive. When the portfolio has one stock, the limit has to be 100\%; for two stock, the limit is still high. But, with a portfolio of 10,000 stocks, it would be extraordinarily risk to have a single stock taking, for example, even only 5\% of the total variance. This means that a single stock, out of 10,000 has a dollar volatility equal to $\sqrt{0.05}=22\%$ of total volatility. Intuitively, it doesn't make sense.
+ 	\item The max stock percentage of total idio variance should be such that there is a sufficient number of ideas expressed in the portfolio. If the limit is $x$\%, then the most concentrated portfolio is the one where $\text{min no.stocks}=100/x$ stocks use the limit variance. If  we cover $n$ stocks and that we want to have a portfolio expressing a view on at least a fraction $f$ of these stocks, then $\text{min no.stocks}\ge f\times n$. This implies that the limit $x$ must be no greater than $100/(f\times \text{num.stocks covered})$. Yet again, the limit decreases as the number of stocks increases.
+\end{enumerate}
+What should be the constant? It would depend on the distribution of relative position sizes that you, as a portfolio manager, are comfortable following. Let us make a concrete example. Assume that, as portfolio managers, we cover $n=100$ stocks and size our covered stocks as follows:
+ \begin{enumerate}
+ 	\item 30\% have no positions;
+ 	\item 30\% have low conviction and we invest in them an identical amount of dollar volatility $v$;
+ 	\item 20\% have medium conviction and we invest in them an identical amount of dollar volatility $2v$;
+ 	\item  15\% have high conviction and we invest in them an identical amount of dollar volatility $4v$;
+ 	\item 5\% have very high conviction and we invest in them an identical amount of dollar volatility $6v$.
+ \end{enumerate}
+\begin{align*}
+	\frac{\text{single position max dollar var}}{\text{portfolio dollar var}}\le \frac{14}{\text{num.stocks covered}} =14\%
+\end{align*}
+% 6^2/sqrt(6^2*.05+4^2 * .15+1 + 2^2*.2 + .3)
+The constant is $6^2/\sqrt{6^2\times.05+4^2 \times .15+1 + 2^2\times .2 + .3}$. Details are in the Appendix [***ADD THEM***].
+	\subsection{Q: Should I hedge my currency exposures?}
+\shortanswer Usually no, unless you have serious country exposures and risks, which is not advisable in a relative-value portfolio.
+
+\longanswer if you hold a global portfolio and are broadly country-neutral, your currency risk should be small, and will be a small contributor to the portfolio overall risk. If you hold significant country exposure, then you should be concerned with country risk first, and currency risk second. 
+	
+	A word of warning: 1) identifying currency exposure of a stock is more art than science, and is unlikely that there will ever be definitive agreement between risk managers and portfolio managers; 2) the mechanics of currency hedging is the probably most misunderstood subject by portfolio managers. A large fraction believes that the currency that needs to be hedged is that of the trading exchange where the asset was purchased. 
+	
+	Summing up: giving the low stakes and the high complexity, this is almost never warranted in factor-neutral portfolios. Risk manager should be assess the costs and benefits; and currency hedging should not be delegated to portfolio managers.
+
+\subsection{Q: Should I hedge my portfolio? Pros and Cons.}
+\shortanswer yes if your current percentage idio is low, and if you are willing to invest in the set-up costs needed to make it work well.
+
+\longanswer hedging is the process of buying custom baskets of assets that reduce systematic risk of a portfolio without affecting much idio risk. Let us make an example. Let us assume that you manage your portfolio already to be approximately factor-neutral; your portfolio is at 70\% native percent idiovar. You can hedge it to 90\%. The increase\footnote{Use the formula in Question \ref{q:percentidio}.} in Sharpe Ratio is $\sqrt{0.9/0.7}-1= 13\%$. This is a large improvement even if we make pessimistic assumptions about implementation costs (hiring a dedicated team, transaction costs, etc.). If your portfolio is at 80\% native, the improvement is only 6\%. Not as attractive; and probably not justified unless you manage a multi-billion dollar portfolio. Some considerations to keep in mind:
+\begin{itemize}
+	\item There are portfolios that run at 55\% idio out there. For these, a hedging program that brings idio even only to 85\% will bring a near 25\% improvement. Paradoxically, hedging helps most those who are perhaps the least disposed to implement it: the stock-pickers with concentrated portfolio and little inclination for quantitative methods.
+	\item Hedging cannot and should not be timed: it is not something you can turn off in low-vol times because it loses money, and turn on during a crisis. It must be implemented in a disciplined manner. 
+	\item Fundamental portfolios are often exposed to the same factors and in the same direction: long market and momentum, short value and volatility\footnote{Volatility as a factor.}. During periods of high volatility, these factors' returns can cause large losses. By reducing these exposures beforehand, hedging helps exactly when portfolios need it the most.
+	\item Hedging implementation is simpler for small portfolios with low percentage idiovar, but it becomes increasingly complex and delicate (read: with undesirable side effects) when both the native idio and the size of the portfolio increase.
+	\item Some factors with large Sharpe may not be hedged.
+\end{itemize}
+The short answer is, hedging is worth when you have low native idio and/or a large portfolio. Otherwise, maybe not.
+%
+%
+\subsection{Q: Why do HFs put limits on aggregate risk of style factors, or of individual factors? Why not just a limit of factor risk?}
+\shortanswer it is both prudent and profit-maximizing.\\
+
+\longanswer for two reasons:
+\begin{enumerate}
+	\item Some factors or factor groups have positive Sharpe (e.g., momentum, at least in some regions), and the risk manager wants to allow more leeway to the fundamental risk manager. In some cases, limits on exposure may be asymmetrical to accommodate this. Same reasoning for groups of factors. Maybe PMs have more edge in betting on industries, and in that case having a limit on overall risk industry makes sense.
+	\item Because models are somewhat inaccurate. Adding constraints on subset of factors mitigates these errors. Example: imagine that you can allocate to factor variance at most 10\% of your total variance. It so happens that you have all your factor risk in long-term momentum. All of a sudden, a large momentum crash happens; these events are well-documented. It was the case that the volatility of the momentum factor was underestimated by a factor of three. This means that the factor variance was nine times as big as you though. It follows that your percentage idio was badly overestimated: not 90\%, but 50\%. If you had an additional constraint, for example that momentum could be no more than 20\% of the factor variance, then the risk would have been greatly reduced: from 90\% to 78\%.
+\end{enumerate}
+
+\subsection{And what should these limits be?}
+\shortanswer In the absence of any knowledge about risk model error of risk factor performance, diversify risk maximally: equal percentage of total variance in each factor.
+
+\longanswer The answer depends on what we are trying to maximize. We can stay with the idea that we should maximize returns per unit of risk, and extend this definition to modeled \emph{and unmodelled risk}. If the model is equally bad (or, if you are an optimist, good) at forecasting volatility of each factor, \emph{and} you do not have a view on their expected returns, then the best limit is an equal dollar volatility for each factor. This formula is complicated by the existence (or belief) in factor returns, as well by unequal estimation errors. Momentum volatility is for example underestimated when the overall risk regime changes. Having a stricter limit would make sense in this case. The picture is complicated by the fact that momentum is a factor with positive return, so that the limit should be perhaps wider. The exact answer would require to introduce risk models and misspecification analysis that is too advanced for the readership of this FAQ.
+\subsection{Q: What risk model is better? What of the current factors are useless? What factors do current risk models miss?}
+\shortanswer use Barra or Axioma.
+
+\longanswer to my knowledge, there are five providers of risk models: MSCI Barra, Axioma, Bloomberg, Northfield, Capital IQ. Barra is the incumbent and has been producing models for close to forty years. Axioma has been producing models for about fifteen years. Bloomberg has less than five years of experience. The head modelers of Axioma and Bloomberg come from Barra, and the models are very similar, even though they all manage to be wrong in their own interesting ways\footnote{Tolstoy: ``Happy families are all alike; every unhappy family is unhappy in its own way.'' (Anna Karenina).}. Factor definitions in Barra are more complex (being a mix of several features), whereas Axioma's are simpler. Data quality in Barra in my experience leaves much to be desired. On the other side, Axioma has some issues with performance attribution which is related to their estimation of factor returns (wonkish answer). There is no clear winner. My takes:
+\begin{itemize}
+	\item I would buy either Barra or Axioma. They are premium products. I would try to have at least two models from the same vendor. For example, a US and a North-American model; or a US fundamental model and a US statistical model. Having multiple models, and comparing their risk predictions, is very useful.
+	\item If you don't have the budget for a quant hire, and use Bloomberg for portfolio management, get at least Bloomberg. Alternatively, subscribe to Factset, which has seamless integration both with Barra and Axioma models.
+\end{itemize}
+\subsection{Q: What factors should be in risk models but are not there? What about the other way around?}
+\shortanswer short interest, crowding, maybe a better profitability factor, maybe a true ``hedge fund factor''.
+
+\longanswer new factors are added all the time, so this answer may be obsolete in a few weeks. \emph{Crowding} is probably a factor that should be there. There is still research to be done there, and the devil is in the detail of the data. It is easy to get incorrect results because security-level data has not been rolled up correctly, or just because raw data is incorrect. More generally: the supposedly idiosyncratic returns of many hedge funds are heavily correlated, in the 30-40\% range. This suggests that there is a systematic hedge fund return, which occasionally suffers from violent drawdowns. Whoever manages to describe this accurately will have a leg over the competition.
+
+ What factors should not be there in risk models? It depends of course from the factors that are in the risk model, and make these obsolete. Some candidates: growth, which has very low explanatory power of risk; size and non-linear size, which are no longer considered anomalies and whose impact is captured by other factors; and some of the smaller industries. 
+
+\subsection{Q: My firm has no stop-loss rule. Should I exploit the freedom? How should I manage my drawdowns?}
+\shortanswer you \emph{should} have an internal stop-loss rule. Reduce gradually risk as you approach the limit drawdown. 
+
+\begin{figure}[ht]
+ \centering
+ {\includegraphics[width=0.5\textwidth]{figures/fractionalgrossman_stdev.pdf}} \\  
+   \caption{Comparison of drawdown-controlled and fixed fraction of vol/GMV policies.}
+  \label{fig:drawdown}
+\end{figure}
+\longanswer of all quantitative questions, this is one of the least settled. Some major firms either don't have stop-loss rules, or they are so loose that they never come into play. Others have a simple rule that triggers capital reduction when certain drawdown thresholds are met. What are the arguments in favor of this risk-taking attitude?
+\begin{enumerate}
+\item It makes intuitive sense (and can be proved rigorously) that a stop-loss rule reduces both future expected returns and Sharpe Ratio. 
+\item It is anecdotally true that all PMs recover from their losses in a short period of time (well, \emph{almost always}); in this contingency, a stop-loss rule crystallizes losses. 
+\item It avoids forcing out good PMs who suffer from a unlucky streak.
+\item The lack of a stop-loss rule is a powerful contractual term to attract portfolio managers.
+\end{enumerate}
+There are arguments in favor of stop-loss rules too:
+\begin{enumerate}
+	\item It ensures that a firm will never exceed a drawdown limit (ignoring transaction costs).
+	\item It makes netting of PnL among portfolio managers much less likely.
+	\item It forces PM to proactively manage their portfolio volatility.
+	\item It is a simple tool to select and screen out PMs.
+	\item There is no such thing as a no-drawdown policy. There are clear policies and opaque ones, which kick in unexpectedly, when the principal or the limited partners are unwilling to take more losses. So, better be clear.
+\end{enumerate}
+There is some truth to all of these arguments. The most important trade-off is one of robustness vs. efficiency. Stop-loss rules are robust: there is not need to estimate Sharpe Ratios at any given time. Losses are controlled by design. On the other side, if you know your true Sharpe Ratio, and can tolerate high drawdowns, then you will have higher returns in the long run. This is a qualitative statement. To quantify it, we need to specify a drawdown policy. In an important paper, Grossman and Zhou\footnote{S. J. Grossman and Z. Zhou (1993). Optimal investment policies for controlling drawdowns. \emph{Mathematical Finance}, \textbf{3}(3), 241-276.} show that an optimal drawdown policy takes a simple form: reduce your volatility proportionally as a function of the distance from your maximum tolerated drawdown. Example: say that your maximum drawdown is 6\%. If you are at your high watermark, run the book at maximum volatility; if you have a 2\% loss, run at (1-2/6)=67\% of your max volatility. If you have a 4\% loss, run a 33\% of max volatility. This is an idealized rule, which ignores the the transaction costs of scaling up and down a book; but it is a good heuristic. Gradual changes are less expensive than cutting a book in half when a threshold is reached. In order to reduce transaction costs, a good policy would not be linear, but rather be less responsive when there are small drawdowns, and instead reduce more aggressively close to the drawdown limit.
+
+ Once we identify the optimal policy, we have to estimate the loss in Sharpe Ratio caused by drawdown control. Figure \ref{fig:drawdown} compares the volatility of the log-returns (the y-axis) between the two approaches, when we target a certain expected return. As you would expect, the volatility of the drawdown control is higher, by not by much. This is the price to pay to avoid large drawdowns. On the whole, I consider the arguments for a drawdown policy more cogent than those against it. This still leaves open the questions regarding the parameters of the policy itself, and their relationship to fund size, breadth, number of PMs, transaction costs, and their expected performance. These detailed and complex questions don't belong in this high-level FAQ.
+\newpage
+\section{FQAs (Frequently Questioned Answers)}
+\subsection{Q: What do you think is a good way to compensate my top risk managers?}
+\shortanswer commensurately to their contribution to the fund's success -- which can be substantial -- and with an eye for the long term.
+
+\longanswer first, I would make the argument that expertise in risk management, ``quantitative research'' and portfolio construction, should fall under under the same top management structure. In essence, quantitative alpha can (and should be) decentralized, while quantitative risk and non-alpha quantitative research should be centralized as much as possible to exploit synergies and avoid incompatible approaches within a firm. For example, risk and performance analytics (or portfolio investment improvement) are very closely related; furthermore, a fundamental PM cannot split her attention among many advisory counterparts. If you agree with this statement, consider the the scope of this role: volatility forecasts, leverage decisions, risk guidelines, capital allocation, factor directional decisions and hedging, performance decomposition, both in the aggregate and at the PM level, PM portfolio optimization and advisory. Some of these decisions are far more consequential than any individual PM in a firm. Specifically, these three can \emph{each} contribute 5-10\% to the top line:
+\begin{enumerate}
+	\item native percentage idio guideline and hedging;
+	\item quantitative guidance on leverage;
+	\item capital allocation.
+\end{enumerate}
+Because of this, the contribution of your top risk manager to the fund's success could be large; it should be rewarded accordingly. Unlike a PM, you (the fund owner) are the sole judge of your risk manager; \emph{and} you probably should not compensate your risk manager on annual performance -- this would incentivize risk-taking behavior -- but rather based on a combination of subjective evaluation, long-term growth and success of the fund, and short-term performance of the fund, to a lesser extent. In this respect, compensation based on management fees (or AUM) is a more reflective measure of a risk manager's performance, if still imperfect.
+\subsection{Q: I have been managing risk exactly the same way my friends do at firms $x$ and $y$, without changes. If there have been changes, it's been for the worse. What innovations do you think will make my life \emph{better}?}
+\shortanswer there is a lot to be done!
+
+\longanswer equity risk management has matured and, to some extent, ossified over the past fifteen years. What can be done? A few things.
+\begin{itemize}
+	\item \emph{Automated portfolio construction}. In the future, fundamental managers will be comfortable delegating the portfolio construction to an algorithm, the way the drivers of Teslas are already comfortable letting their cars drive on their behalf. Human progress happens via {specialization}; engineering progress involves {modularity} and {separation of concerns}. \emph{This will happen}.
+	\item \emph{Big data integration with fundamental management}. Non-traditional data are available (non-structured, transactional). The first ones to integrate them with irreplaceable human reasoning, which is contextual and rich in meaning, will have a leg up on the competition. Fundamental investing will look more and more like Computer-aided-design in engineering: immensely empowered.
+	\item \emph{Advanced portfolio analytics}. We are on scratching the surface on what we can learn from data PM generate themselves; see question \ref{q:portfolioanalytics}.
+	\item \emph{Back to the blackboard!}. Commercial risk models suffer from a legacy problem (you can't change too much) and from an incentive problem (to add factors and other bells \& whistles). There is a point beyond which this becomes counterproductive, and one is better off starting with a black slate. We may be close to reaching this point. Future risk models may be more parsimonious (fewer factor), easier to use, and more accurate.
+\end{itemize}
+
+
+\subsection{Q: I run performance attribution once in a while and it's never telling me anything of interest.}
+\shortanswer you probably run a high percentage idiovar portfolio and the risk model has nothing of interest to tell you. Performance attribution isn't the only tool in the world. There are plenty of useful quantitative analyses you can run on your portfolio.
+
+\subsection{Q: Which portfolio analytics should I run?}\label{q:portfolioanalytics}
+\shortanswer Any analysis that:
+\begin{itemize}
+\item estimate your skill level accurately;
+\item reliably decompose your stock-picking, sizing, timing skills;
+\item reliably estimate your ideas' duration;
+\item help you optimize your trading behavior based on ideas' horizons;
+\item help you manage the portfolio around shocks (systematic, or simply earning announcements).
+\end{itemize}
+These are all questions that arise when you are near capacity and want to maximize yield of your ideas.
+For all of this, you will need to hire a quantitative team.
+
+
+\subsection{Q: \emph{You} are never telling me anything of interest. Why are you still here?}
+\textbf{Final Answer}: did we work together? Probably I resigned from our firm and we are not colleagues anymore.
+%%
+\section{Appendix: Proofs}
+%
+%
+\textbf{Formula in Question \ref{q:percentidio}}\\
+Total variance, idio variance and factor variance are linked by the relationship 
+\begin{align}\label{eq:totalfactoridiovar}
+	\text{total var}=\text{factor var}+\text{idio var}
+\end{align}
+From the definition of $p$, we can write total var = idio var/$p$, and replace this in the formula above:
+\begin{align*}
+	\frac{\text{idio var}}{p}=\text{factor var}+\text{idio var}
+\end{align*}
+and from this, we have a formula relating factor and idio variance:
+\begin{align*}
+	\text{factor var}=\frac{1-p}{p}\times \text{idio var}
+\end{align*}
+\begin{align*} 
+	\text{total vol}& =\sqrt{\text{factor var}+\text{idio var}}\\
+	& = \sqrt{\frac{1-p}{p}\text{idio var} + \text{idio var}}\\
+	& = \frac{\text{idio vol}}{\sqrt{p}}
+\end{align*}
+Hence
+\begin{align*} 
+	\text{Sharpe Ratio}& =\frac{\text{total PnL}}{\text{total vol}}\\
+	&=\frac{\text{total PnL}}{\text{idio vol}/\sqrt{p}}\\
+	& = \sqrt{p} \frac{\text{total PnL}}{\text{idio vol}}\\
+	& = \sqrt{p} \times \text{Information Ratio}
+\end{align*}
+or
+\begin{align*}
+	\frac{\text{Information Ratio}-\text{Sharpe Ratio}}{\text{Information Ratio}}=1-\sqrt{\text{perc. idiovar}}
+\end{align*}
+%
+%
+\textbf{Formula in Question \ref{q:p_pm}}\\
+ The ratio of aggregate idio var to the aggregate total var is 
+ 	\begin{align*}
+		\frac{\sigma_\text{PM}^2(p_\text{PM}[1+(n-1)\rho_i])}{\sigma_\text{PM}^2 p_\text{PM}[1+(n-1)\rho_i] + \sigma_\text{PM}^2 (1-p_\text{PM})[1+(n-1)\rho_f]}=p
+	\end{align*}  
+	 
+and this must be equal to $p$. Solve for $p_\text{PM}$ to get the result.\\
+\textbf{Formulas in Question \ref{q:leverage}}
+\begin{itemize}
+\item The ratio of dollar volatility to GMV is based on the observation that the variance per stock is $(\sigma^2/(GMV/\text{num.stocks}))^2$. The total idio vol is 
+$$\sqrt{(\sigma^2/(GMV/\text{num.stocks}))^2+\ldots + (\sigma^2/(GMV/\text{num.stocks}))^2}$$
+Rearrange the terms and divide by the GMV to obtain the result.
+\item The requirement on the drawdown occurring with probability less than $p_\text{dd}$ is
+\begin{align*}
+	P\left(s\times \frac{\sigma}{\sqrt n}\times L + \frac{\sigma}{\sqrt n} \times L \times \xi \le -(\text{max dd})\right) \le  p_\text{dd}
+\end{align*}
+	where $\xi$ is a standard Gaussian random variable.
+\begin{align*} 
+	P\left(   \xi \le  -\frac{\sqrt n \times \text{max dd}}{\sigma\times L}	- s \right) \le  p_\text{dd}
+\end{align*}
+But the left hand side is $F\left(  \frac{\sqrt n \times \text{max drawdown}}{\sigma\times L}	- s \right)$, where $F$ is the cumulative distribution function of a standard Gaussian. Now it's just a matter\footnote{Provided that $s < -F^{-1}(p_\text{loss})$, which seems a prudent assumption when $F^{-1}(p_\text{loss})=-3$.} of solving for $L$. 
+\begin{align*}
+   L	 \le  - \frac{\sqrt n}{\sigma} \times \frac{\text{max dd}}{\sigma\times(F^{-1}(p_\text{dd})+s)}
+\end{align*}
+\end{itemize}
+\textbf{Formula in Question \ref{q:marketexposure}}\\
+  Consider the mean-variance optimization problem with two uncorrelated assets 
+  $$\max \alpha_1 x_1 +\alpha_2 x_2 -  (\sigma_1^2x_1^2+ \sigma_2^2 x_2^2)/(2k)$$
+  for some positive $k$. The solution is 
+  \begin{align}
+	x_i=&k\alpha_i/\sigma_i^2\; \text{or} \notag \\
+	\text{\$vol}_i=x_i\sigma_i= & k \alpha_i/\sigma_i= k\text{Sharpe}_i \label{eq:sharpe2vol}
+  \end{align}
+  The dollar volatility you should invest in your portfolio and in the market is proportional to their sharpe ratios. The first formula (optimal ratio of dollar variances) comes from taking the ratio.
+  
+  To obtain the optimal GMV ratio
+
+	\begin{align*}
+	\frac{GMV^2_m\sigma_m^2}{{GMV^2_m\sigma_m^2+ GMV^2_w\sigma_w^2}}=&	\frac{1}{{ 1+(s_w/s_m)^2}}\\
+	\frac{1}{\sigma_m^2+ \dfrac{GMV^2_w}{GMV^2_\text{m}} \sigma_w^2} =&	\frac{1}{{ 1+(s_w/s_m)^2}}
+	\end{align*}
+from which
+	\begin{align*}
+	\dfrac{GMV_m}{GMV_w}=&  
+	\frac{\sigma_w}{\sqrt{1+(s_w/s_m)^2-\sigma^2_m}}
+	\end{align*} 
+Use $GMV_\text{total}=GMV_m+GMV_w$ to obtain the formula in the answer.
+
+
+

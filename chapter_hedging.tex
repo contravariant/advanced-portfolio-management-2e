@@ -1,0 +1,114 @@
+\chapter{Manage Factor Risk}
+%\label{ch:hedging} 
+\label{ch:managingfactorrisk}
+\chaptermark{Factor Risk}
+
+%  \begin{figure} 
+%  \includegraphics[width=\linewidth]{figures/successkid_meme}
+%    \caption{Success Kid has successfully employed risk decomposition, and is here to tell you all about it.}
+%  \label{fig:factorrisk_meme}
+%\end{figure}
+\section{Tactical Factor Risk Management}
+If you are a fundamental investor, factor returns are the cross-currents that can wreak your portfolio. A recurrent theme in this book is that, as soon as your portfolio is sufficiently broad (say, more than 50 stocks), you should not have large factor exposures or carry large factor risks. There are several reasons for this. First, you don't have any edge in investing in factors. Factor investing is a well-developed domain, with specialized players, and even for them attaining good performance is very challenging. Secondly, factor models enable you to put in practice an important design principle used by engineers: \emph{separation of concerns}. Performance can be decomposed into systematic and idiosyncratic components. Most importantly, these components are investable. To a large degree, you can invest in one or the other and if you invest in a mix of both, you can separate your portfolio into a systematic and idiosyncratic one. Focusing on one -- the idiosyncratic part -- allows you to achieve greater clarity about your investing decision, better diagnosis and adaptation when things don't go as expected; which is most of the time. Lastly: your investors are not paying you to replicate the market, ride momentum, or short already shorted stocks. You may {have to} do sometimes all of the above, but not all the time. Your fiduciary duty toward investors requires that you focus on performance that is independent of factors.
+
+We don't live a factor-free world. The first step is to be able to see the factors. We do this by decomposing the volatility of our portfolios. Factor PnL is the sum of all the individual factor PnLs; each factor PnL is the product of factor exposure and factor return; and each factor exposure is the sumproduct of loadings and position NMVs. In formulas: 
+%\begin{table}[ht] %\centering%\begin{tabular}{rllll} 
+%PnL = & Idio PnL + &   & & \\ 
+%      & Factor PnL &   & & \\ %      & $\downarrow$  &  & & \\  %    &    $\text{Factor PnL}_1$   & +& $\text{Factor PnL}_2+\ldots$ & \\ %     &  $\downarrow$  & & & \\  %     &   $\text{\$exposure}_1\times \text{factor}_1$ &  + & $\text{Factor PnL}_2+\ldots$  & \\  %     &  $\downarrow$  & & & \\  %     &  $(\beta_{11} \times \text{NMV}_1 +\ldots) \times \text{factor}_1$ & + & $\text{Factor PnL}_2+\ldots$ & %\end{tabular} 
+%\end{table} 
+\begin{align*}%\label{eq:attribution}
+\text{PnL} = & \text{Idio PnL} + &   & & \\ 
+      & \text{Factor PnL} &   & & \notag\\       & \downarrow &  & & \notag\\      &    \text{Factor PnL}_1  & +& \text{Factor PnL}_2+\ldots & \notag\\      &  \downarrow & & & \notag\\       &   \text{\$exposure}_1\times \text{factor}_1 &  + & \text{Factor PnL}_2+\ldots   & \notag\\       &  \downarrow  & & & \notag\\       &  (\beta_{11} \times \text{NMV}_1 +\ldots) \times \text{factor}_1 & + & \text{Factor PnL}_2+\ldots & \notag\end{align*} 
+The factor dollar exposures drive the systematic performance of your portfolio. Not surprisingly, they also drive its systematic risk. This is expedient, because the set of the dollar exposures of your portfolio is usually small compared to the size of a portfolio. If you are a sector specialist, then you will have exposure only to style factors and a handful of industries: 15-20 stocks, compared to 80-150 for the portfolio positions themselves. If you are a generalist, or manage a business, then the exposures will be in styles, industries, maybe a few countries. These may be as many as 100 exposures, but the portfolio may contain 1000 positions or more. What is more important is that not all exposures are created equal. Some matter much more than others both for risk and return. In practice, you will follow closely no more than 10 factors.  In order to determine which ones, and to quantify their relative impact, we use an analytical tool called portfolio risk decomposition. 
+
+\begin{table}[h!tp]\centering\begin{tabular}{rlrrrr} 
+\hline \hline
+  & \%Var &   & \$Exp  & \$Vol & MCFR \\ 
+\hline  
+\multicolumn{1}{l}{\textbf{TOTAL}}   &  100 &    &   &  14.1 &   \\ 
+\multicolumn{1}{l}{\textbf{IDIO}}  &  85 &    &   &   13.0 &   \\ 
+\multicolumn{1}{l}{\textbf{FACTOR}}  & 15  & &   &  5.5 &      \\ 
+\hline
+\multicolumn{1}{l}{\textbf{STYLE}}  &  7.6 &   & & 3.8   &    \\ 
+\hline
+    Country  &  0 &    &  1 &  0.0 &  -0.37 \\ 
+    12 Mo Momentum  &  5.05 &  & -320 &  3.11 & -5.76    \\  
+    Market Sensitivity  & 0.75  & &  -124 &  1.24  & -2.20   \\ 
+    Volatility  & 0.16  &  &  -56 &  0.57 &   -1.03 \\ 
+    Earnings Yield  &  0.13 &  & -40     & 0.40  &  -1.21 \\ 
+    Value  & 0.06  &  &  25 & 0.25  &    0.86  \\ 
+    Growth  &  0.12 &  & 52  & 0.52  & 0.84   \\ 
+    Profitability  & 0.23  &  & 63   &  0.63 & 1.32  \\ 
+    Short Interest  & 0.30  &  & 81 &  0.81  &  1.34 \\ 
+    HF Ownership  & 0.50  & & 85    &  0.86 &   2.14 \\  
+\hline
+\multicolumn{1}{l}{\textbf{INDUSTRY}}  & 7.4  &    & & 392    &   \\ 
+\hline
+    Software       & 0.88  &  & 131 & 1.31 & 2.46 \\ 
+    Comm. Equip.   & 1.32  &  & 154 & 1.54 & 3.12 \\ 
+    Electronic HW  & 5.38  &  & 329 & 3.25 & 5.96 \\ 
+    Semi HW        & 0.12  &  & -33 & 3.36 &-1.34 \\  
+\hline \hline\end{tabular}
+\caption{\label{tab:riskdecomposition}An example of risk decomposition for a technology sector portfolio.}
+\end{table}
+In Table \ref{tab:riskdecomposition} I show an example for a technology-focused portfolio. Below is the interpretation of each column:\index{Risk!Decomposition}
+%\begin{figure} 
+%  \includegraphics[width=\linewidth]{figures/spongebob_meme}
+%    \caption{The Notorious B.I.G. (R.I.P.) conjectured a monotonic relationship between money and problems. Unlike him, Spongebob read this book and identified volatility as the real issue.}
+%  \label{fig:volatility_meme}
+%\end{figure}
+%
+\begin{itemize}
+	\item \emph{\%Var}. This is the percentage of total variance for every group, subgroup, and individual factor. Why variance and not volatility? The reason is that the variance of sum of two \emph{independent} returns is equal to the sum of variance of independent returns, as you may recall from Chapter 1. When partitioning risk, variance ``adds up'' and is therefore a more useful metric. The main groups are idio and total, and sum up to 100\%. The subgroups are style and industry, and sum up to 15\%, the factor volatility. The individual factors also sum up to 15\%, the factor volatility, and they describe the percentage of total risk that can be attributed to each of them. However, you may notice that the style factors sum to 7.3\%, which is slightly different than the 7.6\% of style risk. The reason is that style and industry factors are slightly positively correlated. Industry and Style are no longer independent; their joint variance does not add up. One way to take into account is to split the increase in variance and split it equally in the attribution between the two groups\footnote{One minor technical note: the ``\%Var'' decomposition varies slightly among vendors. Some include the correlation contributions, some don't. The results are not very sensitive to this choice.}.\\
+	\emph{How to use this information}: this columns helps you focus your information on what matters, from an aggregated level to a very disaggregated one. How ``pure'' is my portfolio? The percentage of idio variance will help you answer this question\footnote{For the more fundamental question, ``how high should my \% idio variance be?'', see the end of the chapter.}. The next question is: where is factor risk coming from? In this case, it's in equal parts style and industry. Say that you have put on conscious industry bets and are comfortable with the risk. Now you focus on style risk. What is its main driver? The answer is easy: 12-Month Momentum is the main contributor. Now you know what to look for.
+	\item \emph{\$Exposure and \$Vol}. \index{Factor!Exposure}This column reports the dollar exposure (in \$m) for all factors. The volatility here is expressed in annualized terms\footnote{To convert to a monthly, weekly or daily volatility, divide by $\sqrt{12}\simeq 3.5$ and $\sqrt{52}\simeq 7.2$ or $\sqrt{252}\simeq 16$ respectively.}. \\
+	\emph{How to use this information}: the risk of each factor is proportional to its dollar exposure, via the relationship (factor risk) = (factor exposure) $\times$ (factor vol); you can easily estimate the reduction in factor vol resulting from cutting exposure. If 12Mo Mo has a \$Vol of \$3.11m at current exposures, cutting it by 50\% will bring it to \$1.55m. A second use of exposures is for scenario analysis.
+
+	\item \emph{MCFR}. \index{Marginal Contribution to Factor Risk}This is the \emph{Marginal Contribution to Factor Risk}. Consider 12 Month Momentum. We want to reduce its exposure by \$10m. The current factor risk is \$5.5m.  By how much will factor risk be reduced? The answer is $5.76\times \$10m=\$57.6k$ (notice that the reduction is in thousands of dollars). In other words, this is the reduction (in thousands of dollars) in factor risk resulting from the reduction in exposure of \$1m. \\
+	\emph{How to use this information}: while the \%Var and \$Vol give us measures of average factor contribution of each factor to total factor risk, the MCFR tells us what to do to reduce it. This is especially true when we are concerned about specific factors, or group of factors. \emph{If} we have large risk in value and growth, \emph{and} we fear a change in sentiment or in macroeconomic fundamentals, e.g. a steepening of the yield curve, \emph{then} we need to know the impact of our corrective actions. That is the role of the MCFR.
+	\end{itemize}
+	We are not yet done in our quest to tame factor risk. We don't trade factor exposures\footnote{Or better, we don't trade them \emph{yet}. We will see in later section how hedging achieves exactly this.}; we trade stocks. We need a second stock screener. Say that we focus on 12 Month Momentum as a secondary criterion for action. Table \ref{tab:stockloadingsandcontributions} contains the relevant information\footnote{As noted before, this information may be presented in a different format in your analytical tool of choice.}.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+  \hline\hline
+  Stock & NMV  & MCFR & 12-Mo Mo  & Action\\ 
+  \hline
+ADBE & 123.3 & -0.4 & -0.32 & BUY\\ 
+MSFT & -13.2 & 0.3 & 1 & SELL SHORT\\ 
+CSCO & 38.2 & 0.5 & .5 &  REDUCE\\ 
+IBM & -83.5 & 1.4  & 0.25 & SELL SHORT\\ 
+NVDA & 5.0 & -0.12 & 1.2 &  DO NOT TRADE \\
+INTC & -51.9 & -2.3 &  -0.52 & COVER \\
+\ldots & \ldots & \ldots & \ldots &\ldots \\
+  \hline\hline
+\end{tabular}
+\caption{\label{tab:stockloadingsandcontributions}Per-stock Net Market Value (in \$mm), Marginal Contribution to Factor Risk, 12-Month Momentum loading, and recommended action.} 
+\end{table}
+The table further expands the risk decomposition at the stock level. Every stock has a marginal impact on the portfolio's factor risk. We have now the essential tools to structure a portfolio:
+\begin{enumerate}
+	\item Start with a set of fundamental theses, for example, at a three-month horizon, the theses may be described by Table \ref{tab:views}.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rr}
+  \hline\hline
+  Stock  \\ 
+  \hline
+ADBE & +20\% \\ 
+MSFT & -4\%  \\ 
+CSCO & +7\%  \\ 
+IBM & -13\% \\ 
+NVDA & -4\%  \\
+INTC & -14\%    \\
+  \hline\hline
+
+\end{tabular}
+\caption{\label{tab:views}Forecasted excess returns at a three-month horizon.} 
+\end{table}
+%
+\item Convert these theses into a dollar position. A suitable rule would be simple volatility scaling.
+\item Perform a risk decomposition.
+\item Change the positions in a direction that is a) compatible with your convictions; b) reducing factor risk to an acceptable level.
+\end{enumerate} 
+\section{Strategic Factor Risk Management: Hedging}
+\section{Take-Away Messages[**TO DO**]}

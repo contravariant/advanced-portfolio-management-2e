@@ -1,0 +1,46 @@
+# macOS and editor-local files
+.DS_Store
+.claude/settings.local.json
+.texpadtmp/
+
+# LaTeX intermediate files
+*.aux
+*.bcf
+*.bbl
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.ist
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex*
+*.toc
+*.vrb
+*.xdv
+*-blx.bib
+
+# Generated book outputs (figure PDFs remain tracked)
+/APC_2nd.pdf
+/APC_master3.pdf
+/APC_master3.dvi
+/APC_master3.ps
+
+# R and Python session/cache files
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.py[cod]
+

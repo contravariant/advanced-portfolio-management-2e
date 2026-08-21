@@ -1,0 +1,311 @@
+\chapter{Use Effective Heuristics for Alpha Sizing}\label{ch:hedging} 
+ %
+\begin{introboxenv} 
+\begin{itemize}
+\item\emph{What will you learn here}. How to transform single-stock investment theses into positions that result in the highest risk-adjusted performance. And how to set the size of your portfolio under changing market conditions.
+%
+\item\emph{Why do you need it}. Your goal is to be as profitable as possible, while being resilient in any market condition. This chapter helps you being more profitable; the following ones help you become  resilient.
+%
+\item\emph{When will you need this}. On a daily basis.
+\end{itemize}
+\end{introboxenv}
+%
+\chaptermark{Alpha Sizing}
+ Ed Thorp and Jim Simons are considered the most accomplished quantitative investors alive.  Thorp has authored an autobiography, ``A Man for all Markets'', while Simons is the subject of the similarly--titled biography ``The Man Who Solved The Market''.\footnote{The love child of Simons and Thorp is clearly the Man Who Solved All the Markets (But Who Is Wealthy Enough Not To Care About It).} Both books don't reveal many details about the investment processes devised by these two managers, but you can read a message between the lines. ``Alpha'' -- broadly defined as the buy and sell signals -- was not sufficient to generate outsized returns, especially in equities. Renaissance Technology (Simon's firm) had identified alpha signals, but it took years until these would produce sizable revenues. It was only in the new millennium that its Sharpe Ratio\index{Sharpe Ratio} went from an already-good 2 to an outstanding 6 and higher. What made this qualitative jump possible was \emph{portfolio construction}. Portfolio construction is the process that takes many inputs and generates a single output. The inputs are stock expected returns, transaction costs, risk models, and a manager's risk tolerance and return objective. The output is a portfolio, updated on a weekly or daily basis; for some quantitative managers, updated every minute or even every second. To be effective, the process must be principled, rule-based, automated, and efficient. Portfolio construction is a competitive advantage for quantitative managers, if not \emph{the} competitive advantage. Fundamental investors do not trade every second thousands of stocks; does it matter for them? The answer is yes, enormously. It is not sufficient to have great ideas. In order to extract the most from them in good times, and survive when they don't work as expected, a portfolio manager needs principles and rules. The good news is that these principles can be learned and adapted to a manager's style. Because a PM does not trade with the same frequency of a quantitative manager, automation and speed are not as important, even though they can help. This chapter focuses on the rules that a manager can follow with the support of some analytical tools that are widely available, but without the need of advanced tools like an optimizer or an automatic trading system. This simplicity has many virtues and very few drawbacks. At any time, you will completely understand the bets expressed in your portfolio. Consequently, if the portfolio doesn't perform as expected, it will be easy to identify what is not working as expected, and correct the course. The daily job of a fundamental portfolio manager is a continuous learning process; the better the process, the faster the learning. Transparency also means that you will be able to act quickly, and with fewer chances to make mistakes. You may then ask, Why should I bother with portfolio optimization or other sophisticated techniques? Show me a few heuristics, and I will live happily ever after. This applies to 80\%, maybe even 90\% of portfolio managers. For these managers, heuristics without any optimization suffice, and are indeed the best option. Eventually, you may have to confront two big issues. The first one is efficiency: when returns become smaller because of increased market efficiency or higher costs, then even small gains matter, and a more systematic investment process will help achieve it. The second one is the cognitive cost of managing a portfolio.  Your theses will become more sophisticated; your stock coverage broader; the risk requirement more stringent. All of this makes construction more time-consuming, which in turn takes time away from alpha research. These are nice problems to have, and are the subject of an optional section at the end of this chapter.
+
+
+ In order to invest effectively, you need three ingredients. First, you need an estimate of the expected returns of the stocks you cover. Secondly, you need to estimate the risk associated to a portfolio. Third, you need guidelines on your strategy's maximum risk. These guidelines are converted into constraints of the portfolio. The first two are the subject of this chapter. The last one is covered in chapter \ref{ch:managingfactorrisk}.
+ \section{Sharpe Ratio}\label{sec:sharperatio}
+ This book uses return on GMV (usually shortened as ``return'') and Sharpe Ratio\index{Sharpe Ratio!Definition} as the primary metric to evaluate performance. Returns play a major role in Chapter \ref{ch:lossmanagement} on stop-loss decisions, and in Chapter \ref{sec:leverage} on leverage decisions. Sharpe Ratio and Information Ratio\index{Information Ratio} figure prominently in the other chapters. This section briefly defines the term and justifies its use.
+ The \emph{Sharpe Ratio} (SR)\index{Sharpe Ratio|textbf} of the sequence of returns $r_1, r_2,\ldots$ is defined as the ratio of their average returns and their volatility:
+ $$
+  \text{\emph{Sharpe Ratio}}=\frac{\text{\emph{(average return)}}}{\text{\emph{(return volatility)}}}
+$$ 
+The intuition for the Sharpe Ratio is that it provides a ``risk-adjusted'' measure of performance, compared to return. If volatility is a yardstick for risk, then the Sharpe Ratio is return measured in units of volatility. If you buy $n$ units of volatility, the Sharpe Ratio tells you what payoff you receive.
+
+There is a first wrinkle in the definition. In the academic financial literature, the Sharpe Ratio is defined on the returns in excess of the risk-free rate; this would be the rate of return of a riskless investment on the same horizon of the investment horizon of the strategy. As an important example, Gene Fama and Kenneth French evaluate Sharpe Ratio on portfolios rebalanced monthly, and use the 1-month T-bill as a risk-free rate. Practitioners, however, don't adjust for the risk-free rate: the sequence of returns they use in the calculation is the sequence of raw returns on GMV. There are several possible justifications for this choice if we really need one. Simplicity is one. Secondly, there is no intrinsic rebalancing horizon to a strategy, and for many fundamental portfolio managers, it is short enough that the risk-free rate adjustment does not make an actual difference; lastly, the existence of a risk-free asset is in itself dubious, which is a reason why academic themselves produce theories without the assumption that the risk-free asset exists.
+The \emph{Information Ratio} (IR)\index{Information Ratio|textbf} is traditionally defined (see, e.g., \citep{grinold1999}) in relationship to a benchmark's returns $r^b_1, r^b_2,\ldots$ Instead of the sequence of the raw strategy's returns, consider the sequence $r_1-r^b_1, r_2-r^b_2,\ldots$ Since many products try to outperform a benchmark, the Information Ratio gives a \emph{relative} risk-adjusted measure of performance. As such, this definition will be used to communicate performance of index-related products to retail and institutional investors for the foreseeable future. However, practitioners use the term Information Ratio for the Sharpe Ratio computed on residual returns: 
+$$
+  \text{\emph{Sharpe Ratio}}=\frac{\text{\emph{(average residual return)}}}{\text{\emph{(residual return volatility)}}}
+$$ 
+This is a natural extension of the common IR definition to the case when there is not a single factor (the benchmark) affecting returns, but many. There is no primacy among factors, and all of them should be subtracted from total returns. Under perfect hedging, the portfolio returns will be the same as its idiosyncratic returns.
+
+Why is Sharpe Ratio so ubiquitous and important? The intuition of the metric is clear. Return on GMV is performance relative to a \emph{capital} budget. But the real scarce resource is not capital; it is risk. If your strategy has a high Sharpe Ratio, and low risk/GMV ratio, you can increase its leverage in order to bring its expected return to acceptable levels. Aside from fundamental investing, there are many relative-value strategies with high Sharpe and low risk/GMV ratio. In the absence of leverage (i.e., the ability to borrow additional capital against collateral at sufficiently low rates), these strategies would not be feasible; in the real world, they are implemented and often are extremely profitable. The whole of Chapter \ref{sec:leverage} is devoted to leverage. 
+
+Finally, you may object that the denominator of the Sharpe Ratio, i.e., volatility, is not the same as risk. Point taken; see Section \ref{ssc:riskdefinition}. An entire book could be devoted to different measures of risk, e.g., \citep{mcneil2005,  bacon2005}; and, to add insult to injury, the Sharpe Ratio itself has been heavily criticized: it does not distinguish between upside and downside risk, it is not consistent with logical preferences (in technical terms, it is not even a first-order stochastic dominant measure)\index{Stochastic Dominance}. Committees have been formed; replacements have been suggested, including the beautifully--named ``ulcer index''\index{Ulcer Index} \citep{martin1989}; recommendations have been ignored. Titans of finance come and are quickly forgotten. Volatility and Sharpe will stay for the foreseeable future.
+Always think of volatility as an informative proxy of risk, and imperfectly measured; and of the Sharpe Ratio of an imperfect, imperfectly measured, but useful, performance metric.
+ \section{Estimating Expected Returns}\label{sec:estimating returns}
+ The first step in portfolio construction, and perhaps the most important, is the conversion of fundamental convictions into dollar positions. This process is highly investor-specific, and may be based on methods that depend on the industry or the company. Relevant factors in the decisions may be:
+ \begin{itemize}
+ 	\item Output of cost and revenues based on detailed company-specific models;
+ 	\item Macroeconomic projections;
+ 	\item Investor sentiment and possible macroeconomic risks;
+ 	\item Insights from meetings with the company's management;
+ 	\item Long-term insights on changes in industry structure.
+ \end{itemize}
+ What is relevant here is that the returns be expressed as a) idiosyncratic returns; b) in expectation; and c) over a common investment horizons for all the stocks under coverage. We go over each one of them. 
+ 
+ \begin{insightenv}{Thinking about expected returns.}
+ 	When you reason about stock returns, separate idiosyncratic returns from factor returns. What matters are the returns relative to the market and the industry of a stock. 
+ \end{insightenv}
+ First, views should be primarily based on idiosyncratic returns. By this, I mean that the investor should consider carefully whether the investment in a stock is implicitly an industry bet, a country bet, or a style bet (e.g., investing in a high-growth stock). How can you think about this? Say that a certain company has a current price of \$53 and that you have a price forecast of \$74 at six months; a return of \%40. The first question is whether you have a forecast on the returns of the stock's industry. If you average your forecasts on the stocks that you cover and are in the industry, you may have a rough estimate of your bullishness on the industry itself; alternatively, you may develop independently a view on the industry's expected returns six-months out; say this forecast is 15\%; then your expected return on the stock is \%25, not \%40.  
+ To be sure: it is not wrong to invest in stocks with style and industry risk. The factor-based analysis of the portfolio will reveal these implicit bets and control their risk, which is one benefit of using factor risk models. However, in the stock selection process and before the portfolio construction one, it is still useful to ask which is the true source of alpha. What matters is the return of a stock relative to its industry and to the market. In a balanced portfolio, i.e., one with small risk coming from systematic sources, the  country/industry/style PnL of one stock will be counterbalanced by opposite PnL in other stocks. Factor sources of returns are a nuisance rather than a true source of alpha.
+  
+Secondly, the returns should be in expectation. Investors usually formulate scenarios, and assign to each of them subjective probabilities. Under each scenario, they estimate the return of the stock. The input to the portfolio construction should be the expected return, i.e. the sum-product of returns and probabilities.
+
+Thirdly, the expected returns should be expressed over the same investment horizon. If  stocks have different horizons, they should be made consistent by scaling them to a common one. Say that we set the horizon at three months; then we multiply the expected return by the ratio (3 months)/(stock's investment horizon). The three-month horizon is arbitrary. What matters is that, whenever forecasts for different stocks are at different horizons, they should be adjusted so that longer-horizon forecasts get adjusted downward compared to short-horizon ones.  (Box \ref{proc:scalereturns})
+ 
+\begin{procedureenv}{\label{proc:scalereturns}Estimate expected returns.}  
+ For each stock in your universe:
+\begin{enumerate}
+	\item Set an investment horizon $T$, and a price forecast at that horizon.
+	\item Compute the forecasted total return at that horizon 
+	\item $$r_{\text{total}}=\frac{\emph{(price forecast)}}{\emph{(current price)}}-1$$
+	\item Estimate industry returns $r_{\text{industry}}$ over the same horizon.
+	\item Estimate \emph{forecasted idiosyncratic} return $r_{\text{idio}}=r_{\text{total}}-r_{\text{industry}}$.
+    \end{enumerate}
+     Convert all the expected returns to the same investment horizon, by dividing the return by the horizon: $\alpha= \bar r/T$.
+\end{procedureenv}
+ \section{Risk-Based Sizing}\label{ssc:riskbasedsizing}\index{Sizing!Risk-based}
+ How do we convert these ideas into action?   There are complicating factors:
+\begin{itemize}
+	\item What about the risk of the stock's returns? For example, say that stock A has in your view an expected return of 15\% in one-year horizon, while stock B has only 10\%. However, the annualized volatility of stock A is 30\%, while stock B's is 15\%. How would this piece of information enter into your sizing decisions?
+	\item Stocks are part of a portfolio; usually a new investment idea is added to a portfolio. How does the existing portfolio affect your sizing decision?
+	\item Your knowledge of returns is imprecise. You may think that stock A is a better opportunity than stock B; but when you analyze your past decisions, you learn that your relative value decisions were no better than a coin toss: in 50\% of cases, the smaller opportunity had a greater return. Shouldn't this consideration factor into your decision?
+	\item Risk is also imprecisely measured. How does risk forecast error affect our sizing decisions?  
+	\item Most important of all, what is your objective?
+\end{itemize}
+Let us start with the last question. If your goal were to maximize expected returns \emph{and} your expected returns forecasts were accurate, the investment decision would be straightforward: the portfolio would hold a single stock, the one with highest expected returns. Those who follow this rule need to read this book the most, but probably don't have enough money to buy it -- poetic justice. A second decision criterion would be to maximize expected returns subject to a constraint on maximum tolerable risk, which in our analysis, is described by portfolio volatility. While this seems an innocuous enough objective, it can result in very different rules. Some rules are right in theory and correct \emph{ex ante}, but don't work as well \emph{ex post}. I review the rules below, from simplest to most complex, and discuss their merit. In the following, we assume that the stocks are uncorrelated. This yields simple formulas, but also is the appropriate modeling framework when we think about idiosyncratic returns, since these are approximately uncorrelated. 
+
+
+We choose the sizing candidates based on three criteria. The first one is \emph{simplicity}. The rules need only two inputs (at most): expected returns and volatilities, combined via simple ratios. The second one is \emph{practical relevance}. The rules must be widely in use, if not in the fundamental investing community, in the quantitative one. Lastly, we require that the rules be \emph{principled}.\\
+
+
+\textbf{The Proportional Rule}. \index{Sizing!Proportional}The simplest rule of all is the proportional rule. We build a portfolio of  positions  proportional to our buy-or-sell view. This rules ignores all but the essential information. The relative size of the conviction does not enter the sizing decision, neither does the volatility of the stock. An even simpler version of this rule, the ``1/N'' rule, simplifies the decision by sizing equally the longs and shorts. It has been analyzed in detail in \citep{demiguel2009}.\\
+
+\textbf{The Risk Parity (RP) Rule}. \index{Sizing!Risk-parity based}If instead of equal sizing the position according to their gross market value, we size them so that their dollar idiosyncratic volatility is equal, then the GMV must be such that  $$\text{\emph{(Gross Market Value)}}_i \times \text{\emph{(\% idiosyncratic volatility)}}_i = \text{\emph{(constant)}}$$
+i.e., the GMV is proportional to the inverse of the stock's idiosyncratic volatility, and its side is determined by the long-short rule \citep{choueifaty2008, jurczenko2015}.\\
+
+\textbf{The Mean-Variance (MV) Optimal Rule}.\index{Sizing!Mean-variance based} Suppose that we want to have long or short theses for our stocks, and we want to construct a portfolio with the least idiosyncratic variance among those that meet a certain expected return. In this case, it can be shown that the single position is proportional to the inverse of the stock's idiosyncratic variance \citep{markowitz1959}.\\
+
+\textbf{The Shrinked Mean-Variance (SMV) Optimal Rule}.\index{Sizing!Shrinked mean-variance based} We also include a variant of the rule, in which we use minimum-variance allocation, but using modified idio variances. These variances are a weighted average of the stock's idio variance and the average stock idio variance in the sector at the time of the invested period. For example, a 25\% shrinkage uses 75\% of the stock's idio variance, and 25\% of the industry's variance. The realized Sharpe Ratio\index{Sharpe Ratio} is consistently  higher for risk parity and for the proportional ratio than for the mean-variance. For more details on a justification for this approach, see Section \ref{ssc:robustmvo} in the Appendix.
+% 
+%\begin{table}[ht]
+%\caption{\label{tab:sizingrules}Possible sizing rules. $\alpha$ is the expected return of a stock, $\sigma$ its volatility, $\sigma_{\text{sector}}$ the average volatility of stocks in the sector, and $p$ a shrinkage factor between 0 and 1.}{
+%\begin{tabular}{rrrr}
+%  \hline
+% Proportional &   Risk Parity & Mean-Variance & Shrinked Mean-Variance \\   
+% \hline
+% $\alpha$  & $\alpha/\sigma$ & $\alpha/\sigma^2$ & $\alpha/[p\sigma^2+(1-p)\sigma^2_{\text{sector}}]$  \\   
+% \hline
+%\end{tabular} 
+%}{}
+%\end{table}
+\begin{procedureenv}{\label{proc:sizealphas}Sizing alphas into positions.} 
+For each stock in your universe with expected returns $\alpha$, percentage idiosyncratic volatility $\sigma$, average sector volatility $\sigma_{\text{sector}}$, and shrinkage factor $p$ between 0 and 1, use one of the following methods to set the target Net Market Value of the stock (NMV):
+\begin{enumerate}
+    \item \emph{Proportional}: $\NMV=\kappa\alpha$
+    \item  \emph{Risk Parity}:  $\NMV=\kappa\alpha/\sigma$
+    \item \emph{Mean Variance}: $\NMV=\kappa\alpha/\sigma^2$
+    \item \emph{Shrinked Mean Variance}: $\NMV=\kappa\alpha/[p\sigma^2+(1-p)\sigma^2_{\text{sector}}]$
+\end{enumerate} 
+Choose the constant $\kappa$ so that the portfolio's GMV or the portfolio's volatility meets your predefined target.
+\end{procedureenv}
+\section{\starsection Empirical Analysis of the Sizing Rules}
+Mean-Variance optimal portfolios have been a staple of financial theory since the mid-1960s, and it is tempting to adopt it uncritically. Markowitz himself set out to use the theory he helped develop and was actively involved in creating the Arbitrage Management Company in 1968. The naive application of the theory did not succeed, and the company was shut down after three years. It is part of financial lore that the mean-variance optimal portfolios resulted in highly unintuitive allocations, and that Markowitz himself eventually resorted to equal weighting. Many practitioners after Markowitz have witnessed firsthand somewhat unintuitive portfolios resulting from mean-variance portfolio construction, and the sometimes terrible performance that results from them. As early as 1971 \citep{frankfurter1971} and then again in 1980 \citep{jobson1980} researchers observed that estimation error could wreak havoc on MVO portfolio construction. Perhaps it is easiest to think about this with the simplest case: you have an investment universe of 100 stocks with identical volatilities. To make things even simpler, the stocks have uncorrelated returns. You estimate the volatilities using daily returns over the past six months and size the positions using the MVO rule. You would expect the positions to be equally sized, save for a small estimation error. Figure \ref{fig:sizing_empirical} shows the sizes of the stocks in the MVO, based on simulated data. The average oversizing or undersizing is about 9\%. Eleven stocks have a mis-sizing in excess of 20\%. The larger positions occur exactly where the error is bigger.
+\begin{figure} 
+  \includegraphics[width=\linewidth]{figures/sizing_MVO}
+    \caption{Position sizes in a simulated portfolio.}
+  \label{fig:sizing_empirical}
+\end{figure}
+
+This is the best-case scenario: normal returns, independent, not changing over time. Reality is far messier: returns have heavier tails, experience regime changes, and they have different volatilities. Under-estimation for a low-volatility stock can result in a large position and a highly concentrated portfolio. Because of this, we should compare the performance of portfolios in more realistic scenarios. In order to evaluate performances in a realistic scenario, we perform a simple experiment. We use idiosyncratic returns for the period 1998--2019, and we restrict our focus to companies in the Russell 3000 with an average daily trading volume over the previous month of \$2M or more. We split this twenty-two-year investment period in one-month investment horizons. At the beginning of every month, we generate alpha signals within each sector, with a positive cross-sectional correlation (5\%) with the following one-month returns.
+
+There are many ways to generate alpha signals, and we choose two:
+\begin{enumerate}
+	\item Alpha signals drawn from a normal distribution. Empirically, PM-generated signals can be approximated with this distribution;
+	\item Simple buy/sell alpha signals with size equal to 1 or -1. These are at the other end of the spectrum, in the sense that there is no simpler way to describe a thesis. These signals ignore conviction.
+\end{enumerate} 
+ We construct portfolios made of 50, 100 and 200 stocks using the four rules defined in Section \ref{ssc:riskbasedsizing}, with unit Gross Market Value.\footnote.{We also performed a test in which the portfolios had unit volatility and obtained similar results. We omit them for the sake of brevity.} Then, we estimate the Sharpe Ratio\index{Sharpe Ratio} of the three rules for each industry. We repeat the process over a large number of simulated alphas, and average the Sharpe Ratios. The results for gaussian signals are visualized in Figure \ref{fig:portfolio_performance_comparison_gaussian}, and for buy/sell signals are in Figure \ref{fig:portfolio_performance_comparison_buysell}.
+%
+\begin{figure}[!htbp]
+  \includegraphics[width=\linewidth]{figures/alpha_sizing_ic0_05} 
+  \caption{Realized Sharpe Ratios for sectors-based portfolio for portfolios of 50, 100 and 200 stocks, for the case of normally-distributed signals.}
+  \label{fig:portfolio_performance_comparison_gaussian}
+\end{figure}
+ \begin{figure}[!htbp] \includegraphics[width=\linewidth]{figures/alpha_sizing_signed_ic0_05}
+    \caption{Realized Sharpe Ratios for sectors-based portfolio for portfolios of 50, 100 and 200 stocks, for case of buy/sell signals.}
+  \label{fig:portfolio_performance_comparison_buysell}
+\end{figure}
+The results are consistent across sectors and portfolio breadths. The simplest method -- the proportional allocation rule -- outperforms the others; in order: Mean Variance (Shrink 75\%), Mean Variance (Shrink 50\%), Risk Parity, Mean Variance (Shrink 25\%), and Mean Variance.
+
+
+\begin{table}[ht]
+\centering
+\caption{\label{tab:sizingrules_results}Sharpe Ratio for different rules based on \emph{predicted} volatility, for portfolios of breadth of 100 stocks.}{\begin{tabular}{lrrrr}  \hline
+   & \multicolumn{2}{c}{alpha}  & \multicolumn{2}{c}{loss}   \\ method & gaussian  & eq. w. & gaussian &  eq. w. \\   \hlineProportional & 1.61 & 1.29 &   &   \\   Mean Variance (shrink 75\%) & 1.55 & 1.23 & -4\% & -4\% \\   Mean Variance (shrink 50\%) & 1.46 & 1.17 & -9\% & -9\% \\   Risk Parity & 1.46 & 1.16 & -9\% & -10\% \\   Mean Variance (shrink 25\%) & 1.34 & 1.07 & -16\% & -17\% \\   Mean Variance & 1.07 & 0.83 & -34\% & -35\% \\    \hline\end{tabular}
+}{}
+\end{table}
+Table \ref{tab:sizingrules_results} reports the relative improvement (averaged across sectors). The results are striking for two reasons. First, they show the impact that alpha sizing alone can have on the Sharpe Ratio. By choosing a method over a different one it is possible to gain or lose 10 to 30 points in relative risk-adjusted performance. Second, they call into question the naive MV portfolio construction rule: The simple mean-variance rule performs considerably worse than the others: 34\% and 35\%  for gaussian and buy/sell signals. Shrinked Mean-Variance with 75\% of the weight assigned to the sector volatility performs quite close to the Proportional method. Why is this the case? One possibility is that estimation error of volatilities play a role. To test if volatility estimation error is the issue, we do not use the predicted volatilities but instead the realized volatility during the investment month for which we created the portfolio. In other words, we have foresight of the coming-month volatilities, which we use in Box \ref{proc:sizealphas}. The results are in Table \ref{tab:sizingrules_results1}, and do not change significantly when compared to those in Table \ref{tab:sizingrules_results}.
+% 
+\begin{table}[!htbp]
+\centering
+\caption{\label{tab:sizingrules_results1}Sharpe Ratio\index{Sharpe Ratio} of different strategies using \emph{realized} volatility, for portfolios of breadth of 100 stocks.}{\begin{tabular}{lrrrr}
+  \hline  & \multicolumn{2}{c}{alpha}  & \multicolumn{2}{c}{loss}   \\ 
+   \cline{2-5} method & gaussian   & eq. w. &  gaussian & eq. w. \\   \hlineProportional & 1.61 & 1.29 &   &   \\   Mean Variance (shrink 75\%) & 1.45 & 1.16 & -10\% & -10\% \\   Mean Variance (shrink 50\%) & 1.33 & 1.06 & -18\% & -18\% \\   Risk Parity & 1.30 & 1.04 & -19\% & -19\% \\   Mean Variance (shrink 25\%) & 1.19 & 0.95 & -26\% & -27\% \\   Mean Variance & 0.86 & 0.68 & -46\% & -47\% \\    \hline\end{tabular}
+}{}
+\end{table}
+%
+The real issue however lies with a different, subtle effect associated to any type of volatility scaling.\index{Volatility!Scaling} To identify it, we cannot rely on historical data, but rather we generate a controlled experiment where the parameter under control is the \emph{dispersion of stock volatilities in the investment universe}.   
+ 
+Here is an example. First, take a universe of one hundred stocks, all with volatilities equal to 25\%. Then, consider another investment universe in which half the stocks have volatility of 40\%, and the other half have volatilities of 10\%. We have forecasted expected returns for each of these stocks. Our forecast is noisy, so for each stock, the realized return is on average off by 5\% compared to the forecast. In the case of the first investment universe, mistakes carry the same costs across all stocks, because they have all the same volatilities, and therefore their sizes are determined by their expected returns only. In the case of the second investment universe, however, costs are borne asymmetrically. Low-volatility stocks are sized higher than high-vol ones; in fact, much higher in the case of Mean-Variance scaling. If we make a mistake of 5\% in the expected return forecast on a low-volatility stock, we pay a {much} higher cost than if we make the same mistake on the high-volatility one. The average NMV misallocation due to forecast error on the first universe, using the Mean-Variance Rule, is $0.05/0.25^2=0.8$. The average NMV misallocation in the second universe is $(1/2) \times 0.05/0.10^2 + (1/2) * 0.05/0.40^2=2.65$, a 332\% increase! 
+%
+
+In summary, it is not the volatility estimation error that matters, but rather the estimation error of the expected returns, combined with the fact there is variation in volatilities across the stock universe. To underscore this fact, in Table \ref{tab:sizingrules_simulated_results} I show the results of a more realistic simulation, in which the stock volatilities average 34\% and have increasing dispersion.  I run 4000 simulations of returns for one hundred stocks over a period of 3 years. Stocks have average volatility of 30\%, but we allow for volatilities to vary across stocks; e.g., in one simulation, some stocks have a volatility of 28\% and some have a volatility of 40\%. The standard deviation of volatilities across stocks is displayed in the first column of the table and characterizes the heterogeneity of the population of securities. Variances are estimated over a period of 63 trading days. The portfolios are unit-variance, and their realized Sharpe Ratios is displayed in columns 2--5. In addition to the mean-variance allocation, I am adding yet another rule: the ``exact mean-variance allocation''. This is the allocation when the stock volatility is known exactly, without any estimation error. The difference in Sharpe Ratio between MV and $\text{MV}_\text{exact}$ is only due to this additional knowledge, and it is minimal. The results confirm the intuition from our toy model of stock volatilities. When volatilities across stocks are identical, the Sharpe Ratio is identical across methods. As dispersion increases, the Proportional rule pulls away, the Risk Parity one degrades less, and the Mean-Variance -- with or without foresight -- underperforms. 
+%
+\begin{table}[!htbp]
+\centering
+\caption{\label{tab:sizingrules_simulated_results}Results of simulated strategies using different sizing methods.}{ \begin{tabular}{rrrrr}  \hline  std.dev. of stock & Proportional & Risk Parity & MV & $\text{MV}_{\text{exact}}$ \\    \hline    0.0 & 3.5 & 3.5 & 3.5 & 3.5 \\     7.8 & 3.5 & 3.4 & 3.0 & 3.1 \\    18.0 & 3.4 & 3.0 & 2.1 & 2.1 \\    33.8 & 3.3 & 2.5 & 1.1 & 1.2 \\    \hline\end{tabular}
+}{}
+\end{table}
+This long section boils down to a simple recommendation, highlighted in Insight \ref{heur:sizing}: 
+\begin{insightenv}{\label{heur:sizing}Sizing heuristic.}
+	Using target positions that are proportional to the forecasted expected returns of a stock beats other common methods.
+\end{insightenv}
+
+\section{From Ideas to Positions}
+I have omitted an important step in the process of translating fundamental ideas into positions. Say that you have estimated the expected returns for a small portfolio shown in Table \ref{tab:investmentideas} and want to convert it into a portfolio. The NMVs are just the expected returns times 15.8, so that the GMV of the portfolio matches a target level of \$315M.
+\begin{table}[ht]
+\centering
+\caption{\label{tab:investmentideas}Expected returns and NMV}{
+\begin{tabular}{rrr}
+  \hline
+  Stock &  Expected Return (\%) & NMV  \\ 
+  \hline
+ADBE & 7.8 & 123.3 \\ 
+MSFT & -0.8 & -13.2 \\ 
+CSCO & 2.4 & 38.2  \\ 
+IBM & -5.3 & -83.5 \\ 
+NVDA & 0.3 & 5.0   \\
+INTC & -3.3 & -51.9  \\ 
+\hline
+\end{tabular}
+}{}
+\end{table} 
+The problem with this simple scaling is that the portfolio will have factor risk, possibly quite a lot of it. For example, say that this portfolio has a market beta of \$15M, and a momentum exposure of \$25M. We would like to have a simple way to modify our investment ideas as little as possible, while attaining zero factor risk. I should emphasize that this a good first take to turn your ``raw'' ideas into factor-neutral ideas. It is the first word, but not necessarily the last one. One consideration to keep in mind is that transaction costs can affect sizing. Another consideration is that perhaps being rigidly factor-neutral is perhaps a bit too demanding. If you consider this procedure as a ``rule of thumb'' to compute factor-neutral sizings, you will find this very useful. In addition, it is a simple procedure, which you can implement in Excel.
+
+The problem we are solving is, in words, the following:
+
+\emph{find modified positions that minimize distance from your original convictions such that the positions have zero factor exposures and GMV equal to your target GMV}
+
+A variant of this problem requires that, instead of meeting a certain GMV requirement, we meet a certain expected volatility requirement. The solution to these two problems is in the Appendix, Section \ref{sec:proprule}; you do not need to know the details: the procedure is detailed in Box \ref{proc:sizealphas2}. 
+
+\begin{procedureenv}{\label{proc:sizealphas2}Sizing alphas into positions, with zero factor risk.}  
+You are given a factor loadings matrix $\bB$ with a number of rows equal to the the number of stocks in the estimation universe (e.g., ~2000 for the US), and a number of columns equal to the number of factors. The expected returns are collected in a vector $\alpha$. You have a known target GMV for your portfolio.
+\begin{enumerate} 
+\item Regress the column $\alpha$ against the columns of $\bB$. In formulas: $\alpha=\bB \bx+\epsilon$. The vector $\epsilon$ is the vector of residuals of the linear regression. 
+\item Standardize the vector $\epsilon$: $a_i=\epsilon_i/\sum_i|\epsilon_i|$. Here the index $i$ denotes the $i$-th stock in your portfolio.
+\item Set the NMV of stock $i$ to $NMV_i=a_i\times GMV$.
+\end{enumerate}  
+\end{procedureenv}
+
+\section{Time-Series Risk-Based Portfolio Targeting}\index{Volatility Targeting}Decisions about sizing are decisions about volatility. When you size a portfolio on a given day, you size the volatility of each individual position.  Volatility allocation decisions don't occur only at a point in time; they also occur over time.
+You make decisions about the overall portfolio size day by day. Your portfolio's GMV varies slightly daily as a result of tactical trading: opening a position; adjusting a conviction level; or closing a trade that has reached its end of life. However, in the absence of exceptional events, it stays range-bound. These exceptional events include additional capital allocation to a fund or to a portfolio, and also the occurrence of losses large enough to justify a large defensive reduction.\footnote{I devote Chapter \ref{ch:lossmanagement} to this subject.} Aside from these rare events, what should we target? Gross Market Value is one option, but not the only one. An alternative would be to target the volatility of the portfolio. GMV and volatility targeting are by far the two most common options adopted by practitioners and the latter has recently attracted the attention of academic as well \citep{moreira2017, moreira2019, harvey2018}. Compared to GMV targeting, volatility targeting has one obvious benefit, and a potential non-obvious one. The obvious benefit is that portfolio volatility is a better measure of risk than GMV. Say that you want to compare the risk of your portfolio over time, and your GMV is constant at \$1B in the first half of 2020. Was the risk of the portfolio the same in January as it was in March? Obviously not! The volatility of the same portfolio, seen through the lens of its predicted volatility, would have shown a much increased risk in March; and this information would have been both somewhat correct and useful to the manager. Yet, a portfolio manager is not compensated for volatility management. Should you care about it, if it reduced your profitability? This is where the second benefit may come in. The hypothesis we want to test is that volatility targeting may increase the Sharpe Ratio and/or the return on GMV of the strategy. The mechanism by which this may happen is simple. Volatility is persistent\index{Volatility!Persistence} over time. A week of high volatility is likely to be followed by a day of high volatility; the same for a volatile month. This means that volatility is predictable to some extent. PnL however, does not appear to be predictable for fundamental strategies. High PnL today does not portend high PnL tomorrow. If that is the case, then if we reduce the volatility back to its target level when it spikes should allow you to navigate the risk of the portfolio in the near future, without affecting its profitability much. Many things could disprove this story, however. First, by reducing volatility and GMV, we may affect the magnitude of PnL; second, large volatility spikes are associated to PnL losses. What if PnL is reverting? Then, the chain of events would be
+\begin{align*}
+ \text{\emph{(volatility increase)}} \rightarrow &\text{\emph{(PnL loss)}} \rightarrow \text{\emph{(volatility reduction)}}\\
+ \rightarrow & \text{\emph{(smaller PnL gain due to derisking)}}
+ \end{align*}
+We need at least some empirical confirmation that the volatility targeting story holds. To this effect, we focus on the idiosyncratic volatility of the portfolio, in the spirit of the separation of concerns\index{Separation of Concerns}\index{Separation of Concerns} we discussed at the beginning of the chapter. We test both GMV and volatility targeting under many designs:
+\begin{enumerate}
+\item Using normal signals and buy/sell signals; 
+\item With signals one month ahead and three months ahead. The goal of longer-term signals is to allow for PnL reversion in the aftermath of a volatility spike;
+\item On portfolios of different breadth: 50, 100, and 200 stocks;
+\item For each sector.
+\end{enumerate}
+For each combination signal type/signal horizon/breadth/sector, we run 50 simulations for the period 1998-2019 on US stocks; in the simulations, GMV and volatilities are targeted on a daily basis. An objection to such a daily procedure is that it could be too time-consuming and expensive. It is however, a good approximation; monthly targeting, for example, yielded similar results (I am omitting these simulations for the sake of brevity).
+
+The results for normal signals are shown in Figure \ref{fig:volatility_timing_comparison_gaussian}, and for buy/sell signals in Figure \ref{fig:volatility_timing_comparison_buysell}. Each plot in the grid shows the Sharpe Ratio (y axis) for each sector (x axis), for GMV and volatility targeting. The grid controls for the breadth of the portfolio (columns) and forecasting horizon of the alphas (rows). The results are very consistent: for every signal type, horizon, sector, and portfolio breadth, volatility targeting generates higher risk-adjusted returns. 
+\begin{figure}[!htbp] 
+\includegraphics[width=\linewidth]{figures/sharpe_vol_timing_gaussian_ic0_05} 
+  \caption{Realized Sharpe for the case of normally-distributed signals.}
+\label{fig:volatility_timing_comparison_gaussian}
+\end{figure}
+ \begin{figure}[!htbp] \includegraphics[width=\linewidth]{figures/sharpe_vol_timing_signed_ic0_05}
+  \caption{Realized Sharpe for the case of buy/sell signals.}
+  \label{fig:volatility_timing_comparison_buysell}
+\end{figure}
+% 
+There is variation across sectors, though, and this variation matters to PMs, who are usually covering individual sectors. Tables \ref{tab:timing_monthly} and \ref{tab:timing_quarterly} show the Sharpe Ratios of GMV and volatility targeting strategies, for both monthly and quarterly forecasting horizons. The improvement is higher for TMT and financials. We can confirm the benefits of time-series volatility targeting, and we summarize in Box \ref{heur:vol_targeting}.
+%
+%
+\begin{insightenv}{\label{heur:vol_targeting}Benefits of Volatility Targeting.}
+	Targeting Volatility has two benefits: 
+	\begin{enumerate}
+		\item It controls for risk and maximum losses better than GMV targeting;
+		\item It results in higher risk-adjusted performance.
+	\end{enumerate}
+	 Volatility is persistent and partially predictable, while PnL has no strong relationship to volatility.  \emph{Not} targeting volatility doesn't take advantage of the fact that we can predict that future volatility will be high if current volatility is high.
+\end{insightenv}
+\begin{table}[ht]
+\centering
+\caption{\label{tab:timing_monthly}Sharpe Ratio of unit-GMV and unit-dollar volatility scaling, with one-month-ahead forecasts and gaussian and buy-sell signal.}{\begin{tabular}{@{\extracolsep{4pt}}lrrrrrr@{}}  \hline  & \multicolumn{3}{c}{buy/sell} & \multicolumn{3}{c}{gaussian}\\   \cline{2-4} \cline{5-7} sector & GMV & vol & vol \% gain  & GMV & vol & \%  vol gain  \\     \hline   consumer & 1.29 & 1.34 & 3.9 & 1.61 & 1.67 & 3.9 \\   energy & 1.35 & 1.38 & 2.4 & 1.63 & 1.68 & 2.8 \\   financials & 1.14 & 1.27 & 11.5 & 1.47 & 1.62 & 10.6 \\   healthcare & 1.32 & 1.36 & 2.7 & 1.60 & 1.64 & 2.2 \\   industrials & 1.26 & 1.32 & 4.3 & 1.60 & 1.68 & 5.3 \\  TMT & 1.17 & 1.30 & 10.3 & 1.51 & 1.62 & 6.9 \\    \hline\end{tabular}
+}{}
+\end{table}
+%
+%
+\begin{table}[ht]
+\centering
+\caption{\label{tab:timing_quarterly}Sharpe Ratio of unit-GMV and unit-dollar volatility scaling, with one-quarter-ahead forecasts and gaussian and buy-sell signal.}{\begin{tabular}{@{\extracolsep{4pt}}lrrrrrr@{}}  \hline  & \multicolumn{3}{c}{buy/sell} & \multicolumn{3}{c}{gaussian}\\   \cline{2-4} \cline{5-7} sector & GMV & vol & vol \% gain  & GMV & vol & \%  vol gain  \\     \hline  consumer & 0.71 & 0.7 & 4.2 & 0.93 & 0.97 & 4.7 \\   energy & 0.74 & 0.77 & 4.7 & 0.98 & 1.01 & 3.3 \\   financials & 0.69 & 0.77 & 11.2 & 0.85 & 0.95 & 12.0 \\   healthcare & 0.73 & 0.75 & 3.1 & 0.92 & 0.97 & 5.2 \\   industrials & 0.75 & 0.78 & 4.1 & 0.91 & 0.98 & 7.5 \\   TMT & 0.78 & 0.81 & 4.0 & 0.88 & 0.96 & 8.1 \\    \hline    
+\end{tabular}
+}{}
+\end{table}
+\section{\starsection Frequently Asked Questions About Performance}
+\begin{itemize}
+  	\item[Q:] \emph{How do I convert the Sharpe Ratio\ computed on daily returns to an Annualized Sharpe?}\index{Sharpe Ratio!Change of Horizon}
+  	\item[A:] From the earlier question: the annualized volatility of a strategy is equal to 
+  	$$\sqrt{252}\times \text{\emph{(daily volatility)}}$$
+  	The annualized return of a strategy is ${252}\times \text{\emph{(daily return)}}$. Putting the two together:
+  	\begin{align*}
+  		\text{\emph{Sharpe}}_{\text{annualized}}=&\frac{\text{\emph{(annualized return)}}}{\text{\emph{(annualized volatility)}}}\\
+  		=& \frac{252 \times \text{\emph{(daily return)}}}{
+  		\sqrt{252} \times \text{\emph{(annualized volatility)}}}\\
+  		=& \sqrt{252} \frac{ \text{\emph{(daily return)}}}{
+  	  \text{\emph{(daily volatility)}}}\\
+  	    =& \sqrt{252}\times\text{\emph{Sharpe}}_{\text{daily}}
+  	\end{align*}
+ 		%
+ 	A similar calculation holds for conversion from weekly to annual: 
+ 	$$\text{\emph{Sharpe}}_{\text{annualized}}=\sqrt{52}\times\text{\emph{Sharpe}}_{\text{weekly}}$$
+\item[Q:] \emph{How Reliable is the estimate of my Sharpe Ratio? Shouldn't you provide a confidence band?}\index{Sharpe Ratio!Confidence Interval}
+\item[A:] Yes, the estimate of Sharpe Ratio is imprecise, and it is possible to estimate confidence intervals. The interval depends on the assumptions you make about returns; a convenient reference is \citep{lo2002}. A simple formula for the approximate 95\% confidence interval on the annualized Sharpe Ratio is the following:
+\begin{align*}
+	\text{\emph{(Sharpe Ratio)}}= \text{\emph{(Sharpe Ratio Estimate)}} \pm 1.96 \sqrt{\frac{1+(1/2)\text{\emph{(Sharpe Ratio Estimate)}}^2}{\text{\emph{(number of observations)}}}}
+\end{align*}
+The term $\sqrt{{1+(1/2)\text{\emph{(SR Estimate)}}^2}/{\text{\emph{(\# of obs.)}}}}$ is the \emph{Standard Error of the Sharpe Ratio}.
+Let's make a concrete example. Suppose you have a three-year history of daily returns (756 trading days). The daily Sharpe Ratio is 0.1; see above for the relationship between daily and annualized Sharpe Ratios. The Standard Error is $\sqrt{(1+0.1^2/2)/756}=0.036$. If we annualized the Sharpe Ratio and the Standard Error, we obtain a Sharpe Ratio of 1.6 and an s.e. of 0.6. The 95\% confidence interval is $(1.6-1.2, 1.6+1.2)=(0.4, 2.8)$.
+\end{itemize}
+% 
+\newpage
+\section{Takeaway Messages} 
+\begin{takeawayenv}
+	\begin{enumerate}
+		\item Separate in your mind factor and idiosyncratic returns; specifically, think about the role of market and industry returns on the stocks you cover. When estimating target returns, think about \emph{idiosyncratic returns}.
+    	\item For each stock in your universe, develop a view on its \emph{expected idiosyncratic} return $\bar r$ at a certain investment horizon $T$ (e.g., 10\% at 2 months);
+    	\item Convert all the expected returns to the same investment horizon, by dividing  the return by the horizon: $\alpha= \bar r/T$.
+    	\item Convert expected returns into factor-neutral expected returns:
+ 	\begin{enumerate}
+		\item Regress the column $\alpha$ against the columns of the loadings matrix $\bB$. In formulas: $\alpha=\bB \bx+\epsilon$. The vector $\epsilon$ is the vector of residuals of the linear regression. 
+		\item Standardize the vector $\epsilon$: $a_i=\epsilon_i/\sum_i|\epsilon_i|$. Here the index $i$ denotes the $i$-th stock in your portfolio. 
+	\end{enumerate}
+	This step ensures that the impact of factor bets on portfolio returns is eliminated.
+	\item Convert orthogonal alphas into single-position NMVs, by choosing one of two rules:
+	\begin{enumerate}
+	\item\emph{Proportional rule}: set the NMV of stock $i$ to $NMV_i=a_i\times \text{\emph{(target GMV)}}$. 
+	  \item \emph{Shrinked Mean Variance}: set the NMV of stock $i$ to $NMV_i=\kappa a_i/[p\sigma_i^2+(1-p)\sigma^2_{\text{sector}}]$ with $\kappa$ such that the total GMV meets the target requirement.
+	\end{enumerate}
+	In practice, the simplest rule (proportional) may be preferable, especially in sector-focused portfolios.
+	\item Over time, scale the GMV of the portfolio so that the predicted dollar idiosyncratic volatility of the portfolio matches a given target. Volatility targeting improves risk-adjusted performance.
+	\end{enumerate}
+\end{takeawayenv}
+
+% 

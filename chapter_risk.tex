@@ -1,0 +1,107 @@
+\chapter{The Statistical Properties of Asset Returns}\label{ch:statisticalproperties}
+\chaptermark{Statistical Properties}
+\label{ch:returnproperties}
+When is the last time that you read about the statistical properties of asset returns? Indeed, when was the \emph{first} time? You almost certainly were introduced to normal (or Gaussian) random variables and probably learned in an undergraduate class that asset returns can be approximated by lognormal returns. Unless you trade options, it is unlikely that you applied this model or pondered its relevance to your day-to-day investment process.  Your livelihood depends on asset returns, and you experience them each day; your familiarity with them makes their quantitative understanding seem almost superfluous. In this chapter, I hope to convince you of the contrary. Like a good heart surgeon has a working knowledge of hematology, so you, the investor, should know returns, their distinctive features, their risks. This understanding will also motivate, and set the stage, for some of the remaining chapters. For example, why have stop losses? What is the role of diversification in reducing extreme losses? 
+
+The specific objectives for this chapter are:
+\begin{itemize}
+	\item To describe the returns through an empirical data, and, in the process, to introduce you to the difference between returns with thin tails and thick tails, and how does it change your perspective on investments;
+	\item to justify the existence of factor models, and also to highlight their limits;
+	\item to summarize the relevance of this analysis to your investment process.
+\end{itemize}
+\section{The Empirical Properties of Returns}
+Modern Portfolio Theory relies on simplifying assumptions. One way to justify the original Capital Asset Pricing Model is to assume normal returns \citep{huang1988}. The normal distribution is ubiquitous for good reasons. First, it comes with an origin story. If you take the average of observations that are ``well-behaved'' enough, its distribution will look more and more like a bell-shaped curve as the number of observations grows. In this way, the normal distribution is the true child of the XIX century, when controlled experiments in chemistry, electrostatics, and engineering started to occur and be systematically reported. Another reason for the normal distribution's success is that it simplifies things. The sum of two normally distributed variables is normally distributed. And even if they are not normally distributed, and even if you are not summing things up, the ``normal approximation'' kicks in, provided that there are enough observations, and that they are ``well-behaved''. In Section \ref{sec:measuringrisk} you saw that that volatilities of independent asset returns follow Pythagoras' law. This property does not depend on the returns being normally distributed. However, If returns are normally distributed, the returns are also normally distributed. By extension, a portfolio's returns are normally distributed. If returns are not normally distributed \emph{but their volatilities are finite}  What does it mean, in practice? At this point a few numbers come in handy; and you may want to keep it in your toolkit, because thinking about ``gaussian returns'' is always useful, if not realistic.
+
+The height of person is \emph{approximately} normally distributed; as of 2008, the average male height aged 20 to 29 year old is 5 ft. and 9.5 in., with a standard deviation of 3 in. Over dinner, 5 friends   in this demographic group sum their heights, for lack of topics of conversation. You can be confident that: 
+\begin{enumerate}
+	\item The average height at the table is very close to 5 ft. and 9.5 in. and has a standard deviation close to $3/\sqrt{5}\simeq 1.3$ in.;
+	\item say that the observed sum of the heights greater than then sum of the average heights; for example, 35 ft. It is extremely unlikely that one single person at the table has contributed to this large value by, say, being 12 ft tall.
+\end{enumerate}
+The first property is one of the most fundamental facts of Statistics. Averages of replicas of random variables concentrate around a value; we call this the \emph{Concentration Phenomenon} \citep{boucheron2013}. It's not only averages that concentrate; the sum concentrates too, on a relative basis, in the sense that the ratio between error  and  expected value of the sum becomes smaller and smaller, as we keep adding summands. Diversification, in a nutshell.
+
+For investment purposes, the second property is no less important. When summing random quantities, each of contributes moderately to the total. An illuminating metaphor for this phenomenon is that it behaves like a \emph{conspiracy}: if the total height is above average, everyone at the table contributed in part, with no member being an outstanding contributor \citep{nair2021}. If your annual total caloric intake in a year is too high, it is overwhelmingly likely that you ate too much in each meal. If you drove your commuting car more than usual last year, it is unlikely that the mileage increase is caused by a single trip of driving. 
+However, if you look around you, you will note that there are exceptions. There are classes of events for which the sum is driven by a single large value. Consider earthquakes. In the past twenty years, two years stood out with a large number of casualties: 	in 2004 298,000 people died from earthquakes; in 2010 226,000 people died. The 2004 year was driven by the Indian Ocean earthquake, which caused 227,000 deaths in Indonesia; in 2010 the Haiti earthquake caused 222,000 deaths. In each case, a single event dominated the total count. Still following \citep{nair2021}, we call this phenomenon the \emph{Catastrophe Phenomenon}: when a sum of terms is much greater than its expected value, the largest term in the sum is contributing disproportionately to it, very much like a catastrophe. This phenomenon is indeed very common. Here is an incomplete list of data whose distribution satisfies the Catastrophe Phenomenon \citep{clauset2009}:
+\begin{itemize}
+	\item the intensity of wars measured by deaths in battles, divided by the number of citizens of the warring nations;
+	\item the severity of terrorist attacks;
+	\item the size of files sent over the internet;
+	\item the size of cities;
+	\item the frequency of US family names;
+	\item the number of adherents to religious denominations;
+	\item the market cap of US public companies;
+	\item the size of wildfires;
+	\item the net worth of individuals.
+\end{itemize}
+Perhaps no one more has done more than N.N.Taleb \citep{taleb2005, taleb2010} to illustrate this phenomenon, show its ubiquity, and warn reader against ignoring its consequences. On the research side, mathematicians have characterized the conditions for the emergence of the Catastrophe Phenomenon: the existence of heavy tails for the distribution of the random terms. While the general condition is a bit involved, for our purposes it is enough to mention one property that is sufficient for heavy tailed-ness: the presence of \emph{power-law}\index{Power-Law Distribution}, or  \emph{Pareto}\index{Pareto distribution}, distribution. You know that, for large values of the random variable (in ``the tail''), the normal distribution has a probability density of the form
+%
+\begin{figure}[h!bt]
+\begin{tabular}{cc}
+  \includegraphics[width=53mm]{figures/normal_pareto_linear} &   \includegraphics[width=53mm]{figures/normal_pareto_log} \\
+(a)  linear y-axis & (b) logarithmic y-axis\\[6pt]  
+\end{tabular} 
+    \caption{\label{fig:normal_pareto} Panel (a): density of the right tail for a normal distribution (continuous line) and a power-tail distribution  with $\alpha=4$ (dashed line) and $\alpha=7$ (dotted line). The y scale is linear. Panel (b): The same chart, but with a y logarithmic scale to illustrate the fast decay of the normal density compared to the Pareto density.}
+\end{figure}
+%
+\begin{align*}
+	e^{-{x^2}/{2\sigma^2}}
+\end{align*} 
+A power law is simpler: there is are two positive numbers $L$, $\alpha$ for which the tail distribution is
+\begin{align*}
+	\frac{L}{x^\alpha}
+\end{align*}
+Both densities become vanishingly small for large values of $x$, but there is a world of difference between the two. Figure \ref{fig:normal_pareto} shows the two distributions in the same graph. To the left, you can see that the Pareto density goes to zero faster than the normal density; there, both densities appear to be very small. However, if you ``blow up'' the y axis using a logarithmic scale (i.e., showing the order of magnitude of the probability), as shown in the graph to the right, you can see that the normal distribution truly collapses toward zero, while the Pareto goes to zero slowly. This means that large deviations, while still infrequent, occur with a much higher probability than in the Gaussian case. 
+
+It seems intuitive to consider the Concentration and Catastrophe phenomena incompatible. However, this is not the case: the two can coexist, but their interpretation is very different.  Let us summarize them in words by focusing on the sum of random PnLs,  this is the case that is most applicable to finance. For a fixed date, the PnL is sum PnL of our investments across assets; and over time, the total PnL of our strategy is the sum of the single-date PnLs.
+\begin{enumerate}
+	\item The \emph{Concentration Phenomenon} applies to random payoffs (i.e., per-stock PnL) that have finite volatilities. When we observe these random quantities, their sum gets closer to the expected value of the sum \emph{as we keep averaging more terms}. In practice, we can set an interval around the expected PnL of our PnL, (e.g., +/-5\% of this value, or maybe +/1\%). As the number of assets becomes larger, the probability that our PnL falls outside of the expected PnL goes to zero.
+	\item The \emph{Catastrophe Phenomenon} applies to a fixed number of assets with random payoffs that have finite volatilities but also are heavy-tailed. In this case, if we observe that their PnL is much higher than the expected portfolio PnL, then it is very likely that the contribution to the sum came from the single largest term.
+\end{enumerate}
+The emphasis is on what is ``large'' in the two phenomena. In the Concentration Phenomenon, we have more and more assets. Interpret this as having the degree of freedom of choosing the breadth of your portfolio. You can reduce the chances of a large deviation by diversifying. Diversification reduces tail risk. In the Catastrophe Phenomenon, we keep the number of variables fixed, and analyze what happens when we experience large deviations from the sum of their expected values. Interpret this as experiencing a five-sigma day, either a large loss or a very profitable day.
+\begin{figure}[h!bt] 
+  \includegraphics[width=\textwidth]{figures/t_distribution}      \caption{\label{fig:2assets_heavy_tail} Distribution of portfolio PnL, with two assets distributed according to a Student random variable with five degrees of freedom.}
+\end{figure}
+Here is a simple numerical example. We hold an equal-weighted portfolio of two stocks, with independent and heavy-tailed returns. The volatility of the portfolio is \$1.8M. Over 95\% of the portfolio PnL simulations falls within two standard deviation; remarkably close to a normal approximation. However, if we look at the rare events in which the portfolio PnL experienced losses or profits greater than \$15m, then we can notice two phenomena. First, these events \emph{do} happen with probability of 0.01\%, whereas in the case of Gaussian returns the probability of such an event is $10^{-50}$. Secondly, specifically in these events, the total PnL comes from one asset only. This is a contrived example, but it does happens in the everyday experience of portfolio and fund managers, at every scale, namely:
+\begin{itemize}
+	\item On a very good  year, the total PnL of the top ten most profitable days make 20\% of your annual PnL
+	\item On a very good day, the portfolio's PnL is driven by the top 10\% most profitable positions.
+	\item On a very good year, the profitability of the top 5\% most profitable stocks accounts for half the annual PnL
+	\item On a very good year, a multi-manager platform with 100 managers sees half of its PnL being earned by the top ten earning managers.
+ 	\item On a very good year, the top twenty performing hedge funds will earn the absolute majority of the PnL earned by the thousands of hedge fund allocating the \$3T assets under management of this investment class.
+\end{itemize}
+However much you magnify an investment strategy interval (year, day, hours) or a strategy's breadth (sub-strategy, portfolio, set of portfolios, set of hedge funds), this version of the ``Pareto principle'' holds. There is no magic to it. It follows directly from the distribution of assets returns. The qualitative understanding of its properties allows us to classify the risk regimes in three classes:
+\begin{enumerate}
+	\item\emph{Perfect Order}: the random quantities are thin-tailed. When random quantities are thin-tailed, they also have finite volatility. This is the case of the normal distribution, but also of other ``nice'' distributions like the exponential, the binomial, the Poisson, and of any random quantity that takes only values bounded by some number (say, between -1 and 1). This is the world of scientific experiments (test on subject X was either successful or not; or maybe somewhere in between). This is a world without surprises in which, if you have enough observations, all randomness washes away.
+	\item\emph{Utter Chaos}: the random quantities are heavy-tailed and have infinite volatilities. In this case, diversification is not guaranteed and catastrophes abound.  
+	\item\emph{Catastrophes, but not Chaos}: the random quantities are heavy-tailed, but have finite volatilities. This is the case of power-law tails, but also of log-normal distributions, and other less common distributions that find application, for example, in actuarial mathematics and population genetics. 
+	\end{enumerate}
+In order to have finite volatility, a stock return with a power tail must have an \emph{exponent} $\alpha$ greater than three. Moreover, an $\alpha$ greater than five ensures that we can estimate the volatility from historical data. When studying the tail properties of asset returns, we should keep these two thresholds in mind. What are the exponents of the returns? We look at the two components of returns separately. 
+
+
+\section{Factor Returns} 
+
+\begin{table}[!ht]\centering\begin{tabular}{lr}  \hline\hlineFactorName & \%vol (annualized) \\   \hline  Dividend Yield & 1.6 \\   Growth & 1.6 \\   Profitability & 2.2 \\   Value & 2.3 \\   Earnings Yield & 2.4 \\   MidCap & 3.1 \\   Medium-Term Momentum & 3.7 \\   Short-Term Momentum & 4.6 \\   Volatility & 5.5 \\   Market Sensitivity & 7.5 \\   Size & 7.9 \\   Market Intercept & 20.6 \\    \hline\hline\end{tabular}\caption{\label{tab:factorvolatilities} Realized volatility of style factors, January 1999-July 2020} \end{table}
+Our empirical analysis is based on the Axioma US factor model AXUS4; the data under consideration cover the period January 2007-July 2020. Style factors have varying volatility, shown in Table \ref{tab:factorvolatilities}. Value/growth factors have characteristically low volatility; market factors have larger volatility. You can see the non-normal behavior of these returns by comparing the quantiles of their observed returns with those of a normal random variable. The quantile-quantile plots are in displayed in Figure \ref{fig:factors_qqplot}. If returns were normal, they would approximately lie on the straight line. For certain factors, the deviation is especially large: Short-Term Momentum and Long-Term Momentum Larger values have very large low quantiles -- the ``momentum crashes'' I mentioned in Chapter \ref{ch:factordetails}. The estimates of the alpha factors confirm this visual clue. In Figure \ref{fig:alpha_scatter} the right and left tail exponents of the factors are shown in a scatter plot. The chart has three important messages. First, all exponent estimates are greater than three, so factor volatilities are finite. Second, almost no factor has both exponents exceeding five; in fact, only Growth satisfies this condition; and of all factors, Growth is among those with the weakest exploratory powers (besides being highly related to Value). This is an indication that factor volatility estimates present special challenges. The estimates produced by commercial risk model provider rely on local estimates and employ only the recent history of factor returns in order to describe their time-varying nature. The take-away from our observation of exponents close to three is that volatilities exist, and that their estimation is possible, but challenging. The third observation is that certain factors do exhibit heavier tails, and that their left and right tails differ. Medium-term Momentum has an especially heavy left tail. Short-term Momentum has heavy left \emph{and} right tails. The point estimates of the chart do not tell the entire story, though. These estimates come with errors, and it's useful to inspect them. For example, in Figure  \ref{fig:factors_qqplot} it appeared that the left tail of Short-Term Momentum was heavier; but in Figure \ref{fig:alpha_scatter} the left-tail exponent of Short-Term Momentum is higher than the right tail, i.e., the left tail seems thinner. What is going on? In Table \ref{tab:factors_alphas} you can see that the largest error of the two estimates is 1.0, which is larger than their difference (0.7).
+
+\begin{figure}[h!bt] 
+ \includegraphics[width=\textwidth]{figures/qqplots_joint}      \caption{\label{fig:factors_qqplot} Quantile-quantile plots of style factor returns, Jan 2009-July 2020.}
+\end{figure}
+
+
+\begin{figure}[h!bt] 
+ \includegraphics[width=\textwidth]{figures/alphas_scatter_joint}      \caption{\label{fig:alpha_scatter} Quantile-quantile plots of style factor returns, Jan 2009-July 2020.}
+\end{figure}
+
+\begin{table}[ht]\centering\begin{tabular}{lll}  \hline\hlineFactor  & $\alpha$ (left tail) & $\alpha$ (right tail) \\   \hlineDividend Yield & 4.6 \textpm 1.1 & 5.3 \textpm 1.1 \\   Earnings Yield & 4.7 \textpm 1.3 & 5.4 \textpm 1.3 \\   Growth & 6.3 \textpm 1.4 & 5.2 \textpm 1.4 \\   Market Intercept & 4.0 \textpm 0.9 & 4.3 \textpm 1.0 \\   Market Sensitivity & 5.4 \textpm 1.3 & 4.2 \textpm 0.9 \\   Medium-Term Momentum & 3.9 \textpm 0.7 & 6.4 \textpm 1.9 \\   MidCap & 4.6 \textpm 1.2 & 7.0 \textpm 2.1 \\   Profitability & 5.3 \textpm 1.6 & 4.3 \textpm 0.8 \\   Short-Term Momentum & 3.2 \textpm 0.5 & 2.5 \textpm 1.0 \\   Size & 5.1 \textpm 1.4 & 4.1 \textpm 1.0 \\   Value & 4.6 \textpm 1.0 & 4.2 \textpm 0.9 \\   Volatility & 4.8 \textpm 1.2 & 4.5 \textpm 1.0 \\    \hline\hline\end{tabular}\caption{\label{tab:factors_alphas}Factor tail exponents, with their 95\% confidence intervals. I follow the estimation procedures summarized in \cite{clauset2009} and references therein.} \end{table}
+\section{Idiosyncratic Returns}
+Next, we consider idiosyncratic returns.
+
+\begin{table}[ht]\centering\begin{tabular}{lll}  \hline\hlineSector  & $\alpha$ (left tail) & $\alpha$ (right tail) \\   \hline
+     Consumer & 3.44 \textpm 0.05 & 3.29 \textpm 0.05\\      Energy & 3.64 \textpm 0.07 & 3.44 \textpm 0.06\\     Finance & 3.31 \textpm 0.05 & 3.18 \textpm 0.05\\  Healthcare & 3.26 \textpm 0.06 & 3.09 \textpm 0.05\\ Industrials & 3.49 \textpm 0.04 & 3.45 \textpm 0.04\\  Technology & 3.69 \textpm 0.05 & 3.54 \textpm 0.04\\    \hline\hline\end{tabular}\caption{\label{tab:idio_alphas}Idiosyncratic tail exponents, with their 95\% confidence intervals.} \end{table}
+
+\begin{table}[ht]\centering\begin{tabular}{rll}  \hline\hlineBreadth & $\alpha$ (left tail) & $\alpha$ (right tail) \\   \hline10 & 4.45\textpm 0.03 & 4.14\textpm 0.03 \\   50 & 5.01\textpm 0.03 & 4.76\textpm 0.03 \\   100 & 5.09\textpm .03 & 5.02\textpm 0.03 \\   200 & 5.13\textpm 0.03 & 5.29\textpm 0.04 \\    \hline\hline\end{tabular}\caption{Exponents of daily portfolios, January 1999-July 2020} \end{table}
+
+
+\section{Diversification}
+\section{The Pareto Principle}
+  
+
