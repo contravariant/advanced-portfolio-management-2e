@@ -1,0 +1,152 @@
+A restaurant chain trades at \$100. It will announce quarterly earnings
+after the market closes. Your card-spending data suggest its restaurants
+had a strong quarter. Would you buy the stock before the close and sell at the next morning's open?
+The trade depends on the sales number and the price another investor will pay once it is public.
+
+\paragraph{Forecasting the sales number.}
+The chain reports \emph{same-store sales growth}, the percentage change
+in sales from a year earlier at restaurants open in both periods. Opening
+new locations can lift total revenue even when existing restaurants are
+losing customers. Suppose same-store sales can rise $4\%$ (a strong quarter) or fall $2\%$ (a weak quarter).
+
+Investors going into earnings give each outcome a 50\% chance.
+Their average forecast is then $+1\%$. You compare card spending at the same
+restaurants with the corresponding quarter last year and see stronger growth
+than that forecast implies. You assign a 70\% chance to $+4\%$ and a 30\%
+chance to $-2\%$. Your probability of a strong quarter is twenty percentage points above the market's.
+
+\paragraph{The opening price after each sales number.}
+Measure appreciation from the \$100 pre-announcement price to the next
+morning's opening quote. Allow just two opening prices, \$106 and \$91.
+Let $K$ be the announced same-store sales growth. For now, you and the
+market use the same two reaction probabilities,
+\[
+ q(k)=\Pr(\text{stock opens above \$100}\mid K=k)=
+ \begin{cases}
+   0.80 & \text{if } k=+4\%,\\
+   0.40 & \text{if } k=-2\%.
+ \end{cases}
+\]
+Even with strong sales the stock can fall. The chain may have filled its restaurants with discounts that hurt margins. Conversely, the shares can rise on weak sales if holders had expected worse. The prices and probabilities here are illustrative.
+
+Your $70\%$ is the probability of strong sales. The $80\%$ is the probability of a rally \emph{given} strong sales. Figure~\ref{\finiteModelFigurePrefix-entry-tree} shows how to combine them. You give a strong quarter
+followed by a rally a $0.70\times0.80=56\%$ chance. A weak quarter
+followed by a rally contributes another $0.30\times0.40=12\%$.
+Together they give you a 68\% chance of an up opening. On 14\% of paths
+you call the strong quarter correctly and the stock opens down.
+
+\begin{figure}[!htbp]
+\centering
+\begin{apmflowchart}
+\node[apm data, text width=3.05cm] (report) at (0,0)
+  {\textbf{Earnings}\\\textbf{announcement}\\Same-store sales};
+\node[apm branch, text width=3.55cm] (strong) at (4.75,1.85)
+  {\textbf{Sales up 4\%}\\70\% chance};
+\node[apm branch, text width=3.55cm] (weak) at (4.75,-1.85)
+  {\textbf{Sales down 2\%}\\30\% chance};
+\node[apm outcome, text width=4.0cm] (strongup) at (10.25,2.78)
+  {\textbf{Up to \$106 (80\%)}\\56\% of all outcomes};
+\node[apm alert, text width=4.0cm] (strongdown) at (10.25,0.93)
+  {\textbf{Down to \$91 (20\%)}\\14\% of all outcomes};
+\node[apm outcome, text width=4.0cm] (weakup) at (10.25,-0.93)
+  {\textbf{Up to \$106 (40\%)}\\12\% of all outcomes};
+\node[apm alert, text width=4.0cm] (weakdown) at (10.25,-2.78)
+  {\textbf{Down to \$91 (60\%)}\\18\% of all outcomes};
+\draw[apm connector] (report.east) -- (2.3,0);
+\draw[apm arrow] (2.3,0) |- (strong.west);
+\draw[apm arrow] (2.3,0) |- (weak.west);
+\draw[apm connector] (strong.east) -- (7.45,1.85);
+\draw[apm arrow] (7.45,1.85) |- (strongup.west);
+\draw[apm arrow] (7.45,1.85) |- (strongdown.west);
+\draw[apm connector] (weak.east) -- (7.45,-1.85);
+\draw[apm arrow] (7.45,-1.85) |- (weakup.west);
+\draw[apm arrow] (7.45,-1.85) |- (weakdown.west);
+\end{apmflowchart}
+\caption{The price probabilities in parentheses apply once the sales result is known. For example, the chance of both strong sales and a price decline is $70\%\times20\%=14\%$.}
+\label{\finiteModelFigurePrefix-entry-tree}
+\end{figure}
+
+Let $p$ be your probability of strong sales. Before the announcement, weight
+each reaction probability by the chance you assign to that sales number.
+This gives
+\[
+ \Pr(\text{stock up})=p \times q(+4\%)+(1-p) \times q(-2\%)
+                      =0.40+0.40 \times p.
+\]
+Moving twenty percentage points of probability from weak to strong sales raises the chance of a rally by eight points. If the stock had the same chance of rising after either result, improving the sales forecast would add nothing to expected trading profit.
+
+\paragraph{The most you can pay.}
+Assume zero interest, no dividend and no expected return from market or
+sector exposure over this overnight trade. At the market's 50--50 odds on
+sales, the stock has a $0.50 \times  0.80 +0.50 \times 0.40 =60\%$ chance of opening up.
+The two opening prices then average to today's \$100.\footnote{You can also infer the market's probability of strong sales from the price. Let $\tilde p$ be that probability. The implied probability of an up opening is $u= \tilde p \times 0.80+(1-\tilde p) \times 0.40$. The price equation is
+\[
+ u \times \$106 + (1-u) \times \$91=\$100.
+\]
+It gives $u=60\%$ and hence $\tilde p=50\%$, conditional on the two exit prices and the assumed reaction probabilities.}
+\[
+ 0.60\times \$106 +0.40\times \$91=\$100.
+\]
+After a strong sales report, the expected opening price is $\$91+0.80 \times \$15=\$103$. After a weak report it is
+$\$91+0.40 \times \$15=\$97$. Shifting twenty percentage
+points of probability toward the strong number is worth
+$0.20 \times (\$103-\$97)=\$1.20$ per share. Allow \$0.30 per share in total
+trading costs. At \$100 your expected net gain is \$0.90, or 0.90\% for
+the event. Holding the exit prices and probabilities fixed, \$100.90 is
+your break-even purchase price.
+
+Figure~\ref{\finiteModelFigurePrefix-hold-tree} puts the same decision in
+P\&L terms. You stand to make \$5.70 on an up opening and lose \$9.30 on a
+down opening. You need a $9.30/(5.70+9.30)=62\%$ chance of an up opening
+to break even. At the assumed reaction probabilities,
+$0.40+p \times (0.80-0.40)=0.62$ when $p=55\%$. If your work takes the chance of
+strong sales from the market's 50\% to 55\%, the improvement just pays
+for trading. A 70\% estimate, however, clears that hurdle.
+
+\begin{figure}[!htbp]
+\centering
+\begin{apmflowchart}
+\node[apm process, text width=3.05cm] (entry) at (0,0)
+  {\textbf{Entry decision}\\Before earnings};
+\node[apm data, text width=3.55cm] (pass) at (4.75,1.1)
+  {\textbf{Pass}\\Net gain \$0};
+\node[apm process, text width=3.55cm] (buy) at (4.75,-1.1)
+  {\textbf{Buy at \$100}\\Sell after earnings};
+\node[apm outcome, text width=4.0cm] (up) at (10.25,0)
+  {\textbf{Up to \$106 (68\%)}\\Net gain \$5.70};
+\node[apm alert, text width=4.0cm] (down) at (10.25,-2.2)
+  {\textbf{Down to \$91 (32\%)}\\Net loss \$9.30};
+\draw[apm connector] (entry.east) -- (2.3,0);
+\draw[apm arrow] (2.3,0) |- (pass.west);
+\draw[apm arrow] (2.3,0) |- (buy.west);
+\draw[apm connector] (buy.east) -- (7.45,-1.1);
+\draw[apm arrow] (7.45,-1.1) |- (up.west);
+\draw[apm arrow] (7.45,-1.1) |- (down.west);
+\end{apmflowchart}
+\caption{Buying at \$100 and selling after earnings has an expected net gain of \$0.90 per share under your probabilities. Both outcomes include \$0.30 in round-trip costs.}
+\label{\finiteModelFigurePrefix-hold-tree}
+\end{figure}
+
+\paragraph{When buyers already expect strong sales.}
+Other holders tell you they have already bought the stock ahead of a strong quarter. You keep your $70\%$ probability of strong sales, but lower the chance of a rally \emph{given strong sales} from $80\%$ to $70\%$. The market still uses $80\%$. Both rows below use the same reaction to weak sales, the same two exit prices, the \$100 entry price, and \$0.30 in trading costs.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Chance of rally \emph{given strong sales} & Chance of rally & Expected open & Net gain/share \\
+\midrule
+$80\%$ & $68\%$ & \$101.20 & \$0.90 \\
+$70\%$ & $61\%$ & \$100.15 & $-\$0.15$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The revised chance of a rally is $0.70 \times 0.70 +0.30 \times0.40 =61\%$, below your
+$62\%$ break-even level. You still expect a strong quarter, but at \$100 you would pass on the trade. Recording both forecasts before earnings lets you check afterward whether you misjudged sales or the price investors would pay for them.
+
+Position size can change the calculation even at the original $68\%$ chance of an up opening. Suppose a loss limit requires you to sell immediately into a
+thin bid on a down opening. You can then execute at \$90 against the \$91
+opening quote, an extra \$1 of slippage beyond the \$0.30 already allowed.
+Before the announcement, the expected cost of that rule is $0.32 \times \$1=\$0.32$
+per share. Your expected net gain falls from \$0.90 to \$0.58 at a size that triggers
+the forced sale.

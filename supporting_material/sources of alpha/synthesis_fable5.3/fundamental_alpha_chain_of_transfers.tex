@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xparse,environ,xcolor}
+\usepackage{graphicx,booktabs,longtable,array,tabularx}
+\input{newcommands.tex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[round]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Local notation (the shared macro file newcommands.tex is not modified).
+% From newcommands.tex we use \E, \Var, \Cov, \corr, \MSE, \half, \eps, \bh, \bOmega, \transpose
+% and the theorem-like environments proposition, corollary, definition, assumption, example, remark.
+% ---------------------------------------------------------------------------
+\newcommand{\Ebar}{\overline{\E}}                 % capacity-weighted average expectation
+\newcommand{\Dis}{D}                              % disagreement operator
+\newcommand{\IC}{\mathrm{IC}}
+\newcommand{\IR}{\mathrm{IR}}
+\newcommand{\TCo}{\mathrm{TC}}                    % transfer coefficient (\tc is taken by newcommands.tex)
+\newcommand{\BR}{\mathrm{BR}}
+\newcommand{\rec}{\varrho}                        % recognition share
+\newcommand{\pub}{\mathrm{pub}}                   % published consensus label
+\newcommand{\nbar}{\bar n}                        % shares outstanding
+\newcommand{\HHI}{\mathcal{H}}                    % concentration of risk capacity
+\newcommand{\fname}[1]{\nolinkurl{#1}}                 % breakable file names
+\newcommand{\lCH}{\lambda_{\mathrm{CH}}}             % the skill parameter of [CH], to keep \lambda for price impact
+\newcommand{\DCH}{\Delta_{\mathrm{CH}}}              % the disagreement of [CH]
+\newcommand{\kCH}[1]{\kappa_{\mathrm{CH},#1}}         % the recognized fraction of [CH] over a horizon
+\newcommand{\kAsix}{\kappa_{\mathrm{A6}}}            % the convergence rate of [A6]
+\newcommand{\vol}{\mathcal{V}}                       % trading volume
+\newcommand{\vhat}{\hat v}                           % valuation target in the Morris--Shin game
+
+% Corpus documents: \Asix, \Asix[eq.~(5)], ...
+\NewDocumentCommand{\cdoc}{m o}{\textsf{[#1\IfValueT{#2}{, #2}]}}
+\newcommand{\Asix}{\cdoc{A6}}
+\newcommand{\Asixtwo}{\cdoc{A6.2}}
+\newcommand{\Fone}{\cdoc{F1}}
+\newcommand{\Ftwo}{\cdoc{F2}}
+\newcommand{\CH}{\cdoc{CH}}
+\newcommand{\KS}{\cdoc{KS}}
+\newcommand{\KP}{\cdoc{KP}}
+% Provenance tags for displayed results
+\newcommand{\prov}[1]{\textnormal{\small\sffamily[#1]}}
+\newcommand{\src}{\prov{source}}
+\newcommand{\recon}{\prov{reconstruction}}
+\newcommand{\deduc}{\prov{deduction}}
+
+\setlength{\emergencystretch}{2em}
+\setlength{\LTcapwidth}{\textwidth}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{Fundamental Alpha as a Chain of Transfers}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Seven manuscripts on the sources of alpha in fundamental investing are synthesized
+into one account: five essay-length treatments of variant perception, the beauty contest,
+positioning and flows, and two research notes on why accurate forecasts of earnings KPIs
+fail to predict announcement returns. We show that the essays' three decompositions of the valuation gap and of expected return are one identity, read as a level, as a first difference, and as an accounting
+bridge; that the ``skill'' and ``recognition'' parameters of one source are the
+information share and the catalyst share of another; and that the KPI notes supply the
+measurement theory for what is ``priced in'' that the essays lack. The organizing claim is
+that alpha is what survives a chain of transfers. Under stated independence conditions the
+squared information coefficient of a view is the product of three variance shares: the
+analyst's share of what is known about the payoff and not priced, the share of the market's
+uncertainty resolved within the holding period, and the share of the holding-period return
+that is news. For a book of views two sources invoke the fundamental law of active
+management, which is shown to be a special case: it assumes away the return on whatever a
+book does beyond its forecasts. The other familiar sources (expectations,
+flows, positioning) are the cases in which the independence conditions fail in the
+investor's favor; the KPI notes document a case in which they fail against her. The survey's own deductions,
+labeled and checked numerically where a computation can check them, include the relation $\gamma_N=\tau\cdot a^{2}$ between a calibrated forecast's
+loading on unpriced news, its transfer ratio and its accuracy, which gives the information
+share when the forecaster knows the market's expectation; the recognition share as the
+market's $R^{2}$ on public news; a reading of the Morris--Shin strategic weight as a resale
+probability, with its limits; and a cube law for the dollar capacity of an idea. The corpus
+contains no simulation and one data set, reported only as moments of 8{,}692 earnings
+events, in which a forecast-fed score has 8\% of the return correlation that the product of
+its two legs would give. Published evidence is
+audited by link, and factual discrepancies among the sources are recorded.
+\end{abstract}
+
+\input{sec1_topic}
+\input{sec2_problems}
+\input{sec3_solutions}
+\input{sec3b_solutions}
+\input{sec4_evidence}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

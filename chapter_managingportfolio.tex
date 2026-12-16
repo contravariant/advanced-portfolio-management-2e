@@ -1,0 +1,305 @@
+\chapter{Manage Your Portfolio}\label{ch:managingportfolio}
+\chaptermark{Portfolio Management}
+\chapternotice
+\begin{introboxenv}
+\begin{itemize}
+    \item \emph{What will you learn here}. How to react to a large single-name loss; evaluate an execution; use counterfactual portfolios without becoming a connoisseur of regret; decide between factor baskets and stock-level changes; choose a sensible level of idiosyncratic risk; and distinguish a real problem from an attractive random squiggle.
+    \item \emph{Why do you need it}. A portfolio is not finished when the optimizer stops running or when the morning meeting ends. It must be observed, questioned and occasionally contradicted.
+    \item \emph{When will you need this}. On ordinary days, so that the process is already familiar on extraordinary ones.
+\end{itemize}
+\end{introboxenv}
+
+Portfolio management is a sequence of arguments with imperfect evidence. A position loses money. One person wants a stop-loss; another calls the move noise. A factor exposure appears. One person buys a basket; another would rather change the stocks. The risk model says that the book is fine, although the book itself seems to be coughing.
+
+There is rarely a theorem that ends these arguments. There can still be a disciplined way to conduct them. The useful question is not, ``Which rule is always right?'' It is, ``Which observation would make us change our mind, and what would we do next?'' This chapter is organized around the practical questions that follow from that principle.
+
+\section{Should You Stop Out a Losing Position?}\label{sec:singlepositionloss}
+\index{Stop-Loss!Single position}
+
+\paragraph{The case for a rule.}
+Suppose that one position produces one quarter of a portfolio's six-month loss. Surely something has gone wrong. At the very least, the position deserves a review; perhaps it deserves an immediate burial.
+
+\paragraph{The objection.}
+Individual stocks have very low signal-to-noise ratios. Even a skilled portfolio manager may have a single-stock Sharpe Ratio close to 0.1. At that level, a mechanical stop will be hit often by ordinary noise. A properly implemented stop is not even a single trade: the position is normally reduced as it approaches the boundary and rebuilt if it recovers. Repeat this across many stocks and the portfolio is slowly eaten by transaction costs. It is death by a thousand prudent cuts.
+
+Both arguments contain something true. The mistake is to confuse three different objects:
+\begin{enumerate}
+    \item a \emph{portfolio stop-loss}, which protects the survival of the strategy and is discussed in Chapter~\ref{ch:lossmanagement};
+    \item a \emph{position review trigger}, which forces the thesis to be reconsidered;
+    \item a \emph{position liquidation rule}, which sells automatically.
+\end{enumerate}
+The first can be necessary, the second is good hygiene, and the third is usually too blunt. A price loss is evidence against a thesis, but it is not a proof. There are no unconditional beliefs, only beliefs whose conditions have not yet been written down.
+
+Before entering a position, write down a tolerable loss, a few thesis-breaking observations, and the events that would require a fresh review. The loss threshold is an alarm clock, not an ejector seat. When it rings, use the sequence in Figure~\ref{fig:position-loss-tree}.
+
+\begin{figure}[htbp]
+\centering
+\begin{apmflowchart}
+\node[apm alert, text width=7.25cm] (loss) at (0,0)
+  {A position has a large loss};
+\node[apm process, text width=7.25cm] (attrib) at (0,-1.9)
+  {Split factor and idiosyncratic PnL};
+\node[apm branch, text width=5.55cm, minimum height=17mm] (factor) at (-4.05,-4.4)
+  {\textbf{Mostly factor}\\[2pt]Inspect exposure and\\the factor move};
+\node[apm branch, text width=5.55cm, minimum height=17mm] (idio) at (4.05,-4.4)
+  {\textbf{Mostly idiosyncratic}\\[2pt]Inspect the stock and\\related names};
+\node[apm process, text width=7.25cm, minimum height=14mm] (review) at (0,-6.95)
+  {Search for clusters and retest\\the thesis and sizing};
+\node[apm outcome, text width=7.25cm, minimum height=14mm] (action) at (0,-9.1)
+  {Stress the downside\\[2pt]Keep, reduce, hedge, or exit};
+
+\draw[apm arrow] (loss.south) -- (attrib.north);
+\draw[apm connector] (attrib.south) -- (0,-3.0) coordinate (split);
+\draw[apm arrow] (split) -| (factor.north);
+\draw[apm arrow] (split) -| (idio.north);
+\coordinate (merge) at (0,-5.78);
+\draw[apm connector] (factor.south) |- (merge) -| (idio.south);
+\draw[apm arrow] (merge) -- (review.north);
+\draw[apm arrow] (review.south) -- (action.north);
+\end{apmflowchart}
+\caption{A large loss starts an investigation; it does not finish one.}
+\label{fig:position-loss-tree}
+\end{figure}
+
+\begin{examplenev}{Tracing a payments-stock loss}
+A portfolio holds a \$20M long position in a generic payments company. The stock falls 12\%, producing a \$2.4M loss. The risk model attributes \$0.5M to market, industry and style factors, leaving \$1.9M of idiosyncratic loss. Two close competitors also fell sharply after a regulatory headline. The right unit of analysis is therefore not yet the company: it is the payments cluster. If the portfolio owns the competitors in opposite directions, the cluster may be a noisy pair with offsetting PnL. If it owns all three in the same direction, the apparently single-name loss has revealed a thematic bet.
+
+Now stress the position. At a \$20M position size, a further 25\% adverse gap would cost \$5M. If the portfolio's maximum tolerable loss is \$15M, this one position can consume one third of it before liquidity becomes worse and everyone discovers the same exit. The manager may keep the thesis and still conclude that the size is absurd. Conviction is not measured by one's willingness to cripple the portfolio.
+\end{examplenev}
+
+Finally, examine the manager rather than this one trade. Does the long history show selection skill but negative sizing skill? Is the effective number of positions persistently low? Do the largest positions add less PnL than equal-sized positions would have added? One large loser does not establish a sizing problem. A repeated pattern does.
+
+\begin{insightenv}{Reviewing a large position loss}
+Do not impose a tight mechanical stop on every stock. Do impose a mandatory review threshold, specified before the loss. Attribute the PnL, search for clusters, stress the remaining downside, and compare the size with the manager's demonstrated sizing skill. A large loss may be bad luck; an unexamined large loss is bad process.
+\end{insightenv}
+
+\section{Did the Trader Execute the Exit Well?}\label{sec:posttradeevaluation}
+\index{Transaction Costs!Post-trade analysis}
+
+The portfolio was closed and the market subsequently fell. Was that a good execution? Perhaps. It was certainly a good time to have sold, but that is an investment observation. Execution quality asks a narrower question: given the decision, urgency and available liquidity, how efficiently were the orders completed?
+
+The first task is to choose the benchmark before looking at the answer. Useful benchmarks include the decision price, the arrival price when the order reached the desk, and a volume-weighted price over the intended interval. Each answers a different question. A benchmark selected afterward is not a benchmark; it is an alibi.
+
+For a buy order, a simple implementation-shortfall measure is
+\begin{align*}
+ C_{\mathrm{IS}}=\sum_k q_k(p_k-p_0)+C_{\mathrm{explicit}},
+\end{align*}
+where $p_0$ is the chosen benchmark, $q_k$ and $p_k$ are the executed quantities and prices, and $C_{\mathrm{explicit}}$ contains commissions, fees and taxes. Reverse the sign for a sell. Express the result both in dollars and basis points of traded notional. Then compare realized shortfall with the market-impact estimate that was available \emph{before} the order.
+
+\begin{examplenev}{Execution shortfall on an \$80 million sale}
+Suppose a trader sells \$80M of stock. The pre-trade model predicts 14 bps of cost, or \$112,000. Realized implementation shortfall is 23 bps, or \$184,000. The execution missed the estimate by 9 bps, or \$72,000. That is worth investigating. If the stock then falls 4\%, the exit avoided a further \$3.2M loss, but it did not retroactively turn 23 bps into 14. The decision may have been excellent and the execution mediocre. Two truths can coexist without requiring a committee.
+\end{examplenev}
+
+A useful post-trade report therefore contains:
+\begin{enumerate}
+    \item the benchmark and its timestamp;
+    \item realized shortfall, explicit costs and predicted market impact;
+    \item participation rate, duration, volatility and spread during execution;
+    \item comparable orders, because one trade is a story and many trades are evidence;
+    \item the decision PnL, reported separately from execution PnL.
+\end{enumerate}
+
+\begin{insightenv}{Separating execution quality from the exit decision}
+Judge the investment decision and its implementation separately. Freeze the benchmark and impact estimate at decision time. A favorable market move after the trade does not excuse poor execution, and a poor market move does not convict a well-executed order.
+\end{insightenv}
+
+\section{What Would the Closed Portfolio Have Done?}\label{sec:ghostportfolio}
+\index{Performance Attribution!Counterfactual portfolio}
+
+This is the natural sequel to closing a book: ``What if we had kept it?'' It is also the beginning of several unprofitable evenings. Regret is one of the most carefully backtested strategies in finance; unfortunately, it is never tradable at the original price.
+
+A \emph{ghost portfolio}---a paper portfolio that follows the closed positions---can nevertheless be useful. Define it precisely. Are weights frozen at liquidation? Do they follow the old rebalancing rules? Are borrow, financing and transaction costs included? Measure several pre-specified horizons, for example one, five and twenty trading days. Most importantly, preserve the information set and reason for closure at the time of the decision.
+
+Consider three simplified closures:
+\begin{table}[htbp]
+\centering
+\caption{A ghost portfolio is informative only across a collection of decisions.}
+\label{tab:ghostportfolio}
+\begin{tabular}{lrrr}
+\toprule
+ & 1 day & 5 days & 20 days \\
+\midrule
+Portfolio A & $+1.0\%$ & $+4.0\%$ & $-3.0\%$ \\
+Portfolio B & $-0.5\%$ & $-2.0\%$ & $-5.0\%$ \\
+Portfolio C & $+0.2\%$ & $+0.5\%$ & $+1.0\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Portfolio A makes the liquidation look foolish after five days and wise after twenty. Portfolio B congratulates everyone. Portfolio C provides the emotionally unsatisfying answer that very little happened. None, alone, says whether the rule was good.
+
+The counterfactual becomes useful when it is applied to \emph{every} comparable closure, not only to memorable ones, and when it tests a policy. Did closing at the first threshold improve ten years of outcomes after realistic costs? Did a slower liquidation work better for liquid books and worse for crowded ones? Did restart rules recover foregone alpha? These are answerable questions. ``Would this particular portfolio have bounced?'' is answerable too, but usually teaches less than the person asking hopes.
+
+There is one more trap. The ghost portfolio is not the world in which the portfolio remained open. Keeping it would have consumed risk, capital and attention; it might have changed later trades; and the manager might have altered the positions. Counterfactual PnL is a diagnostic, not an alternative history delivered by a very punctual time machine.
+
+\begin{insightenv}{Evaluating closed positions with a ghost portfolio}
+Maintain ghost portfolios, but evaluate a pre-specified policy across all closures and fixed horizons after realistic costs. Use them to improve liquidation and restart rules, never to shame a manager with one lucky rebound.
+\end{insightenv}
+
+\section{When Should You Use a Factor Basket?}\label{sec:factorbasketdecision}
+\index{Factor-Mimicking Portfolios!When to use}
+
+Factor baskets are wonderfully convenient. This is a compliment and a warning. If a manager buys one basket to remove an unwanted exposure, the basket is a tool. If the same manager buys twenty-five baskets to keep every dial perfectly centered, the hedge book has become decorative plumbing.
+
+Start with the factor model
+\begin{align*}
+ r_i=\bbeta_i\transpose\bff+\epsilon_i.
+\end{align*}
+A basket can offset the portfolio exposure to $\bff$. It cannot eliminate $\epsilon_i$. This distinction matters when a named factor is merely correlated with an economic theme. A group of digital-asset-sensitive stocks may have high market beta. A market hedge removes the market component; it does not hedge a digital-asset collapse hiding in the residuals. Figure~\ref{fig:basket-scope} shows the boundary.
+
+\begin{figure}[htbp]
+\centering
+\begin{apmflowchart}
+\node[apm data, text width=7.25cm] (total) at (0,0)
+  {Portfolio PnL};
+\node[apm data, text width=5.55cm, minimum height=14mm] (factor) at (-4.05,-2.05)
+  {Factor PnL\\[2pt]$\mathbf b\transpose\bff$};
+\node[apm data, text width=5.55cm, minimum height=14mm] (idio) at (4.05,-2.05)
+  {Idiosyncratic PnL\\[2pt]$\sum_i w_i\epsilon_i$};
+\node[apm outcome, text width=5.55cm, minimum height=14mm] (basket) at (-4.05,-4.25)
+  {A factor basket can offset\\this component};
+\node[apm alert, text width=5.55cm, minimum height=14mm] (theme) at (4.05,-4.25)
+  {A common residual theme\\can remain here};
+
+\draw[apm connector] (total.south) -- (0,-1.02) coordinate (split);
+\draw[apm arrow] (split) -| (factor.north);
+\draw[apm arrow] (split) -| (idio.north);
+\draw[apm arrow] (factor.south) -- (basket.north);
+\draw[apm arrow] (idio.south) -- (theme.north);
+\end{apmflowchart}
+\caption{A factor hedge hedges the factor. The label on the basket does not enlarge its jurisdiction.}
+\label{fig:basket-scope}
+\end{figure}
+
+There are three alternatives: accept the exposure, change the original stocks, or trade a basket. Compare all three. The economic cost of the basket is
+\begin{align*}
+ C_{\mathrm{basket}}=
+ C_{\mathrm{entry}}+C_{\mathrm{exit}}+C_{\mathrm{rebalance}}
+ +C_{\mathrm{financing}}+C_{\mathrm{borrow}}.
+\end{align*}
+The cost of changing stocks includes execution costs too, but also the expected alpha sacrificed by distorting high-conviction positions. The cost of doing nothing is the distribution of factor PnL, including a plausible stress loss.
+
+\paragraph{A small scenario analysis.}
+A portfolio has \$40M of exposure to a crowding factor. A plausible adverse move is $-6\%$, for a \$2.4M stress loss. A three-month basket hedge is expected to cost \$210,000 including entry, exit, rebalancing, financing and borrow. Directly changing the stocks costs only \$90,000 to trade, but is estimated to sacrifice \$400,000 of idea PnL. If the manager has strong stock convictions and the exposure is temporary, the basket is attractive. If the exposure is permanent, the annual maintenance cost may eventually dominate. If the \$2.4M stress is harmless to the portfolio, doing nothing may be the cheapest honest choice.
+
+This suggests a practical order:
+\begin{enumerate}
+    \item Decide whether the exposure is intended and whether it carries skill.
+    \item Test whether changing the stock weights preserves the important ideas.
+    \item If stock-level opportunity cost exceeds basket cost, use the basket.
+    \item If baskets multiply, revisit the book with an optimizer. The portfolio may be asking for renovation, not another hedge.
+\end{enumerate}
+
+\begin{insightenv}{When a factor basket earns its cost}
+Use a basket for residual, unwanted factor exposure when preserving the underlying stock ideas is worth more than the basket's full life-cycle cost. Do not confuse a factor hedge with a hedge of an economic theme, and do not optimize a visible percentage merely because the button is available.
+\end{insightenv}
+
+\section{How Much Idiosyncratic Risk Is Enough?}\label{sec:howmuchidio}
+\index{Risk!Idiosyncratic variance}
+
+Let
+\begin{align*}
+ p=\frac{\sigma_{\mathrm{idio}}^2}{\sigma_{\mathrm{total}}^2}
+\end{align*}
+be the percentage of idiosyncratic variance. If a manager's skill is entirely idiosyncratic and factor PnL has zero expected return, then
+\begin{align*}
+ \sharpe=\mathrm{IR}\sqrt{p}.
+\end{align*}
+It is tempting to conclude that $p=100\%$ is the only civilized value. This conclusion is correct in the frictionless model and occasionally pathological in a real portfolio.
+
+The marginal improvement becomes small as $p$ rises:
+\begin{table}[htbp]
+\centering
+\caption{Risk-adjusted performance retained when expected factor PnL is zero.}
+\label{tab:idiofrontier}
+\begin{tabular}{ccc}
+\toprule
+$p$ & $\sharpe/\mathrm{IR}=\sqrt{p}$ & Gain from five more points of $p$ \\
+\midrule
+$70\%$ & $83.7\%$ & $2.9\%$ \\
+$80\%$ & $89.4\%$ & $2.8\%$ \\
+$90\%$ & $94.9\%$ & $2.6\%$ \\
+$95\%$ & $97.5\%$ & $2.5\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Moving from 90\% to 95\% idiosyncratic variance recovers only about 2.6\% of IR. That gain must pay for extra turnover, financing, borrow, lost stock-level alpha and---the line item missing from every prime-broker statement---the manager's attention.
+
+Now allow factor PnL to have positive expected return. If idiosyncratic PnL has IR 2.0, factor PnL has Sharpe 0.2, and the streams are uncorrelated, a mean--variance calculation allocates dollar volatility in the ratio $2.0/0.2=10$ to one. The implied idiosyncratic variance share is
+\begin{align*}
+ p^\star=\frac{10^2}{10^2+1^2}=99.0\%.
+\end{align*}
+Again, this is a frictionless answer. It says that weak factor returns do not deserve much risk; it does not say that a human should solve twenty simultaneous neutrality constraints before breakfast.
+
+\paragraph{The crisis objection.}
+Why ask a manager to tighten from 70\% to 80\% during a factor drawdown if 80\% was not required before it? ``Correlations have changed'' is not enough: a few violent days cannot estimate a new correlation matrix reliably. A stronger argument is that the model is running a fever. Bias statistics are elevated, custom factors explain unusually large residual moves, several supposedly independent themes move together, or realized losses exceed model forecasts. The model is always wrong; sometimes it is more wrong than usual.
+
+In that environment, manage exposures and scenarios, not the second decimal of predicted volatility. If momentum exposure is \$300M and a plausible drawdown is $-7\%$, the scenario loss is \$21M. That number is understandable without believing any covariance estimate. Tightening the exposure may raise $p$ as a by-product. The exposure reduction is the decision; the prettier percentage is the receipt.
+
+The opposite extreme deserves attention too. A manager who persistently runs at 95\% idiosyncratic variance may be admirably disciplined, or may be in waiting mode: afraid of factors, short of ideas and spending the day polishing a risk report. Treat the observation as a diagnostic. Review idea generation, performance cuts, turnover and the stability of $p$. Do not diagnose the person from one number.
+
+\begin{insightenv}{Setting a range for idiosyncratic risk}
+Choose a range, not a fetish. Above a sensible floor, compare the marginal IR benefit with trading, financing, alpha and cognitive costs. Tighten when stress scenarios or model diagnostics worsen; loosen when precision is expensive and the remaining exposures are tolerable. A portfolio is not paid by the percentage idiosyncratic variance.
+\end{insightenv}
+
+\section{Is the Problem Real, or Did You Inspect Too Many Charts?}\label{sec:significantunderperformance}
+\index{Performance!Underperformance diagnostics}
+
+\begin{examplenev}{An outlier among forty positions}
+Imagine 40 independent positions, each with approximately normal one-month returns. Even if every thesis is behaving normally, the probability that at least one absolute return exceeds two standard deviations is
+\begin{align*}
+ 1-(1-0.0455)^{40}\simeq 84.5\%.
+\end{align*}
+For losses alone, the probability of at least one observation below minus two standard deviations is still about 60\%. Real returns have heavier tails, so the normal calculation is not pessimistic enough. If you inspect enough charts, an alarming chart will volunteer.
+\end{examplenev}
+
+This does not mean that outliers should be ignored. It means that an outlier should earn its promotion from \emph{observation} to \emph{problem}. Ask five questions:
+\begin{enumerate}
+    \item \emph{Magnitude}: Is the loss large relative to the position's volatility, liquidity and the portfolio's loss budget?
+    \item \emph{Persistence}: Is this one move, or deterioration across several relevant horizons?
+    \item \emph{Breadth}: Is it isolated, or shared across related positions, analysts or themes?
+    \item \emph{Attribution}: Is the cause factor, idiosyncratic, sizing, timing, execution, or still unknown?
+    \item \emph{Repeatability}: Has the same failure mode appeared in prior independent episodes?
+\end{enumerate}
+
+The burden of proof should rise with the number of charts inspected. A pre-registered review rule helps: for example, investigate when a loss exceeds a volatility-scaled threshold \emph{and} either appears in a cluster or repeats across horizons. The exact rule can vary. What should not vary is the rule after the chart has become emotionally interesting.
+
+A performance cut should be similarly dialectical. The advocate says, ``The recent book is broken.'' The skeptic asks whether the apparent break is consistent with ordinary dispersion and multiple testing. The advocate then points to a repeated sizing deficit, shrinking breadth and a cluster of unexplained residual losses. Now there is cumulative evidence and a proposed mechanism. Capital can be reduced while the mechanism is tested. The point of the exchange is not to prevent action; it is to prevent randomness from becoming the manager's most senior investment committee member.
+
+\begin{insightenv}{When a performance outlier warrants action}
+Do not manage every outlier. Combine magnitude, persistence, breadth, attribution and recurrence. Pre-register the escalation rule, preserve the full comparison set, and demand a mechanism before turning a surprising chart into a permanent process.
+\end{insightenv}
+
+\section{Can You Tell That the Regime Has Changed?}\label{sec:regimedetection}
+\index{Regime Detection}
+
+Not reliably, at least not in the satisfying sense of ringing a bell on the first morning of the new regime. By the time a shift is statistically undeniable, it is often old enough to have a birthday.
+
+One side of the argument says that changing correlations, factor volatilities and liquidity can be detected from recent data. The other side points out that a short window is precisely where these estimates are noisiest. Both are right: the environment changes, and the evidence that it has changed arrives contaminated by the change itself.
+
+Use three layers of response. First, monitor symptoms: forecast bias, unexplained residual clusters, dispersion, liquidity, crowding, exposure concentration and the gap between predicted and realized risk. Second, run fixed stress scenarios that do not wait for a regime classifier's permission. Third, pre-commit to reversible actions---lower an exposure, reduce gross, slow participation, raise diversification---when several symptoms cross their thresholds.
+
+This is less glamorous than announcing a new regime. It is also more useful. A scenario does not claim to know that momentum will fall 7\%; it asks whether the portfolio can survive if it does. Robust management replaces a fragile forecast with a tolerable consequence.
+
+\begin{insightenv}{Responding to signs of a regime change}
+Treat regime detection as an early-warning system, not an oracle. Combine several imperfect symptoms, rely on stress scenarios, and favor reversible actions. The objective is not to name the regime before everyone else; it is to remain solvent while the name is debated.
+\end{insightenv}
+\section{Diversify Your Portfolio}
+%TODO: much more to write on this
+The Fundamental Law of Active Management relates the information ratio to the transfer coefficient, forecast skill, and breadth ($\IR\approx\TC\cdot\IC\cdot\sqrt{\BR}$, \citealp{grinold1989fundamental,clarke2002portfolio}). With a fixed research budget, adding independent names increases breadth but leaves less time to learn each business. Even if initiating coverage is free, the information ratio approaches a finite ceiling in the equal-budget model. If each company takes a minimum investment of research time, spreading the team too thin eventually reduces the information ratio \citep{vannieuwerburgh2010information}. In a holdings-based study, \citet{anton2021best} find that managers' highest-conviction positions outperform, with annual abnormal returns of $2.8\%$ to $4.5\%$ in their primary tests.
+\newpage
+\section{Takeaway Messages}
+\begin{takeawayenv}
+\begin{enumerate}
+    \item A portfolio stop-loss, a single-position review trigger and an automatic single-position liquidation are different rules. Do not let them borrow one another's justification.
+    \item Pre-register what would force a thesis review. There are no unconditional beliefs.
+    \item For a large position loss, separate factor from idiosyncratic PnL, inspect related names, stress the residual downside, and compare the size with demonstrated sizing skill.
+    \item Separate decision PnL from execution PnL. Freeze execution benchmarks and expected impact before the order.
+    \item Ghost portfolios are useful across a complete set of decisions and fixed horizons. One rebound is regret with a spreadsheet.
+    \item A factor basket hedges factor PnL, not every economic theme correlated with the factor. Count its full life-cycle cost.
+    \item Higher idiosyncratic variance has diminishing benefits. Attention, turnover and sacrificed alpha are real costs even when they are absent from the risk model.
+    \item In stressed markets, exposures and scenario losses are often more robust than exquisitely estimated variances.
+    \item An outlier is not yet a problem. Combine magnitude, persistence, breadth, attribution and recurrence before escalating.
+    \item Regime detection is uncertain. Build a process that can be approximately right before the label becomes obvious.
+\end{enumerate}
+\end{takeawayenv}
+ 

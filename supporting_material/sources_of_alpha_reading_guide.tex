@@ -1,0 +1,359 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.03in,top=.93in,bottom=.96in,headheight=14pt,headsep=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,newpxtext,newpxmath}
+\usepackage[scale=.93]{sourcesanspro}
+\usepackage{microtype,xcolor,booktabs,tabularx,array,titlesec,fancyhdr,needspace}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{accent}{HTML}{16665F}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksnumbered=true,pdfborder={0 0 0}]{hyperref}
+\hypersetup{pdftitle={From a valuation gap to an investment return},pdfsubject={A reading guide to printed pages 230–246 of Advanced Portfolio Management, second edition}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}}{\thesection}{.55em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{3pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt minus 2pt}{3pt}
+\newcommand{\sourcepages}[1]{{\color{accent}\sffamily\small #1\par}\vspace{4pt}}
+\newcommand{\sectionbreak}{\clearpage}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}Sources of alpha}
+\fancyhead[R]{\small\sffamily\color{ink}\nouppercase{\rightmark}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\widowpenalty=9000 \clubpenalty=9000
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\bfseries\small\color{accent}ADVANCED PORTFOLIO MANAGEMENT\quad /\quad SECOND EDITION\par}
+\vspace{.26in}
+{\sffamily\bfseries\fontsize{34}{37}\selectfont\color{ink}From a valuation gap\\to an investment return\par}
+\vspace{.11in}
+{\large A reading guide to printed pages 230--246\par}
+\vspace{.17in}
+You forecast a strong quarter. Sales come in exactly where you expected. The stock barely moves. What did you get right? The sales forecast. What else did the trade need? Buyers willing to pay more than the price at which you bought. Perhaps they already expected those sales. Perhaps the quarter settled little about the years of profits that matter most. Each explanation points to a different piece of research you would want before buying again.
+
+The appendix follows a dollar through that trade. First establish what payoff the entry price already requires. Then ask what you know about that payoff, what other investors will learn by your exit, and how much of the difference you can collect. The guide follows those questions in order. The numbers in the first column below refer to the printed book.
+\vspace{.10in}
+
+{\sffamily\bfseries\large\color{ink}Where to find each argument\par}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\color{accent}}p{.85in}X@{}}
+\toprule
+230--233 & \hyperref[guide:entry]{The entry price.} What makes a stock worth 20 times earnings? Who has to hold it at that price? \\[4pt]
+234--237 & \hyperref[guide:research]{The research.} How much weight should an analyst get? Which part of a forecast can move the stock? \\[4pt]
+238--240 & \hyperref[guide:resale]{The next buyer.} Why does public information move bids? What will a catalyst actually settle? \\[4pt]
+240--243 & \hyperref[guide:flows]{The order.} Who takes the other side, how far must the price move, and when might it reverse? \\[4pt]
+243--246 & \hyperref[guide:capture]{The holding period.} How does a discount pay out? Can you build the position and finance it long enough? \\
+\bottomrule
+\end{tabularx}
+
+\vspace{.13in}
+\textit{A convention throughout.} A forecast is made with what someone could know at the time. A realized return is one outcome. When a passage calls a relationship exact, that means it follows from the stated definitions or assumptions. The numerical cases illustrate those relationships.
+\section{What are you buying at today's price?}\label{guide:entry}
+\markright{Book pp.~230--231}
+\sourcepages{Book pp.~230--233\quad /\quad Sections 14.2.2--14.2.3\quad /\quad Equations (14.32)--(14.39)}
+\subsection*{Work backward from the day you sell}
+Imagine buying a share today and selling it just after next year's dividend. You expect \$5 in cash and a \$100 sale price. If you require 5\% for the year, your maximum bid is \$105 divided by 1.05, or \$100. If your hurdle rises to 7\% while the payoff stays at \$105, your bid falls to about \$98.13. The arithmetic of discounting works just as well when most of the payoff is a resale price. The hard part is estimating that price.
+
+The \textbf{earnings multiple}, or P/E, is the price per share divided by earnings per share. At unchanged exit earnings, a 1\% higher exit P/E in this example takes expected sale proceeds from \$100 to \$101. The total expected payoff rises from \$105 to \$106, about 0.95\%. The fraction \(100/105\) measures the sensitivity because that is the fraction you expect to recover through resale. Suppose your research uncovers a contract that will raise profits for five years. If you must sell after one report, ask what evidence of the contract's value will reach the next buyer by then.
+
+\subsection*{Define the trade before you score the forecast}
+The holding period runs from the executable purchase at date \(t\) to sale at date \(T\). Total up the sale price and the distributions on one share, carrying earlier payments forward to the exit date. Divide by the purchase price and subtract one. That is the \textbf{simple total return}, in dollars earned per dollar invested.
+
+Chapter 6 defines \textbf{alpha} as the expected residual return given what you know when you enter the trade. To find the realized residual, take the stock's return in excess of cash and subtract the part explained by its factor exposures over the same period. The appendix writes this stock-specific return as \(r^\perp\). In Chapter 3's regression, subtracting the intercept from it gives the mean-zero regression error. A positive expected residual favors a long position, a negative one a short. Suppose you expect the stock to return 8\%, of which cash and the factor exposures account for 5\%. Your alpha forecast is 3\%. If implementing the long costs 0.4\%, that leaves 2.6\% after costs.
+
+Equations (14.32) and (14.33) distinguish two views of that 3\% forecast. The first uses the analyst's beliefs. The second asks what trades taken with the same entry information would earn in residual space, on average, under the actual distribution of outcomes. A single winning or losing trade cannot tell the two apart. An earnings study therefore needs the timestamped forecast and the last price at which the desk could act before the announcement. Reported earnings enter the record only afterward. Using them to construct the original decision credits the analyst with hindsight.
+\clearpage
+\markright{Book pp.~227--228, 230--232}
+\subsection*{How earnings growth and resale enter the P/E}
+A share bought at \(P_t=q_t e_t\) pays a dividend \(d_{t+1}=\kappa e_{t+1}\) and can then be sold for \(P_{t+1}=q_{t+1}e_{t+1}\). Here \(e\) is earnings per share, \(q\) is the P/E, and \(\kappa\) is the fraction of earnings paid out. Dividing the cash and sale proceeds by the purchase price gives the book's exact gross return (14.26):
+\[
+  1+r_{t+1}=\frac{e_{t+1}}{e_t}\,\frac{q_{t+1}+\kappa}{q_t}.
+\]
+To recover Bogle's decomposition (14.29), separate the dividend yield on the purchase price, \(y_{t+1}=d_{t+1}/P_t\). The percentage changes in earnings and the P/E are \(g^{\mathrm{real}}_{t+1}\) and \(\Delta q_t/q_t\). Because price is earnings times the P/E, their growth factors multiply.
+\[
+  \begin{aligned}
+    r_{t+1}
+    &= y_{t+1}+(1+g^{\mathrm{real}}_{t+1})(1+\Delta q_t/q_t)-1\\
+    &= y_{t+1}+g^{\mathrm{real}}_{t+1}
+       +\frac{\Delta q_t}{q_t}+g^{\mathrm{real}}_{t+1}\frac{\Delta q_t}{q_t}.
+  \end{aligned}
+\]
+If earnings rise 10\% and the P/E rises 5\%, the price rises 15.5\% before dividends. The 5\% higher multiple applies to the extra earnings too. That accounts for the last half percentage point, \(0.10\times0.05=0.005\). Dropping this interaction gives the three-term approximation (14.30).
+
+Equation (14.27) expresses the same return in logs. For example, a 10\% rise in earnings gives log earnings growth of \(g_{t+1}=\log(1+g^{\mathrm{real}}_{t+1})=\log(1.10)\approx0.0953\).
+
+Equation (14.34) makes a further, \emph{approximate} step. At a reference P/E of \(q\), the resale share of the payoff is \(\rho=q/(q+\kappa)\). With a P/E of 20 and half of earnings paid out, resale supplies \(20/20.5\), nearly 98\% of the payoff. A 1\% rise in the exit P/E therefore raises the payoff by about 0.98\% at fixed earnings. The constant \(c_0\) in the book makes the approximation agree with the exact expression at the reference multiple. Large changes can take it away from that point. Later equations treat this local approximation as their valuation model.
+
+\subsection*{Which investors set the price?}
+The \textbf{float} is the supply of shares available to hold. A price \textbf{clears} the market when desired holdings add up to that supply. The model starts each investor at a reference holding. These holdings together account for the float. An active investor buys extra shares when her expected log return exceeds a common \textbf{factor hurdle}, the return required for bearing the stock's exposures. Cash plus exposure times expected factor premia gives a first approximation to that hurdle from simple returns.
+
+Suppose an extra percentage point of expected return makes a desk willing to buy 10,000 shares. Two points bring out 20,000. That constant response is the assumption of \textbf{linear demand}. In the book, holdings are fractions of the float, and \(a_i\) measures desk \(i\)'s response. With a quadratic risk charge, doubling its risk aversion or its estimate of return variance halves its response. Adding the desks' responses gives total active capacity \(A\). The market forecast weights each desk by its share of \(A\). A desk able to absorb ten times as many shares gets ten times the weight.
+
+Suppose an index fund buys more than its reference holding. Active desks together must sell it those shares. The price rises until expected returns are low enough to make them willing sellers. Equation (14.35) puts the return concession at \(u/A\), where \(u\) is the excess fraction of float held by price-insensitive owners. A forced sale reverses the sign. Halving capacity doubles the required concession. In percentage terms, demand is called \textbf{inelastic} when a given percentage price move changes desired holdings very little.
+\clearpage
+\markright{Book pp.~232--233}
+\subsection*{Read today's price as three distinct claims}
+A discounted cash-flow valuation (DCF) brings future payoffs back to today at a required rate. Equation (14.36) adds the question of who will own the shares at each date. Today's log multiple rises with expected next-period earnings growth, with buying pressure today, or with the expected exit multiple. A higher required return for risk lowers it. Repeating the calculation for the exit multiple exposes three contributions in equation (14.37).
+
+\textbf{The fundamental anchor.} Imagine asking today's investors directly for growth at each future date and the factor return required for that period. Growth raises what they will pay and the hurdle lowers it. The anchor adds the discounted differences. It uses the current capacity-weighted consensus, which itself can turn out to be wrong.
+
+\textbf{What successive buyers will believe.} A contractor may have the numbers to estimate the lifetime profit on a new project today. She may also know that next year's buyers will see revenue from the project before they see its costs. Her best estimate of their margin forecast can exceed her own. The book writes \(C_1\) for one market forecast, \(C_2\) for today's market forecast of tomorrow's forecast, and so on. The beliefs term counts the difference between these successive forecasts and today's direct estimates. With common information at each date and a single consistent probability model, averaging tomorrow's conditional forecasts gives today's forecast. The beliefs term then vanishes.
+
+\textbf{Who will have to buy or sell.} An index addition can have an immediate effect and leave shares in price-insensitive hands for years. The flow term counts today's return concession once, then the concessions expected at later dates, with smaller weights farther out. The three-part sum assumes these discounted terms converge and the indefinitely distant resale multiple has vanishing weight.
+
+\subsection*{What a quoted price can tell you}
+One P/E supplies one observation. In a Gordon valuation, faster growth can offset a higher required return. In a smooth valuation with \(d\) adjustable inputs and a nonzero sensitivity, one price leaves \(d-1\) locally free choices. To infer the market's growth assumption, you must supply other inputs, including a hurdle.
+
+Equation (14.38) compresses the entire forecast path into two constant rates that give the same valuation. The first averages the growth forecasts of successive buyers. The second averages the factor hurdle after subtracting the expected flow concession at each date. Each later period receives \(\rho\) times the preceding period's weight. \textbf{Gordon duration} \(D_G=1/(1-\rho)\) adds those weights before normalization. At the constant-growth reference point it is also \((1+m)/(m-g)\), where \(m\) and \(g\) are simple required return and growth, with \(m>g\). At a duration of 35, raising the log hurdle by one basis point (0.01 percentage points) for one period takes one basis point off the log P/E. Doing so permanently takes 35 off, at fixed growth.
+
+\textbf{Where is your edge?} Equation (14.39) attributes the expected gross log return above the factor hurdle to your disagreement about next-period growth, the entry term $-u/A$ (a forced purchase lowers your expected return, a forced sale raises it), and your disagreement about the exit bid. That bid can differ because of future fundamentals, buyers' beliefs or flows. You can agree with everyone's forecast and still be paid to absorb a forced sale. To put the idea on a trade ticket, convert the exit and cash forecasts into a holding-period simple return, remove the cash and factor contributions, and deduct implementation costs to estimate the net payoff.
+
+\section{An analyst can call the sales beat and earn nothing}\label{guide:research}
+\markright{Book p.~234}
+\sourcepages{Book pp.~234--237\quad /\quad Section 14.2.4\quad /\quad Equations (14.40)--(14.48), Propositions 14.1--14.2}
+
+A retailer's published sales estimate is \$100 million. Your channel checks point to \$105 million. Before acting, you need two pieces of evidence. First, how accurate are these checks when your estimate differs from consensus? Second, when they are accurate, how often do they tell you something buyers have yet to price? Each question calls for a different test.
+
+\subsection*{How far should you move away from consensus?}
+Imagine estimating what a share will ultimately be worth. The market's estimate is \$100 and your analyst's is \$105. The \$5 disagreement is observable. The amount by which the market is actually wrong becomes clear only later. Look back across comparable forecasts and ask how large the eventual correction tended to be for each dollar of disagreement. The slope of that relationship, called $w$, gives the update
+\[
+\text{revised estimate}=\text{market estimate}+w\times\text{disagreement}.
+\]
+This is \emph{Bayesian shrinkage}. The book's formula (14.40) is exact when neither estimate has a systematic bias, their errors are jointly normal, the disagreement has positive variance, and the analyst starts with a flat prior on value. A flat prior here means that the two observed estimates do all the work.
+
+For independent errors, an estimate's \emph{precision} is the reciprocal of its error variance. The weight on the analyst is her share of the combined precision. Suppose her typical error, measured by standard deviation, is twice the market's. Her error variance is four times as large and her precision one quarter as high. She gets one fifth of the weight. Her \$105 call moves the combined estimate from \$100 to \$101.
+
+Shared sources can change even the direction of the update. Keep the same error sizes. If the correlation between errors is one half, a \$5 disagreement contains no information about the market's eventual correction. At a higher correlation the update is negative. An analyst whose mistakes tend to magnify the market's mistakes can be most bullish precisely when the consensus is already too high.
+
+\textbf{The information coefficient (14.41).} Across repeated independent-error draws, the correlation between the estimated correction and the eventual correction is $\mathrm{IC}=\sqrt{w}$, about 0.45 in the example. Here that is a correlation with the eventual \emph{valuation correction}. If a desk sizes each trade in proportion to its predicted correction and collects the full correction, its expected gross dollar profit is proportional to the variance of the predicted correction. In the model that variance is $w$ times the market's error variance. The reason is that a properly fitted forecast misses by an amount uncorrelated with its own prediction. Capturing the correction before the position must close is a separate economic assumption.
+
+\clearpage
+\markright{Book pp.~234--235}
+\subsection*{When does another opinion or another stock help?}
+Suppose a hundred investors make similarly noisy estimates. If their errors were independent and they had equal influence, averaging their estimates would divide error variance by 100. If all read the same supplier survey, some mistakes survive the averaging. Equation (14.42) assumes equal individual error variances and the same pairwise error correlation $r$ between zero and one. The consensus then retains a fraction $r+(1-r)H$ of an individual's error variance. Here $H$ is the sum of squared shares of active risk capacity. It equals $1/100$ for a hundred equal investors and rises when a few firms carry most of the risk. With $r=0.20$, even an arbitrarily broad, equally weighted group retains a fifth of the individual error variance. Counting analysts conceals both shared mistakes and unequal influence.
+
+Now consider the team's own coverage. Suppose a fixed annual research budget buys $K$ units of precision. Divided among $N$ equally researched, independent stocks, each receives $K/N$. More names give more opportunities, but each forecast gets weaker. Under the Fundamental Law approximation in (14.43), the squared information ratio (active return per unit of active risk, squared) is approximately the sum of the squared ICs when the desk can implement every signal fully. If market precision is the same $\tau_M$ for every stock, that sum is $K/(\tau_M+K/N)$. It approaches the ceiling $K/\tau_M$. If each new company first requires $K_0$ units just to learn the accounting and the business, useful precision per stock is the positive part of $K/N-K_0$. Once $N$ reaches $K/K_0$, nothing is left for an edge. These conclusions depend on equal allocation and independent opportunities.
+
+\subsection*{The whisper and the part that can move the price}
+At each release measure the reported sales beat $S$ against published consensus. Split it into $W$, the beat already in the price (the \emph{whisper}), and $N$, the remaining news to the market. Here $N$ denotes news about one release. In the retailer example, if buyers already expected \$103 million, the \$5 million beat contains a \$3 million whisper and \$2 million of fresh news. At a price response of 1\% per million of fresh news, the model gives a 2\% abnormal return before other announcement shocks. Here the abnormal return is the stock's residual over the announcement window.
+
+Across many events let $F$ be your advance forecast of the beat and $Y$ the abnormal return. Subtract the historical mean of each variable to study variations around its usual level. In the book's simple model, $F$ picks up $a$ units of whisper per unit of $W$ and $b$ units of genuine news per unit of $N$. Both $F$ and $Y$ also contain their own noise. News has a positive price response $\eta$. Whisper, news and both noises are mutually uncorrelated, and both whisper and news have positive variance.
+
+Suppose your forecast picks up the whisper perfectly and only fresh news moves the price. Give whisper and news equal variance. The three correlations then look like this.
+\begin{center}\begin{tabular}{@{}lr@{}}\toprule
+What is being compared? & Correlation \\ \midrule
+Advance forecast and reported beat & 0.71 \\
+Reported beat and announcement return & 0.71 \\
+Advance forecast and announcement return & 0.00 \\ \bottomrule
+\end{tabular}\end{center}
+The forecast picked up the anticipated half of the variation. Prices moved on the other half.
+
+\clearpage
+\markright{Book pp.~235--236}
+\subsection*{Why two good correlations can produce a zero} Consider any historical score $O$ based on actual releases and its live counterpart $X$ based on forecasts. Fit $X$ to $O$ and $Y$ to $O$ separately. The two leftover parts, or \emph{residuals}, capture the ways the live score and the return differ from what $O$ would predict. Equation (14.44) adds the correlation contributed by these residuals to the product of the two observable correlations. The product is exact if the residuals are uncorrelated, assuming positive residual variances. A negative residual correlation can cancel a positive product altogether. The retailer example shows why. For a fixed total beat, an extra dollar already anticipated is one less dollar of news. Once you account for the total, your whisper forecast and the news-driven return move in opposite directions. Such cancellation is mathematically possible exactly when the squared correlations of $X$ with $O$ and of $O$ with $Y$ sum to at most one.
+
+\textbf{What the transfer ratio tells you.} Across historical events compare the actual forecast--return correlation with the product just discussed. Their ratio is the \emph{transfer ratio}, when the denominator is nonzero. In the sales model it equals $b/\bar b$. The numerator $b$ is the forecast's loading on unpriced news. The denominator $\bar b$ is its overall slope on reported surprises, a weighted average of $a$ and $b$ with weights given by the priced and unpriced shares of surprise variance. A near-zero ratio says that very little of that overall slope carries over to news that moves the price. It is a ratio of slopes, so it need not lie between zero and one.
+
+How could you infer $b$ when the whisper is invisible? Compare how much $F$ moves with $Y$ to how much $S$ moves with $Y$, using the ratio of their covariances. In this model, the return singles out the unanticipated part of sales in both quantities. This is the instrumental-variables argument in (14.45). It requires that other announcement shocks affecting returns be uncorrelated with the forecast error. If the same analyst anticipates margin guidance as well as sales, guidance could explain the apparent transfer.
+
+\clearpage
+\markright{Book p.~236}
+\subsection*{A price run-up is an imperfect measure of the whisper}
+\textbf{Proposition 14.1, first part.} A stock can rise before earnings because buyers expect a sales beat or because an order moves the price. Let the fraction of that order's price pressure still present after the release be $\phi$. The book uses a linear regression to adjust both the forecast and the return for the pre-release price move and the reported beat. For a given beat, a bigger whisper leaves less fresh news. It also implies less pre-release order pressure, hence less of a reversal when that pressure fades. With any persistence ($\phi>0$), the smaller amount of fresh news wins. The association between a pure-whisper forecast and the event return in this comparison is negative, even though the forecast had zero raw return correlation in the baseline example.
+
+The argument assumes that order pressure varies across events and is uncorrelated with the whisper, fresh news, and the two noise terms. The price responds to fresh news at the same positive rate $\eta$ throughout. Equation (14.46) gives the residual covariance as $-\phi\eta h$, where $h$ is the remaining variance of the whisper forecast after allowing for both the run-up and the reported beat. Full reversal ($\phi=0$) gives zero. Full persistence still leaves the pre-release price contaminated as a measure of prior knowledge.
+
+\textbf{Proposition 14.1, second part.} Suppose, as a modeling assumption, that more passive ownership leaves less sales news priced before the announcement and raises the cost of trading. Consider a forecast more sensitive to whispers than to news, with $a>b>0$. Hold fixed the price response to fresh news, the overall variance of surprises, and the noise variances. As the priced share falls, more of the variation can move the price. The transfer ratio and gross return per unit of standardized forecast both rise. Denote that gross return by $\mu$, choose a fixed trade scale $Q$, and let $\Lambda$ measure execution cost. Expected net profit is $Q\mu-\Lambda Q^2/2$. For a small increase in passive ownership, the gain in $\mu$ must exceed $Q/2$ times the increase in $\Lambda$ for the desk to come out ahead. The same improvement can pay at a small position size and lose money at a larger one.
+
+\clearpage
+\markright{Book p.~237}
+\subsection*{Which model can the desk actually trade?}
+Proposition 14.2 follows an earnings model from the archive to the trading desk.
+
+\textbf{1. Fit the trading slope to the input the desk actually sees.} The historical relationship between returns and \emph{reported} sales beats is called the perfect-prognosis regression. It gives a slope $\beta_{\rm PP}$. Regressing returns on archived \emph{advance forecasts} instead gives the model-output-statistics slope $\beta_{\rm MOS}$. Both are returns per unit of sales, but the advance forecast can have a different mix of whisper and news. Equation (14.47) quantifies the cost of using the wrong slope. On centered data, the second slope minimizes population mean squared error among linear predictions using $F$. Using the first slope on the same $F$ adds exactly $(\beta_{\rm PP}-\beta_{\rm MOS})^2\operatorname{Var}(F)$ to mean squared error, provided variances exist and are positive. With a pure whisper the trading slope is zero. Adding that whisper, weighted by the historical slope, to an existing return score uncorrelated with it dilutes the existing IC. If it adds as much variance as the existing score has, the combined IC is the old IC divided by $\sqrt{2}$.
+
+\textbf{2. Average the possible outcomes when the payoff bends.} Suppose a quarterly result will be either a \$2 million miss or a \$2 million beat, equally likely. A historical rule assigns a 3\% loss to the miss, a 1\% gain to the beat, and zero to an in-line result. The expected surprise is zero. Feeding that single number into the rule gives zero, while averaging its two plausible return scores gives $-1\%$. Equation (14.48) distinguishes this effect of nonlinearity from a second problem. Even an average over all plausible releases is wrong if the historical rule misprices what buyers already know. For a linear reported-beat rule, if the desk knows the entire whisper and expects no fresh news, this second error is exactly $\beta_{\rm PP}$ times the whisper.
+
+\textbf{3. Use the release to teach a model that only sees pre-release inputs.} A historical \emph{teacher} is a return estimate constructed with the benefit of the release. In \emph{distillation}, a tradable model learns partly from actual returns and partly from these teacher estimates. Under squared-error training, an unrestricted model with abundant data learns the pre-trade expected return plus the teacher's predictable error multiplied by its training weight $\lambda$, with $0\leq\lambda<1$. For example, if the teacher overpredicts returns by two percentage points whenever the pre-release signal is high, a quarter weight passes half a percentage point of that bias to the model.
+
+An ideal teacher averages returns conditional on richer information that includes everything known at trade time. Averaging its estimates back to the earlier information reproduces the correct pre-trade expected return. It can also remove some unpredictable return noise. In a historical test, build each teacher using only earlier, nonoverlapping event windows, give the live model only inputs available before that release, and choose the teacher weight on later held-out dates. A desk with sufficient history can also learn the predictable difference between the teacher estimate and the actual return from those pre-release inputs.
+
+\section{Who will buy the shares when you sell?}\label{guide:resale}
+\markright{Book pp.~238--239}
+\sourcepages{Book pp.~238--240\quad /\quad Section 14.2.5\quad /\quad Equations (14.49)--(14.50), Proposition 14.3}
+
+Suppose you know a company's customers better than most investors. Your work points to stronger growth than the public forecast. If the additional earnings will be paid out during your holding period, you have a direct reason to bid more. If you have to sell first, a second question matters. What evidence will the next buyer have by then? A public forecast can tell you something about that buyer's bid even when your own research gives you a better estimate of the business.
+
+\subsection*{Why an equally informative public forecast can carry more weight}
+In the book's example, each manager sees the same public estimate of persistent earnings growth and has one independent private estimate. A signal's \emph{precision} is the inverse of its error variance. An estimate whose typical error is half as large has four times the precision. If both signals are equally precise, a manager estimating growth gives them equal weight. Across many equally influential managers, private errors wash out. A mistake in the public forecast survives the averaging because everyone saw the same number.
+
+Now suppose managers hold shares for $H$ periods. The parameter $\rho$ is the fraction of the one-period payoff attributed to resale in the book's valuation approximation. The weight on the exit multiple after $H$ periods is $\rho^H$. If it is high, a manager wants to know what the next cohort thinks. That cohort, in turn, anticipates the bids of its successors. At each step the public forecast is known to all. Each buyer can only guess what the others learned privately. This repeated forecasting of other people's forecasts is the \emph{beauty contest} in the section title.
+
+\textbf{Read Proposition 14.3 as a comparison of two weights.} Write $y$ for the public estimate of growth, $g$ for true growth and $z$ for the growth rate implied by the clearing valuation. The private estimates average to $g$ in the large-market limit, although no individual observes $g$. The formula for $z$ is a weighted average of $y$ and $g$. Its public weight is
+\[
+ w_{\rm pub}
+ =\frac{\tau_y}{\tau_y+\tau_x(1-\rho^H)(1-\omega)}.
+\]
+Here $\tau_y$ and $\tau_x$ are public and private precision. A manager gives weight $\omega$ to matching the average bid she expects from her peers and the balance to her own holding-period valuation. The product $(1-\rho^H)(1-\omega)$ measures how much of her bid depends directly on fundamentals over her own holding period. A shorter holding period or a greater concern about matching bids reduces this product. The public signal then carries more weight in the price.
+
+Take equally precise signals, a one-period horizon, $\rho=0.90$, and $\omega=0$. The analyst forecasting the business assigns 50\% weight to the public estimate. The clearing price puts $1/(1+0.10)$, or about 91\%, on it. For example, if public growth is 6\% and true growth is 4\%, the average direct forecast is 5\%, while the price embeds about 5.82\%. The 0.82 percentage point difference changes the log multiple by about $10\times0.0082=0.082$ in this model. The factor of ten is the valuation's sensitivity to persistent growth, $1/(1-\rho)$. If the public forecast underrates growth, the same mechanism depresses the multiple. As the holding period lengthens, managers collect more of the payoff themselves, giving private research a larger voice in price.
+
+\clearpage
+\markright{Book pp.~238--239}
+\subsection*{Why the bidding rule holds}
+The calculation assumes a constant required return, no pressure from flows, a flat prior, and independent, unbiased Gaussian signal errors. Each new cohort uses the same public signal and follows the same bidding rule. Investors bid before observing the clearing price, and earlier prices convey no additional information here. Under those assumptions there is a unique stationary linear bidding rule. To see why a solution exists, start with each manager's private weight $a=\tau_x/(\tau_x+\tau_y)$. Each further round of averaging beliefs multiplies the surviving weight on true growth by $a$. The fraction of each bid that depends on others' bids is $b=\omega+(1-\omega)\rho^H$. Each round thus passes on a fraction $ab<1$ of the preceding round's influence, which pins down a unique linear solution.
+
+\textbf{Similar holdings can arise for another reason.} Suppose managers dislike holding a position far from the average manager's position. An overweight manager feels pressure to sell and an underweight manager feels pressure to buy. With identical risk costs and the same quadratic penalty for deviations from the average, these marginal pressures sum to zero. Holdings can bunch together while the aggregate price-clearing equation still holds in its original form. This distinction matters when interpreting a crowded ownership list as evidence about how investors set their bids.
+
+\subsection*{What a catalyst can settle before the exit}
+A report matters to a manager who must sell if it can change the next buyer's estimate. Suppose buyers value a share as the cash they expect it eventually to deliver. They start at \$100 and an analyst expects \$110. Over a brief window, assume zero dividends, zero cash and factor contributions, and no flow pressure. If an independent public report about final cash is as precise as all the buyers' prior evidence combined, it receives half the weight in their updated bid. An analyst expecting an unbiased report anticipates a \$5 increase. Any particular report can move the price by much more, much less, or in the opposite direction.
+
+More generally, the fraction of the analyst's expected gap that reaches the bid is the report's precision divided by the sum of prior and report precisions, under the book's Gaussian assumptions. A highly noisy release settles little disagreement. An event that fully reveals terminal cash settles all disagreement about that cash. The date on the calendar tells you when to look. The accuracy of the new evidence tells you how much of the thesis that date might resolve.
+
+\clearpage
+\markright{Book pp.~239--240}
+\subsection*{What if you disagree about the reaction to the news?}
+For an event with distinct outcomes, separate a view on the \emph{odds} from a view on the \emph{bid after each outcome}. Consider a permit. Suppose the market assigns a 50\% chance to approval and values the shares at \$120 if approved and \$80 otherwise. Its current probability-weighted price is \$100. You give approval a 60\% chance. You also expect an approval-day bid of \$125 because approval would open a second project. You agree on \$80 after a denial.
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Whose estimates? & Approval odds & Bids (yes / no) & Expected exit \\ \midrule
+Market & 50\% & \$120 / \$80 & \$100 \\
+Your odds, market bids & 60\% & \$120 / \$80 & \$104 \\
+Your odds and bids & 60\% & \$125 / \$80 & \$107 \\ \bottomrule
+\end{tabular}\end{center}
+Of your \$7 expected gain, \$4 comes from your view of the odds. The other \$3 comes from your view of the bid upon approval, an extra \$5 weighted by your 60\% probability. Equation (14.50) makes this split exact when today's price is the market's probability-weighted bid. It changes the odds first at market bids, then changes the bids using the analyst's odds.
+
+\subsection*{When the price changes the business}
+\emph{Reflexivity} means a price move can alter the cash shareholders will eventually receive. A firm at a high share price may obtain attractive financing for a project. If a business worth \$100 trades up to \$110 and that financing adds \$4 of sustainable value per share, the updated anchor is \$104. A short seller expecting convergence has \$6 per share of gross downside to collect. The book writes the fraction of the original move that becomes fundamental as $\gamma_{\rm ref}$, between zero and one, excluding one in its example. The remaining gap is the original gap times $1-\gamma_{\rm ref}$. Estimating this fraction requires a view on the use of the financing.
+
+\section{Who takes the other side of a flow?}\label{guide:flows}
+\markright{Book pp.~240--241}
+\sourcepages{Book pp.~240--243\quad /\quad Section 14.2.6\quad /\quad Equations (14.51)--(14.53), Proposition 14.4}
+
+An index fund buys one percent of a stock's float, the shares available for trading. Consider two details about the purchase. How much must the price rise today to persuade someone to sell? And how long will the fund keep those shares off the market? The answer to the first determines the immediate return concession. The answer to the second helps determine how much investors will pay today, taking future concessions into account.
+
+\subsection*{One completed purchase can affect many future periods}
+Active investors make room for a price-insensitive buyer by giving up shares. With expected future cash held fixed, a higher price reduces the expected return on the shares left in active portfolios. The larger the active investors' willingness and capacity to change holdings for a given return change, the smaller the required concession.
+
+The book writes $u$ for the excess fraction of float held by price-insensitive investors above their reference holdings. Its one-period concession is $\lambda u$, where $\lambda$ is the reciprocal of active risk-bearing capacity. Suppose everyone expects a fraction $\phi$ of the imbalance to survive into each following period. A current imbalance of $u$ implies expected excess holdings of $\phi u$ next period and $\phi^2u$ the period after. The holdings can persist even if the index fund places no further orders.
+
+The present effect on the log P/E is the sum of those concessions, each weighted by the resale factor $\rho$ for each period ahead. With constant capacity and no expected new shock, the sum is $\lambda u/(1-\rho\phi)$. This is an exact sum within the book's approximate valuation model. The coefficient multiplying $u$ is the \emph{flow multiplier}. One can also express the same rise in valuation as a constant fall in the per-period required return, equal in size to $(1-\rho)$ times the rise in the log P/E.
+
+Consider a 15-basis-point annual concession and a valuation with growth duration $1/(1-\rho)=35$. If the imbalance lasts one year, it adds 0.0015 to the log P/E, or about 0.15\% to the price at fixed earnings. If the new holding is permanent, it adds $35\times0.0015=0.0525$, or about 5.4\% to the price. These are two different prices for the same size of initial purchase. A manager planning to sell short after the flow needs a reason for the excess holdings to unwind within the intended trade horizon.
+
+\clearpage
+\markright{Book p.~241}
+\subsection*{How responsive are the investors who remain?}
+Demand \emph{elasticity} measures how much the quantity demanded changes, in percentage terms, for a 1\% price change. Use its positive magnitude here. When passive investors keep their share counts fixed, total elasticity is the active ownership share times active investors' average elasticity. As the active share shrinks, opportunities can become more attractive and induce the remaining investors to trade more aggressively.
+
+Equation (14.52) describes a small change, holding the active group's composition fixed. Write $s$ for the active share and $\chi$ for how much active elasticity rises per unit fall in aggregate elasticity. A 1\% \emph{relative} drop in $s$ causes roughly a $1/(1+s\chi)$ percent drop in total elasticity. With the book's $\chi=2.97$, that works out to 0.33\% at a 68\% active share and 0.43\% at a 45\% share. The calculation is local. It allows managers to respond to a price opportunity, while still predicting that any given outside order moves the price farther as the active share declines.
+
+\subsection*{How redemptions connect different companies}
+Suppose each fund meets a redemption by selling the same fraction of each position. A fund owning 10\% of a company's float that sees a 5\% redemption then sells 0.5\% of the float. To estimate total selling pressure, add each fund's proportional flow times its fraction of the company's float. Simultaneous redemptions matter as much as common ownership. Even companies with very different customers can come under pressure on the same day.
+
+For a portfolio calculation, collect those ownership fractions for company $i$ in a column $p_i$. Let $\Omega$ record each fund flow's variance along its diagonal and each pair's flow covariance elsewhere. The variance of induced demand is $p_i^\top\Omega p_i$, in squared fractions of float. The covariance between demand for companies $i$ and $j$ is $p_i^\top\Omega p_j$. The first measures a name's exposure to uncertain flows. The second measures how those exposures can accumulate across a portfolio. Price impact also depends on the depth available to absorb the resulting orders.
+
+\clearpage
+\markright{Book pp.~241--243}
+\subsection*{Why a one-percent sale can do four times the damage}
+\emph{Depth} is the amount of an outside order the market can absorb per unit change in the log multiple. More available depth means a smaller move. In Proposition 14.4 active investors supply baseline depth $D$, the reciprocal of the flow multiplier. Additional sellers appear on a rise when the company issues stock. Additional buyers appear on a decline when the company repurchases it. At the same time, some investors already long the stock must sell as its price falls. Their forced sales use up some of the available buying power.
+
+Let $\eta_+$ and $\eta_-$ be the company's issuance and buyback responses per unit move, and let $L$ be the forced sales per unit decline, equal to constrained investors' ownership share times their liquidation rate. The book assumes $\eta_+>\eta_-\geq0$. Total depth on a rise is $D_+=D+\eta_+$. On a decline it is $D_-=D+\eta_- - L$. Both are measured using the initial float, with positive downside depth required for a lower price to attract enough net buying. These are local slopes around the pre-shock price.
+
+Take $D=1$, $\eta_+=1$, $\eta_-=0$ and $L=0.5$. Dividing a signed order by the available depth gives the change in the log multiple. A purchase of 1\% of float produces $0.01/2=0.005$, about a 0.5\% gain. A sale of 1\% produces $-0.01/0.5=-0.020$, about a 2\% loss. For this comparison the active investors' estimate of the business stays fixed. A stress test calibrated only to purchases misses three quarters of the downside move.
+
+Two implications follow. First, even with buys and sells equally likely at each size, losses exceed gains for matching orders, so the mean price dislocation is negative. When the orders also vary in magnitude and have a finite third moment, unusually large sales extend the downside farther than unusually large buys extend the upside. The distribution has negative skewness about its mean. With a single fixed magnitude one gets two equally likely price changes. Their midpoint is below zero, but they sit equally far from that midpoint, giving zero skewness.
+
+Second, the news itself can move active investors' estimate of fair value. For a revision $z$ in log-multiple units, their desired holdings at the old price shift by $Dz$. Treating this as the initiating order gives a price move of $Dz/D_+$ on good news or $Dz/D_-$ on bad news. Issuance cushions an upward revision. A downward revision moves the price farther than the revision itself when forced selling exceeds buybacks at the margin.
+
+\subsection*{Does issuing stock enrich existing owners?}
+An issue has two consequences. It supplies stock to buyers, and it changes the value left per share. Imagine a company worth \$100 per old share. For each old share it issues 0.10 new shares at \$110. If every dollar raised becomes a dollar of equity value, continuing owners now hold shares worth $(100+11)/1.10=\$100.91$ each. If only 80 cents of each dollar becomes equity value, the result is $(100+8.80)/1.10=\$98.91$. In both cases issuance absorbs part of the order. Whether old holders gain depends on the value created per new share relative to the value of an old share. This last calculation updates the per-share fundamental anchor that the local order-impact example held fixed.
+
+\section{How much of the upside can you collect?}\label{guide:capture}
+\markright{Book pp.~243--244}
+\sourcepages{Book pp.~243--246\quad /\quad Section 14.2.7\quad /\quad Equations (14.54)--(14.56), Proposition 14.5}
+
+A share you value at \$100 trades at \$80. The \$20 difference is a \textbf{20\% discount} measured against value and \textbf{25\% upside} measured against your purchase price. To turn that upside into a return, something has to happen while you own the share. The company might pay you cash, or buyers might begin to pay a larger fraction of fair value. Two further questions matter to a fund. How much stock can the desk buy while the opportunity lasts? How long will the fund be able to hold it?
+
+\subsection*{A cash payment can earn excess return at a constant discount}
+
+Suppose fair value per share grows at an annual rate \(g\) after distributions. The company distributes cash at a rate \(y\) times fair value each year. An investor paying fair value would earn the fair-value return \(g+y\). Let \(\delta\) denote the discount to fair value. A \textbf{re-rating} occurs when the market pays a larger fraction of that value. In this model the discount shrinks at a rate \(\kappa_g\) times the remaining discount. A rate of 10\% per year applied to a 20\% discount initially closes about two percentage points of discount per year.
+
+If today's upside is \(U=(V-P)/P\), where \(V\) is fair value and \(P\) is price, the gross excess return \emph{rate at this instant} is
+\[
+       \underbrace{yU}_{\text{extra payout yield}}
+       +\underbrace{\kappa_g U}_{\text{gain from re-rating}} .
+\]
+A \$4 annual dividend on the \$100 business yields 4\% at fair value and 5\% at the \$80 entry price. That extra percentage point is earned even if the stock keeps its 20\% discount. Re-rating would supply a second gain because each dollar of fair value would then command a higher price. Growth at \(g\) contributes equally to returns at fair value and at the discounted price. With all earnings retained and a fixed discount, the share price grows at the fair-value rate and the model gives zero excess return.
+
+\textbf{Repurchases and activism.} Suppose the business spends the same \$4 repurchasing stock at \$80. For every share initially outstanding it can retire \(4/80=0.05\) shares per year at the initial rate. A shareholder who keeps her shares then owns a growing fraction of the business. Holding the paths of aggregate equity value and the discount fixed, and allowing for neither tax nor trading costs, the model gives her exactly the same instantaneous excess return as the dividend. The gain arrives through appreciation. If a shareholder has to fund an activist campaign to change the policy, her own stake matters. A campaign creating \$10 million of total equity value today is worth \$1 million to a 10\% holder. That is her break-even campaign cost.
+
+\clearpage
+\markright{Book p.~244}
+\subsection*{Temporary price pressure matters less at long horizons}
+
+Imagine two movements on top of one another. Each quarter brings fresh news about the business that permanently changes its log value. An order can also push today's quote temporarily above or below that value. Over a holding period, every permanent innovation counts. For order pressure, what matters is the difference between the pressure in the exit quote and the pressure already in the entry quote. The intervening displacements cancel when successive price changes are added.
+
+The calculation assumes independent permanent innovations of constant variance \(\sigma_v^2\) per period. Order pressure is independent of that news, has a stable distribution, and retains a fraction \(\phi_u\) of its previous displacement in expectation each period, with \(0\leq\phi_u<1\). This is the book's stationary AR(1) assumption. Write \(\sigma_d\) for the standard deviation of the resulting log-price displacement, equal to the active-market price multiplier times the order's standard deviation. For \(n\) periods the two contributions to log-price-change variance are
+\[
+          n\sigma_v^2 \qquad\text{and}\qquad
+          2\sigma_d^2(1-\phi_u^n).
+\]
+The first grows with elapsed time. The second approaches \(2\sigma_d^2\), since a distant exit has nearly forgotten the initial order. The share of total variance due to flows therefore eventually falls in proportion to \(1/n\). With 6\% quarterly fundamental volatility, 10\% displacement volatility and 0.75 quarterly persistence, the two terms give the following numbers.
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Horizon & Fundamental variance & Flow variance & Flow share \\ \midrule
+One quarter & 0.0036 & 0.0050 & 58\% \\
+Three years (12 quarters) & 0.0432 & 0.0194 & 31\% \\ \bottomrule
+\end{tabular}\end{center}
+Over three years the flow variance is larger in absolute terms, yet accounts for a smaller share because the fundamental variance has grown twelvefold. A manager forced to sell into a large displacement still experiences its full effect on the exit price.
+
+\clearpage
+\markright{Book pp.~244--245}
+\subsection*{Building the position before the forecast fades}
+
+A desk receiving two equally strong buy signals may want very different positions if one signal lasts a day and the other lasts a year. Proposition 14.5 balances three amounts per unit of time. Exposure earns the signals' expected excess return. Holding risk costs more as exposure grows, and trading quickly costs more as trading speed increases. Both penalties are quadratic, so doubling exposure quadruples the risk charge and doubling speed quadruples the trading charge.
+
+In the model, \(h\) is the risk charge coefficient (risk aversion times return variance per unit time) and \(\Lambda\) is the trading-cost coefficient. A forecast \(f\) of excess return per unit time would, on its own, justify exposure \(f/h\) with costless trading. With trading costs, the desk has a natural adjustment rate \(a=\sqrt{h/\Lambda}\). A more costly trading environment slows the desk down. If the signal's expected strength decays at rate \(\phi\), its contribution to the desired target is
+\[
+             m\,\frac{f}{h}, \qquad m=\frac{a}{a+\phi}.
+\]
+The desk adds these target contributions and trades toward the total, closing the remaining distance at instantaneous speed \(a\) times that distance. There are two decisions here. A quickly fading forecast gets a smaller target from the outset. Even that smaller target takes time to reach.
+
+When forecast decay and desk adjustment have the same rate, \(m=1/2\). The target receives half its costless weight, and the signal contributes one quarter of its costless value to the long-run objective after risk and trading charges. In general the value fraction is \(m^2\). A signal with variance \(\operatorname{Var}(f)\) contributes \(\operatorname{Var}(f)/(2h)\) to the costless objective and \(m^2\) times that amount after implementation. For a signal that fades much faster than the desk trades, \(m\) is approximately \(a/\phi\), so the value fraction is approximately \(h/(\Lambda\phi^2)\). For a persistent signal the target approaches its full costless weight.
+
+The reasoning is marginal. Trading a little sooner earns a little more of the forecast but raises execution cost today. Waiting saves execution cost but leaves the desk exposed to the gap between its holdings and the position justified by the forecast. Balancing those effects produces the stable adjustment rate above. In the stationary model, expected forecast earnings equal twice the combined risk and trading charges, so half the forecast earnings remain in the objective. The squared value fraction follows after accounting for both the smaller target and the delay in building it. The result uses continuous time, zero interest, and centered, independent, stationary signals whose forecasts decay exponentially. Independence lets their contributions to the objective add.
+
+\clearpage
+\markright{Book pp.~245--246}
+\subsection*{Keeping the position long enough to get paid}
+
+Return to the \$80 stock. Let \(U\) now denote its \emph{initial} 25\% upside and let \(s=y+\kappa_g\), the combined rate at which payout and re-rating deliver that upside. Assume at first that you can pick a sale date \(t\). After discounting dividends and sale proceeds at the fair-value return \(g+y\) and subtracting your purchase price, the gain per dollar invested is \(U(1-e^{-st})\). Holding longer captures progressively more of the original opportunity. With permanent funding the gain approaches \(U\) if \(s>0\). If \(s=0\), waiting delivers zero excess payoff.
+
+Now suppose the fund can lose financing at any time, independently of what the stock does. A constant annual \textbf{funding hazard} \(\nu\) means that over a short interval of length \(dt\) years the chance of losing funding is approximately \(\nu\,dt\). The average funded life is \(1/\nu\) years. A forced sale costs a fraction \(\ell\) of the market price at exit. For each dollar invested, the expected discounted excess payoff becomes
+\[
+  U\,\frac{s}{s+\nu}
+  \;-\;
+  \ell\left[(1+U)\frac{\nu}{y+\nu}
+                  -U\frac{\nu}{s+\nu}\right].
+\]
+The first term gives the upside collected before funding runs out. The bracket gives the expected discounted sale price per initial dollar. Multiplying it by \(\ell\) charges slippage on the proceeds actually sold. One way to derive the expression is to list, for each possible sale date, the dividends received and the price obtained, discount them to entry, and average across sale dates. In this exponential funding model, a discounted dollar \(e^{-bt}\) at a random exit averages to \(\nu/(\nu+b)\). With a costless exit and a funding hazard half the capture rate, the investor collects two thirds of the initial upside on average.
+
+\textbf{Which re-rating speed makes the trade worthwhile?} The short-run test compares the current gross excess return rate \(sU\) with the expected forced-sale cost rate \(\nu\ell\). The lifetime test values the entire stream of dividends and the eventual sale. With zero re-rating its payoff is \((yU-\ell\nu)/(y+\nu)\). If this is positive, dividends alone cover funding risk. At the other extreme, arbitrarily fast re-rating takes the payoff toward \(L=U-\ell(1+U)\nu/(y+\nu)\). If \(L\leq0\), every finite re-rating speed loses money in expectation. Between the two cases, break-even occurs at \(\kappa_g=(\ell\nu-yU)/L\).
+
+For the \$80 stock, use a 4\% fair-value payout yield, 5\% exit slippage and two years of funding on average (\(\nu=0.50\) per year). The extra dividend yield starts at 1\% per year, while forced exit initially costs an expected 2.5\% per year.
+\begin{center}\begin{tabular}{@{}lr@{}}\toprule
+What are you measuring? & Result \\ \midrule
+Discounted lifetime gain if the discount never closes & $-2.8\%$ of entry price \\
+Re-rating speed that covers the initial cost rate & 6.0\% per year \\
+Re-rating speed that breaks even over the funded life & 7.8\% per year \\ \bottomrule
+\end{tabular}\end{center}
+Both speeds refer to the fraction of the \emph{remaining discount} that closes per unit time. The lifetime hurdle is higher because slippage also applies to the higher price after re-rating. For a mandate that liquidates after losses, the independence assumption fails. The exit date and the loss on that date have to be modeled together.
+
+\end{document}

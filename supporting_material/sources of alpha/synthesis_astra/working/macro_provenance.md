@@ -1,0 +1,3 @@
+Macro source: supplied kpi-alpha-synthesis-source/newcommands.tex
+
+SHA256: 59d7b59ae92a18a5d12e1eedf2092b221bd9cbb7873394148a1026426c5c076d

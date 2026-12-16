@@ -1,0 +1,142 @@
+% Proposed replacement in section 14.2.6, after \label{app:flows} and
+% before \paragraph{Who absorbs the order?}. Retains the existing equation label.
+On Wednesday a few traders learn that an index fund will buy 800,000 shares
+at Friday's close. The stock trades at \$50 and has a float of 80 million
+shares, so the order is 1\% of the shares available for public trading.
+Why would the price move on Wednesday, when the fund buys nothing? The
+informed traders can buy shares now and sell them to the fund on Friday.
+How far they bid up Wednesday's price depends on how many shares they are
+willing to carry for two days.
+
+\paragraph{Start with Friday's clearing price.}
+The fund trades with existing shareholders and with traders who can hold
+shares until the fund buys. The fund must buy a fixed number of
+shares at the close. Existing shareholders will supply more shares at a
+higher price. The traders start and finish with zero inventory.
+Hold expected company cash flows and the share count fixed, and ignore
+fees and interest over the two days.
+
+Let $P^*$ be the price before news of the rebalance. Measure the fund's
+purchase $Q$ relative to any order already expected at that price. In the
+example the public initially expects zero net buying. Suppose existing
+holders will sell an additional two million shares for each dollar the
+price rises above \$50. More generally, let $b$ be this number of shares per
+dollar. Their cumulative sales, measured from their initial holdings, are
+$S(P)=b(P-P^*)$ near $P^*$. At the end of Friday the fund owns $Q$ extra
+shares and the traders have closed their positions. The clearing price
+$P_F$ must therefore satisfy
+\[
+       S(P_F)=Q,\qquad P_F=P^*+\frac{Q}{b}.
+\]
+At \$50.30 existing holders are willing to part with 600,000 shares in
+total. At \$50.40 they will part with all 800,000. Friday's clearing price
+is therefore \$50.40, a rise of 0.8\% from \$50. A fund that could acquire
+the same shares from more willing sellers would move the price less.
+
+\paragraph{Now work back to Wednesday.}
+The informed traders see the size of Friday's order before they submit
+their Wednesday bids. They know the supply schedule, so they can forecast
+Friday's clearing price. The other holders submit standing orders specifying
+how many shares they will hold at each price. They commit to those schedules
+through Friday. Otherwise they could infer the coming purchase from
+Wednesday's price, withdraw their offers, and change the clearing price.
+
+Suppose the informed desks together will carry 600,000 shares for every
+ten cents of expected gain per share. At a Wednesday quote of \$50.20 they
+would buy 1.2 million shares to earn twenty cents each. Existing holders
+would offer only 400,000. Bids exceed offers, so the auction price must
+rise. At \$50.30 the desks expect to earn ten cents and bid for 600,000
+shares. Holders offer exactly 600,000. Wednesday's market clears, two days
+before the index fund trades.
+
+\paragraph{What determines how much of the move comes early?}
+Write $\mathcal I_W$ for what the desks learn privately on Wednesday.
+Their forecast of the order is $\widehat Q=\mathbb E[Q\mid\mathcal I_W]$.
+In this example they observe the order itself, so $\widehat Q=Q=800{,}000$.
+Their forecast of the closing price is $\widehat P_F=P^*+\widehat Q/b$.
+Let $h$ be the inventory the desks carry and $a>0$ their capacity. Model
+the cost of committing capital as $h^2/(2a)$ dollars. The marginal cost
+of another share is $h/a$. The desks buy until that cost equals the
+expected gain per share, $\widehat P_F-P_W$, where $P_W$ is Wednesday's
+price. Their bid is therefore $h=a(\widehat P_F-P_W)$. Matching it to the
+standing offers gives
+\[
+  \underbrace{a(\widehat P_F-P_W)}_{\text{shares bid}}
+   =\underbrace{b(P_W-P^*)}_{\text{shares offered}},
+  \qquad
+  P_W-P^*=\frac{a}{a+b}\,(\widehat P_F-P^*).
+\]
+The fraction $a/(a+b)$ tells us how much of the forecast move appears in
+Wednesday's price. Here $a=6$ million shares per dollar and $b=2$ million,
+so three quarters of the forty-cent move occurs on Wednesday. The desks
+know about all 800,000 shares. At the clearing price they choose to carry
+600,000 of them. With no early buying capacity the entire move waits until
+Friday. As that capacity grows, Wednesday's price approaches the desks'
+forecast of Friday's price.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Price & Existing holders & Informed traders & Index fund \\
+\midrule
+Wednesday & \$50.30 & $-600{,}000$ & $+600{,}000$ & 0 \\
+Friday close & \$50.40 & $-200{,}000$ & $-600{,}000$ & $+800{,}000$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries are trades in shares, with purchases positive. Each row sums
+to zero. On Friday the informed traders deliver their inventory and earn
+\$60,000 before carrying costs. The price rises another ten cents even
+though the order is exactly as they forecast. The model puts public
+confirmation and execution in the same closing auction. An earlier public
+announcement gives additional traders time to buy and can move more of
+the adjustment ahead of execution.
+
+\paragraph{Which multiplier fits the order?}
+The two prices above clear exactly for the stated linear schedules. To
+express the closing result in the book's units, let $F$ be the initial
+float, $u=Q/F$ the fraction purchased, and $D=bP^*/F$ the market depth.
+A 1\% price rise brings out $D\%$ of the float. The closing price rises by
+the fraction $u/D$, also the approximate change in log price for a small
+order. Here $D=1.25$, so buying 1\% of the float raises the price by 0.8\%.
+\citet[Table~1, panel~A]{gabaix2021search} summarize individual-stock
+estimates around one when purchases are measured as a fraction of
+\emph{shares outstanding}. If the company has 100 million shares
+outstanding, 800,000 shares are 0.8\% on that basis. A multiplier of one
+then gives the same 0.8\% estimate. Their multiplier near five concerns
+flows into the equity market as a whole.
+
+\paragraph{How long does the price effect last?}
+Friday's order is a trade. What matters after Friday is how long the fund
+keeps the shares. While it holds them, active investors bear less of the
+stock's risk and accept a lower expected return. If tomorrow's buyers
+will also accept a lower return, they will pay more when today's holders
+sell. This is how persistence enters the depth $D$ used above.
+
+Let $u_t$ denote the fund's excess holding as a fraction of float. Suppose
+this reduces the active investors' one-period expected log return by
+$\lambda u_t$, where $\lambda$ is the inverse of their risk-bearing
+capacity. Let $\phi_u$ be the fraction of the extra holding expected to
+survive each period, and $\rho$ the share of the stock's one-period payoff
+that comes from resale. In the log-linear valuation, each period farther
+out carries one more factor of $\rho$. With constant capacity,
+$0\leq\phi_u\leq1$ and $0<\rho<1$, the increase in log price at fixed
+earnings is
+\begin{equation}
+  \mathcal F_t
+    = \lambda u_t\bigl[1+\rho\phi_u+(\rho\phi_u)^2+\cdots\bigr]
+    = \underbrace{\frac{\lambda}{1-\rho\phi_u}}_{\mathcal M_{\mathrm{act}}}\,u_t .
+  \label{eq:app-persistence}
+\end{equation}
+The coefficient $\mathcal M_{\mathrm{act}}$ gives $1/D$ for the assumed
+holding period. A depth measured from comparable purchases already
+reflects their expected persistence.
+
+For example, suppose holding 1\% of the float lowers the annual expected
+log return by four basis points ($0.0004$), and resale accounts for 95\%
+of the payoff. If the fund sells after one year, the log price rises by
+$0.0004$. If it keeps the shares permanently, the rise is
+$0.0004/(1-0.95)=0.008$, about 0.8\% in price. The latter gives the
+forty-cent move in the example. In general the permanent per-period
+change in required log return giving the same valuation change is
+$\Delta m_t^{\mathrm{flow}}=-(1-\rho)\mathcal F_t$.

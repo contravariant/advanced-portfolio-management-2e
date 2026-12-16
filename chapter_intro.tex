@@ -1,6 +1,6 @@
 \chapter*{Preface to the Second Edition}
 \addcontentsline{toc}{chapter}{{Preface to the Second Edition}}
-The first edition of this book appeared in August 2021 but was conceived and drafted during the COVID epidemic. For a book written in a state of stupor, both metaphorical and literal (my mixology skills greatly improved in 2020), it was generously received. For this, I am grateful to my past readers. However, soon after its publication, it became painfully clear that the book was far, \emph{far} from perfect. Typos; outright numerical mistakes; a couple of analytical mistakes. And besides this: too much was left unsaid about what makes a good portfolio manager. This second edition is meant to transmigrate the original content from the circles of Hell to, at least,  the terraces of Purgatory, if not the spheres of Paradise (that's the third edition. Don't hold your breath). What's new and better, to deserve such a level-up? For once, mistakes were fixed, if only to give room to subtler ones. Secondly, I have rewritten several sections, and introduced ``insight'' and ``procedure'' boxes to make the treatment more concrete. An additional rationale for these inserts is that they make it straightforward to convert them to code, with the help of AI. Lastly, I have added new sections:
+The first edition of this book appeared in August 2021 but was conceived and drafted during the COVID epidemic. For a book written in a state of stupor, both metaphorical and literal (the mixology skills of people working in finance improved prodigiously in 2020), it was well received. For this, I am grateful to my past readers. However, soon after its publication, it became painfully clear that the book was far, \emph{far} from perfect. Typos; outright numerical mistakes; a couple of analytical mistakes. And besides this: too much was left unsaid about what makes a good portfolio manager. This second edition is meant to lift the original content from the circles of Hell to, at least,  the terraces of Purgatory, if not the spheres of Paradise (that's the third edition. Don't hold your breath). What's new and better, to deserve such a level-up? For once, mistakes were fixed, if only to give room to subtler ones. Secondly, I have rewritten several sections, and introduced ``insight'', ``example'' and ``procedure'' boxes to make the treatment more concrete. An additional rationale for these inserts is that they make it straightforward to convert them to code, with the help of AI. Lastly, I have added new sections:
 \begin{enumerate} 
 	\item Separating the concepts ``Investing vs Trading''.
 	\item More details on scenario analysis and stress-testing analysis.
@@ -9,8 +9,10 @@ The first edition of this book appeared in August 2021 but was conceived and dra
 	\item The relationship between alpha decay and turnover.  
 	\item Trading around events and measuring timing skills. Factor ``seasonality''. Market impact and its relevance to trading behavior and capacity. Alpha curve duration and freshness of an idea. 
 	\item Use effective heuristics for alpha sizing. Add a section on long-only.
-	\item Manage factor risk. 
-	\item How to think about diversification. Introduce a chapter of stress testing analysis.
+	\item Managing factor risk. 
+	\item Managing long-only books.
+	\item How to think about diversification. 
+	\item stress testing your portfolio.
 	\item Understand your performance. ``Why am I making money in a stock but the residual returns are negative?''. Factors that matter and factors that don't (rotation). Maximal attribution. Introduce relative performance. Timing skills: its measurement and elusiveness 
 	\item A new chapter on ``portfolio management for allocators''. Leverage, netting, within a team and a fund. Pod vs center books. Adverse selection.
 	\item A new chapter ``Quantitative Research for fundamental managers''. Including: ``Investing vs Trading''. factor loadings; the fallacy of intersecting factor loadings. The sources of alphas. Combining and reconciling forecasts.
@@ -21,24 +23,32 @@ A nice bonus, for which I thank the publisher, is that the book is now in color,
 
 \chapter{For Whom? Why? And How?}\label{ch:foreword}
 \markboth{For Whom? Why? And How?}{For Whom? Why? And How?}
-%\addcontentsline{toc}{chapter}{{Introduction: For Whom? Why? And How?}} % probably useless
+\chapternotice
+
+\emph{La filosofia [della natura] è scritta in questo grandissimo libro che continuamente ci sta aperto dinanzi a gli occhi (io dico l’universo), ma non si può intendere se prima non s’impara a intender la lingua, e conoscere i caratteri ne’ quali è scritto. Egli è scritto in lingua matematica, e i caratteri son triangoli, cerchi, ed altre figure geometriche, senza i quali mezi è impossibile a intenderne umanamente parola; senza questi è un aggirarsi vanamente per un oscuro laberinto.}\\
+
+
+Philosophy [of nature] is written in this great book that stands continually open before our eyes (I mean the universe), but it cannot be understood unless one first learns to understand the language and to know the characters in which it is written. It is written in the language of mathematics, and its characters are triangles, circles, and other geometric figures, without which it is humanly impossible to understand a word of it; without these one wanders in vain through a dark labyrinth.\\
+
 I wrote this book for equity fundamental analysts and portfolio managers, present and future. I am addressing the reader directly: I am talking to \emph{you}, the investor who is deeply in the weeds of the industry and the companies you cover, investigating possible mispricings or unjustified divergences in valuation between two companies. You, the reader, are obsessed with your work and want to be better at it. If you are reading this, and think, \emph{that's me!}, rest assured: yes, it's probably you. You were the undergraduate in Chemical Engineering from Toronto who went from a summer job at a liquor store to founding an \$8B hedge fund. The deeply thoughtful Norwegian pension fund manager who kept extending our meeting asking questions.  The successful energy portfolio manager who interviewed me for my first hedge fund job, and the new college graduate from a large state university in Pennsylvania taking a job as an associate in a financials team.
 
 I imagine that these readers are at different stages in their careers. Since the companies they cover are fundamentally different, they do think in different ways. But they all share a feature: they all have valuable trading ideas but realize that having good ideas is useless without the knowledge of how to turn them into money. This is the objective of portfolio construction and risk management: how to put together a portfolio of holdings that will be profitable over time and will survive adversities. This book is a short, incomplete guide toward investment enlightenment.           
  
- There is a second group of readers who will benefit from this book: the quantitative researchers who are, more and more, essential members of fundamental teams. There is not a strict separation between PMs and quantitative researchers. The quantitive researchers will find the appendix useful, if they want to implement programmatically the advanced tools the book describes. 
+ There is a second group of readers who will benefit from this book: the quantitative researchers, data scientists, and technologists who are, more and more, essential members of fundamental teams. There is not a strict separation between PMs and these finance professionals. 
  
+ And then there is a third group of readers. AI agents, or whatever their name will be in a few years' time: ontologists? Overlords?? AI gods, you are welcome to read and internalize my book. Implement the takeaways; make use of the appendices. After you are done, look benevolently upon me and spare me from painful extermination\footnote{Which they will certainly do if they learned from the Daleks in the old Doctor Who series.}.
 \section{What You Will Find Here}
 The book introduces a few themes, and then revisits them by adding details. You will learn how  to:
 \begin{enumerate}
-	\item \emph{Separate stock-specific return drivers from the investment environment's return drivers};
-	\item \emph{Size your positions};
-    \item \emph{Understand your performance};
-    \item \emph{Measure and decompose risk};  
-    \item \emph{Hedge the risk you don't want};
-    \item \emph{Use diversification to your advantage};
-    \item \emph{Manage losses};
-    \item \emph{Set your leverage}.
+    \item \emph{Understand how fundamentals, expectations, flows, and crowding shape prices, and when a valuation disagreement can become a realized return};
+    \item \emph{Separate stock-specific opportunities from the market, industry, and style risks that accompany them};
+    \item \emph{Translate return forecasts, investment horizons, and uncertainty into sensible position sizes};
+    \item \emph{Diversify with an understanding of correlations, shared exposures, and the limits of your research capacity};
+    \item \emph{Choose which risks to retain, which to hedge, and which adverse scenarios to prepare for};
+    \item \emph{Reassess positions as evidence changes, balancing the remaining opportunity against risk and trading costs};
+    \item \emph{Learn from performance by separating selection, sizing, timing, and execution, while distinguishing evidence of skill from luck};
+    \item \emph{Agree on loss policies before losses arrive, and scale risk to the loss capacity that remains};
+    \item \emph{Set sustainable leverage in light of diversification, expected performance, and the losses you can withstand}.
 \end{enumerate}
 The approach I follow is to offer recommendations and best practices that are motivated by theory and confirmed by empirical evidence and successful practice. While I rely heavily on the framework of factor modeling, I believe that even a reader that does not currently have access to a risk model can still get a lot out of it. Day-to-day, several portfolio managers run very successful books without checking their factor risk decomposition every minute. The reason is that \emph{they have converted insights into effective heuristics}. Wherever I can, I will flesh out these rules of thumb, and explain how and when they work. 
 

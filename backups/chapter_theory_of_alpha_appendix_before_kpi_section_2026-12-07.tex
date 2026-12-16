@@ -1,0 +1,587 @@
+\subsection{The Unified Clearing-DCF Framework}
+\label{app:clearing}
+
+Two analysts can agree on next year's earnings and still disagree about whether
+to buy the stock. One expects to collect cash for years. The other must sell
+after the next report, at a price set by whoever can hold the shares then.
+Their holding periods determine which cash payments and resale price enter
+their forecasts. Their demand for shares helps determine the price both
+must pay at entry.
+
+An alpha forecast concerns the stock-specific return over the investor's
+own holding period. Buy at $P_t$, sell at $P_T$ after $H=T-t$ periods,
+and let $D_{t,T}$ be the
+distributions on one share carried forward to $T$. The simple return is
+$r_{t\to T}=(P_T+D_{t,T})/P_t-1$. Write $r^\perp_{t\to T}$ for the
+stock-specific return over those dates: the stock's excess return over cash
+less the contribution of its factor exposures to that excess return.
+It includes both the predictable component (alpha) and the unexpected component.
+Given the information $\mathcal I_{A,t}$ available to analyst $A$ at entry,
+her alpha forecast and the true conditional alpha are
+\begin{align}
+ \widehat{\alpha}_t^A(H)
+   &=\E_t^A[r^\perp_{t\to T}], \label{eq:app-subj}\\
+ \alpha_t^{\Prob}(H\mid\mathcal I_{A,t})
+   &=\E^{\Prob}[r^\perp_{t\to T}\mid\mathcal I_{A,t}].
+   \label{eq:app-obj}
+\end{align}
+The two expectations use the analyst's odds and the actual conditional
+distribution, respectively. Per dollar of exposure, the expected gross
+contribution is the stock's forecast alpha for a long and its negative for
+a short. Subtract expected round-trip costs in both cases, including borrow
+fees for a short. To evaluate an earnings forecast, record
+what the analyst knew at the last executable price before the release
+($\Ipre$), then measure the realized residual return over the event.
+The reported earnings belong to the later information set $\Ipost$.
+
+The more of the payoff a shareholder receives at resale, the more her
+return depends on the multiple at which she sells. In the Bogle identity
+\eqref{eq:gordon-bogle-log-return}, the exit log
+multiple enters through $f(x)=\log(e^x+\kappa)$, with $x=\tilde q_{t+1}$.
+Linearizing $f$ at the log of a reference multiple $q$ and solving for
+today's log multiple gives the Campbell--Shiller approximation \citep{campbell1988a},
+\begin{equation}
+ \tilde q_t \simeq c_0+g_{t+1}+\rho\,\tilde q_{t+1}-\ell_{t+1},
+ \qquad \rho=\frac{q}{q+\kappa},\qquad
+ c_0=\log(q+\kappa)-\rho\log q .
+ \label{eq:app-bogle-lin}
+\end{equation}
+At a multiple of 20 and a payout of half of earnings, resale accounts for
+$20/20.5$, or about 98\%, of the next period's payoff at the reference
+multiple. This is why a small revision to the expected exit multiple matters
+so much to a one-period holder. The approximation is local in the log
+multiple. In what follows we use equality within this linearized model.
+
+When an index fund buys, the price must rise enough for active investors
+to supply the shares. Measure positions as fractions of the stock's float.
+Suppose investor $i$
+will add $a_i>0$ units of float per unit of expected log return above the
+one-period hurdle $m_t^{\mathrm F}$. This common hurdle measures the required
+return for the stock's factor exposures on a log scale. Cash plus beta times
+expected factor premia is a first-order way to set it from simple returns.
+With linear demand, the holding above the investor's baseline allocation is
+$a_i(\E_{i,t}[\ell_{t+1}]-m_t^{\mathrm F})$. A quadratic risk charge gives
+$a_i=1/(\gamma_i\sigma_i^2)$ when $\gamma_i$ is risk aversion in these units
+and $\sigma_i^2$ is perceived return variance.
+
+Let $u_t$ be the fraction of float that price-insensitive investors hold
+above their baseline allocation. An overweight gives $u_t>0$ and an
+underweight gives $u_t<0$. Since the baseline allocations sum to the float,
+the active tilts must sum to $-u_t$. Let $A_t=\sum_i a_i$
+be total capacity, $\lambda_t=1/A_t$ its inverse, and
+$\Ebar_t[X]=\sum_i(a_i/A_t)\E_{i,t}[X]$ the forecast weighted by capacity.
+The sum of the demand schedules gives
+\begin{equation}
+ \Ebar_t[\ell_{t+1}]=m_t^{\mathrm F}-\lambda_t u_t .
+ \label{eq:app-clearing-return}
+\end{equation}
+At the higher price the remaining holders accept a lower expected return. If
+capacity halves, absorbing the same excess holding requires twice the return concession.
+The consensus here gives greater weight to an investor who can take more
+of the other side of the trade.
+
+The return that clears the market also determines how much buyers will
+pay today for future earnings. Substituting \eqref{eq:app-clearing-return}
+into the consensus expectation of \eqref{eq:app-bogle-lin} gives
+\begin{equation}
+ \tilde q_t=c_0+\Ebar_t[g_{t+1}]-m_t^{\mathrm F}
+                  +\lambda_t u_t+\rho\,\Ebar_t[\tilde q_{t+1}].
+ \label{eq:app-recursive}
+\end{equation}
+Substitute the same expression at $t+1$. The growth term two periods out
+is now $\rho\,\Ebar_t[\Ebar_{t+1}[g_{t+2}]]$. Today's holders must
+forecast what tomorrow's buyers will believe. Their own forecast of
+$g_{t+2}$ can differ from that forecast of a forecast.
+
+To keep the timing explicit, let $C_j$ apply the first $j$ successive
+consensus forecasts starting at $t$. Thus $C_0 X=X$, $C_1 X=\Ebar_t[X]$
+and $C_2 X=\Ebar_t[\Ebar_{t+1}[X]]$. At any date $s$ the factor hurdle
+$m_s^{\mathrm F}$ is known to active investors. Write
+$h_{s+1}=g_{s+1}-m_s^{\mathrm F}$ for growth less that hurdle.
+Assume the discounted sums converge and the discounted terminal multiple
+$\rho^j C_j[\tilde q_{t+j}]$ tends to zero. Repeated substitution then gives
+\begin{equation}
+ \begin{aligned}
+  \tilde q_t &= \tilde q_t^{\mathrm{DCF}}+\mathcal B_t+\mathcal F_t,\\
+  \tilde q_t^{\mathrm{DCF}}
+      &= \frac{c_0}{1-\rho}+\sum_{j\ge0}\rho^j\,\Ebar_t[h_{t+j+1}],\\
+  \mathcal B_t &= \sum_{j\ge0}\rho^j(C_{j+1}-\Ebar_t)[h_{t+j+1}],\\
+  \mathcal F_t &= \sum_{j\ge0}\rho^j C_j[\lambda_{t+j}u_{t+j}].
+ \end{aligned}
+ \label{eq:app-unified-q}
+\end{equation}
+The DCF anchor uses today's direct forecasts at every horizon. The term $\mathcal B_t$ values the difference made by forecasting
+successive buyers' beliefs. With a common information set at each date and
+one consistent probability model, iterated expectations collapse and
+$\mathcal B_t=0$. The flow term $\mathcal F_t$ charges today's order once
+and discounts the concessions expected at future dates. A single price
+cannot identify these components separately. Even a plain Gordon multiple
+can be supported by many pairs of growth and required return. More generally,
+one price fixes one local restriction on a smooth valuation with nonzero
+gradient. With $d$ free inputs, $d-1$ degrees of freedom remain.
+
+For comparison with a constant-input DCF, average growth and the clearing
+hurdle using weights $(1-\rho)\rho^j$, which sum to one. The two constant-equivalent inputs are
+\begin{equation}
+ \begin{aligned}
+ \mu_{g,t}^{\mathrm{eff}}&=(1-\rho)\sum_{j\ge0}\rho^j C_{j+1}[g_{t+j+1}],\\
+ m_t^{\mathrm{eff}}&=(1-\rho)\sum_{j\ge0}\rho^j C_j[m_{t+j}^{\mathrm F}-\lambda_{t+j}u_{t+j}].
+ \end{aligned}
+ \label{eq:app-eff-gordon}
+\end{equation}
+The multiple is $D_G(c_0+\mu_{g,t}^{\mathrm{eff}}-m_t^{\mathrm{eff}})$,
+where $D_G=1/(1-\rho)$. A permanent one-basis-point increase in the log
+hurdle lowers the log multiple by $D_G$ basis points at fixed growth. An
+increase confined to the current period lowers it by one basis point. At the Gordon reference
+point of \eqref{eq:gordon-multiple}, $D_G=(1+m)/(m-g)$ for arithmetic
+required return $m$ and growth $g$.
+
+An analyst can disagree with the market about next period's earnings or
+about the price at which she will sell. Write $D_t[X]=\E_t^A[X]-\Ebar_t[X]$
+for the difference between her forecast and consensus.
+Subtract the consensus return forecast from the analyst's in
+\eqref{eq:app-bogle-lin}, then use the clearing condition. Substituting
+tomorrow's three valuation components gives the one-period result
+\begin{equation}
+ \begin{aligned}
+ \E_t^A[\ell_{t+1}]-m_t^{\mathrm F}
+   ={}& D_t[g_{t+1}]-\lambda_t u_t\\
+   &+\rho\bigl(D_t[\tilde q_{t+1}^{\mathrm{DCF}}]
+               +D_t[\mathcal B_{t+1}]+D_t[\mathcal F_{t+1}]\bigr).
+ \end{aligned}
+ \label{eq:app-four-channel}
+\end{equation}
+The first line compares your earnings forecast with consensus and charges
+the concession already in the entry price. The second asks whether your exit bid
+differs from the one implicit in today's price, through fundamentals, the
+next buyers' beliefs, or flows. If you and the market agree on all these
+forecasts, buying into a forced sale can still earn the clearing concession.
+Equation~\eqref{eq:app-four-channel} attributes the expected log return above
+the factor hurdle. To forecast alpha in simple-return units, apply
+\eqref{eq:app-subj} to the stock's holding-period residual return.
+
+\subsection{Bayesian Shrinkage, Whisper Transfer, and Distillation}
+\label{app:variant}
+
+Suppose your sales estimate is above published consensus. The revision
+to your valuation depends on the accuracy of your research and how much
+of its error you share with the market. The return you can earn at the
+release also depends on how much of the sales beat buyers already expect.
+
+Let $\bar v=v+e$ be the active market's estimate of terminal value $v$ and
+$s=v+\epsilon$ the analyst's estimate. Use a flat prior on the real line for $v$ and
+assume centered, jointly Gaussian errors with standard deviations $\sigma_e$ and
+$\sigma_\epsilon$ and correlation $\varrho$. The observed disagreement is
+$d=s-\bar v$. The correction we would like to make to consensus is
+$v-\bar v=-e$. With $\Var(d)>0$, the Gaussian update weights the disagreement
+by its regression slope for that correction, giving
+\begin{equation}
+  \E^A[v\mid\bar v,s]=\bar v+w d,\qquad
+  w=\frac{\Cov(-e,d)}{\Var(d)}
+   =\frac{\sigma_e^2-\varrho\sigma_e\sigma_\epsilon}
+          {\sigma_e^2+\sigma_\epsilon^2-2\varrho\sigma_e\sigma_\epsilon}.
+  \label{eq:app-shrinkage}
+\end{equation}
+For independent errors, write $\tau_M=1/\sigma_e^2$ and
+$\tau_A=1/\sigma_\epsilon^2$ for the two precisions. Then
+$w=\tau_A/(\tau_M+\tau_A)$. If the analyst's error has twice the market's
+standard deviation, a \$5 difference justifies a \$1 revision. With the same
+error scales, shared sourcing that raises $\varrho$ to $1/2$ gives the
+analyst zero weight. Above that threshold the sign reverses, since a large
+positive $d$ then tends to accompany an excessively optimistic consensus.
+
+For independent errors the estimated correction $\hat d=wd$ satisfies
+$\E[\hat d(v-\bar v)]=w\sigma_e^2$ and $\Var(\hat d)=w\sigma_e^2$.
+The first quantity is proportional to expected gross profit for a position
+proportional to $\hat d$ that captures the full valuation correction.
+Across repetitions of the forecast errors its information coefficient is
+\begin{equation}
+  \IC=\Corr(\hat d,v-\bar v)=\sqrt{w}
+      =\sqrt{\frac{\tau_A}{\tau_M+\tau_A}} .
+  \label{eq:app-ic}
+\end{equation}
+
+The precision of the market forecast depends on whose estimates carry
+weight and how strongly their errors are correlated. Suppose each
+investor's error has variance $\sigma_0^2$, every pair has
+correlation $r\in[0,1]$, and investor $i$ has share $w_i$ of active risk
+capacity, with $\sum_i w_i=1$. Summing the individual variances and
+cross-covariances gives
+\begin{equation}
+ \frac{1}{\tau_M}=\sigma_0^2\{r+(1-r)H\},\qquad H=\sum_i w_i^2 .
+ \label{eq:app-herfindahl}
+\end{equation}
+An equal-weight consensus of $I$ investors has $H=1/I$. Broadening the group
+diversifies the individual errors down to a common error floor of
+$r\sigma_0^2$. Concentrating capital in a few hands raises $H$.
+
+For a research team with a fixed budget, broader coverage leaves less
+research time per stock. Suppose the team can buy $K$ units of precision
+per year, divided equally among $N$ independent stocks with the same market precision.
+Using the Fundamental Law approximation with full implementation gives
+\begin{equation}
+ \IR^2\ \approx\ \sum_{n=1}^N \IC_n^2
+    = N\,\frac{K/N}{\tau_M+K/N}
+    = \frac{K}{\tau_M+K/N}<\frac{K}{\tau_M}.
+ \label{eq:app-budget}
+\end{equation}
+More names give more bets and less information per bet. The expression
+approaches a ceiling even if the team can initiate coverage for free. If
+each name first consumes $K_0$ units of the budget, with $0<K_0<K$, useful
+precision per name is $(K/N-K_0)_+$. Only $N<K/K_0$ can produce a positive
+information coefficient, so the best coverage size is finite in this model.
+
+A forecast can predict a beat against published consensus even when
+buyers already expect it. Let $S$ be reported sales less the published estimate, $F$ the forecast
+of $S$ available before the release, and $Y$ the residual return over the
+announcement. Center all three variables. Write $S=W+N$, where $W$ is the
+part already reflected in price (the whisper) and $N$ the innovation for
+the market. A simple model is
+\[
+ Y=\eta N+\epsilon_Y,\qquad F=aW+bN+\epsilon_F .
+\]
+Here $\eta>0$ is the price response to news. The four components $W,N,
+\epsilon_Y,\epsilon_F$ are mutually uncorrelated, with positive variances
+for $W$ and $N$. The loading $b$ describes how well a forecast made
+\emph{before} the release anticipates the eventual innovation.
+
+For example, if $F=W$, $Y=N$, and $W$ and
+$N$ have equal variances, both $\Corr(F,S)$ and $\Corr(S,Y)$ equal
+$1/\sqrt{2}$. Yet $\Corr(F,Y)=0$. The forecaster identified exactly the
+part of the sales beat that buyers had already anticipated.
+
+For a general diagnostic, let $O$ be a historical score computed with the
+reported numbers and $X$ its counterpart computed with pre-release forecasts.
+Write $\rho_{AB}=\Corr(A,B)$ and $q$ for the correlation between the
+residuals of $X$ and $Y$ after each is linearly projected on $O$.
+For positive residual variances, expanding the covariance of the fitted
+parts and the residuals gives the exact identity
+\begin{equation}
+ \rho_{XY}=\rho_{XO}\rho_{OY}
+       +q\sqrt{(1-\rho_{XO}^2)(1-\rho_{OY}^2)} .
+ \label{eq:app-transfer}
+\end{equation}
+Multiplying the two observed correlations amounts to assuming $q=0$.
+A negative residual correlation can cancel a positive product completely.
+The required $q$ lies in $[-1,1]$ exactly when $\rho_{XO}^2+\rho_{OY}^2\le1$.
+
+For the sales model, put $X=F$, $O=S$ and let
+$\omega=\Var(W)/\Var(S)$ be the priced share of surprise variance. With
+nonzero denominators, the observed transfer ratio is
+\begin{equation}
+ \tau\equiv\frac{\rho_{FY}}{\rho_{FS}\rho_{SY}}
+   =\frac{b}{\bar b},\qquad
+ b=\frac{\Cov(F,Y)}{\Cov(S,Y)},\qquad
+ \bar b=\frac{\Cov(F,S)}{\Var(S)}=a\omega+b(1-\omega).
+ \label{eq:app-tau}
+\end{equation}
+The return isolates the loading on news because it covaries only with $N$
+among the two components of $S$. This is the instrumental-variables slope
+of $F$ on $S$ using $Y$ as the instrument. Common exposure to other
+announcement news would violate the exclusion assumption. A ratio close
+to zero means that little of the measured earnings-forecast slope carries
+over to unpriced news.
+
+\begin{proposition}[Pre-release price moves and trading costs]
+\label{prop:app-whisper}
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+\item Suppose the pre-release residual return is $D=\eta W+Z$, where
+$Z$ is centered order pressure with positive variance, uncorrelated with
+the four components above. If a fraction $\phi\in[0,1]$ of the pressure
+persists through the release, the event return is
+$Y=\eta N-(1-\phi)Z+\epsilon_Y$. For a pure-whisper forecast $F=W$,
+controlling for $D$ still leaves a negative residual association between
+$F$ and $Y$ after controlling for the reported surprise, whenever $\phi>0$.
+\item Suppose increasing the passive ownership share $p$ lowers the priced
+share $\omega(p)$ and raises the quadratic execution-cost coefficient
+$\Lambda(p)$, with $\omega'(p)<0$ and $\Lambda'(p)>0$. Hold $a>b>0$, $\eta$, $\Var(S)$ and the noise variances fixed.
+Both the transfer ratio and the gross return slope
+$\mu=\Cov(F,Y)/\sqrt{\Var(F)}$ rise with $p$. At a fixed trade scale $Q>0$,
+net profit rises locally if $\mu'(p)>\tfrac12 Q\Lambda'(p)$ and falls if
+the inequality reverses.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first claim let $f$ be the residual of $F$ on $D$, and $s,y$ the
+corresponding residuals of $S,Y$. Substituting $Z=D-\eta W$ gives
+$s=f+N$ and $y=\eta s-\phi\eta f+\epsilon_Y$. Project once more on $s$.
+The residual $f_*$ of $f$ on $s$ has variance
+$h=\Var(f)\Var(N)/[\Var(f)+\Var(N)]>0$. The residual of $y$ is therefore
+$-\phi\eta f_*+\epsilon_Y$, which gives
+\begin{equation}
+ \Cov(f_*,\,y-\operatorname{proj}_s y)=-\phi\eta h .
+ \label{eq:app-drift}
+\end{equation}
+The corresponding partial correlation is
+$-\phi\eta\sqrt h/\sqrt{\phi^2\eta^2h+\Var(\epsilon_Y)}$ when defined.
+Thus even fully persistent pressure ($\phi=1$) contaminates the pre-release
+price as a measure of what buyers already knew.
+
+For the second claim, as $\omega$ falls, $\bar b=b+(a-b)\omega$ falls. The
+numerator of $\mu$ is $\eta b(1-\omega)\Var(S)$ and rises, while its
+squared denominator is $[a^2\omega+b^2(1-\omega)]\Var(S)+\Var(\epsilon_F)$
+and falls. For a trade $x=QF/\sqrt{\Var(F)}$ the expected profit after
+costs is $\E[xY-\Lambda x^2/2]=Q\mu-\Lambda Q^2/2$. Differentiating gives
+the threshold. The same improvement in a forecast can pay for execution
+at a small size and fail to cover it at a large one.
+\end{proof}
+
+A desk placing an order before the release has only a forecast of sales.
+Applying a regression fitted on reported sales assigns every dollar of
+forecast beat the historical price response to a dollar of reported beat.
+An archive of pre-release forecasts lets the desk estimate the response
+to a forecast beat directly.
+
+\begin{proposition}[Forecast inputs and training with realized outcomes]
+\label{prop:app-lupi}
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+\item Let $\beta_{\rm PP}$ be the slope of $Y$ on reported $S$ (the perfect-prognosis regression), and
+$\beta_{\rm MOS}$ the slope of $Y$ on forecast $F$ (model output statistics).
+Write $\MSE(U)=\E[(Y-U)^2]$. For centered variables with finite, positive
+variances,
+\begin{equation}
+ \MSE(\beta_{\rm PP}F)-\MSE(\beta_{\rm MOS}F)
+   =(\beta_{\rm PP}-\beta_{\rm MOS})^2\Var(F).
+ \label{eq:app-mos}
+\end{equation}
+For a pure whisper $\beta_{\rm MOS}=0$. Adding $\beta_{\rm PP}F$ to a
+centered return forecast $G$ uncorrelated with $F$ multiplies its $\IC$ by
+$[1+\beta_{\rm PP}^2\Var(F)/\Var(G)]^{-1/2}$.
+
+\item Let $\mathcal I$ denote all information available at the trade,
+$K$ a vector of numbers to be released, and $\hat K=\E[K\mid\mathcal I]$.
+A realized-input return score $g(K)$ may also use controls known at the
+trade, suppressed here. Write $\E_-[\,\cdot\,]=\E[\,\cdot\mid\mathcal I]$.
+Adding and subtracting the mean score gives
+\begin{equation}
+ g(\hat K)-\E_-Y
+  =\bigl[g(\hat K)-\E_- g(K)\bigr]
+    +\bigl[\E_-g(K)-\E_-Y\bigr].
+ \label{eq:app-jensen}
+\end{equation}
+Averaging the score over the possible releases removes the first term,
+which comes from nonlinearity. The second persists whenever the score
+systematically misprices a beat given pre-release information.
+
+\item Historical releases can also supply a teacher score $O$. Train a
+predictor using only $\mathcal I$ as inputs and a weighted average of the
+two squared losses against $Y$ and $O$, with weight $\lambda\in[0,1)$ on
+the teacher. The unrestricted population forecast is
+$\E_-Y-\lambda\E_-(Y-O)$. A teacher that removes unpredictable return
+noise can give cleaner training targets. Its conditional bias passes to the
+forecast in proportion to $\lambda$. In particular, a conditional-mean
+teacher $O=\E[Y\mid\Ipost]$ leaves the target intact by iterated expectations
+when $\mathcal I\subseteq\Ipost$. Its variance is smaller than $\Var(Y)$
+if some return noise remains after the release.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first result, expand the squared errors and use
+$\Cov(F,Y-\beta_{\rm MOS}F)=0$. In the pure-whisper example $F$ adds
+variance to $G$ and leaves $\Cov(G,Y)$ unchanged. For the second result,
+consider the second bracket. Suppose the desk knows $W$ and
+$\E_-N=\E_-\epsilon_Y=0$ in the baseline sales model. For
+$g(S)=\beta_{\rm PP}S$ the second bracket is $\beta_{\rm PP}W$.
+For the third result the conditional squared loss is minimized at the
+weighted conditional mean $(1-\lambda)\E_-Y+\lambda\E_-O$.
+In implementation, construct each historical teacher score with a model
+trained only on earlier, nonoverlapping event windows. Tune $\lambda$ on
+later held-out dates or estimate the residual correction $\E_-(Y-O)$
+from information available before the release.
+\end{proof}
+
+\subsection{Duration-Induced Beauty Contests, Catalysts, and Reflexivity}
+\label{app:beliefs}
+
+A manager who must sell before the cash arrives needs to forecast both
+the business's earnings and the price the next buyer will pay for them.
+A published earnings estimate helps her forecast the next bid because
+other buyers have seen the same number. Its weight in today's price
+depends on how much of the investment she expects to recover through resale.
+
+Consider a stock with persistent log earnings growth $g$, a constant factor
+hurdle $m^{\mathrm F}$ in log-return units and zero flow pressure. Each investor observes a
+public estimate $y$ and a private estimate $s_i$ of $g$. The public error and
+the individual private errors are independent, centered Gaussians, with precisions $\tau_y$ and $\tau_x$, respectively.
+Precisions are inverse error variances. Start with a flat prior and take the
+limit of many equally weighted investors, so the private errors average to zero.
+
+Assume each cohort values $H$ periods of earnings growth at that hurdle
+and then sells. Each period contributes one factor of $\rho$ in the
+log-linear valuation, giving the exit multiple a weight of $\rho^H$.
+To determine that exit multiple, suppose the next cohort uses the same
+public estimate and the same valuation rule. Each cohort forms bids from the
+public and private estimates before seeing its clearing price. Earlier prices
+supply no additional signal in this specification. A model in which investors also learn from past
+prices requires a rule for how much private information those prices reveal
+\citep{allen2006beauty}.
+
+\begin{proposition}[Public information and the resale horizon]
+\label{prop:app-ms-dcf}
+Suppose investors put weight $\omega\in[0,1)$ on matching the average bid they
+expect from their peers, and weight $1-\omega$ on their own holding-period
+valuation \citep{morris2002social}. Let $z$ denote the growth rate embedded in
+the clearing multiple, so $\tilde q=D_G(c_0-m^{\mathrm F}+z)$ with
+$D_G=(1-\rho)^{-1}$. The stationary linear solution is
+\begin{equation}
+ z=w_{\rm pub}y+(1-w_{\rm pub})g,\qquad
+ w_{\rm pub}=\frac{\tau_y}{\tau_y+\tau_x(1-\rho^H)(1-\omega)} .
+ \label{eq:app-ms-dcf}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $\E_i$ for investor $i$'s expectation and $\Ebar$ for the average of
+these expectations. Discounting at the factor hurdle over the holding period
+gives investor $i$ a valuation of
+\[
+ D_G(1-\rho^H)(c_0-m^{\mathrm F}+\E_i[g])
+   +\rho^H\E_i[\tilde q_{\rm exit}].
+\]
+The first coefficient sums $1+\rho+\cdots+\rho^{H-1}$. Under the stationary
+resale assumption, the expected exit multiple and the expected peer bid use
+the same rule. Together their weight is
+$b=(1-\omega)\rho^H+\omega$. Averaging bids and expressing the result in
+growth units gives $z=(1-b)\Ebar[g]+b\Ebar[z]$.
+
+An individual Bayesian forecast puts weight $a=\tau_x/(\tau_y+\tau_x)$ on
+$s_i$. Averaging gives $\Ebar[g]=(1-a)y+ag$. For a candidate clearing
+forecast $z=wy+(1-w)g$, the coefficient on $g$ in $\Ebar[z]$ is $(1-w)a$.
+Equating coefficients gives $1-w=(1-b)a+b(1-w)a$. Since $ba<1$, the
+solution is unique in this linear class and yields \eqref{eq:app-ms-dcf}.
+\end{proof}
+
+With equally precise signals, the average investor's fundamental forecast
+puts half its weight on the public estimate. If $\rho=0.90$, $H=1$ and
+$\omega=0$, the clearing valuation puts about $91\%$ on it. Even investors
+who attach no value to imitation must forecast the next bid. At $k$ rounds
+of averaging, the coefficient on $g$ in $\Ebar^k[g]$ is $a^k$ because each
+round multiplies it by $a$. Relative to the average fundamental forecast,
+the resulting log-multiple premium is
+$D_G[w_{\rm pub}-(1-a)](y-g)$. Public optimism gives a premium and public
+pessimism gives a discount. A longer holding period reduces $\rho^H$ and
+lets more of the private research enter the valuation directly.
+
+Imitation in \emph{holdings} has a different implication. With identical
+risk costs, let $h_i$ be investor $i$'s holding above its baseline allocation and
+$\bar h$ its average. Adding a quadratic cost $\psi(h_i-\bar h)^2/2$
+adds $\psi(h_i-\bar h)$ to the investor's marginal cost. Those marginal
+terms sum to zero. The penalty can bring positions closer together while
+preserving the aggregate clearing condition \eqref{eq:app-clearing-return}.
+
+A public report can move the next bid toward the analyst's valuation.
+The expected move depends on the precision of the report relative to what
+buyers already know. Work in dollars per share over a short event window with zero cash return, factor
+contribution, dividends and flow pressure. Let $v$ be terminal cash. Buyers bid
+their conditional expectation of $v$. Their prior for $v$ is Gaussian with
+mean $m_0$ and precision $\tau_0$. A public report $y_{\rm cat}=v+\eta$,
+with independent, mean-zero Gaussian error of precision $\tau_{\rm cat}$,
+moves the bid by
+$\beta(y_{\rm cat}-m_0)$, where $\beta=\tau_{\rm cat}/(\tau_0+\tau_{\rm cat})$.
+For an analyst who expects the report to be unbiased conditional on her
+information and $v$, the expected price change is $\beta(\E^A[v]-m_0)$.
+A report as precise as the buyers' existing evidence transfers half the
+analyst's valuation gap to the next bid. Full revelation settles the
+disagreement about $v$. A scheduled disclosure therefore matters to a resale
+trade through the information it will add before the investor exits.
+
+For an event with several outcomes $s$, let $\omega_s^M$ be the market's
+probability and $P_s^M$ its expected bid conditional on $s$. Use superscript
+$A$ for the analyst's forecasts. If $P_0=\sum_s\omega_s^M P_s^M$, adding
+and subtracting $\sum_s\omega_s^A P_s^M$ gives
+\begin{equation}
+ \frac{\E^A[P_1]-P_0}{P_0}
+ =\frac{1}{P_0}\left[
+ \underbrace{\sum_s(\omega_s^A-\omega_s^M)P_s^M}_{\text{different event odds}}
+ +\underbrace{\sum_s\omega_s^A(P_s^A-P_s^M)}_{\text{different bids given the outcome}}
+ \right].
+ \label{eq:app-odds}
+\end{equation}
+For a permit decision, the first term values a better estimate of approval
+odds. The second values a better estimate of the price buyers will pay even
+if everyone agrees on those odds.
+
+Finally, the share price can change the business it finances
+\citep{bond2012real}. Suppose the fundamental value was $V_0$ before a price
+move, and financing or operating changes preserve a fraction
+$\gamma_{\rm ref}\in[0,1)$ of that move in fundamental value. Then
+$V(P)=V_0+\gamma_{\rm ref}(P-V_0)$, leaving a gap
+$P-V(P)=(1-\gamma_{\rm ref})(P-V_0)$. If a company originally worth \$100
+trades at \$110 and can use the high price to add \$4 of value per share,
+a short seller who expects convergence should value the remaining decline
+at \$6 per share before costs.
+
+\subsection{The Price Impact of an Index Purchase}
+\label{app:flows}
+
+Suppose an index fund buys one percent of a company's float. The price
+increase needed to fill the order depends on how many shares the other
+holders will sell for each dollar the fund raises its bid.
+
+Consider one holding period with a zero cash rate. Let $\hat P$ be the
+informed investors' forecast of the end-of-period share price plus any
+dividends. At today's price $P>0$, their expected return is
+$r_{\mathrm{fund}}=(\hat P-P)/P$ and their return variance is $\sigma^2>0$.
+A position of $w$ dollars therefore has expected profit $w r_{\mathrm{fund}}$
+and profit variance $w^2\sigma^2$. Investor $i$, with absolute risk
+aversion $\gamma_i>0$, solves
+\begin{equation}
+  \max_w\;\left\{w\,r_{\mathrm{fund}}
+             -\frac{\gamma_i}{2}\,w^2\sigma^2\right\}.
+\end{equation}
+The first-order condition gives the optimal dollar position $w_i^\star$
+and hence the number of shares $q_i^\star$ the investor wants to hold,
+\begin{equation}
+  w_i^\star=\frac{r_{\mathrm{fund}}}{\gamma_i\sigma^2},
+  \qquad q_i^\star=\frac{w_i^\star}{P}
+                   =\frac{\hat P-P}{\gamma_i P^2\sigma^2}.
+\end{equation}
+If $P<\hat P$, the investor holds a long position. Suppose the index order
+leaves investors' forecasts of the dollar payoff per share unchanged. Then
+$P\sigma$, the standard deviation of that payoff, stays fixed as the bid
+changes. Summing across investors gives their demand in shares,
+\begin{equation}
+  Q_{\mathrm{informed}}=\sum_i q_i^\star=K(\hat P-P),
+  \label{eq:Q_informed}
+\end{equation}
+where aggregate market depth is
+\begin{equation}
+  K=\frac{1}{P^2\sigma^2}\sum_i\frac{1}{\gamma_i}.
+\end{equation}
+A one-dollar increase in price induces informed investors to sell $K$
+shares. At a given price, higher return volatility or greater risk aversion
+reduces the number of shares they will sell for the same price increase.
+Given their payoff estimate and a positive valuation gap, observed holdings imply
+\begin{equation}
+  K=\frac{Q_{\mathrm{informed}}}{\hat P-P}.
+\end{equation}
+Holdings alone cannot distinguish a large valuation gap from deep demand.
+
+Let $Q_{\mathrm{float}}$ be the fixed number of shares available and
+$Q_{\mathrm{index}}$ the shares held by the index fund. Informed investors
+must hold the rest. Substituting their demand gives the clearing price,
+\begin{equation}
+ K(\hat P-P)=Q_{\mathrm{float}}-Q_{\mathrm{index}},
+ \qquad P=\hat P-\frac{Q_{\mathrm{float}}-Q_{\mathrm{index}}}{K}.
+\end{equation}
+Suppose the fund now buys $\Delta Q$ shares (a sale has $\Delta Q<0$).
+With the payoff distribution and risk aversions fixed, the price change
+that clears the order is $\Delta P=\Delta Q/K$.
+Using the price and the positive informed holdings just before the order,
+equation~\eqref{eq:Q_informed} gives the price return in terms of the
+fraction of total float bought,
+\begin{equation}
+ r_{\mathrm{flow}}:=\frac{\Delta P}{P}
+ =r_{\mathrm{fund}}\,
+   \frac{Q_{\mathrm{float}}}{Q_{\mathrm{informed}}}\,
+   \frac{\Delta Q}{Q_{\mathrm{float}}}.
+ \label{eq:app-float-impact}
+\end{equation}
+The equality is exact under linear share demand. Suppose the stock trades
+at \$100, the expected payoff is \$110, and informed investors hold half
+the float. An index purchase of 1\% of total float takes 2\% of their
+shares. The price rises by 2\% of the \$10 valuation gap, or \$0.20 per
+share, a 20-basis-point return.
+ 

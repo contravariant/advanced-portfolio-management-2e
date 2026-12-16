@@ -22,9 +22,39 @@ The regression coefficient is denoted ``beta''. If the market returns an increme
 \end{figure}
 Let us go with the assumption that we can estimate the true beta of a stock to the market; i.e., the estimation error of the beta doesn't really matter. Then a simple decomposition of market return + stock-specific return  gives us a great deal of information. On the benchmarking side, we now know what fraction of the return is attributable to the market. It may seem that SYF is outperforming the market in a bull market and Wal-Mart is underperforming. However, after decomposing returns, it may be the other way around: SYF is just a leveraged bet on the market, and after we remove the market contribution, SYF has underperformed, and WMT has outperformed.
 \begin{figure}[!htbp]
-  \includegraphics[width=\linewidth]{figures/single_factor_flowchart.pdf}
-    \caption{Flowchart illustrating the relationships between market, idio and asset returns, mediated by betas and offset by alphas. Market return times beta is added to alpha and idiosyncratic return to yield the total return.}
-  \label{fig:single_factor_flowchart}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  input/.style={draw=black!45, rounded corners=3pt, align=center,
+    minimum width=4.5cm, minimum height=1.25cm},
+  market/.style={input, draw=blue!35!black, fill=blue!6},
+  stock/.style={draw=black!25, fill=black!2, rounded corners=3pt,
+    minimum width=6.6cm, inner ysep=9pt, align=center},
+  link/.style={line width=0.55pt, ->, >=latex},
+  market link/.style={link, draw=blue!35!black},
+  idio link/.style={link, draw=black!70}
+]
+\node[market] (market) at (0,0) {Shared market return\\$m$};
+\node[input] (wmt-idio) at (-5.25,0) {Idiosyncratic return\\$\epsilon_{\mathrm{WMT}}$};
+\node[input] (syf-idio) at (5.25,0) {Idiosyncratic return\\$\epsilon_{\mathrm{SYF}}$};
+\node[stock] (wmt) at (-3.55,-2.55) {\textbf{Walmart (WMT)}\\[4pt]
+  $r_{\mathrm{WMT}} = \alpha_{\mathrm{WMT}} +
+    \textcolor{blue!35!black}{\beta_{\mathrm{WMT}}m} + \epsilon_{\mathrm{WMT}}$};
+\node[stock] (syf) at (3.55,-2.55) {\textbf{Synchrony Financial (SYF)}\\[4pt]
+  $r_{\mathrm{SYF}} = \alpha_{\mathrm{SYF}} +
+    \textcolor{blue!35!black}{\beta_{\mathrm{SYF}}m} + \epsilon_{\mathrm{SYF}}$};
+\coordinate (split) at (0,-1.05);
+\draw[market link, -] (market.south) -- (split);
+\draw[market link] (split) -| ([xshift=17mm]wmt.north);
+\draw[market link] (split) -| ([xshift=-17mm]syf.north);
+\draw[idio link] (wmt-idio.south) -- (wmt-idio.south |- wmt.north);
+\draw[idio link] (syf-idio.south) -- (syf-idio.south |- syf.north);
+\end{tikzpicture}%
+}
+\caption{Each stock return $r$ combines its intercept $\alpha$, idiosyncratic residual
+$\epsilon$, and market contribution $\beta m$. The market return $m$ is shared,
+and $\beta$ is the stock's market sensitivity.}
+\label{fig:single_factor_flowchart}
 \end{figure}
 Another benefit from the linear relationship between market and stock returns is that it establishes a relationship among all stock returns. The market is the common link. For the overwhelming majority of stocks, the beta to the market is positive, but it can take values in a wide interval; several stocks exhibit betas higher than two. This relationship has implications for expected returns and risk as well. We will delve deeper into both later in this chapter. But before we proceed, we introduce a new term, ``alpha''\index{Alpha}. In your daily job, it's alpha that will pay your salary. Beta, on the other hand, can get you fired. This explains why so many portfolio managers have the symbol $\alpha$ tattooed on their bodies, while no one ever thought of getting a tattoo with the symbol $\beta$. Not even risk managers.
 \section{Alpha and Beta}

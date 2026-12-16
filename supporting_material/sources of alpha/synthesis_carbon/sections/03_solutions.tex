@@ -1,0 +1,364 @@
+\section{Proposed solutions}
+\label{sec:solutions}
+
+The corpus organizes its analytical solutions by economic and statistical mechanism rather than by individual manuscript. Where two sources model the same phenomenon under distinct assumptions, both formulations are derived and their regimes compared. Results proved in the source papers are attributed directly; reconstructions and cross-corpus extensions developed for this survey are labeled explicitly.
+
+\subsection{Market-clearing alpha decomposition and precision-share shrinkage}
+\label{subsec:clearing-shrinkage}
+
+Under the heterogeneous-capacity market-clearing recursion \eqref{eq:recursive-price} of \citet{corpus_fable2v2}, $p_t = \Ebar_t[p_{t+1}] - \pi_t + \lambda_t u_t$ with $\lambda_t = A_t^{-1}$ and $\pi_t = \lambda_t S_t$, analyst $A$'s one-step pre-cost expected excess return $\alpha_t^A \equiv \E_t^A[p_{t+1}] - p_t - \pi_t$ satisfies
+\begin{equation}
+  \alpha_t^A \;=\; D_t^A[p_{t+1}] - \lambda_t u_t, \qquad D_t^A[X] \;\equiv\; \E_t^A[X] - \Ebar_t[X].
+  \label{eq:one-step-disagreement}
+\end{equation}
+Advancing \eqref{eq:recursive-price} by one period ($p_{t+1} = \Ebar_{t+1}[p_{t+2}] - \pi_{t+1} + \lambda_{t+1} u_{t+1}$) and applying linearity of $D_t^A[\cdot]$ yields the four-channel structural identity of \citet[eq.~(1.7)]{corpus_fable2v2}:
+\begin{equation}
+  \alpha_t^A \;=\; \underbrace{D_t^A\!\bigl[\Ebar_{t+1}[p_{t+2}]\bigr]}_{\text{(i) beliefs}} \;-\; \underbrace{D_t^A[\pi_{t+1}]}_{\text{(ii) risk-premium news}} \;+\; \underbrace{D_t^A[\lambda_{t+1} u_{t+1}]}_{\text{(iii) future flow / depth}} \;-\; \underbrace{\lambda_t u_t}_{\text{(iv) current positioning}}.
+  \label{eq:four-channel-alpha}
+\end{equation}
+When risk premia and aggregate active risk capacity are constant ($\pi_{t+1} = \pi$, $\lambda_{t+1} = \lambda$), term~(ii) vanishes and term~(iii) simplifies to $\lambda D_t^A[u_{t+1}]$ \citep[eq.~(1.4)]{corpus_fable2}.
+
+Equation~\eqref{eq:four-channel-alpha} relates directly to two companion representations in the corpus:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.3em]
+  \item \textbf{Correspondence to Campbell's return decomposition:} Comparing \eqref{eq:four-channel-alpha} with \eqref{eq:campbell-shiller} \citep{campbell1991variance}, term~(i) is the analyst's differential forecast of how next-period consensus will revise cash-flow and continuation valuations, whereas terms~(ii)--(iv) partition expected discount-rate news into shifts in fundamental risk-bearing compensation ($\pi_{t+1}$) and non-fundamental price pressure ($\lambda_{t+1}u_{t+1} - \lambda_t u_t$). Because all four terms sum to $p_{t+1} - p_t - \pi_t$, the identity allocates any corporate event without double counting.
+  \item \textbf{Correspondence to the log-price dislocation identity:} Prior to convergence, \citet[sec.~7]{corpus_carbon_high} writes the static valuation gap between analyst $A$'s fundamental log value $v_{i,t}^A$ and market log price $p_{i,t}$ as
+  \begin{equation}
+    v_{i,t}^A - p_{i,t} \;=\; \bigl(v_{i,t}^A - \bar{v}_{i,t}\bigr) \;-\; \mathcal{B}_{i,t} \;-\; \frac{1}{\zeta_i}\Phi_{i,t},
+    \label{eq:log-dislocation}
+  \end{equation}
+  where $\bar{v}_{i,t} = \Ebar_t[v_i]$ is first-order consensus fundamental value, $\mathcal{B}_{i,t} \equiv \Ebar_t \cdots \Ebar_{T-1}[v_i] - \Ebar_t[v_i]$ is the cumulative higher-order belief wedge from \eqref{eq:iterated-price}, and $\zeta_i^{-1}\Phi_{i,t}$ corresponds to the sum of expected positioning pressures $\lambda u_t + \lambda \sum_{j=t+1}^{T-1}\Ebar_t\cdots\Ebar_{j-1}[u_j]$. Equation~\eqref{eq:log-dislocation} decomposes the cumulative price-to-value wedge at date $t$, whereas \eqref{eq:four-channel-alpha} gives its expected one-period change from $t$ to $t+1$.
+\end{itemize}
+
+\paragraph{Gaussian precision-share shrinkage and error correlation.}
+To isolate term~(i) at the terminal horizon ($t = T-1$, so $p_T = v$) with $u_t = 0$, observe that earning positive expected return requires holding a view that differs from pricing consensus $m \equiv \Ebar_{T-1}[v]$ and lies closer to $v$ \citep{steinhardt2001nobull,marks2011most}. \citet[sec.~3]{corpus_fable2v2} formalizes this in a jointly Gaussian signal model under an improper flat prior on $v$ (or equivalently when $m$ is a rational posterior mean satisfying $v - m \perp m$). Write $m = v + e$ with consensus error variance $\Var(e) = \sigma_e^2 = \tau_M^{-1}$, and let analyst $A$ observe signal $s = v + \eps$ with $\Var(\eps) = \sigma_\eps^2 = \tau_A^{-1}$ and error correlation $\rho = \Corr(e, \eps)$. Projecting $v - m = -e$ linearly onto $s - m = \eps - e$ gives the Bayesian posterior mean:
+\begin{equation}
+  \E^A[v \mid m, s] \;=\; m + s_{A,\rho}(s - m), \qquad
+  s_{A,\rho} \;=\; \frac{\Cov(v - m, s - m)}{\Var(s - m)} \;=\; \frac{\sigma_e^2 - \rho\sigma_e\sigma_\eps}{\sigma_e^2 + \sigma_\eps^2 - 2\rho\sigma_e\sigma_\eps}.
+  \label{eq:shrinkage-rho}
+\end{equation}
+When the analyst's research error is orthogonal to the market's error ($\rho = 0$), \eqref{eq:shrinkage-rho} reduces to the \emph{precision share} $s_A = \tau_A / (\tau_M + \tau_A) \in (0,1)$, with the following properties:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+  \item \textbf{Bayesian shrinkage toward consensus:} Trading on raw disagreement $s - m$ rather than $s_A(s - m)$ overstates $\E^A[v - m \mid m, s]$ by a factor of $s_A^{-1} = 1 + \tau_M/\tau_A$.
+  \item \textbf{Information Coefficient:} Since $\Var(s - m) = \tau_M^{-1} + \tau_A^{-1}$ under $\rho = 0$, the correlation between the shrunk forecast $s_A(s - m)$ and realized consensus error $v - m = -e$ is
+  \begin{equation}
+    \IC \;=\; \Corr\bigl(s_A(s - m),\, v - m\bigr) \;=\; \frac{\sigma_e^2}{\sigma_e\sqrt{\sigma_e^2 + \sigma_\eps^2}} \;=\; \sqrt{\frac{\tau_A}{\tau_M + \tau_A}} \;=\; \sqrt{s_A},
+    \label{eq:ic-precision}
+  \end{equation}
+  and a position proportional to $s_A(s - m)$ earns expected dollar profit $\E[s_A(s - m)(v - m)] = s_A / \tau_M$. Thus an $\IC$ of $0.10$ across $100$ independent bets ($\IR \approx 1.0$) requires $s_A = 0.01$: contributing $1\%$ of total precision suffices in expectation, explaining both why fundamental research survives in equilibrium \citep{grossman1980impossibility} and why short track records have low statistical power.
+  \item \textbf{Attenuation under shared information sources:} When $\rho > 0$, $s_{A,\rho}$ in \eqref{eq:shrinkage-rho} vanishes at $\rho = \sigma_e / \sigma_\eps$ (where $s - m$ is orthogonal to $v - m$, making $s$ garbled consensus) and turns \emph{negative} if $\rho > \sigma_e/\sigma_\eps$. Relying on the same sell-side reports, management interviews, or commercial datasets raises $\rho$ and eliminates $\IC$ even when $|s - m|$ is large.
+\end{enumerate}
+
+\paragraph{Bounded market precision and research-budget concentration.}
+If $I$ active investors form individual forecasts $v + e_i$ with common error variance $\sigma_0^2$, pairwise error correlation $\bar{\rho} \in [0,1]$, and risk-capacity weights $w_i = a_i / A$, the variance of the pricing consensus error $e = \sum_i w_i e_i$ is \citep[eq.~(1.11)]{corpus_fable2v2}:
+\begin{equation}
+  \frac{1}{\tau_M} \;=\; \Var\!\left(\sum_{i=1}^I w_i e_i\right) \;=\; \sigma_0^2\bigl[\bar{\rho} + (1 - \bar{\rho})H_{\mathrm{cap}}\bigr], \qquad H_{\mathrm{cap}} \;\equiv\; \sum_{i=1}^I w_i^2.
+  \label{eq:consensus-herfindahl}
+\end{equation}
+Even as $I \to \infty$ with dispersed capital ($H_{\mathrm{cap}} \to 0$), consensus error variance remains bounded below by $\bar{\rho}\sigma_0^2$. Correlated behavioral errors---such as \emph{diagnostic expectations} \citep{bordalo2019diagnostic}, in which representativeness tilts forecasts toward recent news via $\E_t^{\vartheta}[x_{t+1}] = \E_t[x_{t+1}] + \vartheta_{\mathrm{diag}}(\E_t[x_{t+1}] - \E_{t-1}[x_{t+1}])$ ($\vartheta_{\mathrm{diag}} > 0$), \emph{sticky expectations} \citep{bouchaud2019sticky}, slow diffusion across economic supply chains \citep{hong1999unified,cohen2008economic}, or narrative coordination \citep{asness2024less}---keep $\bar{\rho} > 0$, while capital concentration in large multi-manager platforms raises $H_{\mathrm{cap}}$.
+
+\citet[eqs.~(1.12)--(1.13)]{corpus_fable2v2} also shows why applying $\IR \approx \IC\sqrt{N}$ at fixed $\IC$ misstates fundamental research trade-offs. When an analyst divides a fixed annual precision-production budget $K > 0$ evenly across $N$ independent stocks ($\tau_{A,n} = K/N$), summing squared $\IC$s from \eqref{eq:ic-precision} gives
+\begin{equation}
+  \IR^2 \;\approx\; \sum_{n=1}^N \IC_n^2 \;=\; \sum_{n=1}^N \frac{K/N}{\tau_M + K/N} \;=\; \frac{K}{\tau_M + K/N} \;<\; \frac{K}{\tau_M}.
+  \label{eq:budget-dilution}
+\end{equation}
+Under linear precision production, expanding coverage from $N = 1$ to $N = 50$ when $K/\tau_M = 0.05$ raises $\IR$ only from $0.218$ to $0.224$. Whenever understanding a business incurs a fixed setup cost $K_0 > 0$ before informative signals emerge ($\tau_{A,n} = (K/N - K_0)_+$), or when risk capacity scales with posterior precision as in \citet{vannieuwerburgh2010information}, optimal coverage $N^\star$ is strictly finite and concentrated.
+
+\subsection{Surrogate transfer geometry, market whispers, and privileged-information learning}
+\label{subsec:whisper-transfer}
+
+In the pre-announcement KPI-transfer setting of \citet{corpus_kpi_synthesis} and \citet{corpus_forecast_protocol}, a live score $X = g(\widehat{\bK}, \bC) \in \Ipre$ can correlate strongly with a realized-KPI Oracle $O = g(\bK, \bC)$ ($\rho_{XO} = 0.435$, $\rho_{OY} = 0.440$) while exhibiting near-zero correlation with announcement returns ($\rho_{XY} = 0.016$). Orthogonal projection in $L^2$ characterizes this wedge without distributional assumptions.
+
+\paragraph{Hilbert-space transfer identity and score-error attribution.}
+Standardize $(X, O, Y)$ on a common evaluation cohort to zero mean and unit variance $(x, o, y)$, assuming nondegenerate variances and $|\rho_{XO}|, |\rho_{OY}| < 1$. Orthogonal projection of $x$ and $y$ onto $o$ yields residuals $u_\perp = x - \rho_{XO} o$ and $v_\perp = y - \rho_{OY} o$, which satisfy $\E[o u_\perp] = \E[o v_\perp] = 0$, $\Var(u_\perp) = 1 - \rho_{XO}^2$, and $\Var(v_\perp) = 1 - \rho_{OY}^2$. Expanding $\rho_{XY} = \E[(\rho_{XO} o + u_\perp)(\rho_{OY} o + v_\perp)]$ yields the linear-projection identity \citep[eq.~(1)]{corpus_kpi_synthesis}:
+\begin{equation}
+  \rho_{XY} \;=\; \rho_{XO}\rho_{OY} \;+\; \underbrace{\sqrt{(1 - \rho_{XO}^2)(1 - \rho_{OY}^2)}\, q_\perp}_{\Delta_{\IC}}, \qquad q_\perp \;\equiv\; \Corr(u_\perp, v_\perp).
+  \label{eq:transfer-identity}
+\end{equation}
+Equation~\eqref{eq:transfer-identity} requires neither linearity of $g$ nor Gaussianity; it follows from positive semi-definiteness of the $3 \times 3$ correlation matrix of $(X, O, Y)$. Because $q_\perp \in [-1, 1]$, $\rho_{XY}$ lies within $\rho_{XO}\rho_{OY} \pm \sqrt{(1 - \rho_{XO}^2)(1 - \rho_{OY}^2)}$, and exact cancellation ($\rho_{XY} = 0$) occurs whenever $q_\perp = -\rho_{XO}\rho_{OY}/\sqrt{(1 - \rho_{XO}^2)(1 - \rho_{OY}^2)}$, which is feasible if and only if $\rho_{XO}^2 + \rho_{OY}^2 \le 1$.
+
+Moreover, \citet[secs.~2.4 and 3.5]{corpus_kpi_synthesis} separates score-level attenuation from return-residual alignment. Expressing $X$ and $O$ in identical unstandardized score units with difference $D \equiv X - O$, normalized error variance $v_D \equiv \Var(D)/\Var(O)$, and relative covariance $c_D \equiv \Cov(O, D)/\Var(O)$ gives $\rho_{XO} = (1 + c_D)/\sqrt{1 + v_D + 2c_D}$. Meanwhile, letting $Y^\perp \equiv Y - \operatorname{Proj}_{1,O} Y$ denote the unstandardized Oracle residual and replacing blocks of $\bK$ sequentially by $\widehat{\bK}$ along an ordered path with step increments $D = \sum_{j=1}^B d_j$ decomposes additive return drag exactly as
+\begin{equation}
+  \Delta_{\IC} \;=\; \frac{\Cov(D, Y^\perp)}{\sigma_X \sigma_Y} \;=\; \sum_{j=1}^B \frac{\Cov(d_j, Y^\perp)}{\sigma_X \sigma_Y}.
+  \label{eq:block-drag}
+\end{equation}
+Because raw KPI errors $e_j = \widehat{K}_j - K_j$ can correlate positively with $D$ ($\Corr(e_j, D) > 0$) without aligning negatively with $Y^\perp$, \eqref{eq:block-drag}---rather than $\Corr(e_j, D)$---identifies which forecast blocks propagate adverse return drag through a frozen $g$.
+
+\paragraph{Whisper cancellation and the instrumental-variables transfer ratio.}
+\citet{anderson2026whisper} and \citet{corpus_forecast_protocol} identify the economic mechanism that drives $q_\perp < 0$ in equity markets. Let $S \equiv \mathrm{KPI} - m_0$ be the realized scalar KPI surprise relative to published sell-side consensus $m_0$. Decompose $S$ into the \emph{priced-in market whisper} $W \equiv \Ebar_- [\mathrm{KPI}] - m_0$ and the \emph{unpriced innovation} $N \equiv \mathrm{KPI} - \Ebar_-[\mathrm{KPI}]$:
+\begin{equation}
+  S \;=\; W + N, \qquad Y \;=\; \eta_N N + \eps_Y, \qquad F \;=\; \alpha_W W + \gamma_N N + \eta_F,
+  \label{eq:whisper-system}
+\end{equation}
+where $(W, N, \eps_Y, \eta_F)$ are centered and mutually orthogonal with variances $(\sigma_W^2, \sigma_N^2, \sigma_{\eps_Y}^2, \sigma_{\eta_F}^2)$, and $\eta_N > 0$ is the earnings response slope. Under \eqref{eq:whisper-system}:
+\begin{equation}
+  \Cov(F, S) = \alpha_W \sigma_W^2 + \gamma_N \sigma_N^2, \qquad
+  \Cov(S, Y) = \eta_N \sigma_N^2, \qquad
+  \Cov(F, Y) = \eta_N \gamma_N \sigma_N^2.
+  \label{eq:whisper-covs}
+\end{equation}
+In the pure-whisper special case ($F = W$, so $\alpha_W = 1, \gamma_N = 0, \eta_F = 0$), the univariate Oracle regression of $Y$ on $S$ has slope $\beta_{\mathrm{PP}} = \eta_N \sigma_N^2 / (\sigma_W^2 + \sigma_N^2) > 0$. The Oracle residual is $Y - \beta_{\mathrm{PP}} S = (\eta_N - \beta_{\mathrm{PP}})N + \eps_Y - \beta_{\mathrm{PP}} W$, whose covariance with $F = W$ is $-\beta_{\mathrm{PP}}\sigma_W^2 < 0$, canceling $+\beta_{\mathrm{PP}}\Cov(F, S) = +\beta_{\mathrm{PP}}\sigma_W^2$ so that $\Cov(F, Y) = 0$ \citep[sec.~2.3]{corpus_kpi_synthesis}. Forecasting that a company will beat stale sell-side consensus ($m_0$) because marginal investors already expect a higher figure ($W > 0$) predicts $S$ ($\rho_{FS} > 0$) while carrying zero news relative to the pre-announcement price ($\rho_{FY} = 0$); holding realized $S$ fixed after the release, a higher pre-release forecast $F = W$ implies a \emph{lower} innovation $N = S - W$, which is why post-announcement regressions of $Y$ on $(S, F)$ recover $Y = \eta_N S - \eta_N F + \eps_Y$.
+
+To measure useful transfer across arbitrary $(\alpha_W, \gamma_N, \sigma_{\eta_F}^2)$, \citet[sec.~1]{corpus_forecast_protocol} defines the \emph{transfer ratio} $\tau \equiv \rho_{FY}/(\rho_{FS}\rho_{SY})$. Substituting \eqref{eq:whisper-covs} with $\sigma_S^2 = \sigma_W^2 + \sigma_N^2$ and priced-surprise variance share $\omega \equiv \sigma_W^2 / \sigma_S^2 \in [0, 1]$ gives
+\begin{align}
+  \tau &\;=\; \frac{\Cov(F, Y)\Var(S)}{\Cov(F, S)\Cov(S, Y)} \;=\; \frac{\gamma_N}{\bar{\gamma}}, \nonumber\\
+  \gamma_N &\;=\; \frac{\Cov(F, Y)}{\Cov(S, Y)}, \qquad \bar{\gamma} \;\equiv\; \frac{\Cov(F, S)}{\Var(S)} \;=\; \alpha_W \omega + \gamma_N(1 - \omega).
+  \label{eq:iv-transfer-ratio}
+\end{align}
+Here $\gamma_N$ is an \emph{instrumental-variables slope}: regressing $F$ on $S$ using announcement return $Y$ as an instrument for $S$ filters out the priced whisper $W$ (under the exclusion restriction $\Cov(W, \eps_Y) = \Cov(\eta_F, Y) = 0$) and isolates the forecast's loading on unpriced news $N$. Unlike $q_\perp$---which stays constant at $-0.252$ in the calibration of \citet{corpus_kpi_synthesis} when $F$ improves from $W$ to $W + 0.2N$---$\tau$ rises monotonically from $0$ to $0.50$ as $\gamma_N$ increases. Practically, \citet[sec.~3]{corpus_forecast_protocol} diagnoses where $\alpha_W \omega$ originates by re-grading $F$ against five nested expectation-benchmark layers: raw Street consensus ($\widehat{W}_0$), Street plus trailing 12-quarter median surprise ($\widehat{W}_1$), intra-quarter analyst revisions, age, and dispersion ($\widehat{W}_2$), pre-forecast stock return and option-implied jump scale ($\widehat{W}_3$), and licensed crowdsourced or buy-side estimates ($\widehat{W}_4$).
+
+\medskip
+
+Combining the whisper model \eqref{eq:whisper-system} with the inelastic continuation market \eqref{eq:iterated-price} and passive-ownership evidence \citep{haddad2025competitive,sammon2025passive} accounts for an empirical finding in \citet[sec.~4.3]{corpus_kpi_synthesis}: linear controls for pre-announcement stock-price drift leave the residual partial correlation $q_\perp$ negative.
+
+\begin{proposition}[Synthesis deduction: Flow contamination of drift controls and the passive-share trade-off]
+\label{prop:whisper-clearing}
+Consider an ongoing equity market \eqref{eq:iterated-price} around an earnings announcement where both pre-announcement whisper $W$ and announcement innovation $N$ ($S = W + N$) capitalize into price at slope $\eta_N > 0$. Suppose pre-announcement price pressure $Z_{\mathrm{flow}}$ (induced by price-insensitive flow $\Delta u_0$, with $\Var(Z_{\mathrm{flow}}) = \sigma_{\mathrm{flow}}^2$ orthogonal to $(W, N, \eps_Y)$) enters pre-announcement excess price drift $\Delta p_{\mathrm{pre}} = \eta_N W + Z_{\mathrm{flow}}$, and fraction $\phi_u \in [0, 1]$ of $Z_{\mathrm{flow}}$ persists in the post-announcement price so that announcement return is $Y = \eta_N N - (1 - \phi_u)Z_{\mathrm{flow}} + \eps_Y$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+  \item \emph{Garbled pre-print drift control:} For a pure-whisper forecast $F = W$, linearly residualizing $(F, S, Y)$ on $\Delta p_{\mathrm{pre}}$ yields $q_{\perp \mid \Delta p_{\mathrm{pre}}} < 0$ for every $\eta_N > 0$, $\sigma_{\mathrm{flow}}^2 > 0$, and $\phi_u \in (0, 1]$. Specifically, with drift-proxy reliability $\mathcal{R}_{\mathrm{drift}} \equiv \eta_N^2\sigma_W^2 / (\eta_N^2\sigma_W^2 + \sigma_{\mathrm{flow}}^2) \in (0, 1)$ and residual forecast variance $\sigma_{F^\perp}^2 = (1 - \mathcal{R}_{\mathrm{drift}})\sigma_W^2$, the conditional covariance driving $q_{\perp \mid \Delta p_{\mathrm{pre}}}$ is strictly negative:
+  \begin{equation}
+    \Cov\bigl(F^\perp,\, Y^\perp - \beta_{S^\perp} S^\perp\bigr) \;=\; -\phi_u \eta_N \frac{\sigma_{F^\perp}^2 \sigma_N^2}{\sigma_N^2 + \sigma_{F^\perp}^2} \;<\; 0,
+    \label{eq:drift-attenuation}
+  \end{equation}
+  reducing at $\phi_u = 1$ to $q_{\perp \mid \Delta p_{\mathrm{pre}}} = -\eta_N\sigma_N\sigma_{F^\perp} / \sqrt{\eta_N^2\sigma_N^2\sigma_{F^\perp}^2 + (\sigma_N^2 + \sigma_{F^\perp}^2)\sigma_{\eps_Y}^2} < 0$.
+  \item \emph{Passive-ownership trade-off:} Let $s_{\mathrm{pass}} \in [0, 1)$ denote passive ownership share, holding total surprise variance $\sigma_S^2 = \sigma_W^2 + \sigma_N^2$ and forecast parameters $\alpha_W > \gamma_N > 0$ fixed. If rising $s_{\mathrm{pass}}$ lowers pre-announcement anticipation $\omega'(s_{\mathrm{pass}}) < 0$ \citep{sammon2025passive} while raising execution price-impact slope $\lambda_{\mathrm{exec}}'(s_{\mathrm{pass}}) > 0$ \citep{haddad2025competitive}, then both the transfer ratio $\tau(s_{\mathrm{pass}})$ and standardized gross return slope $\mu_F(s_{\mathrm{pass}}) \equiv \Cov(F, Y)/\sigma_F$ strictly increase with $s_{\mathrm{pass}}$. For a linear signal-scaled trade $x(F) = Q(F/\sigma_F)$ ($Q > 0$) facing quadratic execution cost $\frac{1}{2}\lambda_{\mathrm{exec}}(s_{\mathrm{pass}})x(F)^2$, expected net profit $\E[x(F)Y - \frac{1}{2}\lambda_{\mathrm{exec}}x(F)^2] = Q\,\mu_F(s_{\mathrm{pass}}) - \frac{1}{2}\lambda_{\mathrm{exec}}(s_{\mathrm{pass}})Q^2$ increases with $s_{\mathrm{pass}}$ if and only if $\mu_F'(s_{\mathrm{pass}}) > \frac{1}{2}\lambda_{\mathrm{exec}}'(s_{\mathrm{pass}})Q$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For Part~1, projecting $F = W$ onto $\Delta p_{\mathrm{pre}} = \eta_N W + Z_{\mathrm{flow}}$ gives slope $\eta_N\sigma_W^2 / (\eta_N^2\sigma_W^2 + \sigma_{\mathrm{flow}}^2) = \mathcal{R}_{\mathrm{drift}}/\eta_N$, so $F^\perp = (1 - \mathcal{R}_{\mathrm{drift}})W - (\mathcal{R}_{\mathrm{drift}}/\eta_N)Z_{\mathrm{flow}}$ and $\sigma_{F^\perp}^2 = (1 - \mathcal{R}_{\mathrm{drift}})^2\sigma_W^2 + (\mathcal{R}_{\mathrm{drift}}/\eta_N)^2\sigma_{\mathrm{flow}}^2 = (1 - \mathcal{R}_{\mathrm{drift}})\sigma_W^2$. Projecting $Y = \eta_N N - (1 - \phi_u)Z_{\mathrm{flow}} + \eps_Y$ onto $\Delta p_{\mathrm{pre}}$ gives slope $-(1 - \phi_u)(1 - \mathcal{R}_{\mathrm{drift}})$, yielding $Y^\perp = \eta_N N + \eps_Y + (1 - \phi_u)\eta_N F^\perp$. Because $S^\perp = N + F^\perp$ with $N \perp F^\perp$, the projection slope of $Y^\perp$ on $S^\perp$ is $\beta_{S^\perp} = \eta_N[\sigma_N^2 + (1 - \phi_u)\sigma_{F^\perp}^2]/(\sigma_N^2 + \sigma_{F^\perp}^2)$, whence $\Cov(F^\perp, Y^\perp - \beta_{S^\perp}S^\perp) = \sigma_{F^\perp}^2[(1 - \phi_u)\eta_N - \beta_{S^\perp}] = -\phi_u\eta_N\sigma_{F^\perp}^2\sigma_N^2 / (\sigma_N^2 + \sigma_{F^\perp}^2) < 0$ for all $\eta_N > 0, \sigma_{\mathrm{flow}}^2 > 0$, and $\phi_u \in (0, 1]$, establishing \eqref{eq:drift-attenuation}. For Part~2, $\partial\tau/\partial s_{\mathrm{pass}} = -\gamma_N(\alpha_W - \gamma_N)\omega'(s_{\mathrm{pass}})/\bar{\gamma}^2 > 0$ since $\alpha_W > \gamma_N > 0$ and $\omega' < 0$. Moreover, $\mu_F = \eta_N\gamma_N(1-\omega)\sigma_S^2 / \sqrt{[\alpha_W^2\omega + \gamma_N^2(1-\omega)]\sigma_S^2 + \sigma_{\eta_F}^2}$ has numerator strictly decreasing in $\omega$ and denominator strictly increasing in $\omega$ (since $\alpha_W^2 > \gamma_N^2$), so $\mu_F'(s_{\mathrm{pass}}) > 0$. Differentiating $\E[x(F)Y - \frac{1}{2}\lambda_{\mathrm{exec}}x(F)^2]$ using $\E[(F/\sigma_F)^2] = 1$ yields the stated inequality.
+\end{proof}
+
+\paragraph{Privileged-information distillation versus Perfect-Prog plug-in.}
+Even when $\gamma_N > 0$, substituting pre-announcement forecasts $\widehat{\bK}$ into a frozen Oracle $g(\bK, \bC)$ fitted on realized $\bK$ degrades out-of-sample return predictions. Post-processing theory in numerical weather prediction \citep{marzban2006mos}, learning with privileged information \citep{vapnik2009new,lopezpaz2016unifying}, and decision-focused optimization \citep{elmachtoub2022smart} separate the linear, nonlinear, and finite-sample components of this loss.
+
+\begin{proposition}[Synthesis deduction: Decomposition of plug-in loss and privileged-information distillation]
+\label{prop:lupi-mos}
+Let $Y \in L^2(\Prob)$ be the centered pre-announcement target return, $\Ipre$ the live pre-print filtration, and $\bK \in \Ipost \setminus \Ipre$ the realized KPI vector. Compare the Bayes-optimal pre-print predictor $m_-(\Ipre) \equiv \E[Y \mid \Ipre]$ against a plug-in Oracle $g(\widehat{\bK}, \bC)$ where $\widehat{\bK} = \E[\bK \mid \Ipre]$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+  \item \emph{Perfect-Prog slope mismatch (linear case):} For centered scalar variables $(S, F, Y) \in L^2$ with realized-input (Perfect-Prog) slope $\beta_{\mathrm{PP}} = \Cov(S,Y)/\Var(S)$ and served-forecast (Model Output Statistics, MOS) slope $\beta_{\mathrm{MOS}} = \Cov(F,Y)/\Var(F)$,
+  \begin{equation}
+    \MSE(\beta_{\mathrm{PP}} F) - \MSE(\beta_{\mathrm{MOS}} F) \;=\; (\beta_{\mathrm{PP}} - \beta_{\mathrm{MOS}})^2 \Var(F) \;\ge\; 0.
+    \label{eq:mos-excess}
+  \end{equation}
+  Under \eqref{eq:whisper-system}, $\beta_{\mathrm{PP}} = \eta_N(1-\omega)$ whereas $\beta_{\mathrm{MOS}} = \eta_N \gamma_N \sigma_N^2 / \Var(F)$. Whenever $\gamma_N = 0$ and $F$ is added to an orthogonal valid pre-print signal $G$ ($\Cov(F,G)=0$), plug-in serving scales $\IC(G)$ down by $(1 + \beta_{\mathrm{PP}}^2 \Var(F)/\Var(G))^{-1/2} < 1$, whereas MOS sets $\beta_{\mathrm{MOS}} = 0$ and preserves $\IC(G)$ \citep[sec.~3]{corpus_forecast_protocol}.
+  \item \emph{Nonlinear Jensen gap versus conditional non-sufficiency:} For nonlinear $g$, the discrepancy between plug-in $g(\widehat{\bK}, \bC)$ and $m_-(\Ipre)$ splits into
+  \begin{equation}
+    g(\widehat{\bK}, \bC) - \E[Y \mid \Ipre] \;=\; \underbrace{\Bigl(g(\widehat{\bK}, \bC) - \E[g(\bK, \bC) \mid \Ipre]\Bigr)}_{\text{nonlinear plug-in / Jensen bias}} \;+\; \underbrace{\Bigl(\E[g(\bK, \bC) \mid \Ipre] - \E[Y \mid \Ipre]\Bigr)}_{\text{missing-expectation bias}}.
+    \label{eq:jensen-sufficiency}
+  \end{equation}
+  Integrating $g(\bK, \bC)$ over the conditional joint law $\mathcal{L}(\bK \mid \Ipre)$ eliminates the first bracket \citep[sec.~3.3]{corpus_kpi_synthesis}. The second bracket vanishes almost surely if and only if $\E[Y - g(\bK, \bC) \mid \Ipre] = 0$ (for which conditional sufficiency $g(\bK, \bC) = \E[Y \mid \bK, \bC, \Ipre]$ is sufficient, though not necessary); under $Y = \eta_N(S - W) + \eps_Y$ and $g(S) = \beta_{\mathrm{PP}}S$, $\E[Y - g(S) \mid \Ipre] = -\beta_{\mathrm{PP}}W \neq 0$, so distributional integration alone fails to recover $m_-(\Ipre)$.
+  \item \emph{Privileged-information distillation role of $O$:} In the Learning Using Privileged Information (LUPI) framework of \citet{vapnik2009new} and generalized distillation of \citet{lopezpaz2016unifying}, $\bK \in \Ipost \setminus \Ipre$ serves as \emph{privileged training information} unavailable at test time. Let $O_{\mathrm{oof}}$ denote chronological out-of-fold Oracle predictions constructed strictly from historical training folds with overlapping multi-quarter KPI windows purged. Under squared loss $\ell(a, b) = \frac{1}{2}(a - b)^2$, fitting an $\Ipre$-measurable student $h_\theta(\Ipre)$ via
+  \[
+    \min_\theta \;\E\bigl[(1 - \lambda_{\mathrm{dist}})\ell(Y, h_\theta(\Ipre)) + \lambda_{\mathrm{dist}}\ell(O_{\mathrm{oof}}, h_\theta(\Ipre))\bigr]
+  \]
+  targets $(1 - \lambda_{\mathrm{dist}})\E[Y \mid \Ipre] + \lambda_{\mathrm{dist}}\E[O_{\mathrm{oof}} \mid \Ipre]$, trading lower finite-sample variance (by stripping post-release return shock $\eps_Y$) against bias $-\lambda_{\mathrm{dist}}\E[Y - O_{\mathrm{oof}} \mid \Ipre]$, which is controlled by tuning $\lambda_{\mathrm{dist}} \in [0, 1)$ on out-of-time returns or fitting a companion $\Ipre$-measurable residual head $\E[Y - O_{\mathrm{oof}} \mid \Ipre]$ \citep[eq.~(2)]{corpus_kpi_synthesis}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Identity~\eqref{eq:mos-excess} follows for centered $(S,F,Y)$ from $\E[(Y - \beta_{\mathrm{MOS}}F)F] = 0$: $\E[(Y - \beta_{\mathrm{PP}}F)^2] = \MSE(\beta_{\mathrm{MOS}}F) + (\beta_{\mathrm{MOS}} - \beta_{\mathrm{PP}})^2\Var(F)$. Decomposition~\eqref{eq:jensen-sufficiency} adds and subtracts $\E[g(\bK,\bC)\mid\Ipre]$; by the tower property, if $g(\bK,\bC) = \E[Y\mid\bK,\bC,\Ipre]$ then $\E[g(\bK,\bC) - Y \mid \Ipre] = 0$, whereas under $Y = \eta_N(S - W) + \eps_Y$ with $W \in \Ipre$ and $N \perp \Ipre$, $\E[Y - \beta_{\mathrm{PP}}(W + N) \mid \Ipre] = (\eta_N - \beta_{\mathrm{PP}})\E[N\mid\Ipre] - \beta_{\mathrm{PP}}W = -\beta_{\mathrm{PP}}W \neq 0$. For Part~3, expanding squared loss around conditional expectations gives population minimizer $h^\star(\Ipre) = (1 - \lambda_{\mathrm{dist}})\E[Y\mid\Ipre] + \lambda_{\mathrm{dist}}\E[O_{\mathrm{oof}}\mid\Ipre] = \E[Y\mid\Ipre] - \lambda_{\mathrm{dist}}\E[Y - O_{\mathrm{oof}}\mid\Ipre]$, while $\Var(O_{\mathrm{oof}}) < \Var(Y)$ whenever $\sigma_{\eps_Y}^2 > 0$.
+\end{proof}
+
+Whereas conventional forecast accuracy measures such as root-mean-squared error bear weak relation to directional trading profits \citep{leitch1991economic}, \citet{elmachtoub2022smart} show in downstream portfolio optimization with covariance $\bSigma$ and trading costs that decision-focused Smart ``Predict, Then Optimize'' (SPO) loss weights forecast errors strictly along directions that alter net-of-cost active portfolio weights.
+
+\subsection{Higher-order beliefs, catalyst resolution, and corporate reflexivity}
+\label{subsec:beauty-reflexivity}
+
+When an investor's holding period $H$ ends before cash flows liquidate the claim, term~(i) of \eqref{eq:four-channel-alpha} requires forecasting next period's consensus valuation $\Ebar_{t+1}[p_{t+2}]$ \citep[ch.~12]{keynes1936general}. Two distinct models in the corpus formalize why higher-order beliefs overweight public signals relative to dispersed fundamental research: a static coordination game \citep{morris2002social,corpus_carbon_high} and a dynamic overlapping-generations asset market \citep{allen2006beauty,corpus_astra6,corpus_fable2v2}.
+
+\paragraph{Model A: Static strategic-complementarity coordination \citep{morris2002social}.}
+Suppose a continuum of agents $i \in [0, 1]$ choose valuations $a_i \in \R$ under payoff
+\begin{equation}
+  u_i(a_i, \ba_{-i}, v) \;=\; -(1 - \omega_{\mathrm{BC}})(a_i - v)^2 \;-\; \omega_{\mathrm{BC}}\!\left[(a_i - \bar{a})^2 - \int_0^1 (a_j - \bar{a})^2\,dj\right],
+  \label{eq:ms-payoff}
+\end{equation}
+where $\bar{a} = \int_0^1 a_j\,dj$, $\omega_{\mathrm{BC}} \in [0, 1)$ measures relative-performance or resale-coordination pressure, and the second integral normalizes the beauty-contest externality to zero sum across agents \citep[eq.~(4)]{morris2002social} without altering individual best responses. Starting from an improper uniform prior on $v$, everyone observes public signal $y = v + \eta$ ($\eta \sim \mathcal{N}(0, \tau_y^{-1})$) and private signal $x_i = v + \eps_i$ ($\eps_i \sim \mathcal{N}(0, \tau_x^{-1})$ i.i.d.\ across $i$, so $\int_0^1 x_i\,di = v$). Agent $i$'s first-order condition is $a_i = (1 - \omega_{\mathrm{BC}})\E_i[v] + \omega_{\mathrm{BC}}\E_i[\bar{a}]$, with Bayesian posterior $\E_i[v] = (\tau_y y + \tau_x x_i)/(\tau_y + \tau_x)$. Conjecturing the unique linear equilibrium $a_j = w_{\mathrm{pub}} y + (1 - w_{\mathrm{pub}})x_j$ implies $\bar{a} = w_{\mathrm{pub}} y + (1 - w_{\mathrm{pub}})v$, hence $\E_i[\bar{a}] = w_{\mathrm{pub}} y + (1 - w_{\mathrm{pub}})\E_i[v]$. Matching coefficients on $y$ yields
+\begin{equation}
+  P \;=\; \bar{a} \;=\; \underbrace{\frac{\tau_y}{\tau_y + \tau_x(1 - \omega_{\mathrm{BC}})}}_{w_{\mathrm{pub}}(\omega_{\mathrm{BC}})}\, y \;+\; \underbrace{\frac{\tau_x(1 - \omega_{\mathrm{BC}})}{\tau_y + \tau_x(1 - \omega_{\mathrm{BC}})}}_{1 - w_{\mathrm{pub}}(\omega_{\mathrm{BC}})}\, v.
+  \label{eq:ms-equilibrium}
+\end{equation}
+Whenever $\omega_{\mathrm{BC}} > 0$, $w_{\mathrm{pub}}(\omega_{\mathrm{BC}}) > \tau_y / (\tau_y + \tau_x)$: coordination pressure acts identically to shrinking the effective precision of private fundamental research from $\tau_x$ to $\tau_x(1 - \omega_{\mathrm{BC}})$. For $\omega_{\mathrm{BC}} = 0.85$ and $\tau_x = 2\tau_y$, optimal Bayesian weight on the public headline is $33.3\%$, yet the market places $76.9\%$ of its weight on $y$. Expected social welfare $-(1 - \omega_{\mathrm{BC}})\int_0^1 \E[(a_i - v)^2]\,di = -(1 - \omega_{\mathrm{BC}})[\tau_y + \tau_x(1 - \omega_{\mathrm{BC}})^2]/[\tau_y + \tau_x(1 - \omega_{\mathrm{BC}})]^2$ decreases as public precision $\tau_y$ rises whenever $(2\omega_{\mathrm{BC}} - 1)\tau_x(1 - \omega_{\mathrm{BC}}) > \tau_y$ ($\omega_{\mathrm{BC}} > 1/2$), because common-knowledge signals crowd out more accurate dispersed information \citep[sec.~II]{morris2002social}.
+
+\paragraph{Model B: Dynamic overlapping-generations iterated expectations \citep{allen2006beauty}.}
+\citet{allen2006beauty} obtain public-signal overweighting \emph{without} placing $(a_i - \bar{a})^2$ in preferences: short-lived CARA traders at date $t \in \{1, \dots, T\}$ maximize expected utility over next-period price $p_{t+1}$ in the presence of noisy supply shocks $s_t$ that prevent prices from fully revealing $v$ \citep{grossman1980impossibility}. Each trader obeys the individual Law of Iterated Expectations, $\E_{i,t}[\E_{i,t+1}[v]] = \E_{i,t}[v]$, yet the cross-sectional average operator $\Ebar_t$ \emph{violates} it:
+\begin{equation}
+  \Ebar_t\!\bigl[\Ebar_{t+1}[v]\bigr] \;\neq\; \Ebar_t[v].
+  \label{eq:lie-failure}
+\end{equation}
+In the benchmark limit where supply noise dominates price-based learning (risk tolerance $\tau_{\mathrm{risk}} \to 0$, \citealp[Proposition~3, p.~732]{allen2006beauty}), traders condition on initial public signal $y$ (precision $\tau_y$) and private signals $x_i$ (precision $\tau_x$). With Bayesian private weight $\mu \equiv \tau_x / (\tau_y + \tau_x)$, averaging $\E_i[v] = (1 - \mu)y + \mu x_i$ across $i$ gives $\Ebar[v] = (1 - \mu)y + \mu v$. Applying $\E_i[\cdot]$ again gives $\E_i[\Ebar[v]] = (1 - \mu)y + \mu \E_i[v] = (1 - \mu^2)y + \mu^2 x_i$, whose cross-sectional average is $\Ebar^2[v] = (1 - \mu^2)y + \mu^2 v$. Induction over $k$ nested steps yields
+\begin{equation}
+  \Ebar^k[v] \;=\; (1 - \mu^k)y \;+\; \mu^k v, \qquad \mu = \frac{\tau_x}{\tau_y + \tau_x} \in (0, 1).
+  \label{eq:ams-k-step}
+\end{equation}
+In \citet[eq.~(1.15)]{corpus_fable2v2}, liquidation occurs at $p_T = v$ so date $t$ involves $k = T - t$ iterations, whereas in \citet[Proposition~3]{allen2006beauty} trading occurs at $t = 1, \dots, T$ prior to liquidation at $T + 1$, giving $k = T - t + 1$ iterations. In the full model where rational traders \emph{also} learn from noisy prices $(p_1, \dots, p_t)$, let $E_s[\cdot]$ denote expectation over noisy supply shocks holding $(v, y)$ fixed; \citet[Propositions~1--2, pp.~731--732]{allen2006beauty} prove via an absorbing Markov chain on public state $y$ that for every $t < T$, the supply-averaged price $E_s(p_t) = w_t^{\mathrm{AMS}} y + (1 - w_t^{\mathrm{AMS}})v$ satisfies $0 < w_T^{\mathrm{AMS}} < w_{T-1}^{\mathrm{AMS}} < \dots < w_1^{\mathrm{AMS}} < 1$ and lies strictly closer to $y$ than the contemporaneous average fundamental belief $E_s[\Ebar_t(v)]$.
+
+\paragraph{Catalyst informativeness and the odds-versus-reaction split.}
+Equation~\eqref{eq:ams-k-step} prices the cost of holding an uncatalyzed view at a short horizon: with $\mu = 1/2$ and $k = 4$ rounds remaining, price places weight $15/16$ on $y$ and $1/16$ on $v$, so an analyst who knows $v$ exactly captures only $1/16$ of $(v - y)$ in the first round, while half of the gap closes in the final round \citep[sec.~4]{corpus_fable2v2}. Scheduled public disclosures---earnings releases, clinical-trial readouts, regulatory rulings---accelerate convergence by injecting a common-knowledge signal $y_{\mathrm{cat}} = v + \eta_{\mathrm{cat}}$ of precision $\tau_{\mathrm{cat}}$. Under Bayesian updating from prior consensus $(m_0, \tau_0)$, the market updates by fraction $\beta_{\mathrm{cat}} = \tau_{\mathrm{cat}}/(\tau_0 + \tau_{\mathrm{cat}})$, delivering expected one-event gain $\E_t^A[p_{t+1} - p_t] = \beta_{\mathrm{cat}}(\E_t^A[v] - m_0)$ \citep[eq.~(1.16)]{corpus_fable2v2}.
+
+Across discrete event states $s \in \mathcal{S}$, let $(\omega_s^M, p_s^M)$ denote a price-consistent reference scenario's state probabilities and conditional exit valuations ($P_0 = \sum_s \omega_s^M p_s^M$ at zero discount rate), and $(\omega_s^A, p_s^A)$ the analyst's counterparts. Both \citet[p.~3]{corpus_astra62} and \citet[eq.~(1.17)]{corpus_fable2v2} decompose expected return disagreement into
+\begin{equation}
+  \frac{\E_t^A[p_{t+1}] - P_0}{P_0} \;=\; \frac{1}{P_0}\left[ \underbrace{\sum_{s \in \mathcal{S}} (\omega_s^A - \omega_s^M)\, p_s^M}_{\text{different event odds}} \;+\; \underbrace{\sum_{s \in \mathcal{S}} \omega_s^A (p_s^A - p_s^M)}_{\text{different conditional market reaction}} \right].
+  \label{eq:odds-reaction}
+\end{equation}
+
+\begin{example}[Two-stage Bayesian belief wedge; \citealp{corpus_astra62}]
+\label{ex:permit}
+A firm liquidating in one year pays \$120 if a regulatory permit is granted and \$80 if denied ($R_f = 0$, zero risk premium). At $P_0 = \$100$, market-implied approval odds are $\omega_{\mathrm{app}}^M = 0.50$. Analyst $A$ estimates $\omega_{\mathrm{app}}^A = 0.65$, giving full-horizon intrinsic value $V^A = 0.65(120) + 0.35(80) = \$106$ ($+6.0\%$ edge). Suppose $A$ must exit in three months immediately after a preliminary agency finding whose binary signal matches the true one-year state with probability $0.75$. Starting from $0.50$, Bayesian buyers price the stock at $\$110$ after a positive finding and $\$90$ after a negative one ($p_s^A = p_s^M$, so the second sum in \eqref{eq:odds-reaction} is zero). Under $A$'s odds, a positive finding occurs with probability $0.65(0.75) + 0.35(0.25) = 0.575$, yielding expected three-month resale price $0.575(\$110) + 0.425(\$90) = \$101.50$. Only $\$1.50$ ($25\%$) of the $\$6.00$ fundamental edge accrues over the three-month holding period; the remaining $\$4.50$ reflects the expected post-exit gap between fundamental value and the three-month market price.
+\end{example}
+
+Additional equilibrium frictions shape speculative beauty contests: in laboratory $p$-beauty games, subjects iterate one to two steps rather than jumping to the Nash fixed point \citep{nagel1995unraveling}; when arbitrageurs face \emph{synchronization risk} over when peers will attack an overvaluation, riding the bubble temporarily dominates early shorting \citep{abreu2003bubbles,brunnermeier2004hedge}; and under heterogeneous beliefs with costly short sales, pessimists are sidelined \citep{miller1977risk,stambaugh2012short} while optimists pay a speculative resale option above every participant's buy-and-hold valuation \citep{harrison1978speculative,scheinkman2003overconfidence}.
+
+\paragraph{Corporate reflexivity.}
+Standard beauty-contest models hold $v$ exogenous to $P_t$. Following \citet{soros1987alchemy}, formalized in rational expectations by \citet{bond2012real} and \citet{goldstein2013trading} and parameterized in \citet[sec.~4]{corpus_carbon_high}, external financing links fundamental value directly to market price:
+\begin{equation}
+  v(P_t) \;=\; v_0 + \gamma_{\mathrm{ref}}(P_t - v_0).
+  \label{eq:reflexivity}
+\end{equation}
+When an equity-dependent issuer or serial acquirer trades at an elevated multiple ($P_t \gg v_0$) with $\gamma_{\mathrm{ref}} > 0$, issuing shares retires distress debt, lowers cost of capital, or funds accretive acquisitions, raising $v(P_t)$ toward $P_t$; conversely, in levered financial or working-capital-dependent firms, a speculative selloff triggers collateral calls, trade-credit withdrawal, or depositor runs, lowering $v(P_t)$. Betting against a higher-order wedge $\mathcal{B}_t > 0$ requires verifying $\gamma_{\mathrm{ref}} \approx 0$.
+
+\subsection{Inelastic demand systems, positioning fragility, and asymmetric clearing}
+\label{subsec:flows-positioning}
+
+Terms~(iii) and (iv) of \eqref{eq:four-channel-alpha} arise because aggregate active risk capacity $A_t$ is finite, making security demand curves downward-sloping \citep{shleifer1986demand}. In institutional demand systems \citep{koijen2019demand,gabaix2021search}, mandate constraints limit substitution across asset classes or away from benchmarks \citep{pavlova2023benchmarking}, yielding percentage price change $\Delta P_{i,t}/P_{i,t} = \eps_{i,t}^{\mathrm{fund}} + \zeta_i^{-1}(f_{i,t}/S_{i,t})$ with aggregate multiplier $\mathcal{M} = \zeta^{-1} \approx 5$ and stock-level multipliers $\mathcal{M}_i \in [0.7, 2.5]$ (cf.\ \citealp{kacperczyk2025market} on oligopolistic institutional depth vs.\ \citealp{kyle1985continuous}). At microstructural execution scales, thin order-book depth generates the square-root impact law of \citet{bouchaud2018trades,bouchaud2022inelastic}, $\Delta P/P \approx \Upsilon_{\mathrm{imp}}\sigma_d\sqrt{Q/V_d}$, where $\sigma_d$ is daily volatility, $Q$ is meta-order share volume, $V_d$ is average daily volume, and $\Upsilon_{\mathrm{imp}} = \mathcal{O}(1)$ is a dimensionless constant.
+
+\paragraph{Flow persistence and strategic elasticity equilibrium.}
+Within \eqref{eq:iterated-price}, suppose price-insensitive demand follows a stationary AR(1) process $u_{t+1} = \phi_u u_t + \nu_{t+1}$ with $\phi_u \in [0, 1)$ and $T - t \to \infty$. Summing expected future pressures yields the \emph{persistence multiplier} of \citet[eq.~(1.19)]{corpus_fable2v2}:
+\begin{equation}
+  \lambda \sum_{j=0}^{\infty} \Ebar_t[u_{t+j}] \;=\; \lambda \sum_{j=0}^{\infty} \phi_u^j u_t \;=\; \Lambda u_t, \qquad \Lambda \;\equiv\; \frac{\lambda}{1 - \phi_u}.
+  \label{eq:persistence-multiplier}
+\end{equation}
+Transient liquidity trades ($\phi_u \approx 0$) exert small price impact $\lambda$, whereas permanent mandate shifts or index inclusions ($\phi_u \to 1$) exert large contemporaneous price effects $\Lambda \gg \lambda$ that \emph{need not mean-revert} \citep{gabaix2021search,corpus_astra6}: when $\phi_u$ is near $1$, an accommodating fundamental investor collects the per-period risk-bearing carry $\lambda u_t$ rather than a rapid price reversal.
+
+In the two-layer demand equilibrium of \citet{haddad2025competitive}, each active investor $i$'s elasticity $\mathcal{E}_i = \mathcal{E}_{0,i} - \chi(\mathcal{E}_{\mathrm{agg}} - \bar{\mathcal{E}})$ responds negatively to aggregate market elasticity $\mathcal{E}_{\mathrm{agg}} = (1 - s_{\mathrm{pass}})\mathcal{E}_{\mathrm{act}}$ with strategic response intensity $\chi \ge 0$. Differentiating the equilibrium fixed point $\mathcal{E}_{\mathrm{agg}}$ with respect to active share $(1 - s_{\mathrm{pass}})$ gives the exact \emph{elasticity pass-through} \citep[eq.~(28), p.~1003]{haddad2025competitive}:
+\begin{equation}
+  \frac{d \ln \mathcal{E}_{\mathrm{agg}}}{d \ln (1 - s_{\mathrm{pass}})} \;=\; \frac{1}{1 + (1 - s_{\mathrm{pass}})\chi}.
+  \label{eq:haddad-passthrough}
+\end{equation}
+Only as $\chi \to \infty$ do active arbitrageurs completely offset passive indexing; at the estimated $\chi = 2.97$ and $(1 - s_{\mathrm{pass}}) \approx 0.68$, roughly one-third ($0.331$) of passive share growth passes into lower aggregate elasticity (higher $\Lambda$), rising nonlinearly as $(1 - s_{\mathrm{pass}})$ shrinks ($0.363$ at $59\%$ active share; $0.428$ at $45\%$).
+
+\paragraph{Ownership fragility, unanchored crowding, and forced-sale amplification.}
+Positioning measures the balance-sheet vulnerability of current holders. \citet{stein2009sophisticated} shows that in \emph{unanchored} strategies (momentum, factor tilts, thematic narratives) participants cannot infer aggregate crowding from price levels alone. \citet{greenwood2011stock} quantify the resulting non-fundamental demand variance from institutional ownership vector $\bp_{i,t} = (p_{i,1,t}, \dots, p_{i,J,t})^\top$ (institution $j$'s holdings as a share of stock $i$'s market cap) and the $J \times J$ flow covariance matrix $\bOmega_t$:
+\begin{equation}
+  G_{i,t} \;=\; \bp_{i,t}^\top \bOmega_t \bp_{i,t}, \qquad G_{im,t} \;=\; \bp_{i,t}^\top \bOmega_t \bp_{m,t}.
+  \label{eq:fragility}
+\end{equation}
+Off-diagonal \emph{co-fragility} $G_{im,t}$ transmits non-fundamental contagion across operationally unrelated firms sharing common active or multi-strategy owners \citep{anton2014connected,khandani2011quants}. When $h_{\mathrm{cr}}$ shares are held by levered or stop-loss-constrained funds that must sell $c_{\mathrm{liq}} > 0$ fraction of their holdings per unit price drop \citep{brunnermeier2009market}, an initial fundamental shock $z > 0$ triggers total decline $\Delta p = z + \Lambda c_{\mathrm{liq}} h_{\mathrm{cr}} \Delta p$, yielding the \emph{deleveraging multiplier} of \citet[eq.~(1.18)]{corpus_fable2v2}:
+\begin{equation}
+  \Delta p \;=\; \frac{z}{1 - \Lambda c_{\mathrm{liq}} h_{\mathrm{cr}}}, \qquad \Lambda c_{\mathrm{liq}} h_{\mathrm{cr}} < 1,
+  \label{eq:margin-multiplier}
+\end{equation}
+where market stress simultaneously shrinks active risk capacity $A_t$ ($\Lambda \uparrow$) and tightens margin haircuts ($c_{\mathrm{liq}} \uparrow$).
+
+\medskip
+
+Combining \eqref{eq:margin-multiplier} and \eqref{eq:reflexivity} with the finding of \citet{sammon2026clears} that corporate issuers---rather than active institutional funds---clear passive buying nearly one-for-one via stock-based compensation and equity issuance yields an asymmetric market-clearing mechanism.
+
+\begin{proposition}[Synthesis deduction: Asymmetric corporate supply clearing and endogenous crash skewness]
+\label{prop:asymmetric-clearing}
+Relax the fixed-supply assumption $S_t \equiv S_0$ in \eqref{eq:recursive-price} by letting corporate net share supply respond asymmetrically to valuation deviations $p_t - v_0$:
+\begin{equation}
+  S(p_t) \;=\; S_0 \;+\; \eta_+(p_t - v_0)_+ \;-\; \eta_-(v_0 - p_t)_+, \qquad \eta_+ > \eta_- \ge 0,
+  \label{eq:asymmetric-supply}
+\end{equation}
+reflecting elastic upward share creation through employee stock-based compensation and seasoned offerings ($\eta_+ > 0$) versus constrained downward repurchases during drawdowns ($\eta_- \ll \eta_+$) \citep{sammon2026clears}. Suppose active traders anchor on pre-issuance benchmark $\Ebar_t[p_{t+1}] - \pi_0 = v_0$ (or operate in the small-issuance regime $\Delta S_t / S_0 \ll 1$), constrained long holders liquidate $c_{\mathrm{liq}} h_{\mathrm{cr}} (v_0 - p_t)_+$ shares on price declines ($p_t < v_0$) with $A + \eta_- > c_{\mathrm{liq}} h_{\mathrm{cr}}$, and zero-mean symmetric non-fundamental demand shocks $\tilde{u}_t$ ($-\tilde{u}_t \eqdist \tilde{u}_t$, $\E[|\tilde{u}_t|^3] < \infty$, $\Prob(\tilde{u}_t \neq 0) > 0$) clear the market. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+  \item \emph{Kinked market depth and negative skewness:} Equilibrium price dislocation is piecewise linear in $\tilde{u}_t$:
+  \begin{equation}
+    p_t - v_0 \;=\;
+    \begin{cases}
+      \lambda_+^{\mathrm{eff}}\,\tilde{u}_t, & \tilde{u}_t \ge 0, \qquad \lambda_+^{\mathrm{eff}} \equiv (A + \eta_+)^{-1}, \\[0.4em]
+      \lambda_-^{\mathrm{eff}}\,\tilde{u}_t, & \tilde{u}_t < 0, \qquad \lambda_-^{\mathrm{eff}} \equiv (A + \eta_- - c_{\mathrm{liq}} h_{\mathrm{cr}})^{-1},
+    \end{cases}
+    \label{eq:kinked-clearing}
+  \end{equation}
+  with downside-to-upside impact ratio $\lambda_-^{\mathrm{eff}} / \lambda_+^{\mathrm{eff}} = (A + \eta_+)/(A + \eta_- - c_{\mathrm{liq}}h_{\mathrm{cr}}) > 1$ whenever $\eta_+ > \eta_- - c_{\mathrm{liq}}h_{\mathrm{cr}}$. Under that inequality, $\E[p_t - v_0] < 0$, and if $|\tilde{u}_t|$ has nondegenerate magnitude ($\Var(|\tilde{u}_t|) > 0$, ruling out two-point Rademacher shocks), the third central moment $\E[(p_t - v_0 - \E[p_t - v_0])^3]$ is strictly negative.
+  \item \emph{Reflexive per-share value modification:} On inflow episodes ($\tilde{u}_t > 0$), corporate clearing dampens per-share price inflation ($\lambda_+^{\mathrm{eff}} < A^{-1}$) while expanding share count by $\Delta S_t = \eta_+ \lambda_+^{\mathrm{eff}}\tilde{u}_t$, shifting post-issuance per-share fundamental value to $v_1 = (S_0 v_0 + \rho_{\mathrm{ROI}} p_t \Delta S_t)/(S_0 + \Delta S_t)$, where $\rho_{\mathrm{ROI}} \ge 0$ is enterprise value retained per dollar of equity issued (accretive if $\rho_{\mathrm{ROI}} p_t > v_0$; dilutive if $\rho_{\mathrm{ROI}} p_t < v_0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Market clearing requires $A(v_0 - p_t) + \tilde{u}_t - c_{\mathrm{liq}} h_{\mathrm{cr}}(v_0 - p_t)_+ = \eta_+(p_t - v_0)_+ - \eta_-(v_0 - p_t)_+$, which solves to \eqref{eq:kinked-clearing} on $p_t \ge v_0$ and $p_t < v_0$. Write $\tilde{u}_t = \xi M$ with $\Prob(\xi = \pm 1) = 1/2$ independent of $M \equiv |\tilde{u}_t| \ge 0$, $\mu_M \equiv \E[M] > 0$, and $X \equiv p_t - v_0$. Then $\E[X] = -\frac{1}{2}(\lambda_-^{\mathrm{eff}} - \lambda_+^{\mathrm{eff}})\mu_M < 0$. Expanding $\E[(X - \E[X])^3]$ over $\xi = \pm 1$ and simplifying algebraically gives
+\[
+  \E\bigl[(X - \E[X])^3\bigr] \;=\; -\frac{3}{2}\lambda_+^{\mathrm{eff}}\lambda_-^{\mathrm{eff}}(\lambda_-^{\mathrm{eff}} - \lambda_+^{\mathrm{eff}})\Cov(M^2, M) \;-\; \frac{(\lambda_-^{\mathrm{eff}} - \lambda_+^{\mathrm{eff}})^3}{8}\,\E\bigl[(M - \mu_M)^2(4M + 2\mu_M)\bigr].
+\]
+Because $m \mapsto m^2$ and $m \mapsto m$ are strictly increasing on $\R_+$, $\Cov(M^2, M) > 0$ whenever $\Var(M) > 0$, and $\E[(M - \mu_M)^2(4M + 2\mu_M)] > 0$, proving $\E[(X - \E[X])^3] < 0$. Part~2 divides post-issuance enterprise value $S_0 v_0 + \rho_{\mathrm{ROI}} p_t \Delta S_t$ by $S_0 + \Delta S_t$ (noting that employee equity compensation where surplus accrues to labor corresponds to $\rho_{\mathrm{ROI}} < 1$, diluting passive indexers absorbing $\Delta S_t$ at elevated $p_t$ as in \citealp{sammon2026rebalancing}).
+\end{proof}
+
+\subsection{Multi-horizon realization, dynamic impact costs, and survival hurdles}
+\label{subsec:realization-dynamic}
+
+For an ongoing enterprise without a fixed liquidation date $T$, shareholder returns depend on how a proportional valuation discount $\delta_t = (V_t - P_t)/V_t \in (0, 1)$---corresponding to percentage upside $\Upsilon_t \equiv \delta_t / (1 - \delta_t) = (V_t - P_t)/P_t$---is realized over time.
+
+\paragraph{Equivalence of cash payouts and consensus re-rating.}
+In continuous time \citep[sec.~6, eq.~(1.20)]{corpus_fable2v2}, let fair value per share grow deterministically at rate $g$ while the firm distributes cash at rate $q V_t\,dt$ (either via par cash dividends or via open-market share repurchases executed at $P_t$), so the required benchmark return on fair value is $r_{\mathrm{req}} = g + q$. If $P_t = (1 - \delta_t)V_t$ and the proportional discount narrows according to $d\delta_t = -\kappa_g \delta_t\,dt$ ($\kappa_g \ge 0$), differentiating $\ln P_t = \ln(1 - \delta_t) + \ln V_t$ under cash dividends gives capital gain $dP_t / P_t = (g + \kappa_g \Upsilon_t)\,dt$ plus cash yield $[q / (1 - \delta_t)]\,dt = q(1 + \Upsilon_t)\,dt$ (or equivalently, under open-market share repurchases at $P_t = (1 - \delta_t)V_t$, retires $\frac{q}{1 - \delta_t}S_t\,dt$ shares so continuing per-share fair value grows at $g + \frac{q}{1 - \delta_t}$). Subtracting $r_{\mathrm{req}} = g + q$ yields identical instantaneous pre-cost alpha under both payout channels:
+\begin{equation}
+  \alpha_t \;=\; \bigl(g + \kappa_g \Upsilon_t + q(1 + \Upsilon_t)\bigr) - (g + q) \;=\; (q + \kappa_g)\,\Upsilon_t \;=\; (q + \kappa_g)\,\frac{\delta_t}{1 - \delta_t}.
+  \label{eq:payout-rerating}
+\end{equation}
+Equation~\eqref{eq:payout-rerating} is the continuous-time limit ($H \downarrow 0$) of the discrete valuation-gap identity \eqref{eq:astra6-gap} in \citet[eqs.~(5)--(6)]{corpus_astra6}, noting that exponential decay of the percentage discount $\delta_{t+H} = e^{-\kappa_g H}\delta_t$ corresponds to dollar-gap evolution $g_{t+H} = e^{(g - \kappa_g)H}g_t$. Three implications follow from \eqref{eq:payout-rerating}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+  \item \textbf{Payouts substitute for market agreement \citep{treynor1976long}:} Even if consensus \emph{never} adopts the analyst's thesis ($\kappa_g = 0$), cash distributed via dividends, open-market buybacks at $P_t$, or contractual exchanges (such as Buffett's 1954 Rockwood cocoa arbitrage; \citealp{corpus_astra62}) delivers steady excess return $q\Upsilon_t$ per year without requiring a change in market opinion.
+  \item \textbf{Zero-payout value traps:} When $\kappa_g = 0$ \emph{and} $q = 0$ (all cash retained indefinitely without minority payout rights), $\alpha_t = 0$ regardless of how large $\delta_t$ is on paper. For $\delta_t = 0.20$ ($\Upsilon_t = 25\%$), $q = 0.04$ with $\kappa_g = 0$ yields $1.0\%$ per year, whereas $\kappa_g = 0.50\text{ yr}^{-1}$ ($\approx 17\text{-month}$ half-life) yields $13.5\%$ per year \citep[p.~10]{corpus_fable2v2}.
+  \item \textbf{Activist governance as endogenous $(q, V_t)$ control \citep{brav2008hedge,brav2015real}:} An investor holding stake fraction $\omega_{\mathrm{stake}} \in (0, 1]$ who expends campaign cost $C_{\mathrm{act}}$ to force cash distribution ($\Delta q > 0$) or operational improvement $\Delta V_{\mathrm{firm}}$ breaks even only if $\omega_{\mathrm{stake}} \Delta V_{\mathrm{firm}} > C_{\mathrm{act}}$ (e.g., an $8\%$ holder spending \$10M must raise firm value by more than \$125M, assembling the stake \emph{before} the plan is priced; \citealp[sec.~7]{corpus_fable2v2}).
+\end{enumerate}
+
+\paragraph{Horizon variance decay, dynamic trading impact, and survival hurdles.}
+Over $n$ periods, if permanent fundamental innovations arrive with per-period variance $\sigma_v^2$ independent of stationary AR(1) flow pressure $\Lambda u_t$ ($\Var(u_t) = \sigma_u^2$, persistence $\phi_u$), \citet[eq.~(1.21)]{corpus_fable2v2} shows that cumulative return variance satisfies
+\begin{equation}
+  \Var(r_{t,t+n}) \;=\; n\sigma_v^2 \;+\; 2\Lambda^2 \sigma_u^2(1 - \phi_u^n),
+  \label{eq:horizon-variance}
+\end{equation}
+so the non-fundamental variance share decays at rate $\mathcal{O}(n^{-1})$. In practice, realizing multi-period returns requires surviving both \emph{quadratic market-impact costs} across signals of differing decay speeds \citep{garleanu2013dynamic} and \emph{interim funding or corporate-link termination} \citep{shleifer1997limits,mitchell2002limited,vonbeschwitz2022fundamental}.
+
+\begin{proposition}[Synthesis deduction: Multi-horizon impact attenuation and survival-adjusted alpha]
+\label{prop:dynamic-survival}
+Consider an active manager trading a security in continuous time ($\Delta t \downarrow 0$ limit of \citealp{garleanu2013dynamic}) with return variance $\sigma^2$, absolute risk aversion $\gamma$, and quadratic trading-rate impact cost $\frac{\Lambda_{\mathrm{exec}}}{2}\dot{x}_t^2\,dt$, driven by $K$ orthogonal signals $\bff_t = (f_{1,t}, \dots, f_{K,t})^\top$ with mean-reversion speeds $\phi_1, \dots, \phi_K > 0$ ($df_{k,t} = -\phi_k f_{k,t}\,dt + \sigma_{f,k}\,dB_{k,t}$, ordering $\phi_{\mathrm{fund}} \ll \phi_{\mathrm{BC}} \ll \phi_{\mathrm{flow}}$).
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+  \item \emph{Selective attenuation of fast-decaying alpha as markets turn inelastic:} At zero discounting ($r_f \to 0$), optimal trading adjusts holdings at rate $\dot{x}_t = \tilde{a}(x_t^{\mathrm{aim}} - x_t)$ with $\tilde{a} = \sqrt{\gamma\sigma^2 / \Lambda_{\mathrm{exec}}}$ toward an aim portfolio that scales each frictionless Markowitz weight $x_{k,t}^{\mathrm{Mark}} = f_{k,t}/(\gamma\sigma^2)$ by retention factor $m_k(\Lambda_{\mathrm{exec}})$:
+  \begin{equation}
+    x_t^{\mathrm{aim}} \;=\; \sum_{k=1}^K m_k(\Lambda_{\mathrm{exec}})\, x_{k,t}^{\mathrm{Mark}}, \qquad m_k(\Lambda_{\mathrm{exec}}) \;\equiv\; \frac{1}{1 + \phi_k \sqrt{\Lambda_{\mathrm{exec}} / (\gamma\sigma^2)}}.
+    \label{eq:gp-attenuation}
+  \end{equation}
+  In the high-decay / high-impact regime $\phi_{\mathrm{flow}}\sqrt{\Lambda_{\mathrm{exec}}/(\gamma\sigma^2)} \gg 1$, aim weight scales inversely with decay speed as $m_{\mathrm{flow}} = \mathcal{O}(\phi_{\mathrm{flow}}^{-1}\Lambda_{\mathrm{exec}}^{-1/2})$ and steady-state net certainty-equivalent value scales as $m_{\mathrm{flow}}^2 = \mathcal{O}(\phi_{\mathrm{flow}}^{-2}\Lambda_{\mathrm{exec}}^{-1})$, whereas slow-decaying fundamental signals ($\phi_{\mathrm{fund}}/\tilde{a} \ll 1$) retain $m_{\mathrm{fund}} \approx 1 - \phi_{\mathrm{fund}}\sqrt{\Lambda_{\mathrm{exec}}/(\gamma\sigma^2)}$.
+  \item \emph{Exact discounted survival return under funding hazard:} In the continuous-time valuation model \eqref{eq:payout-rerating} ($P_t = (1 - \delta_0 e^{-\kappa_g t})V_0 e^{gt}$, cash dividends $q V_0 e^{gt}\,dt$, required return $r_{\mathrm{req}} = g + q$, initial upside $\Upsilon_0 = \delta_0/(1 - \delta_0)$), suppose the position is terminated at an independent exponential stopping time $\tau \sim \mathrm{Exp}(\nu)$ ($\nu \ge 0$), incurring proportional forced-exit slippage $\ell_{\mathrm{exit}} P_\tau$ ($\ell_{\mathrm{exit}} \ge 0$). Then the initial instantaneous expected excess return rate at $t = 0$ is $\alpha_0^{\mathrm{surv}} = (q + \kappa_g)\Upsilon_0 - \nu\ell_{\mathrm{exit}}$, and the exact expected cumulative excess payoff discounted at $r_{\mathrm{req}}$ per dollar of initial investment $P_0$ is
+  \begin{equation}
+    \Pi_{\mathrm{surv}}(\Upsilon_0; q, \kappa_g, \nu) \;=\; \frac{q + \kappa_g}{q + \kappa_g + \nu}\,\Upsilon_0 \;-\; \ell_{\mathrm{exit}}\,\frac{\nu}{\nu + q}\!\left(1 + \frac{\kappa_g}{q + \kappa_g + \nu}\,\Upsilon_0\right).
+    \label{eq:survival-npv}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Taking the continuous-time limit ($\Delta t \downarrow 0$, $r_f \to 0$) of \citet[Propositions~1--2]{garleanu2013dynamic} replaces the discrete Riccati equation $\lambda a^2 + \gamma\sigma^2 a - \gamma\sigma^2 = 0$ with $\Lambda_{\mathrm{exec}}\tilde{a}^2 = \gamma\sigma^2$, giving $\tilde{a} = \sqrt{\gamma\sigma^2/\Lambda_{\mathrm{exec}}}$, aim multiplier $m_k = \tilde{a}/(\tilde{a} + \phi_k)$ in \eqref{eq:gp-attenuation}, and value-function gain proportional to $m_k^2$. For Part~2, over $[0, dt]$ continuous excess return $(q + \kappa_g)\Upsilon_0\,dt$ accrues with probability $1 - \nu\,dt$ while jump loss $-\ell_{\mathrm{exit}}$ occurs with probability $\nu\,dt$, giving $\alpha_0^{\mathrm{surv}} = (q + \kappa_g)\Upsilon_0 - \nu\ell_{\mathrm{exit}}$. At arbitrary realization $\tau \ge 0$, discounting dividends and gross resale price $P_\tau$ to $t = 0$ at $r_{\mathrm{req}} = g + q$ per unit $P_0 = (1 - \delta_0)V_0$ telescopes identically:
+\[
+  \begin{aligned}
+    &\int_0^\tau e^{-(g+q)t}\frac{q V_0 e^{gt}}{(1-\delta_0)V_0}\,dt + e^{-(g+q)\tau}\frac{(1 - \delta_0 e^{-\kappa_g\tau})V_0 e^{g\tau}}{(1-\delta_0)V_0} - 1 \\
+    &\qquad =\; \frac{1 - \delta_0 e^{-(q+\kappa_g)\tau}}{1 - \delta_0} - 1 \;=\; \Upsilon_0\bigl(1 - e^{-(q+\kappa_g)\tau}\bigr).
+  \end{aligned}
+\]
+Integrating $\Upsilon_0(1 - e^{-(q+\kappa_g)\tau})$ against $\nu e^{-\nu\tau}\,d\tau$ yields gross capture $\frac{q+\kappa_g}{q+\kappa_g+\nu}\Upsilon_0$; subtracting $\ell_{\mathrm{exit}}\E[e^{-(g+q)\tau}P_\tau/P_0] = \ell_{\mathrm{exit}}\E[(1 + \Upsilon_0)e^{-q\tau} - \Upsilon_0 e^{-(q+\kappa_g)\tau}]$ yields \eqref{eq:survival-npv}.
+\end{proof}
+
+Even at zero fire-sale slippage ($\ell_{\mathrm{exit}} = 0$), \eqref{eq:survival-npv} shows that an impatience or funding-withdrawal hazard equal to half the fundamental realization speed ($\nu = \frac{1}{2}(q + \kappa_g)$) forfeits $\frac{\nu}{q + \kappa_g + \nu} = \frac{1}{3}$ of potential trade upside $\Upsilon_0$---matching the one-third premature-exit loss documented in hedge-fund transaction data by \citet{vonbeschwitz2022fundamental}. When $\ell_{\mathrm{exit}} = 5\%$ and $\nu = 0.50\text{ yr}^{-1}$ ($q = 0.04, \Upsilon_0 = 25\%$), slow convergence ($\kappa_g < 0.078\text{ yr}^{-1}$---above the initial-rate threshold $\kappa_g = 0.060\text{ yr}^{-1}$ where $\alpha_0^{\mathrm{surv}} = 0$, because narrowing $\delta_t$ raises share principal $P_\tau$ exposed to proportional slippage $\ell_{\mathrm{exit}}P_\tau$) turns lifetime expected excess return $\Pi_{\mathrm{surv}}$ negative despite a $20\%$ fundamental discount. Table~\ref{tab:mechanisms} summarizes the five analytical mechanisms, their governing equations, and their failure regimes.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{2.5cm} Y Y Y P{2.7cm}@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Object forecast / controlled} & \textbf{Key structural equation} & \textbf{Counterparty or friction} & \textbf{Primary failure mode} \\
+\midrule
+\textbf{1. Fundamental variant perception} & Long-run cash flows $v$ vs.\ price-implied manifold $\mathcal{M}(P_t)$ & $\E^A[v] = m + s_{A,\rho}(s - m)$; $\IC = \sqrt{s_A}$ & Diagnostic extrapolators, slow supply-chain updaters & Correlated error ($\rho \to \sigma_e/\sigma_\eps$, so $s_{A,\rho} \to 0$) \\
+\addlinespace[0.35em]
+\textbf{2. Event innovation vs.\ whisper} & Unpriced surprise $N = S - W$ or pre-print anticipation of $W$ & $\tau = \tfrac{\gamma_N}{\alpha_W\omega + \gamma_N(1-\omega)}$; MOS vs.\ LUPI & Stale sell-side anchors in under-covered strata & Forecasting priced whisper ($\gamma_N = 0$) or Perfect-Prog plug-in noise \\
+\addlinespace[0.35em]
+\textbf{3. Higher-order beauty contest} & Next-period consensus $\Ebar_{t+1}[p_{t+2}]$ and public catalysts $y_{\mathrm{cat}}$ & $w_{\mathrm{pub}} = \tfrac{\tau_y}{\tau_y + \tau_x(1-\omega_{\mathrm{BC}})}$; $\Ebar^k[v]$ & Short-horizon benchmarked managers ($\omega_{\mathrm{BC}} \to 1$) & Right on $v$, wrong on reaction $p_s^A$; high reflexivity $\gamma_{\mathrm{ref}} > 0$ \\
+\addlinespace[0.35em]
+\textbf{4. Inelastic flows \& positioning} & Price-insensitive flow $D_t^A[u_{t+1}]$ or liquidity provision $-\lambda_t u_t$ & $\Lambda = \tfrac{\lambda}{1-\phi_u}$; $\Delta p = \tfrac{z}{1 - \Lambda c_{\mathrm{liq}}h_{\mathrm{cr}}}$ & Indexers, redeeming funds, margin-constrained pods & Flow already consensus ($D_t^A[u_{t+1}] \to 0$); informed fire sales; margin spiral \\
+\addlinespace[0.35em]
+\textbf{5. Payouts, survival \& activism} & Cash yield $q$, re-rating $\kappa_g$, or governance $\Delta V_{\mathrm{firm}}$ & $\alpha_0^{\mathrm{surv}} = (q+\kappa_g)\Upsilon_0 - \nu\ell_{\mathrm{exit}}$; eq.~\eqref{eq:survival-npv} & Impatient sellers ($\nu$ high) or entrenched boards & Value trap ($q = \kappa_g = 0$); premature exit ($\nu$ high); cost $C_{\mathrm{act}} > \omega_{\mathrm{stake}}\Delta V$ \\
+\bottomrule
+\end{tabularx}
+\caption{Synthesis of fundamental alpha mechanisms, governing equations, counterparties, and failure regimes.}
+\label{tab:mechanisms}
+\end{table}

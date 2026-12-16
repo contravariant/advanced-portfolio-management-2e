@@ -1,0 +1,5 @@
+1. T var(SR1 - SR2): simulated 0.9235; with 1/2 on the squared terms 0.9160; as printed 1.0320
+2. t =   1.0: as printed 0.3331; with the two arguments exchanged 0.1803; limit exp(-2 mu (a-b)/sigma^2) = 0.3679
+2. t =   5.0: as printed 0.7705; with the two arguments exchanged 0.3342; limit exp(-2 mu (a-b)/sigma^2) = 0.3679
+2. t =  50.0: as printed 0.9997; with the two arguments exchanged 0.3679; limit exp(-2 mu (a-b)/sigma^2) = 0.3679
+   simulated P(tau <= 5) = 0.3259 (discrete monitoring, biased slightly down)

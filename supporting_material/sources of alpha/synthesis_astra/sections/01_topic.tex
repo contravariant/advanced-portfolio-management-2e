@@ -1,0 +1,63 @@
+\section{Topic description}
+\label{sec:topic}
+\subsection{The common question}
+A retailer can beat the published earnings estimate and disappoint its shareholders. A careful analyst can value a stock correctly and lose money before the valuation becomes visible. A forced sale can offer an attractive entry price or reveal adverse information. These are variations of one question: \emph{what turns information about a business into a payoff that an investor can actually earn?}
+
+The supplied sources approach this question at two scales. Five broad treatments discuss fundamentals, expectations, positioning, flows, and the route by which value reaches a shareholder. Two narrower documents examine the failure of accurate key performance indicator (KPI) forecasts to produce useful earnings-return forecasts. The narrower problem is not an exception to fundamental investing. It exposes a missing step in many accounts of it: a forecast of an economic quantity is not yet a forecast of a trade's payoff.
+
+The organizing sequence is therefore business outcome, market expectation, price response, executable return, and portfolio decision. Each arrow is a distinct empirical or structural claim. A market may already know an analyst's favorable information. An informative event may reveal very little about long-run value. A reaction can occur before the first executable quote. Finally, a predictable return can be too costly, risky, or redundant to improve a portfolio. An explanation of alpha is complete only after specifying these links.
+
+\subsection{Corpus, scope, and status of the evidence}
+Table~\ref{tab:corpus} inventories every substantive local document. The labels identify supplied drafts, not independent confirmations. The two Fable versions share substantial text and bibliography; the second extends the first with realization, intervention, and additional evidence. The HTML presentation is a derivative treatment that also includes material added in the second version, despite its location in the first version's directory. The KPI companion reuses the earlier synthesis's definitions and numerical diagnostics. Counting these overlapping documents as seven independent studies would exaggerate the evidence.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.13\textwidth}Xp{.28\textwidth}@{}}
+\toprule
+Label & Supplied source & Principal role \\
+\midrule
+A6 & \texttt{astra6/Astra6\_alpha.tex} \citep{localA6} & Valuation and implementation discipline. \\
+A6.2 & \texttt{astra6.2/astra6.2\_alpha.tex} \citep{localA62} & Conditional payoffs, catalysts, and ownership. \\
+C & \texttt{carbon\_high/sources\_of\_alpha.tex} \citep{localCarbon} & Broad taxonomy and research dossier. \\
+F1 & \texttt{fable2/sources\_of\_alpha.tex} \citep{localF1} & Dynamic beliefs--demand model. \\
+F2 & \texttt{fable2v2/sources\_of\_alpha.tex} \citep{localF2} & Extended model, realization, and activism. \\
+K & \texttt{kpi-alpha-synthesis-source/}\newline\texttt{kpi-alpha-synthesis.tex} \citep{localKPI} & Forecast transfer, information timing, and diagnostics. \\
+P & \texttt{kpi-alpha-synthesis-source/}\newline\texttt{forecast-protocol-focus.tex} \citep{localProtocol} & Forecast objectives and evaluation protocol. \\
+\bottomrule
+\end{tabularx}
+\caption{The supplied corpus. PDF counterparts, wrappers, bibliographies, and the F1 HTML presentation were treated as associated representations or dependencies.}
+\label{tab:corpus}
+\end{table}
+
+No substantive local document is excluded. Macro libraries, build artifacts, and wrappers are not research contributions. All original files are preserved. The supplied macro library is copied into this project; the dependency and source checksums are recorded separately.
+
+The additional literature is selected to test the mechanisms, rather than to maximize the bibliography. Particular attention goes to rational higher-order beliefs, the distinction between a published earnings consensus and an expectation embedded in prices, corrections to flow-identification methods, and the possibility that firms supply shares when passive investors buy. These papers add counterexamples and identification constraints to the local accounts. They do not establish complete coverage of the alpha literature.
+
+There are two material access limitations. First, K attributes internal results to an Anderson note and a team technical note, including an Appendix E that is not supplied. Neither underlying note nor the event-level dataset is present. The numerical diagnostics can be transcribed and checked algebraically but cannot be reproduced as empirical estimates. Second, the local drafts cite many additional books, papers, and practitioner examples. Those references are not all supplied in full. Only the selected primary papers documented in the accompanying evidence notes are independently reviewed here. Unchecked references are not silently promoted into new evidence. Local accounts remain useful as arguments and research proposals even when their original empirical provenance is unavailable.
+
+The survey uses three attribution levels. A \emph{reported result} belongs to a named source and retains its sample and assumptions. A \emph{reconstruction} supplies an explicit teaching model for a mechanism without claiming to reproduce an entire equilibrium. A numbered \emph{deduction} is derived in this survey; some use standard probability identities, and none is a claim of historical novelty. The numerical work in Section~\ref{sec:evidence} tests the stated deductions under artificial assumptions. It is not market evidence.
+
+\subsection{Prerequisites and route through the argument}
+The reader should know conditional expectations, covariance, linear regression, Bayesian updating, and elementary portfolio theory. No knowledge of higher-order belief models or forecast-transfer diagnostics is assumed. Section~\ref{sec:problems} defines the objects that an investment process must forecast. Section~\ref{sec:solutions} first connects valuation to equilibrium prices, then derives horizon-dependent realization, then develops forecasting and trading objectives. Section~\ref{sec:evidence} compares what has actually been measured and specifies research designs that could distinguish the competing explanations.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.22\textwidth}X@{}}
+\toprule
+Symbol & Meaning and units \\
+\midrule
+$P_t,D_{t,H},V$ & Price, distributions accumulated to exit $H$, and terminal cash payoff; dollars per share. \\
+$R_{t,H},Y$ & Total holding-period return and a specified benchmark-adjusted return target; dimensionless. \\
+$\info_t,\market_t$ & Investor's available information and a specified reference market information set. They need not coincide. \\
+$\sE_t^A,\avE_t$ & Analyst expectation and risk-capacity-weighted average of investors' expectations. The latter is not generally a single conditional-expectation operator. \\
+$a_{j,t},A_t,\lambda_t$ & Investor demand slope, aggregate slope, and its inverse; shares per unit price, shares per unit price, and price units per share traded. \\
+$u_t,f_{t+1}$ & Holdings of an identified demand group and their change; shares. \\
+$K,C,M,F,S$ & Realized KPI, published consensus, market expectation, forecast relative to consensus, and realized surprise $K-C$; common KPI units. \\
+$X,O$ & Forecast-fed score and score evaluated with realized inputs; common score units before standardization. \\
+$a,b,r,q,\Delta$ & Two pairwise correlations, total return correlation, partial correlation, and additive covariance contribution after standardization. \\
+$p,q_0,\chi$ & Analyst state probability, market state probability, and catalyst capture coefficient in the binary model. \\
+\bottomrule
+\end{tabularx}
+\caption{Shared notation. Subscripts and local definitions distinguish the demand slope $a_{j,t}$ from the score correlation $a$, and the partial correlation $q$ from the probability $q_0$.}
+\label{tab:notation}
+\end{table}

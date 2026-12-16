@@ -11,7 +11,11 @@ Tactical management is of little use without policies for long-term risk. These 
 \end{itemize}
 \subsection{Setting an Upper Limit on Factor Risk}\label{ssc:factorrisklimit}
 The analysis so far is about principles, tools and processes. However, we have not discussed parameters and guidelines. Among them, perhaps the most important decision regards the amount of factor risk to hold in the portfolio. We could express this decision by requiring that factor return volatility be no more than a maximum percentage of the volatility of the portfolio. However, usually the guideline is expressed by practitioners in a different way.
- Factor returns and idiosyncratic returns are uncorrelated; as we saw in the previous chapter, the variance of their sum (i.e., the variance of the portfolio's returns) is equal to the sum of the individual variances (Variances of independent returns ``add up''; volatilities don't). So, we say that factor \emph{variance} should not be more than a certain percentage of the portfolio variance. For example, say that the annual volatility of your portfolio is \$10M and the limit as percentage of total variance is $20\%$. Then the maximum factor return variance is $0.2*(\$10M)^2=\$20M^2$  (yes, squared million \$). The maximum factor volatility is \$4.5M. 
+ Factor returns and idiosyncratic returns are uncorrelated; as we saw in the previous chapter, the variance of their sum (i.e., the variance of the portfolio's returns) is equal to the sum of the individual variances (Variances of independent returns ``add up''; volatilities don't). So, we say that factor \emph{variance} should not be more than a certain percentage of the portfolio variance.
+\begin{examplenev}{A factor-variance limit in dollars}
+Suppose the annual volatility of your portfolio is \$10M and the limit as percentage of total variance is $20\%$. Then the maximum factor return variance is $0.2*(\$10M)^2=\$20M^2$  (yes, squared million \$). The maximum factor volatility is \$4.5M.
+\end{examplenev}
+
  
   What should be the right percentage? There are no right answers, only trade-offs; let us make them explicit. The intuition is that, if you allow too much factor variance in your portfolio, your risk-adjusted performance will degrade, because you have no control over a fraction of your PnL. And a lower risk-adjusted performance means, among other things, a lower leverage ratio (I will go over this in detail in a later question). Beyond the intuition, we should try to understand the relationship between idio variance percentage and risk-adjusted performance. We introduce a few definitions:
 \begin{itemize}
@@ -30,15 +34,15 @@ So the Sharpe Ratio  degrades when there is factor risk. By how much?  Table \re
 \centering
 \caption{\label{tab:sharpedecay}Risk-adjusted losses for keeping a percentage of idio variance below 100\% of total variance.}{
 \begin{tabular}{cc}
-\hline
+\toprule
 \multicolumn{1}{c}{idiovar (\%)} & \multicolumn{1}{c}{IR degradation (\%)} \\ 
-\hline 
+\midrule 
               95     &   2.5  \\
               90     &   5.1  \\       
               85     &   7.8  \\     
               80     &   10.6 \\    
               75     &   13.4 \\   
- \hline           
+ \bottomrule           
 \end{tabular}
 }{}
 \end{table}
@@ -125,14 +129,14 @@ This is quite insightful: The larger the ratio between realized returns for high
 \centering
 \caption{\label{tab:idioconcentration}Single-Stock Limit, based on coverage breadth and ratio between returns for high- vs low-conviction stocks.\vspace{.2in}}{
 \begin{tabular}{crc}
-\hline
+\toprule
 \multicolumn{1}{c}{$\alpha_h/\alpha_\ell$} & \multicolumn{1}{c}{\# stocks}  & \multicolumn{1}{c}{Max Size} \\ 
-\hline 
+\midrule 
    1.0 & 50  & 2.0\% \\
    1.5 & 50  & 4.5\% \\   2.0 & 50  & 8.0\% \\      1.0 & 100 & 1.0\% \\ 
    1.5 & 100 & 2.2\% \\   2.0 & 100 & 4.0\% \\     1.0 & 150 & 0.7\% \\ 
    1.5 & 150 & 1.5\% \\    2.0 & 150 & 2.7\% \\  
-\hline     
+\bottomrule     
 \end{tabular}
 }{}
 % library(data.table)
@@ -154,6 +158,9 @@ We have seen what a reasonable limit of factor risk should be in Section \ref{ss
 		\end{itemize} 
 % 
 \section{Hedging a Portfolio Against Non-Factor Risk} %NEW 
+%TODO: Hedging a Portfolio Against Non-Factor Risk
+TO DO
+\section{Modeling and Hedging the Risk of an IPO} %NEW 
 %TODO: Hedging a Portfolio Against Non-Factor Risk
 TO DO
 \section{Systematic Hedging and Portfolio Management}  
@@ -189,6 +196,7 @@ Which one you should adopt depends on the following considerations:
 \newpage
 \section{Takeaway Messages}
 \begin{takeawayenv}
+    \setlist[enumerate]{nosep}
     \begin{enumerate}
         \item  Generate your convictions using fundamental research.
         \item  Turn them into positions using a proportional of vol scaling rule.

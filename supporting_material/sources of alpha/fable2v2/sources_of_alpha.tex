@@ -1,0 +1,422 @@
+% sources_of_alpha.tex
+% Chapter body only (no preamble), so it can be \include'd in a book.
+% Requires: amsmath, amssymb, booktabs, tabularx, natbib (author-year), and \url (url or hyperref).
+% Standalone build: main.tex, with sources_of_alpha.bib.
+% The file is plain ASCII and builds with XeLaTeX, LuaLaTeX or pdfLaTeX.
+
+% Local notation. \providecommand leaves any existing book-level definitions untouched.
+\providecommand{\Ebar}{\bar{E}}                 % average expectation across fundamental investors
+\providecommand{\Var}{\operatorname{Var}}
+\providecommand{\corr}{\operatorname{corr}}
+\providecommand{\IC}{\mathrm{IC}}
+
+\chapter{Sources of Alpha in Fundamental Investing}
+\label{ch:sources-of-alpha}
+
+%--------------------------------------------------------------------
+\section{Alpha needs a counterparty}
+\label{sec:counterparty}
+
+Alpha in fundamental investing comes from forecasting three things better than the price does: fundamentals, other investors' beliefs, and demand that is unrelated to value. These are the three terms of one pricing identity. A fourth source lies outside the identity and is open to few investors: changing the fundamentals themselves. This introduction derives the identity, takes each source in turn, shows how the profit reaches the investor, and reviews the evidence.
+
+Start with the constraint that every dollar of alpha is taken from someone. \citet{sharpe1991arithmetic} made the point with arithmetic alone. The market portfolio is the sum of all holdings, so before costs the average actively managed dollar earns the market return, and after costs it earns less. \citet{pedersen2018sharpening} loosens the argument: the market portfolio changes through issuance, buybacks and index reconstitution, so passive investors must trade too, and active investors can gain at their expense. The discipline survives the amendment. An investor who expects an excess return should be able to say who is on the other side of the trade, and why that party is willing or forced to lose \citep{mauboussin2019who}.
+
+A second argument explains why the losing side never disappears. \citet{grossman1980impossibility} showed that prices cannot reflect all information when information is costly. If prices were fully revealing, nobody would pay for research, and prices would stop being revealing. In equilibrium the market is inefficient by just enough to pay the marginal analyst for her work; \citet{pedersen2015efficiently} calls this state ``efficiently inefficient.'' \citet{berk2004mutual} add the capital-market version: skill can be real and persistent while investors in the fund earn nothing extra, because capital flows to the skilled manager until decreasing returns to scale absorb the surplus. Alpha, on this view, is a wage. It pays for a specific activity and is competed down to that activity's marginal cost.
+
+Throughout, alpha means expected return in excess of the compensation a position earns for its exposure to systematic factors such as market, sector and style, and net of the cost of holding the position: trading, financing and, for a short, borrowing the stock. Three features of the definition matter.
+
+It is an expectation, so it is defined relative to an information set. The same position can carry positive alpha for the analyst who has done the work and none for the one who has not.
+
+It is relative to a benchmark. An analyst whose forecast gain on a regional bank comes from a fall in interest rates has alpha against the broad market and little against a basket of regional banks, and only the second measures what she knows about that bank. \citet{fama1991efficient} states the general problem: every measured abnormal return is a joint test of the market and of the model of normal returns.
+
+And a forecast of alpha is not evidence of skill. An optimistic valuation produces forecast alpha on any stock. The sections below are about what has to be true for the forecast to be earned.
+
+Practitioners usually classify edge by the counterparty's weakness. \citeauthor{mauboussin2019who}'s \citeyearpar{mauboussin2019who} scheme, updated by \citet{mauboussin2026who}, has four entries: behavioral, analytical, informational and technical. That is a useful checklist, but it does not say what the investor must forecast or how the profit arrives. This introduction organizes the same material by the object being forecast. There are three: the firm's cash flows, other investors' beliefs about those cash flows, and other investors' trades. Call them fundamentals, expectations and flows. Positioning, the fourth term in common use, is the stock of which flow is the rate of change.
+
+%--------------------------------------------------------------------
+\section{One identity, three terms}
+\label{sec:identity}
+
+A stock's price equals the average investor's expectation of tomorrow's price, less a risk premium, plus the price impact of demand that does not depend on value. The rest of this introduction is a reading of that sentence.
+
+Consider a stock traded at dates $t = 0, 1, \dots, T$ that pays a liquidating value $v$ at $T$, so that the final price is $p_T = v$. Returns are measured as price changes. Two groups hold the stock. Fundamental investors, indexed by $i$, compare the price with their own forecast. Each has mean-variance preferences with risk aversion $\gamma_i$, a one-period horizon, and perceives variance $\sigma_i^2$ in next period's price. Investor $i$ therefore demands
+\begin{equation}
+  \label{eq:demand}
+  x_{i,t} = a_i\,\bigl(E_{i,t}[p_{t+1}] - p_t\bigr), \qquad a_i = \frac{1}{\gamma_i \sigma_i^2}.
+\end{equation}
+The coefficient $a_i$ is her risk capacity: the number of shares she will hold per dollar of expected gain. It is large for investors with more capital, more tolerance for risk, or more confidence in their forecast.
+
+The second group trades for reasons unrelated to any forecast of $v$: index funds absorbing inflows, mutual funds meeting redemptions, companies buying back shares, levered holders hitting risk limits. Let $u_t$ be their aggregate position, in shares, and let the flow $f_{t+1} = u_{t+1} - u_t$ be its change from one date to the next. With $S$ shares outstanding, fundamental investors must hold $S - u_t$. Summing their demands and clearing the market gives the pricing equation
+\begin{equation}
+  \label{eq:pricing}
+  p_t = \Ebar_t[p_{t+1}] - \pi + \lambda u_t,
+\end{equation}
+where
+\begin{equation}
+  \label{eq:weights}
+  \Ebar_t[X] = \sum_i \frac{a_i}{A}\, E_{i,t}[X], \qquad A = \sum_i a_i, \qquad \lambda = \frac{1}{A}, \qquad \pi = \lambda S.
+\end{equation}
+Here $\Ebar_t$ is the average expectation across fundamental investors, each weighted by her risk capacity. It is the only sense of ``consensus'' that matters for prices, and it is not the equal-weighted average of published forecasts: an investor with ten times the capacity counts ten times. The constant $\pi$ is the risk premium for holding the whole supply, and $\lambda$ is the price impact of one share of non-fundamental demand. It is the inverse of total risk capacity, which is the market's depth, and it rises when fundamental investors lose capital or perceive more risk.
+
+Now take one analyst, $A$. Define her disagreement with consensus about any quantity $X$ as $D^A_t[X]$, her expectation of $X$ minus the average expectation. Define her alpha as the return she expects in excess of the premium. Substituting the pricing equation~\eqref{eq:pricing} gives
+\begin{equation}
+  \label{eq:alpha-two}
+  \alpha^A_t \equiv E^A_t[p_{t+1}] - p_t - \pi = D^A_t[p_{t+1}] - \lambda u_t,
+  \qquad D^A_t[X] \equiv E^A_t[X] - \Ebar_t[X].
+\end{equation}
+Alpha is disagreement minus pressure. The analyst earns the amount by which she expects a higher price tomorrow than the consensus does, and she gives up the amount by which non-fundamental holdings already inflate today's price. Applying the pricing equation once more, at $t+1$, splits the disagreement in two:
+\begin{equation}
+  \label{eq:alpha-three}
+  \alpha^A_t
+  = \underbrace{D^A_t\bigl[\Ebar_{t+1}[p_{t+2}]\bigr]}_{\text{beliefs}}
+  + \underbrace{\lambda\, D^A_t[u_{t+1}]}_{\text{flows}}
+  - \underbrace{\lambda\, u_t}_{\text{positioning}}.
+\end{equation}
+These are the three sources.
+\begin{itemize}
+  \item \textbf{Beliefs.} The analyst disagrees with today's consensus about what tomorrow's consensus will be. If tomorrow is the terminal date, the term collapses to her forecast of $v$ minus the market's: a variant perception about fundamentals. If it is not, the term is a forecast of other investors' future beliefs: the beauty contest. The holding horizon decides which game is being played.
+  \item \textbf{Flows.} The analyst expects non-fundamental holdings tomorrow to differ from what the consensus expects. She profits by owning what will be bought without regard to price.
+  \item \textbf{Positioning.} Non-fundamental holders are long ($u_t$ positive) and the price is inflated, or short and it is depressed. Taking the other side earns $\lambda u_t$ with no forecast of the future at all. This is the return to providing liquidity.
+\end{itemize}
+
+Three remarks. First, equation~\eqref{eq:alpha-three} is an identity. It holds however beliefs are formed, rationally from signals and prices or with bias. Each section below adds the assumptions that give one term content.
+
+Second, the analyst observes the price, not its components. A high price may mean a high consensus or heavy non-fundamental buying, and the two call for opposite trades. Nobody can say what is ``priced in'' without a view on who has been buying. This is why expectations and positioning are analyzed together in practice.
+
+Third, iterating the pricing equation to the terminal date gives
+\begin{equation}
+  \label{eq:iterated}
+  p_t = \Ebar_t \Ebar_{t+1} \cdots \Ebar_{T-1}[v] - (T-t)\,\pi
+      + \lambda \sum_{j=t}^{T-1} \Ebar_t \cdots \Ebar_{j-1}[u_j].
+\end{equation}
+The first term is not the consensus forecast of value. It is the consensus forecast of next period's consensus forecast, and so on to $T$. The last term says that expected future pressure is priced today, and that a position expected to persist moves the price by a multiple of $\lambda$. Both facts matter below.
+
+Fourth, the identity is the structural counterpart of the present-value decomposition of \citet{campbell1991variance}, in which an unexpected return is news about future cash flows less news about future expected returns. If the premium and the depth vary over time, the same steps give
+\begin{equation}
+  \label{eq:alpha-four}
+  \alpha^A_t
+  = D^A_t\bigl[\Ebar_{t+1}[p_{t+2}]\bigr]
+  - D^A_t[\pi_{t+1}]
+  + D^A_t[\lambda_{t+1} u_{t+1}]
+  - \lambda_t u_t .
+\end{equation}
+The beliefs term is the analyst's forecast of cash-flow news as the consensus will perceive it. The other terms are forecasts of discount-rate news, split by cause: a change in the compensation for risk, and a change in price pressure. The split matters because the two reverse differently, and because a stock picker who is right about cash flows can still lose to a rise in the required return. It also guards against double counting. A strong earnings report can raise cash-flow expectations, make a thesis common knowledge, draw inflows to the funds that own the stock and force shorts to cover. That is one return with several mechanisms, and the identity allocates it once. Adding a ``flow alpha'' to a ``discount-rate alpha'' for the same move counts it twice. Except where noted, the rest of this introduction holds $\pi$ and $\lambda$ constant.
+
+The one-period horizon does real work. It makes tomorrow's price, not ultimate value, the thing every investor forecasts. Long-horizon investors weaken the effect but do not remove it, for reasons taken up under limits to arbitrage in Section~\ref{sec:combine}.
+
+The identity takes three things as given, and later sections relax each. The stock pays $v$ at a known date; Section~\ref{sec:realization} asks how value reaches the holder when there is no such date. The payoff is beyond the investor's control; Section~\ref{sec:influence} considers investors who change it. And trading is free; costs return in Section~\ref{sec:combine}.
+
+%--------------------------------------------------------------------
+\section{Non-consensus and right}
+\label{sec:nonconsensus}
+
+The first source is a forecast of fundamentals that differs from the market's and lands closer to the truth. Its size is set by the analyst's share of the total information about the outcome, and a small share is enough.
+
+Practitioners have said this for decades. \citet{steinhardt2001nobull} called it variant perception, ``a well-founded view that was meaningfully different from market consensus,'' and asked every analyst for four things: the idea, the consensus view, the variant perception, and a trigger event. \citet{marks2011most} draws the same two-by-two. A forecast that matches consensus earns the consensus return whether right or wrong, and a different forecast pays only if it is also right. In the identity, this is the beliefs term at the terminal date: the analyst's forecast of $v$ minus the market's.
+
+A normal model makes the requirements precise. Let the consensus be $m = v + e$, where the market's error $e$ has variance $1/\tau_m$, so $\tau_m$ is the market's precision. The analyst has a signal $s = v + \varepsilon$ with precision $\tau_a$, and for now $\varepsilon$ is independent of $e$. Treating the consensus as one signal and her own as another, her forecast is
+\begin{equation}
+  \label{eq:kappa}
+  E^A[v] = m + \kappa\,(s - m), \qquad \kappa = \frac{\tau_a}{\tau_m + \tau_a}.
+\end{equation}
+The coefficient $\kappa$ is her share of total precision. Three results follow.
+\begin{enumerate}
+  \item \textbf{Shrinkage.} The tradeable view is $\kappa(s - m)$, a fraction of the raw disagreement. An analyst who trades on the full gap between her number and the Street's is overconfident by a factor of $1/\kappa$.
+  \item \textbf{Information coefficient.} The correlation between her view and the consensus error that is later revealed, $v - m$, equals $\sqrt{\kappa}$.
+  \item \textbf{Expected profit.} A position equal to the view earns $\kappa/\tau_m$ on average. Profit rises with her precision and falls quickly with the market's.
+\end{enumerate}
+In symbols,
+\begin{equation}
+  \label{eq:ic}
+  \IC = \corr\bigl(\kappa(s-m),\, v-m\bigr) = \sqrt{\kappa},
+  \qquad E\bigl[\kappa(s-m)(v-m)\bigr] = \frac{\kappa}{\tau_m}.
+\end{equation}
+
+\citeauthor{grinold1989fundamental}'s \citeyearpar{grinold1989fundamental} approximation says the information ratio is roughly the information coefficient times the square root of the number of independent bets per year. An information ratio of 1 on 100 independent bets needs an information coefficient of 0.1, which is a $\kappa$ of 1 percent. The analyst has to own one percent of what can be known about each outcome. Fundamental investing is viable on those terms, which explains both why it survives and why it is hard to tell skill from luck.
+
+The independence assumption carries the result. If the analyst's error has correlation $\rho$ with the market's, her weight becomes
+\begin{equation}
+  \label{eq:kappa-rho}
+  \kappa_\rho = \frac{\sigma_e^2 - \rho\,\sigma_e\sigma_\varepsilon}
+                     {\sigma_e^2 + \sigma_\varepsilon^2 - 2\rho\,\sigma_e\sigma_\varepsilon},
+  \qquad \sigma_e^2 = 1/\tau_m, \quad \sigma_\varepsilon^2 = 1/\tau_a.
+\end{equation}
+This falls to zero when $\rho$ equals $\sigma_e/\sigma_\varepsilon$, which is the case where her signal is the consensus plus her own noise. Research built from the same sell-side models, the same expert calls and the same data vendors as everyone else's has high $\rho$. ``Non-consensus'' is a statement about the independence of the error, not about the distance between two numbers.
+
+The model also assumes the analyst knows $m$. The published consensus is a poor proxy for it. \citet{so2013new} shows that analyst forecast errors are partly predictable from firm characteristics, and that prices do not fully reflect the predictable part: investors lean on the published number more than they should. The consensus that matters is the one in the price. \citet{rappaport2001expectations} build a method on that point, starting from the price and solving for the cash flows it requires.
+
+Two qualifications apply. First, reading expectations out of a price is an inverse problem with no unique solution. One price is consistent with high margins that fade quickly or modest margins that last, and with better cash flows discounted at a higher rate. The output of the exercise is a set of scenarios that reproduce the price, against which a thesis can be tested. It is not the market's forecast. Second, the price is already closer to the truth than the published number. \citet{schafhautle2024crowdsourced} compare analyst forecasts with crowdsourced ones. The gap between the two predicts the bias in the Street's earnings surprise, investors on average price that prediction, and the mispricing of forecast bias fell for firms once crowdsourced coverage began. Predicting that a company will beat the Street is not the same as holding a view that differs from the price.
+
+Where does $\kappa$ come from? The evidence says consensus errors are systematic, in three ways.
+\begin{itemize}
+  \item \textbf{Near-term numbers move too little.} Prices drift after earnings surprises \citep{ball1968empirical,bernard1989post}. \citet*{bouchaud2019sticky} trace the profitability anomaly to sticky forecasts: analysts are too pessimistic about firms with high current profits. The drift has shrunk. \citet{martineau2022rest} finds that large-stock prices have absorbed surprises on the announcement date since 2006, a claim later papers dispute.
+  \item \textbf{Long-term growth moves too much.} \citet*{bordalo2019diagnostic} sort stocks on analysts' long-term growth forecasts for 1981 to 2015. The most pessimistic decile returned about 15 percent in the following year, the most optimistic about 3 percent. Forecasts for the optimistic decile are then cut, and its earnings announcements disappoint.
+  \item \textbf{Implications travel slowly.} \citet{cohen2008economic} show that news about a firm's principal customers predicts the supplier's own return. A long-short strategy built on the customers' lagged returns earned alphas of more than 150 basis points a month. The news is public, and the inference from it is not immediate. \citet{hong1999unified} supply the theory: if information diffuses gradually and investors do not extract it from prices, prices underreact, and trend-followers then carry them too far. \citet*{engelberg2012shorts} find the same edge on the short side, where much of short sellers' advantage comes from processing public news.
+\end{itemize}
+
+The corrections arrive with news. Across 97 published anomalies, \citet*{engelberg2018anomalies} find returns six times higher on earnings-announcement days than on other days, and the anomaly variables predict analysts' forecast errors. This is the empirical case for Steinhardt's fourth item. A view about fundamentals is paid when fundamentals are reported.
+
+Cash flows are also the right object. \citet{vuolteenaho2002drives} finds that the variance of cash-flow news for a typical stock is more than twice that of expected-return news. \citet{delao2021subjective} find that survey expectations of cash-flow growth account for at least 93 percent of the variation in the S\&P 500 price-dividend ratio.
+
+\paragraph{Why the market's precision is finite.} The consensus is an average, and averaging removes only the independent part of investors' errors. Suppose each investor's forecast error has variance $\sigma_0^2$, any two errors have correlation $\bar\rho$, and investor $i$ has weight $w_i = a_i/A$ in the consensus of equation~\eqref{eq:weights}. The variance of the consensus error is
+\begin{equation}
+  \label{eq:diversity}
+  \frac{1}{\tau_m} = \sigma_0^2\,\bigl[\bar\rho + (1-\bar\rho)\,H\bigr], \qquad H = \sum_i w_i^2 .
+\end{equation}
+$H$ measures the concentration of risk capacity. With many small investors it is near zero and the consensus error variance is $\bar\rho\,\sigma_0^2$. Past a point the number of investors stops mattering, and the correlation of their errors is what remains. The market is imprecise where investors share a narrative, a data source, a model or an incentive, and where capital sits in few hands. \citet{mauboussin2026who} make the point without the algebra: individual errors cancel, and prices go wrong when views become correlated. \citet{asness2024less} argues that the problem has grown. In his reading the relative pricing of stocks has become less efficient at medium horizons over thirty years, and social media, which turns an independent crowd into a coordinated one, is the likeliest cause.
+
+\paragraph{Breadth and the research budget.} The fundamental law rewards breadth, but it holds the information coefficient fixed as bets are added. With a different coefficient on each bet the law reads
+\begin{equation}
+  \label{eq:ir-sum}
+  \mathrm{IR}^2 \approx \sum_n \IC_n^2 = \sum_n \kappa_n ,
+\end{equation}
+so the squared information ratio is the sum of the analyst's information shares. Suppose her research produces total precision $K$ a year, divided equally among $N$ names with the same market precision. Each share is $\kappa_n = (K/N)/(\tau_m + K/N)$, and
+\begin{equation}
+  \label{eq:budget}
+  \mathrm{IR}^2 \approx \frac{K}{\tau_m + K/N} \;\le\; \frac{K}{\tau_m}.
+\end{equation}
+Breadth barely helps. With $K/\tau_m = 0.05$, going from one name to fifty raises the information ratio from 0.218 to 0.224. Under a fixed research budget the information ratio is set by the budget relative to the market's precision, and each added name dilutes the others. This benchmark assumes precision is proportional to effort. If understanding a business has a fixed cost, concentration does strictly better, which is the specialization result of \citet{vannieuwerburgh2010information}. \citet*{kacperczyk2005industry} find that mutual funds concentrated in a few industries outperform diversified ones.
+
+\paragraph{Decay.} An edge is a wasting asset, because $\tau_m$ rises as others learn. \citet{mclean2016does} follow 97 return predictors after publication. Their returns were 26 percent lower out of sample and 58 percent lower once the paper was published.
+
+One caution on where the edge now sits. \citet*{dessaint2024alternative} show that cheap short-horizon data pulled analysts' attention toward the near term. Their short-term forecasts became more informative and their long-term forecasts less. The market's precision has risen most where the data is densest.
+
+%--------------------------------------------------------------------
+\section{The beauty contest}
+\label{sec:beauty}
+
+The second source is a forecast of other investors' beliefs. When horizons are shorter than the time fundamentals take to be revealed, the price is an iterated average expectation, and it loads more on what everybody knows than on what is true.
+
+\citet[ch.~12]{keynes1936general} compared professional investment to a newspaper competition in which the prize goes to the entrant whose choice of faces best matches the average choice. The task is to anticipate what average opinion expects average opinion to be, and he noted that some players go several degrees further. The pricing equation~\eqref{eq:pricing} delivers the same structure without any psychology. An investor who sells tomorrow needs a forecast of tomorrow's price, which is tomorrow's average forecast of the price the day after.
+
+\citet*{allen2006beauty} worked out what this does to prices. Their central observation is that the law of iterated expectations fails for average expectations. The average forecast today of the average forecast tomorrow of $v$ is not the average forecast today of $v$.
+
+A stripped-down version of their example shows why. Every investor sees a public signal $y = v + \eta$ with precision $a$. Each also sees a private signal with precision $b$, whose noise is independent across investors. Each investor's forecast of $v$ weights the two signals by their precisions. Averaging across investors washes out the private noise:
+\begin{equation}
+  \label{eq:avg}
+  \Ebar[v] = (1-\mu)\,y + \mu\,v, \qquad \mu = \frac{b}{a+b}.
+\end{equation}
+Now ask each investor to forecast that average. She knows $y$. She must forecast $v$, and her forecast of $v$ again puts only weight $\mu$ on anything private. Average again and the weight on the truth is $\mu^2$. After $k$ rounds,
+\begin{equation}
+  \label{eq:avg-k}
+  \Ebar^{k}[v] = (1-\mu^{k})\,y + \mu^{k}\,v.
+\end{equation}
+Each round of asking what others think discards a fraction $1 - \mu$ of the private information. My private signal says little about yours, while the public signal is known to be in everyone's forecast. With $k = T - t$ trading rounds left, this $k$-th order expectation is the belief component of the price in~\eqref{eq:iterated}.
+
+Take public and private information to be equally precise, so $\mu = 1/2$. Four rounds before resolution the price puts weight $1/16$ on $v$ and $15/16$ on the public signal. Allen, Morris and Shin prove three properties in the full model, where investors also learn from prices.
+\begin{enumerate}
+  \item \textbf{Prices overweight public information.} Until the final date, the mean price is further from fundamental value than the average investor's own estimate of value. Every investor can think the stock is worth more than its price, and the price can still be correct for each of them given the horizon.
+  \item \textbf{Prices are sluggish and drift.} The weight on the truth rises as resolution approaches.
+  \item \textbf{Short horizons are the cause.} With long-lived investors the bias toward the public signal weakens.
+\end{enumerate}
+
+The example prices the cost of being early. Suppose an analyst knows $v$ exactly. Her alpha over the next round is the change in the weight on $v$ times the gap $v - y$. With $\mu = 1/2$ and four rounds to go, she earns $1/16$ of the gap in the first round, then $1/8$, $1/4$ and $1/2$. Half the gap closes in the last round. A correct view of value with no mechanism to move the consensus has almost no alpha at a short horizon.
+
+The example also says what moves the price in the meantime: new public signals. An analyst who forecasts the next number that everyone will see, and that everyone knows everyone will see, is forecasting the variable the price loads on most. This is the rational core of the industry's attention to the quarterly print, the guide and ``the bar.'' It also explains Steinhardt's trigger event. A catalyst is a scheduled public signal, and it converts a view about $v$ into a view about next period's consensus.
+
+How much of a view does a catalyst pay? Take the simplest case, a market that updates on public news by Bayes' rule alone. Its belief about $v$ has mean $m$ and precision $\tau_0$, and the analyst's forecast is $m + d$. A public signal with precision $\tau_y$ arrives before she sells. The price moves by a fraction $\beta$ of the signal's surprise, so she expects
+\begin{equation}
+  \label{eq:catalyst}
+  E^A_t[p_{t+1}] - p_t = \beta\, d, \qquad \beta = \frac{\tau_y}{\tau_0 + \tau_y}.
+\end{equation}
+The fraction $\beta$ is the share of the market's uncertainty that the event resolves. Suppose the analyst's view is worth \$6 on a \$100 stock, and the market's uncertainty has a standard deviation of \$10. She expects \$3 from an earnings report whose noise is also \$10, and 60 cents from a data point three times as noisy. A catalyst is worth its informativeness, and most scheduled events resolve little. In the example with higher-order beliefs the price loads more heavily on a public signal than Bayes' rule implies, so a public catalyst pays a larger share and privately held information pays later.
+
+Her forecast of the event and her forecast of the reaction are separate skills. Index the possible outcomes of the public signal by $s$. A reference scenario that reproduces the consensus assigns probability $\omega^M_s$ to outcome $s$ and expects the price $p^M_s$ to follow it. The analyst assigns $\omega^A_s$ and expects $p^A_s$. Then, exactly,
+\begin{equation}
+  \label{eq:odds-reaction}
+  D^A_t[p_{t+1}]
+  = \underbrace{\sum_s \bigl(\omega^A_s - \omega^M_s\bigr)\, p^M_s}_{\text{different odds}}
+  + \underbrace{\sum_s \omega^A_s\, \bigl(p^A_s - p^M_s\bigr)}_{\text{different reaction}} .
+\end{equation}
+The two sums can be scored separately, and should be, because an analyst can be well calibrated on outcomes and poor on reactions. The reaction is the harder forecast. \citet{schmidtengelbertz2025speculating} study more than twenty years of the Shiller investor surveys. Beliefs about other investors' beliefs lead respondents to take positions that conflict with their own view of value, and in the authors' model such beliefs amplify overreaction and excess volatility.
+
+Four further results bound the game.
+\begin{itemize}
+  \item \textbf{Depth of reasoning.} \citet{nagel1995unraveling} ran the contest in the laboratory: guess a number from 0 to 100, and the winner is closest to two-thirds of the average. The only equilibrium is zero. Subjects mostly reasoned one or two steps from a starting point of 50. The winning entry is one step ahead of the crowd, and the fixed point loses. Marks's ``second-level thinking'' names the right depth.
+  \item \textbf{Riding.} \citet{abreu2003bubbles} show that investors who know a price is too high may rationally hold, because a correction needs coordinated selling and nobody knows when the others will sell. \citet{brunnermeier2004hedge} find that hedge funds were heavily invested in technology stocks during the bubble, captured the rise, and cut positions in individual stocks before they fell.
+  \item \textbf{Resale.} With disagreement and constraints on short selling, \citet{harrison1978speculative} show the price can exceed every investor's own valuation. Each holder values the option to sell to someone more optimistic later.
+  \item \textbf{The short side.} \citet{miller1977risk} makes the static version of the point. When opinions diverge and shorting is costly, pessimists are missing from the consensus, and $\Ebar_t$ averages only the investors able to trade. \citet*{stambaugh2012short} find the footprint. Across a set of anomalies, profits are larger after periods of high sentiment, and the increase comes from the short legs. Overpricing is more common and longer-lived than underpricing, and the short seller who corrects it pays a borrow fee and faces the squeeze described in Section~\ref{sec:positioning}.
+\end{itemize}
+
+The two belief sources differ only in horizon. At the terminal date the beliefs term is a view about $v$. Before it, the term is a view about the next consensus. An investor who chooses a holding period chooses which forecast she is paid for.
+
+%--------------------------------------------------------------------
+\section{Positioning}
+\label{sec:positioning}
+
+The third source is knowledge of who holds the stock and what would make them trade. Positioning is the level of $u_t$ in the pricing equation~\eqref{eq:pricing}. It matters twice: it sets the pressure already in today's price, and it shapes the distribution of flows to come.
+
+Section~\ref{sec:identity} defined $u_t$ as the position of investors who trade for reasons unrelated to value. Membership in that group is not fixed. A fundamental investor at her risk limit is a non-fundamental seller. Positioning analysis therefore tracks two stocks of holdings. The first is insensitive to price by mandate: index funds, restricted insiders, strategic holders. The second responds to value today and would become forced flow in a bad state: levered, concentrated holders with drawdown limits.
+
+\citet{stein2009sophisticated} explains why the second kind builds up unseen. For many strategies an investor cannot observe how much capital is already in the same trade. Where a strategy has a valuation anchor, the price reveals crowding, because the gap between price and value closes as capital arrives. Where it has none, nothing signals that the trade is full. Leverage makes this worse, since each investor chooses it without counting the fire-sale cost imposed on the others.
+
+A short model gives the consequence. Let $h$ be the shares held by constrained investors. Each must sell a fraction $c$ of its position per unit of price decline, where $c$ summarizes margin terms, stop-loss rules and drawdown limits. Let $\Lambda$ be the total price impact of a share of persistent selling, the multiple of $\lambda$ from the third remark in Section~\ref{sec:identity}. A fundamental shock of size $z$ then produces a total decline $\Delta$ that solves $\Delta = z + \Lambda c h \Delta$:
+\begin{equation}
+  \label{eq:amplification}
+  \Delta = \frac{z}{1 - \Lambda\, c\, h}, \qquad \Lambda\, c\, h < 1.
+\end{equation}
+The amplification depends on the product of three quantities: illiquidity, the tightness of risk limits, and the size of the crowd. As the product approaches one, a small shock produces a large move. The effect is one-sided. Good news forces nobody to buy a crowded long, so its returns are ordinary on the upside and amplified on the downside. A crowded short is the mirror image, because a rally forces covering. Depth is itself state-dependent. In the pricing equation $\lambda$ is the inverse of fundamental investors' risk capacity, so losses that shrink capacity raise $\Lambda$ just as the selling starts.
+
+The evidence matches the model's signature, a premium in normal times that is repaid in stress.
+\begin{itemize}
+  \item \citet*{brown2022crowded} build a crowdedness measure from hedge fund holdings. Portfolios sorted on it show a sizable return spread that standard factors do not explain, and funds with more exposure to crowded names suffer larger drawdowns when the industry is in distress.
+  \item \citet{greenwood2011stock} define a stock's fragility from the concentration of its ownership and the correlation of its owners' liquidity needs, and show that it predicts volatility.
+  \item \citet{khandani2011quants} attribute the losses of quantitative equity funds in August 2007 to the forced unwinding of similar portfolios.
+  \item \citet{lou2022comomentum} infer crowding from excess return correlation among momentum stocks. When it is low, momentum profits persist. When it is high, they revert.
+  \item A PivotalPath study reported by \citet{hedgeweek2026multistrategy} puts the ten largest multistrategy firms at about \$2.2 trillion of gross assets on \$360 billion of capital at the end of 2025. Their US equity holdings overlap more with each other than with other hedge funds' holdings.
+\end{itemize}
+
+The last item matters to anyone running money inside such a platform. \citet{mauboussin2026who} report that multi-manager funds hold about a tenth of hedge fund assets and account for 37 percent of hedge fund trading volume. Tight drawdown rules raise $c$, and overlapping books raise $h$. \citet{brunnermeier2009market} add that margins rise with volatility, so $c$ itself increases in stress.
+
+Positioning is information as well as risk. The crowd is often in a stock because its members did good work, so a crowded position is not a sell signal. It is a statement about the distribution of returns: a somewhat higher mean and a much fatter left tail. The statement is conditional. Fragility says how far the price moves if a shock arrives, not that one will. Three uses follow.
+\begin{enumerate}
+  \item \textbf{Netting.} A long with a positive beliefs term in a crowded stock gives part of it back through the positioning term, because the crowd's buying is already in the price. The view has to be variant relative to the holders, not relative to the published consensus.
+  \item \textbf{Sizing.} Position size should fall as $\Lambda c h$ rises. The stock's historical volatility understates the tail.
+  \item \textbf{Supplying.} After a forced unwind, $u_t$ is negative and the positioning term turns positive. Capital that is not subject to the same limits is paid to hold.
+\end{enumerate}
+
+Measurement is the hard part. Quarterly 13F filings are long-only and stale, short interest is partial, prime-broker data is proprietary, and return correlations among stocks with common owners are noisy. Stein's point is that crowding is hard to see in real time, which is why seeing it somewhat better than others is an edge.
+
+%--------------------------------------------------------------------
+\section{Flows}
+\label{sec:flows}
+
+Flow is the same source measured as a rate. Demand that ignores value moves an individual stock by about one percent for each percent of its shares bought, and the forecastable part of that demand is alpha until the forecast becomes consensus.
+
+That demand curves for stocks slope down was established with index changes. \citet{shleifer1986demand} and \citet{harris1986price} found that stocks added to the S\&P 500 rose about 3 percent on the announcement, with no news about the company. In the identity, index funds raise $u_t$. Fundamental investors must hold fewer shares and need a higher price to agree to it.
+
+The size of the effect is summarized by a multiplier $M$: the percentage price change per one percent of shares outstanding bought by price-insensitive investors. \citet{gabaix2021search} survey the estimates for individual stocks and put $M$ around 1, with index-inclusion studies ranging from 0.7 to 2.5. For the aggregate market they estimate about 5: a dollar moved into equities raises total market value by roughly five. They attribute the difference to substitution, since two stocks are closer substitutes than stocks and bonds. \citet{hartzmark2025marketwide} use predictable dividend reinvestment and estimate a market-level multiplier of 1.9. Standard models imply multipliers far below one.
+
+Persistence determines the multiplier in the model. The pressure component of the price in~\eqref{eq:iterated} is the sum of expected future positions. If a fraction $\phi$ of a position survives each period and the terminal date is distant, the sum is
+\begin{equation}
+  \label{eq:Lambda}
+  \lambda \sum_{j \ge 0} \phi^{j} u_t = \Lambda\, u_t, \qquad \Lambda = \frac{\lambda}{1-\phi}.
+\end{equation}
+A flow expected to reverse within days barely moves the price. A flow expected to stay moves it a great deal. The empirical multiplier corresponds to $\Lambda$: it measures the full effect of a flow given what the market believes about its persistence.
+
+The identity contains two flow trades. The first is anticipation, the flows term: own what will be bought, before it is bought. The second is accommodation, the positioning term: take the other side afterwards. The expected reward is $\lambda u_t$ per period, which adds up to the whole dislocation $\Lambda u_t$ over the life of the position. The main recurring flows are documented.
+\begin{itemize}
+  \item \textbf{Index changes.} \citet*{chang2015regression} use the cutoff between the Russell 1000 and Russell 2000, where membership is close to random, and find price increases for additions and declines for deletions.
+  \item \textbf{Fund flows.} \citet{coval2007asset} show that mutual funds with large outflows sell existing holdings and depress the stocks they hold in common, and that the trades are predictable enough to front-run. \citet{lou2012flow} finds that expected flow-induced trading forecasts returns positively over the next year and negatively in the years after, and accounts for part of stock momentum.
+  \item \textbf{Corporate cash.} Buybacks, issuance and reinvested dividends are flows with a known schedule \citep{hartzmark2025marketwide}.
+  \item \textbf{Retail attention.} \citet*{barber2022attention} find that the stocks Robinhood users bought most heavily on a given day returned an abnormal $-4.7$ percent over the next 20 days.
+  \item \textbf{Deleveraging.} The forced sales of Section~\ref{sec:positioning}.
+\end{itemize}
+
+Three cautions apply to the accommodation trade. A demand shift that carries no information need not be temporary. If the change in desired holdings persists, so does its price effect, and the reward is the carry $\lambda u_t$ and not a reversal \citep{gabaix2021search}. A forced seller is also not an uninformed one. \citet*{huang2023information} split the sales of funds facing redemptions into the part implied by scaling the portfolio down and the part the manager chose. Only the chosen sales carry information about fundamentals, and other traders cannot tell the two apart, which helps explain why fire-sale discounts are deep and slow to close. Finally, the evidence is less clean than it looks. \citet{wardlaw2020measuring} shows that a standard measure of outflow-induced price pressure is mechanically a function of the stock's own return in the quarter, and that the measured effects weaken once this is removed.
+
+This source decays faster than the others. The flows term is a disagreement: it pays only for a forecast that differs from the consensus forecast. Once everyone expects a flow, it is priced when it is forecast and not when it occurs. \citet{greenwood2025disappearing} document the best-known case of decay. The abnormal return to joining the S\&P 500 fell from 7.4 percent in the 1990s to less than 1 percent in the last decade, while indexed assets grew. Index trackers' trading kept growing over the period. The authors trace the decline mainly to two changes. More additions are promotions from the S\&P MidCap index, whose funds sell while S\&P 500 funds buy. And the market became better at supplying liquidity around scheduled index changes. They cannot rule out a role for anticipation. A flow that is public, scheduled and repeated attracts the capital that absorbs it.
+
+One force works the other way. \citet*{haddad2025competitive} estimate that the growth of passive investing over 20 years made the demand for individual stocks 11 percent more inelastic. Active investors trade more aggressively in response and offset only part of the change. $\Lambda$ is drifting up. \citet{mauboussin2026who} report that fundamental funds' share of trading fell from 23.4 percent in 2010 to 14.8 percent in 2025.
+
+A fundamental investor who never trades a flow still needs this section, for three reasons.
+\begin{enumerate}
+  \item \textbf{Flows open the gaps she closes.} In the identity, non-fundamental demand is the only reason the price differs from what consensus beliefs alone would support.
+  \item \textbf{Flows set the clock.} Lou's horizon of a year of continuation and several years of reversal is comparable to a fundamental holding period. A short in a stock supported by persistent inflows is partly a bet on when the inflows stop.
+  \item \textbf{Her own trades are flows.} With $M$ near 1, buying one percent of a company moves its price by about one percent. This is the decreasing return to scale that \citet{berk2004mutual} assume, and it caps the capital any single idea can absorb.
+\end{enumerate}
+
+%--------------------------------------------------------------------
+\section{How the gap closes}
+\label{sec:realization}
+
+A mispricing pays in three ways: the market changes its mind, the company hands over cash, or a transaction settles the claim. Only the first needs anyone to agree with the analyst.
+
+The identity assumed a liquidating payment at a known date. Most stocks have none, so drop it. Let $V_t$ be the analyst's estimate of fair value per share, defined as the price at which a holder earns the required return. Fair value grows at rate $g$, and the company pays out cash at rate $qV_t$ through dividends and buybacks, so the required return is $g + q$. The stock trades at a discount $\delta_t$, at price $P_t = (1-\delta_t)V_t$, and the discount closes at rate $\theta$. The price return is $g + \theta\delta_t/(1-\delta_t)$ and the cash yield on price is $q/(1-\delta_t)$, so the holder's return in excess of the required return is
+\begin{equation}
+  \label{eq:realization}
+  \alpha_t = (q + \theta)\,\frac{\delta_t}{1-\delta_t}.
+\end{equation}
+The factor $\delta_t/(1-\delta_t)$ is the upside to fair value. It is multiplied by the sum of two rates: the rate at which the market re-rates the stock, and the rate at which the company returns cash. Three lessons follow.
+
+First, cash is convergence that needs no agreement. A dollar paid out is received at par whatever the discount, so the payout rate enters equation~\eqref{eq:realization} exactly as the re-rating rate does. This is the argument of \citet{treynor1976long} for long-term investing. Ideas that need judgment and special expertise travel slowly, and the investor who is right about one earns the superior stream of returns whether or not the consensus ever responds. A takeover or liquidation at fair value is a payout that arrives all at once, and its annual probability adds to $q$.
+
+Second, the argument has a limit that the formula makes plain. With a discount of 20 percent the upside is 25 percent. If nothing changes minds, so $\theta = 0$, and the company pays out 4 percent of value a year, alpha is 1 percent a year. If the discount has a half-life of about 17 months, so $\theta = 0.5$, alpha is 13.5 percent. A company that retains everything and is never re-rated pays the patient holder nothing extra, however cheap it is. Cheapness without a payout or a mechanism for re-rating is not an edge. Governance decides whether cash ever reaches minority holders, and it belongs inside the valuation.
+
+Third, $\theta$ is not a property of the stock. It is the output of the earlier sections: the catalysts and their informativeness, the flows that hold the price where it is, and the positioning that can widen the gap before it narrows. A convergence rate assumed without that analysis is where most of the forecast alpha in a valuation model comes from.
+
+Realization by contract is the limiting case. In a merger, a tender offer or an exchange of securities, the holder is paid by the terms of a transaction and nobody's opinion has to change. Even then convergence can fail. \citet*{mitchell2002limited} study 82 cases in which a parent company traded for less than its stake in a listed subsidiary. In 30 percent of them the link between the two was severed before the discrepancy closed, and an arbitrageur's returns would have been half again as large had the path to convergence been smooth.
+
+%--------------------------------------------------------------------
+\section{Changing the payoff}
+\label{sec:influence}
+
+The fourth source is not a forecast. An investor with enough votes, or enough persuasion, can raise the payoff itself: by replacing directors, stopping an acquisition, forcing a sale, or redirecting cash from poor projects to shareholders.
+
+The evidence that this works is fairly direct. \citet*{brav2008hedge} study activist campaigns by US hedge funds from 2001 to 2006. The activists achieved all or part of their aims in two-thirds of cases. The abnormal return around the announcement was about 7 percent, with no reversal over the following year, and targets raised their payouts afterwards. \citet*{brav2015real} find the operating counterpart: productivity at the plants of target firms improves in the years after an intervention.
+
+The economics differ from the other sources in three ways.
+\begin{enumerate}
+  \item \textbf{The gain is shared and the cost is not.} The activist bears the whole cost of a campaign and receives only her share of the improvement. A holder of 8 percent who spends \$10 million must raise the company's value by \$125 million to break even. The source is open only to concentrated holders.
+  \item \textbf{The profit is in the entry.} The announcement return goes to whoever already owns the shares. A follower who buys afterwards pays for the improvement, so the activist's edge depends on building the stake before the plan is known.
+  \item \textbf{Influence feeds realization.} A credible owner raises the payout rate $q$ and the probability of a transaction in equation~\eqref{eq:realization}. For a company that retains its cash and has no catalyst, this is often the only way a persistent discount closes.
+\end{enumerate}
+
+Most investors hold a weak form of this source. A fund that votes, argues with management in private, or sides with an activist changes the odds of a better outcome at little cost.
+
+%--------------------------------------------------------------------
+\section{How the sources combine}
+\label{sec:combine}
+
+The three terms add in the numerator of every position, they conflict more often than they agree, and the holding horizon decides which one dominates. Table~\ref{tab:sources} sets them side by side, with the fourth source added.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+  \begin{tabularx}{\textwidth}{@{}lYYYYY@{}}
+    \toprule
+    Source & What is forecast & Who is on the other side & How it is paid & Usual horizon & Main risk \\
+    \midrule
+    Fundamentals & Cash flows, against what the price implies & Investors with less information or a worse model & Reported results & Quarters to years & A redundant signal: $\kappa$ near zero \\
+    \addlinespace
+    Expectations & The next consensus: revisions, the bar, the narrative & Investors anchored on stale public signals & Revisions and re-rating before the facts are in & Days to quarters & Right on value, wrong on timing \\
+    \addlinespace
+    Flows & Non-fundamental buying and selling to come & Traders who must transact, and a consensus that misjudges them & Price pressure as the flow arrives & Days to a year & The forecast is already consensus \\
+    \addlinespace
+    Positioning & Who holds the stock now, and their constraints & Holders who paid up to be in the crowd, or were forced out & Carry while pressure lasts, reversion when it lifts & Weeks to years & Pressure widens first \\
+    \addlinespace
+    Influence & Nothing: the payoff is changed & Sellers of the stake before the plan is known & Payouts, a sale, better operations & One to three years & The campaign fails, or its cost exceeds the stake's share of the gain \\
+    \bottomrule
+  \end{tabularx}
+  \caption{The sources of alpha: what is forecast, the counterparty, how the profit arrives, the usual horizon and the main risk.}
+  \label{tab:sources}
+\end{table}
+
+\paragraph{Horizon.} Suppose news about fundamentals is permanent and arrives with variance $\sigma_v^2$ per period, while pressure is stationary with variance $\sigma_u^2$ and persistence $\phi$, and the two are independent. Over a holding period of $n$ periods the variance of the return is
+\begin{equation}
+  \label{eq:horizon}
+  \Var(r_{t,t+n}) = n\,\sigma_v^2 + 2\,\Lambda^2 \sigma_u^2\,\bigl(1-\phi^{n}\bigr).
+\end{equation}
+The first term grows without bound and the second is capped at $2\Lambda^2\sigma_u^2$. The share of return variance due to flows and positioning therefore falls roughly as $1/n$. Over a week it can be most of the variance, and over three years it is small. This is the quantitative content of the remark attributed to Graham that the market votes in the short run and weighs in the long run. A short-horizon investor needs a view on expectations and flows because they are most of her profit and loss. A long-horizon investor can ignore them in expectation but not along the path.
+
+\paragraph{Limits to arbitrage.} The long-horizon investor is paid at the end and marked every day. \citet*{delong1990noise} show that pressure can widen before it reverts, which makes the trade risky even when the mispricing is certain. \citet{shleifer1997limits} add that capital is withdrawn after losses, when the expected return is highest. The clearest evidence is at the trade level. \Citet*{vonbeschwitz2022fundamental} study the transactions of long-short equity hedge funds. The funds show skill when they open positions and close them too early, giving up about a third of the potential profit, and more so after losses and when funding tightens. The horizon an investor can actually hold is a precondition for collecting the first source. ``Time arbitrage'' means nothing more than this. \citet{cremers2016patient} find the mirror image among mutual funds: of the managers whose holdings differ most from their benchmarks, the ones who outperform are those who trade infrequently.
+
+\paragraph{Netting.} In the model the analyst's position is her alpha multiplied by her risk capacity, and alpha is the sum of the three terms in~\eqref{eq:alpha-three}. A long in a well-run company that is crowded and faces a reversal of inflows scores plus, minus, minus. An unloved stock with mediocre prospects, depressed by redemptions, can score better. The working discipline is to write down the sign and rough size of each term for every position, and to notice when a thesis rests on one term while the other two are assumed to be zero. Costs come off the total. Trading, financing and stock borrow are certain, and the alpha is a forecast.
+
+%--------------------------------------------------------------------
+\section{What the evidence says about skill}
+\label{sec:skill}
+
+Fundamental skill exists. It is concentrated in a manager's few highest-conviction positions and around information events, and most of it is given back to costs, scale and constraints.
+\begin{itemize}
+  \item \textbf{In aggregate, costs win.} \citet{fama2010luck} find that active US equity mutual funds together hold something close to the market portfolio, and that few funds have enough skill to cover their costs.
+  \item \textbf{In dollars, skill is visible.} \citet{berk2015measuring} measure skill as value extracted from markets, not as return delivered to investors. The average fund extracts about \$3.2 million a year, differences across funds persist for ten years, and skill shows up in fund size more than in gross alpha.
+  \item \textbf{In the best ideas, it is large.} \citet*{anton2021best} identify each manager's highest-conviction holdings. These beat the market and the rest of the manager's own portfolio by 2.8 to 4.5 percent a year, and most other holdings show no significant outperformance. The authors attribute the remaining positions to business reasons: asset gathering, career risk, and clients who penalize idiosyncratic volatility.
+  \item \textbf{Around earnings, it is measurable.} \citet*{baker2010can} track what mutual funds trade ahead of earnings announcements. The stocks the average fund recently bought outperform the ones it recently sold at the next announcement, and that window accounts for a disproportionate share of the abnormal return on fund trades.
+  \item \textbf{At the trade level, it is cut short.} Entries are skilled and exits are early \citep{vonbeschwitz2022fundamental}.
+\end{itemize}
+
+The five findings line up with the model. The share of information $\kappa$ is positive for a few names per analyst. Breadth beyond those names adds positions where it is near zero. Corrections arrive at information events. Capital constraints shorten holding periods below the horizon at which the fundamental term pays. The lesson for practice is that alpha is specific. Each unit of it should be traceable to a term in the identity and to a counterparty.
+
+Eight questions follow from the framework.
+\begin{enumerate}
+  \item What does the price imply, and where does my forecast differ?
+  \item How much of what can be known do I know, and is my error independent of the market's?
+  \item What will change the consensus, when, and how much of the market's uncertainty does that event resolve?
+  \item Who holds the stock, and what would force them to trade?
+  \item Which flows are coming that the consensus has not priced?
+  \item If nobody changes their mind, how am I paid?
+  \item Can I hold the position, after costs, over the horizon at which my term dominates?
+  \item Did I record the odds and the expected reaction before the event, so that each can be scored?
+\end{enumerate}

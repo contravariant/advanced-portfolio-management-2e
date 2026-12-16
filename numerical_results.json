@@ -1,0 +1,166 @@
+{
+  "swordfish_reconciliation": {
+    "score_level": {
+      "a": 0.435,
+      "b": 0.44,
+      "r": 0.016,
+      "ab": 0.1914,
+      "resid_scale": 0.8086,
+      "delta": -0.1754,
+      "q": -0.2169,
+      "tau": 0.0836,
+      "se_tau_rough": 0.056,
+      "q_zero_threshold": -0.2367,
+      "a_from_vD_cD": 0.4348,
+      "post_print_beta_o": 0.5341,
+      "post_print_beta_x": -0.2163,
+      "r2_o_only": 0.1936,
+      "r2_gain": 0.0379,
+      "r2_joint": 0.2315,
+      "corr_joint": 0.4812
+    },
+    "pooled_kpi_check": {
+      "a": 0.38,
+      "b": 0.13,
+      "r": 0.008,
+      "ab": 0.0494,
+      "delta_from_printed_inputs": -0.0414,
+      "printed_delta_in_source": -0.037,
+      "q_from_printed_inputs": -0.0451,
+      "tau": 0.1619,
+      "se_tau_rough": 0.22
+    },
+    "kpi_cells": [
+      {
+        "cell": "Current Revenue",
+        "corr_FS": 0.473,
+        "corr_SY": 0.087,
+        "corr_FY": 0.005,
+        "product": 0.0412,
+        "delta": -0.0362,
+        "q_exact": -0.0412,
+        "tau": 0.1215,
+        "se_tau_rough": 0.27
+      },
+      {
+        "cell": "Current Diluted EPS",
+        "corr_FS": 0.309,
+        "corr_SY": 0.142,
+        "corr_FY": 0.011,
+        "product": 0.0439,
+        "delta": -0.0329,
+        "q_exact": -0.0349,
+        "tau": 0.2507,
+        "se_tau_rough": 0.25
+      },
+      {
+        "cell": "Current EBITDA",
+        "corr_FS": 0.433,
+        "corr_SY": 0.133,
+        "corr_FY": 0.011,
+        "product": 0.0576,
+        "delta": -0.0466,
+        "q_exact": -0.0521,
+        "tau": 0.191,
+        "se_tau_rough": 0.19
+      },
+      {
+        "cell": "Next Revenue",
+        "corr_FS": 0.351,
+        "corr_SY": 0.113,
+        "corr_FY": -0.005,
+        "product": 0.0397,
+        "delta": -0.0447,
+        "q_exact": -0.048,
+        "tau": -0.1261,
+        "se_tau_rough": 0.28
+      },
+      {
+        "cell": "Next Diluted EPS",
+        "corr_FS": 0.373,
+        "corr_SY": 0.166,
+        "corr_FY": 0.01,
+        "product": 0.0619,
+        "delta": -0.0519,
+        "q_exact": -0.0567,
+        "tau": 0.1615,
+        "se_tau_rough": 0.18
+      },
+      {
+        "cell": "Next EBITDA",
+        "corr_FS": 0.295,
+        "corr_SY": 0.161,
+        "corr_FY": 0.009,
+        "product": 0.0475,
+        "delta": -0.0385,
+        "q_exact": -0.0408,
+        "tau": 0.1895,
+        "se_tau_rough": 0.24
+      }
+    ]
+  },
+  "drift_control_samples": {
+    "phi_1.0": {
+      "q_at_ratio_1": -0.1933,
+      "q_at_ratio_3": -0.2267
+    },
+    "phi_0.8": {
+      "q_at_ratio_1": -0.1557,
+      "q_at_ratio_3": -0.1831
+    },
+    "phi_0.5": {
+      "q_at_ratio_1": -0.098,
+      "q_at_ratio_3": -0.1156
+    }
+  },
+  "horizon_and_survival_samples": {
+    "panel_a_shares": {
+      "flow_share_q1": 0.5814,
+      "flow_share_q2": 0.5486,
+      "flow_share_q12": 0.3095,
+      "flow_share_q20": 0.2169,
+      "gp_retention_q1": 0.2651,
+      "gp_retention_q20": 0.8782
+    },
+    "panel_b_survival": {
+      "nu_0.05": {
+        "pi_at_kappa_0_pct": 8.33,
+        "pi_at_kappa_025_pct": 18.04,
+        "pi_at_kappa_100_pct": 20.44,
+        "zero_crossing_kappa_g": null
+      },
+      "nu_0.20": {
+        "pi_at_kappa_0_pct": 0.0,
+        "pi_at_kappa_025_pct": 10.1,
+        "pi_at_kappa_100_pct": 15.96,
+        "zero_crossing_kappa_g": null
+      },
+      "nu_0.50": {
+        "pi_at_kappa_0_pct": -2.78,
+        "pi_at_kappa_025_pct": 4.18,
+        "pi_at_kappa_100_pct": 11.5,
+        "zero_crossing_kappa_g": 0.078
+      }
+    }
+  },
+  "analytical_calibrations": {
+    "permit_example": {
+      "p0": 100.0,
+      "v_analyst": 106.0,
+      "full_gap": 6.0,
+      "expected_3m_price": 101.5,
+      "captured_3m_gain": 1.5,
+      "remaining_wedge": 4.5
+    },
+    "haddad_passthrough": {
+      "chi": 2.97,
+      "passthrough_active_68pct": 0.3312,
+      "passthrough_active_59pct": 0.3633,
+      "passthrough_active_45pct": 0.428
+    },
+    "morris_shin_weights": {
+      "bayesian_public_weight": 0.3333,
+      "beauty_contest_public_weight_r085": 0.7692
+    }
+  }
+}

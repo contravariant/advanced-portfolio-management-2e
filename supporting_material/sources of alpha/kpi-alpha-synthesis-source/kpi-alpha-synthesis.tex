@@ -1,0 +1,625 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xparse,environ,xcolor}
+\usepackage{graphicx,booktabs,tabularx,array}
+\input{newcommands.tex}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathOperator{\KCorr}{Corr}
+\DeclareMathOperator{\KCov}{Cov}
+\DeclareMathOperator{\KVar}{Var}
+\newcommand{\kIC}{\mathrm{IC}}
+\setlength{\emergencystretch}{2em}
+\title{When Better KPI Forecasts Do Not Produce Better Earnings Alpha}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A realized-input Oracle answers a different question from a model that must
+forecast the earnings reaction before the print. The Oracle's information
+coefficient (IC) does not transfer by multiplication when forecast-fed and
+outcome residuals are correlated after projection on the Oracle. Swordfish
+reports $0.016$ live-input IC versus a $0.191$ product benchmark, with a
+$-0.176$ residual contribution. Anderson's whisper model is an exact special
+case of this failure, not an identification result for Swordfish. The
+priority is to benchmark the pipeline against the frozen no-forecast default
+and a simple direct pre-print model, then retain a KPI-mediated design only
+if it adds out-of-time economic value. After release, forecasts can provide
+an expectations benchmark for a separately timed model.
+\end{abstract}
+\section{Topic description}
+\paragraph{Decision.} Do not optimize generic KPI forecast IC until we know
+which component predicts an actionable return. Keep the realized-input Oracle
+as a shadow diagnostic, not as an expected pre-print IC. The team note
+measures the transfer failure using the composite score \cite{team};
+Anderson shows how it can arise in population with known coefficients and
+no overfitting \cite{anderson}.
+
+A better forecast of the print relative to published consensus may simply
+recover what the marginal investor already expects. After release, however,
+that same forecast can be valuable as a reference point: a given print is
+worse news if the market expected more. Before release, even a perfect
+estimate of the market expectation does not reveal the upcoming innovation.
+Which clock matters determines the target, the feature set, and the first
+possible trade. It is not just a choice of calibration.
+
+\paragraph{Scope and prerequisites.} This synthesis uses both complete
+supplied \LaTeX{} files; neither is excluded. The Swordfish excerpt points
+to Appendices A--E but does not include them. The corresponding chart,
+previously supplied as a photograph, is reproduced. Event-level data, model
+code, split definitions, and trading results were not supplied. The example
+below is a population calculation, not a backtest. The prerequisites are
+least squares, Pearson correlation, conditional expectation, and basic
+chronological validation. We start with the projection, specialize it to
+the whisper, then translate the distinction into research designs and
+decision criteria.
+
+\section{Overview of problem statements}
+\subsection{Two clocks and two levels of description}
+Let $Y$ be the team's AlphaZ or Anderson's reaction return $R$. A raw
+return and AlphaZ need not give the same empirical answer. Let $C$ collect
+point-in-time controls, denoted $W$ by the team, and $\mathcal I_-$ denote
+pre-release information at a specified decision time. The post-release set
+$\mathcal I_+$ adds what actually arrives, not every eventual realized
+feature. Define an event once by issuer and release: the six KPI/horizon
+measurements are not six independent trades.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Symbol & Meaning and source correspondence \\
+\midrule
+$S,F$ & Realized consensus-relative scalar KPI surprise and its forecast
+($F=\hat S$ in Anderson); at KPI level, use the team's corresponding scalar
+KPI variables as constructed there. \\
+$W,N$ & Anderson's latent priced-in expectation gap and print innovation:
+$S=W+N$. Neither is the team's control vector. \\
+$\mathbf K,\widehat{\mathbf K}$ & Matched realized and forecast KPI vectors;
+definitions, horizons, units, and any consensus benchmark must match. \\
+$O,X$ & Oracle score $g(\mathbf K,C)$ and Swordfish score
+$g(\widehat{\mathbf K},C)$, with the same model and controls. \\
+$D$ & Induced score difference $X-O$; the input error vector is
+$\widehat{\mathbf K}-\mathbf K$. \\
+$q,\Delta$ & Linear partial correlation of $X,Y$ after each is projected on
+$O$, and its additive contribution to total IC. At KPI level substitute $F,S$
+for $X,O$; the team calls the contribution $\delta$. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Treat $O$ as a realized-input benchmark, not an attainable ceiling.
+Its inputs may include next-quarter actuals unavailable even immediately
+after the current event; guidance observed now is not the later actual.
+Even if $O$ were available at release, a measured reaction may include a
+gap before the first executable quote. Pre-print designs may use the
+realized vector and Oracle as \emph{training labels}, not live features.
+Controls and transformations are subject to the same timing discipline.
+
+\subsection{The transfer identity}
+On one cohort, standardize $X,O,Y$ to $x,o,y$, and write
+$a=\KCorr(X,O)$, $b=\KCorr(O,Y)$, and $r=\KCorr(X,Y)$.
+Project each of $x,y$ on $o$:
+\[
+u=x-ao,\qquad v=y-bo.
+\]
+Both residuals are orthogonal to $o$, with variances $1-a^2$ and $1-b^2$.
+Expanding $\mathbb E[(ao+u)(bo+v)]$ gives
+\begin{equation}
+r=ab+\underbrace{\sqrt{(1-a^2)(1-b^2)}\,q}_{\Delta},\qquad
+q=\KCorr(u,v).
+\label{eq:identity}
+\end{equation}
+Assume finite nonzero variances and $|a|,|b|<1$ for $q$. When a residual
+vanishes the covariance remainder is zero but $q$ is undefined. The
+identity uses linear projections on a scalar score; it holds even if $g$
+is nonlinear. It is not a conditional-independence result. All three
+correlations require the same cohort, weights, and transformations.
+Using a fixed stratum or consistently residualizing all three inputs on
+the same controls preserves the algebra but changes the estimand.
+
+Holding $O$ fixed \emph{in the linear-projection sense}, $q<0$ means
+above-benchmark score residuals go with below-benchmark outcomes. It
+does not establish optimism on average or causality. Add the signed
+$\Delta$ to the product (subtract $|\Delta|$ if it is negative); do not
+add the standardized $q$ directly.
+Since $|q|\le1$, the two legs bound $r$ to
+$ab\pm\sqrt{(1-a^2)(1-b^2)}$, or $[-0.594,0.994]$ for $a=0.5,b=0.4$.
+These are feasible correlation-matrix bounds, not a confidence interval.
+For two positive legs the product is exact under residual orthogonality;
+the total correlation is zero at
+$q=-ab/\sqrt{(1-a^2)(1-b^2)}$. That value is feasible only when
+$a^2+b^2\le 1$, by squaring the condition $|q|\le 1$.
+
+\subsection{Anderson's whisper as an exact cancellation}
+Measure $W$ as the market expectation minus sellside consensus and $N$ as
+the print minus the market expectation. Anderson assumes $W,N,\varepsilon$
+are centered, mutually independent, and nondegenerate, sets $F=W$, and takes
+$Y=\lambda N+\varepsilon$ for $\lambda>0$. The realized-input fit and
+forecast-input score are $O=\beta S$ and $X=\beta F$, where
+\[
+\beta=\frac{\lambda\sigma_N^2}{\sigma_W^2+\sigma_N^2}>0.
+\]
+Positive rescaling makes $(X,O,Y)$ correlation-equivalent to $(F,S,Y)$.
+Forecast skill comes from $\KCov(F,S)=\sigma_W^2$; reaction skill comes
+from $\KCov(S,Y)=\lambda\sigma_N^2$. Yet $\KCov(F,Y)=0$. In fact no
+function of $F$ alone forecasts $Y$ under mutual independence; this
+does not rule out other pre-print inputs.
+
+The realized-input residual is
+$Y-\beta S=(\lambda-\beta)N+\varepsilon-\beta W$, so
+\[
+\underbrace{\beta\KCov(F,S)}_{+\beta\sigma_W^2}
++\underbrace{\KCov(F,Y-\beta S)}_{-\beta\sigma_W^2}=\KCov(F,Y)=0.
+\]
+The second covariance can use $F$ instead of its residual on $S$ because
+$Y-\beta S$ is orthogonal to $S$. Dividing by $\sigma_F\sigma_Y$ gives
+the additive contribution $\Delta$; dividing instead by the two
+residual standard deviations gives the partial correlation $q$.
+With the source's $\sigma_W^2=0.25$, $\sigma_N^2=0.75$, $\lambda=1$,
+and $\sigma_\varepsilon^2=2.765625$, the two legs are $0.5$ and $0.4$:
+\[
+ab=0.2,\qquad q=-0.2/\sqrt{0.75\cdot0.84}\simeq-0.252,\qquad
+\Delta=-0.2,\quad r=0 .
+\]
+The post-print regression on $(S,F)$ recovers
+$Y=\lambda S-\lambda F+\varepsilon$. A negative coefficient on $F$ at
+fixed $S$ means a higher expectation makes the same print worse news,
+not that one should short higher forecasts before the print.
+
+\paragraph{When $F$ carries news.}
+As a covariance representation of a pre-print signal, write
+$F=\alpha W+\gamma N+\eta$, where $\eta$ is orthogonal to
+$W,N,\varepsilon$. This is a statement about realized covariation, not a
+recipe that uses $N$ before release. Under the original independence of
+the three drivers,
+\[
+\KCov(F,S)=\alpha\sigma_W^2+\gamma\sigma_N^2,\qquad
+\KCov(F,Y)=\lambda\gamma\sigma_N^2 .
+\]
+An improvement concentrated on $W$ can leave return covariance unchanged
+and dilute return IC if forecast variance rises. Conversely, with Anderson's
+variance calibration, $F=W+0.2N$ gives $a\simeq0.756$, $r\simeq0.151$,
+and the same $q\simeq-0.252$: residualizing $F=0.8W+0.2S$ on $S$ merely
+rescales the old residual. A negative $q$ is compatible with actionable
+predictability if the associated information is genuinely available. The
+goal is incremental value, not $q=0$. Outside this example,
+$\KCov(W,N)$ and $\KCov(F,\varepsilon)$ can also change the total
+correlation; the sign of $q$ cannot isolate a channel.
+
+\subsection{Separating score geometry from return alignment}
+Put $X,O$ in the same fixed units. Define $v_D=\KVar(D)/\KVar(O)$ and
+$c_D=\KCov(O,D)/\KVar(O)$. Since $X=O+D$,
+\[
+a=\frac{1+c_D}{\sqrt{1+v_D+2c_D}},
+\]
+provided both scores have positive variance. If the reported $v_D,c_D$
+are these normalized moments, their rounded values imply $a\simeq0.435$.
+Appendix E is absent; this checks consistency under stated definitions.
+The negative $c_D$ is not itself a return contribution. Writing
+$Y^\perp=Y-\operatorname{Proj}_{1,O}Y$ for the residual from projection
+on an intercept and $O$ gives
+$\KCov(X-\operatorname{Proj}_{1,O}X,Y^\perp)=\KCov(D,Y^\perp)$.
+Score attenuation and the alignment of the score error with unexplained
+returns are different phenomena.
+
+If $X=kO$ for $k>0$, even a large $D$ causes no rank or Pearson loss.
+A positive affine transformation of an already formed $X$ leaves
+$a,q,r$ unchanged. A change to \emph{inputs} upstream of a nonlinear
+$g$ can change all three. The decomposition can account for changes
+across recipes when $O,Y$ are fixed; it does not turn $a,q$ into independently
+controllable levers.
+
+\section{Proposed solutions}
+\subsection{Start with the achievable target}
+For squared loss the best pre-print predictor is
+$m_-(\mathcal I_-)=\mathbb E[Y\mid\mathcal I_-]$. For any square-integrable,
+pre-print measurable score $h$, the tower property gives
+$\KCov(h,Y)=\KCov(h,m_-)$. Cauchy--Schwarz then bounds its squared
+Pearson IC by $\KVar(m_-)/\KVar(Y)$, attained by $h=m_-$ when $m_-$
+is nonconstant. If $m_-$ is constant all attainable correlations are
+zero. In the exact whisper example with information $\sigma(W)$ this
+is the ceiling: no recalibration, residual head, or more flexible
+function of the whisper creates pre-print event alpha. In the real
+application, $0.016$ is a result for one score, not an estimate of that
+ceiling. Moreover, an IC objective is not a trading objective: matching
+the sign, ranking and executable tails at realistic costs also matters.
+
+\subsection{First: establish a no-forecast floor and a direct challenger}
+Compare the frozen Oracle with forecast inputs to the frozen Oracle
+with affected fields missing, using its native missing-value routing.
+Add separate candidates that use point-in-time consensus and genuinely
+available historical controls, and a controls-only model retrained for
+the pre-print interface. Masked frozen and retrained controls-only
+models answer different questions; keep both. Add a regularized return
+model using the same legal information plus the forecast vector.
+A matched direct model without that vector measures the forecast's
+incremental value. A simple linear model followed by constrained trees
+is a better first challenger than an expensive end-to-end return LLM:
+the number of independent earnings events, not the number of KPI
+labels, determines effective return supervision. Existing LLM forecasts
+or frozen document features can still enter the direct model.
+
+These comparisons separate three findings that imply different actions.
+If neither raw forecasts nor the chained score add value, default to
+the simpler pre-print baseline and revisit feature discovery rather
+than relabel the forecasts as alpha. If the vector helps directly
+but the chain does not, the mapping is likely part of the problem:
+serve a model trained on forecast inputs or test the structured bridge
+below. If only some predefined cells transfer, gate or blend those
+inputs based on out-of-time score impact, not standalone KPI IC.
+Neither a no-forecast tie nor one failed direct model proves the absence
+of a signal.
+
+\subsection{Second: retain structure only where it earns its keep}
+\paragraph{Teacher plus residual.}
+Let $T=h(O)$ be an offline teacher on outcome units, for example a
+calibration of the realized-input score in past folds. Write the exact
+decomposition
+\begin{equation}
+\mathbb E[Y\mid\mathcal I_-]
+ = \mathbb E[T\mid\mathcal I_-] + \mathbb E[Y-T\mid\mathcal I_-].
+\label{eq:teacher}
+\end{equation}
+Fit two pre-print heads: one to predict the calibrated teacher and one
+to predict the residual. Build training labels from out-of-fold scores,
+and train and test both heads in forward time. Neither head sees
+$O$ or the realized KPI at inference. A residual head is viable only
+when it predicts an offline-defined residual using live inputs.
+Subtracting the observed post-print residual is not a strategy;
+predicting it from legal information could be.
+
+This decomposition does not magically add identification. With the
+same regressors, sample, and unrestricted linear least-squares fit,
+the two predicted heads sum exactly to direct least squares on $Y$,
+by linearity of projection. The reasons to structure the model are
+regularization, multitask targets, different pooling or feature sets,
+and denser teacher supervision. Compare to the matched direct model to
+test any claimed gain. In a simpler challenger, freeze a score produced
+by the forecast interface and fit a penalized residual head with
+pre-print inputs, versus both the frozen score and a controls-only
+head. Impose shrinkage toward the baseline before investing in a more
+complex production path.
+
+\paragraph{Integrate instead of plugging in.}
+The team serves $g(\widehat{\mathbf K},C)$ to a nonlinear $g$; this is
+not in general $\mathbb E[g(\mathbf K,C)\mid\mathcal I_-]$, even if
+$\widehat{\mathbf K}=\mathbb E[\mathbf K\mid\mathcal I_-]$. Model the
+\emph{joint} KPI distribution, sample coherent paths, score each through
+the frozen $g$, and average using only $\mathcal I_-$. Correlations
+between revenue, EBITDA and EPS and between horizons matter. Fit and
+check distribution calibration out of time; compare a shrunk point
+forecast, an uncertainty-aware masked or blended candidate, and the
+integrated score. An apparent gain over plug-in can repair the
+nonlinear interface without establishing efficient transmission of news.
+
+Sufficiency explains the limit. If $C$ is pre-print measurable and
+$g(\mathbf K,C)=\mathbb E[Y\mid\mathbf K,C,\mathcal I_-]$, iterated
+expectations make that integrated score the correct conditional mean.
+Under this strong condition the Oracle error is orthogonal both to $O$
+and to any pre-print $X$, so the linear residual covariance is zero.
+A reproducibly nonzero population residual covariance would
+contradict this joint sufficiency and calibration claim, without
+identifying which assumption failed. A sample estimate alone is not
+a test without uncertainty. In Anderson's linear example
+integration is identical to plug-in and still has zero IC; conditional
+on $S,W$, the appropriate reaction mapping is $\lambda(S-W)$, not
+$\beta S$. Uncertainty integration addresses nonlinear plug-in effects,
+not the missing expectations channel by itself.
+
+\paragraph{Forecast news, not just distance from consensus.}
+Build point-in-time expectation proxies from consensus revisions, estimate
+age, peer or price signals, and any contemporaneous buy-side estimates. Try predicting the realized print
+relative to a frozen proxy for $W$, or give the direct model distinct
+expectation and innovation-forecast features. Treat the proxy as noisy:
+it is not observed $W$, and a quantity such as $F-\widehat W$ is itself
+only a pre-print forecast, not the realized innovation. The pairs
+$(F,\widehat W)$ and $(F-\widehat W,\widehat W)$ span the same features:
+with unrestricted linear least squares the fitted values are identical.
+Compare the two parameterizations under identical information to test
+representation or regularization, and compare against a no-proxy
+baseline to test the proxy's incremental information. Pre-print
+drift is at most one proxy; taking it out did not remove the reported
+negative partial correlation. A separate horizon starting at forecast
+formation could test whether the forecast anticipates \emph{pre-print}
+price discovery, but must not be relabeled as print-reaction alpha.
+
+Upgrade forecast accuracy only where score attribution and executable
+tests support it. The team proposes native next-twelve-month (NTM)
+sub-champions, subsets by forecast accuracy, and sector-specific KPIs.
+Ensembling or masking unstable forecasts are additional candidates.
+None substitutes for a return test.
+Scale signed EPS innovations by lagged price as an earnings-yield
+challenger, especially near zero where ratios divided by EPS become
+unstable. Audit NTM availability and whether a later actual or post-print
+guidance is being silently passed off as a live feature. Adding more
+realized variables can raise Oracle IC without helping the pre-print
+strategy. Only resource a richer Oracle once its input advantage survives
+the deployment clock.
+
+\subsection{Separate post-print design: use the forecast as the hurdle}
+Use a second model for returns \emph{after} a conservative receipt,
+processing, and execution allowance. Compare realized data actually
+available at that time versus the same model augmented with pre-print
+forecasts, and versus transparent surprise features such as
+$S-\widehat W$. On the full reaction window, the exact whisper model
+predicts a negative $F$ coefficient holding $S$ fixed, with equal and
+opposite coefficients when $S$ and $F$ are in the same units. Do not
+force the restriction with a noisy proxy. The model says nothing
+about how much of the reaction remains after execution becomes
+possible: if price discovery is instantaneous, both coefficients
+can be zero on the later window. A through-announcement fit belongs
+in the explanation audit, not in claims of live performance.
+
+For magnitude, on the reported rounded score correlations the
+\emph{standardized} linear regression of $y$ on both $o,x$ is
+\[
+\widehat y = b o+\frac{\Delta}{1-a^2}(x-a o)
+        \simeq 0.534o-0.216x.
+\]
+Frisch--Waugh residualization yields the slope by projecting $y-bo$
+on $x-ao$. Relative to fitting $o$ alone, the implied same-cohort
+linear $R^2$ gain is $\Delta^2/(1-a^2)\simeq0.038$,
+giving $R^2\simeq0.232$ and an in-sample fitted correlation of
+about $0.481$ under these moments. These are algebraic implications
+of reported summary statistics, not results for a validated model.
+$O$ need not be available even at the start of a post-print trading
+window. If only $x$ is available, its same-cohort linear slope is
+$r\simeq+0.016$, not $-0.216$. This is the practical cost of
+confusing a partial effect with a trading coefficient.
+
+\subsection{Attribute the drag, then test interventions}
+The source reports $\KCorr(e_j,D)>0$ across six input cells, where
+$e_j$ is a component of $\widehat{\mathbf K}-\mathbf K$. That shows
+input errors co-move with the score change, not that a cell is
+responsible for adverse return alignment. For a frozen $g$, start at
+$\mathbf K$ and replace coherent blocks by forecasts along a specified
+path. Let $d_j$ be the score change at each replacement, so
+$D=\sum_j d_j$. Keep the total denominator for this accounting:
+\[
+\Delta=\frac{\KCov(D,Y^\perp)}{\sigma_X\sigma_Y}
+      =\sum_j\frac{\KCov(d_j,Y^\perp)}{\sigma_X\sigma_Y}.
+\]
+The identity follows because $Y^\perp$ is orthogonal to $O$ and
+$\KCov(X,Y^\perp)/(\sigma_X\sigma_Y)=r-ab$. This signed decomposition
+targets the return-relevant residual contribution. Group economically
+coherent inputs and test plausible block paths; average orders if
+interaction sensitivity is material. Mixed vectors can be off the
+training manifold. This is an audit of a frozen recipe, not causal
+attribution. Separately run realistic replacements, masking, or
+retraining on the exact same evaluation events. The denominator and
+transfer correlation generally change under an actual intervention.
+
+\section{Simulations or empirical analysis}
+\subsection{What the two notes establish}
+Anderson gives an analytical calibration and three proposed diagnostics,
+not empirical evidence for a market mechanism. The team excerpt gives
+a score-level decomposition and KPI-level diagnostics; it does not
+give the protocol or underlying events. The score-level numbers below
+are reported results. Their algebraic reconciliation is possible from
+the displayed inputs; uncertainty and performance on a new cohort
+cannot be inferred.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l r X@{}}
+\toprule Quantity & Reported & Interpretation \\
+\midrule
+$b=\kIC_{\rm Oracle}$ & $0.440$ & Oracle score against AlphaZ, actual KPI inputs \\
+$r=\kIC_{\rm Swordfish}$ & $0.016$ & Same target, forecast-fed score \\
+$a=\rho_{\rm Transfer}$ & $0.435$ & Forecast-fed score against Oracle score \\
+$ab$ & $0.191$ & Correlation product, not expected live performance \\
+$\Delta$ & $-0.176$ & Residual drag, in IC units \\
+$q_{\rm score}$ & $-0.217$ & Pearson partial correlation \\
+$v_D,\ c_D$ & $0.834,\ -0.745$ & Reported score-error moments; Appendix E absent \\
+\bottomrule
+\end{tabularx}
+\end{center}
+With the displayed $a,b,r$, \eqref{eq:identity} gives
+$ab=0.1914$, residual scale $0.8086$, $\Delta=-0.1754$, and
+$q=-0.2169$. The small difference from the printed score-level
+$\Delta$ is consistent with rounding of the inputs. The zero-IC
+threshold is about $q=-0.237$, not the observed $-0.217$; cancellation
+is near-total rather than exact. Holding the other legs fixed, a
+$0.10$ higher $q$ would add about $0.081$ IC. This is a scale check,
+not an estimated benefit or an intervention that holds the legs fixed.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.76\linewidth]{residual-correlations.png}
+\caption{Score-level residual plot from the Swordfish note (original crop).
+The chart labels 8,692 observations, slope $-1.283$, Pearson $-0.217$,
+and Spearman $-0.226$. The slope is in the plotted residual units,
+unlike the standardized regression coefficient derived above. The
+displayed observation count is not an effective independent sample size.}
+\label{fig:source}
+\end{figure}
+
+\subsection{Why the feature-level view should not drive the decision}
+The team reports weaker scalar realized KPI-to-AlphaZ correlations
+than the composite Oracle IC. The KPI-level exercise is useful to
+localize effects, not to approximate the result of passing a vector
+through a nonlinear model. Here are the six rows as reported:
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Horizon & KPI & $\KCorr(F,Y)$ & $\KCorr(F,S)$ & $\KCorr(S,Y)$ & $q_{\rm KPI}$ \\
+\midrule
+Current & Revenue & $0.005$ & $0.473$ & $0.087$ & $-0.041$ \\
+Current & Diluted EPS & $0.011$ & $0.309$ & $0.142$ & $-0.035$ \\
+Current & EBITDA & $0.011$ & $0.433$ & $0.133$ & $-0.052$ \\
+Next & Revenue & $-0.005$ & $0.351$ & $0.113$ & $-0.048$ \\
+Next & Diluted EPS & $0.010$ & $0.373$ & $0.166$ & $-0.057$ \\
+Next & EBITDA & $0.009$ & $0.295$ & $0.161$ & $-0.041$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The pooled row (about 48,000 KPI observations) prints $0.008$,
+$0.38$, $0.13$, $-0.04$ and additive $\delta=-0.037$. Taken literally,
+$0.008-0.38(0.13)=-0.0414$, not $-0.037$; even ordinary rounding to
+the displayed decimal places does not close this discrepancy under
+one common Pearson calculation. Confirm pooling, matching, weights,
+and precision before using that row. Do not infer that the roughly
+48,000 rows are the same sample as the 8,692 score observations. Nor
+does either count alone validate standard errors. The original
+references to the appendix are not a substitute for its data.
+
+\subsection{What the reported diagnostics favor and rule out}
+\begin{itemize}
+\item \textbf{Missing beats complexity for now.} Native XGBoost
+handling of missing KPI fields was reported similar or slightly better
+than current forecasts. This makes it the first control; the note does
+not supply enough detail to call the difference statistically or
+economically meaningful.
+\item \textbf{The easy whisper story is incomplete.} The forecast
+appears reflected in pre-print price drift, but controlling for that
+drift reportedly leaves $q$ unchanged. This weakens the explanation
+that the one measured drift proxy accounts for drag. It does not
+reject latent priced-in expectations, nor distinguish them from
+distribution shift, missing interactions, or simultaneous guidance.
+A negative incremental $F$ coefficient at fixed $S$ is consistent
+with the expectations story, but is not a causal identification test.
+\item \textbf{No single switch fixes the gap.} Current and next-quarter
+blocks reportedly split the damage roughly 50/50, no block takes
+more than 20\%, and fixing the best single input recovers only part.
+The six $\KCorr(e_j,D)$ values span $0.203$--$0.372$. They support
+propagation; they do not measure signed return drag. The intervention
+definition and order are not documented in the excerpt.
+\item \textbf{Residual direction is consistent but not tradeable by
+inspection.} The team reports negative relationships in all six
+cells and a range of roughly $0.1$--$0.6$ reaction z-score points per
+$0.1$ unit of excess optimism in its diagnostics. Scales, weights,
+and sampling uncertainty are not shown; use as a descriptive report
+rather than as sizing advice or a stable slope estimate.
+\end{itemize}
+
+\subsection{A decision-ready research protocol}
+\paragraph{Stage 0: reconstruct a single event panel.}
+Write a feature-time manifest with vendor timestamp, actual receipt,
+revision vintage, and generation time for every consensus, print,
+forecast, guidance item, and control. Define an explicit latest
+decision time for each candidate; after-hours and before-open releases
+need the correct overlapping holding intervals. Align issuer, release,
+reporting period, measure definition, horizon, and units. Verify forecast
+model versions and avoid hindsight from revised financials, current
+vendor snapshots, or retrospective model knowledge of test events.
+Deduplicate events; keep matched-row and all-eligible coverage reports.
+Recompute full-precision moments with identical predictions, target,
+cohort, and weighting, reconcile the pooled row, and document any
+difference between the team's composite score table and score chart. Treat the missing
+appendices as open requests, not established methods.
+
+\paragraph{Stage 1: test live baselines before mechanism.}
+Use rolling or expanding training with strictly later validation and a
+locked test. For any supervised teacher generate training labels
+out of fold, using only training-permitted earlier data, and keep
+issuer/release groups intact. A training row is eligible for a head
+only when its target and all labels used to build it were released
+by the training cutoff. This includes later-quarter realizations
+used by the teacher, even when the event return has long been known.
+Purge overlapping outcome windows as well, fit all calibrations on
+the training side, and hold $O,Y$
+fixed when decomposing competing forecasts on the common evaluation
+sample. Compare predictions pairwise with uncertainty for the
+\emph{difference}, allowing dependence across nearby dates and repeated
+issuers; calendar-block resampling with issuer-clustering sensitivity
+is preferable to iid rows. Use a final prospective shadow run when
+the historical replay cannot rule out model-vintage contamination.
+
+Report Pearson IC for the identity, rank IC and portfolio-tail
+diagnostics separately, plus coverage, calibration, and stability across
+time, sector, and event type. Report factor and concentration exposures,
+turnover, liquidity, gap/auction assumptions, quotes available at the
+decision clock, and net returns after realistic trading and shorting
+costs. Compare each candidate at common risk and coverage as well as at
+its intended coverage; distinguish abstention from picking an easy
+subset. Predetermine the minimum hurdle on paired net value and
+acceptable drawdown or tail sensitivity, rather than letting $q$
+or one favorable test choose the winner. A marginal win over a losing
+baseline is not sufficient: require positive after-cost value against
+no trade and incremental value against the existing book, at intended
+risk and capacity.
+
+\paragraph{Stage 2: test the mechanism and changes in parallel.}
+On held-out events, reproduce the residual-versus-forecast check,
+the nested $Y$ on $(S,F)$ comparison and nonlinear augmentation,
+and the consensus-age stratification. Keep conditional and
+unconditional tests separate, use continuous age and within-sector
+controls as sensitivity, and compare $a,b,q,\Delta,r$ together across
+strata. Audit alternate expectation proxies, their timing, and price
+drift conditioning; avoid controls that occur downstream of the print.
+Run block drag attribution and compare four numbered ladders of
+candidate performance, always using the matching trading clock:
+\begin{enumerate}
+\item Frozen missing-input default, current plug-in, and retrained
+controls-only model.
+\item Matched direct pre-print models without and with forecasts,
+then structured teacher--residual and uncertainty-aware candidates.
+\item Expectations-relative targets, forecast calibration, or new
+features only where the first results justify another search.
+\item Separate print-only versus print-plus-expectation models on
+a forward-from-execution target; do not compare their IC directly
+with the pre-print target.
+\end{enumerate}
+
+\paragraph{Go/no-go.}
+If no candidate improves the no-forecast or controls baseline on
+executable out-of-time performance, stop promoting the chained
+score for the announcement and keep the Oracle for diagnostics.
+If the forecast vector adds value but the current mapping does not,
+prefer the simplest validated mapping; use the two-stage design only
+if it improves on a direct model or delivers comparable results with
+better stability or coverage. If forecasts help only after the print,
+deploy them as the expectation benchmark only after the separately
+timed strategy clears its own hurdle. If a strong diagnostic result
+does not survive delays, costs, or a fresh shadow sample, count it
+as explanation, not a solution.
+
+\subsection{What would change the recommendation?}
+The experiments are diagnostic only if they generate different actions.
+The following are proposed decision rules, not findings from the supplied
+notes. In each row, an improvement means a paired out-of-time improvement
+on the appropriate target and a plausible net economic gain.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}X@{}}
+\toprule
+Result & Interpretation and action \\
+\midrule
+Missing-input Oracle matches or beats the current plug-in, but the
+direct model improves when forecasts are added &
+The forecasts add information, but the existing interface fails to
+use it. Advance the direct model; make the bridge beat it or earn its
+complexity through stability, coverage, or lower maintenance. \\
+\addlinespace
+Integrated Oracle beats plug-in but does not beat the no-forecast floor &
+The experiment supports distributional rather than point serving for
+this interface, not the case for trading the signal. Keep the floor
+and stop further production work on that bridge. \\
+\addlinespace
+Expectation adjustment improves full-window explanation but not
+forward-from-execution returns &
+The forecast may be a useful expectations benchmark for attribution.
+Do not count the already-realized gap as opportunity or deploy the
+overlay on that evidence. \\
+\addlinespace
+No candidate with forecasts clears the pre-print hurdle, but the
+forecast helps on the separate executable post-print target &
+Stop the pre-print transfer project on this evidence; retain the
+forecast for the separately validated post-print use. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{anderson} Peter Anderson. \emph{KPI Reactions and the Buy-Side
+Whisper}. Internal research note, November 13, 2026. Supplied five-page
+source, especially Sections 2--6.
+\bibitem{team} \emph{Swordfish \(\times\) Oracle: The KPI\(\to\)Alpha
+Transfer Problem}. Internal team discussion note, November 18, 2026.
+Supplied four-page excerpt and original score-level chart. Referenced
+Appendices A--E were not supplied.
+\end{thebibliography}
+\end{document}

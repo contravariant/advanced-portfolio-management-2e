@@ -1,0 +1,854 @@
+--- original/chapter_theory_of_alpha_appendix.tex	2026-12-12 21:14:11.776032136 +0000
++++ revised/chapter_theory_of_alpha_appendix.tex	2026-12-12 21:14:11.772642900 +0000
+@@ -105,6 +105,20 @@
+ %generally fails.
+ 
+ \paragraph{Underreaction of the priced forecast.}
++Suppose the public information available when forecasts are formed gives a
++mean $\mu_0$ and a variance $v_0$ for $K$. Investor $i$ also observes a
++private reading $s_i=K+\epsilon_i$, whose error has mean zero and variance
++$v_i>0$ and is independent of $K$. With Gaussian variables her forecast is
++\begin{equation}
++ x_i=\mu_0+k_i(s_i-\mu_0),\qquad
++ k_i=\frac{v_0}{v_0+v_i}=\frac{\tau_i}{\tau_0+\tau_i},
++ \label{eq:app-kpi-forecast}
++\end{equation}
++where $\tau_0=1/v_0$ and $\tau_i=1/v_i$ are the \emph{precisions} of the
++public information and of her reading. The \emph{gain} $k_i$ is the weight
++she gives to her own reading. Sections~\ref{app:variant}
++and~\ref{app:beliefs} use the same forecast.
++
+ Each $x_i$ is calibrated given what desk $i$ knows. Their average is not,
+ because no desk uses what the others saw. Write $\bar k=\sum_i w_ik_i$ and
+ $e=\sum_i w_ik_i\epsilon_i$, with variance $v_e$. Then
+@@ -475,7 +489,9 @@
+ \end{equation}
+ For independent errors, write $\tau_M=1/\sigma_e^2$ and
+ $\tau_A=1/\sigma_\epsilon^2$ for the two precisions. Then
+-$w=\tau_A/(\tau_M+\tau_A)$. If the analyst's error has twice the market's
++$w=\tau_A/(\tau_M+\tau_A)$, the gain of
++equation~\eqref{eq:app-kpi-forecast} with the market's estimate in the place
++of the public mean. If the analyst's error has twice the market's
+ standard deviation, a \$5 difference justifies a \$1 revision. With the same
+ error scales, shared sourcing that raises $\varrho$ to $1/2$ gives the
+ analyst zero weight. Above that threshold the sign reverses, since a large
+@@ -686,487 +702,310 @@
+ \subsection{Duration-Induced Beauty Contests, Catalysts, and Reflexivity}
+ \label{app:beliefs}
+ 
+-\citet{keynes1936general} compared professional investment to a newspaper
+-competition in which readers choose the six prettiest faces from a hundred
+-photographs, and the prize goes to the reader whose choice is nearest the
+-average choice. A reader who wants the prize picks the faces she expects the
+-others to pick, and the others do the same. A manager who sells before the
+-business has paid out its cash is in the reader's position, because most of
+-what she collects is the next buyer's bid. How much weight does the price
+-then give to information that every investor has seen, against what each
+-knows from her own research? And when is a manager whose forecast is better
+-than the price paid for it? This section answers both questions for the
+-Gordon stock of Section~\ref{app:gordon-bogle}.
+-
+-\paragraph{The share of the price recovered at sale.}
+-An investor who buys a share and sells it $H$ periods later receives $H$
+-dividends and the price the next buyer pays. Together they are her
+-\emph{payoff}. In Section~\ref{app:gordon-bogle} news can change $g$ and
+-$m$ between two dates. Here we assume that no news arrives, so that the market prices the
+-stock with the same $g$ and $m$ at every date and earnings grow at $g$. The
+-multiple at exit then equals the multiple at entry, $q_{t+H}=q_t=q$. Define
+-\begin{equation}
+- \rho:=\frac{1+g}{1+m}=\frac{q}{q+\kappa},
+- \label{eq:app-rho}
+-\end{equation}
+-where the second equality follows from equation~\eqref{eq:gordon-multiple}.
+-Earnings have grown at $g$ and the multiple has not changed, so the
+-investor sells at
+-\[
+- P_{t+H}=q_{t+H}\,e_{t+H}=q\,(1+g)^He_t=(1+g)^HP_t .
+-\]
+-The present value of the sale is $P_{t+H}/(1+m)^H=\rho^HP_t$, so today's
+-price splits into
++An investor who sells after a year is paid mostly by the next buyer
++(Section~\ref{app:map}), so she bids on what she expects that buyer to
++believe. This section computes the weight that such a price gives to public
++information, and what a manager with a better forecast then earns. The
++example is the firm of Table~\ref{tab:gordon-excess-return}, at 20 times
++earnings with a payout of one half.
++
++\paragraph{The resale weight and the Gordon duration.}
++Suppose no news arrives, so that $g$, $m$ and the multiple $q$ stay the
++same and earnings grow at $g$. Define $\rho:=(1+g)/(1+m)$, which equals
++$q/(q+\kappa)$ by equation~\eqref{eq:gordon-multiple}. An investor who holds
++for $H$ periods sells at $(1+g)^HP_t$, whose present value is $\rho^HP_t$,
++so
+ \begin{equation}
+  P_t=\underbrace{\sum_{s=1}^{H}\frac{d_{t+s}}{(1+m)^s}}_{(1-\rho^H)\,P_t}
+-    +\underbrace{\frac{P_{t+H}}{(1+m)^H}}_{\rho^H P_t}.
++ +\underbrace{\frac{P_{t+H}}{(1+m)^H}}_{\rho^H P_t}.
+  \label{eq:app-resale-share}
+ \end{equation}
+-The sale accounts for a fraction $\rho^H$ of the price and the dividends for
+-the remaining $1-\rho^H$. For one period the fraction is $q/(q+\kappa)$,
+-because per dollar of next period's earnings the investor receives $q$ from
+-the sale and $\kappa$ in dividends. At a P/E of 20 and a payout of half of
+-earnings, $\rho=20/20.5$, about $0.976$. The sale accounts for 97.6\% of the
+-price if she holds for one year, 88\% for five years and 78\% for ten. The
+-dividends reach half of the price only after about 28 years. An investor who
+-sells sooner recovers more of the price she paid from the next buyer than
+-from dividends.
+-
+-\paragraph{The Gordon duration.}
+-The same split gives the effect of a revision. Number the periods so that
+-period $j$ ends at date $t+j$, and suppose the required log return is one
+-basis point higher in period $j$ alone. Only the cash flows paid at date
+-$t+j$ or later are discounted at the higher rate. By
+-equation~\eqref{eq:app-resale-share} with $H=j-1$, they account for a
+-fraction $\rho^{j-1}$ of the price, so the price falls by $\rho^{j-1}$ basis
+-points, to first order. A revision that lasts $H$ periods moves the price by
+-the sum of these effects,
++In the example $\rho=20/20.5$, and the sale is 97.6\% of the price after one
++year, 88\% after five and 78\% after ten.
++
++Let period $j$ end at date $t+j$. A required log return one basis point
++higher in period $j$ alone lowers the price by $\rho^{j-1}$ basis points,
++to first order, because by \eqref{eq:app-resale-share} the cash paid from
++date $t+j$ on is that fraction of the price. A revision that lasts $H$
++periods therefore moves the price by
+ \begin{equation}
+  \sum_{j=1}^{H}\rho^{j-1}=(1-\rho^H)\,D_G,\qquad
+- D_G:=\frac{1}{1-\rho}=\frac{1+m}{m-g},
++ D_G:=\frac{1}{1-\rho}=\frac{1+m}{m-g}=1+\frac{q}{\kappa},
+  \label{eq:app-gordon-duration}
+ \end{equation}
+ basis points. The \emph{Gordon duration} $D_G$ is the effect of a permanent
+-revision, the limit as $H$ grows. A revision of log earnings growth has the
+-same effect with the opposite sign, because higher growth in period $j$
+-raises every dividend paid at date $t+j$ or later. For permanent revisions,
+-\[
+- \frac{\partial\log q}{\partial\log(1+g)}=D_G,\qquad
+- \frac{\partial\log q}{\partial\log(1+m)}=-D_G .
+-\]
+-The duration is also the average date at which the stock pays its dividends,
+-weighted by present value, because the dividend paid at date $t+s$ accounts
+-for a fraction $(1-\rho)\rho^{s-1}$ of the price and
+-$\sum_{s\geq 1}s\,(1-\rho)\rho^{s-1}=1/(1-\rho)$.
+-
+-In the example $D_G=41$. A required return one basis point higher lowers the
+-price by one basis point if it lasts one year, by about 9 basis points if it
+-lasts ten years, and by 41 if it is permanent. An earnings surprise that
+-leaves later growth unchanged moves the price one for one, and a revision of
+-the same size to permanent growth moves it 41 times as much.
+-
+-\paragraph{The bid of an investor who will sell.}
+-The growth rate \emph{embedded} in a price is the constant rate at which the
+-Gordon formula~\eqref{eq:gordon-multiple} returns that price. Growth rates
+-are in logs from here on, so one more point of embedded growth is $D_G$ more
+-points of log price.
+-
+-Let investor $i$ hold for $H$ periods and then sell, and write $\E_i$ for her
+-expectation. Her forecast of growth applies to the $H$ periods in which she
+-collects dividends, and by \eqref{eq:app-gordon-duration} a point of growth
+-in those periods is worth $(1-\rho^H)D_G$ points of price. Growth after she
+-sells reaches her only through the sale price. The sale is a fraction
+-$\rho^H$ of her payoff, and a point of growth embedded in the sale price is
+-worth $D_G$ points of that price. To first order, her valuation is therefore
+-the Gordon price at the growth rate
++revision, one more than the sensitivity $q_t/\kappa$ of
++equation~\eqref{eq:bogle-decomposition2}. A revision of log earnings growth
++has the same effect with the opposite sign. In the example $D_G=41$, so a
++permanent revision moves the price 41 times as far as one that lasts a
++year.
++
++Measure growth in logs from here on, and call the growth rate
++\emph{embedded} in a price the constant rate at which the Gordon
++formula~\eqref{eq:gordon-multiple} returns that price. A point of embedded
++growth is $D_G$ points of log price. For investor $i$, growth in the $H$
++periods in which she collects dividends is worth $(1-\rho^H)D_G$ points of
++price per point, by \eqref{eq:app-gordon-duration}. Later growth reaches
++her only through the sale price, a fraction $\rho^H$ of what she collects.
++To first order her valuation is therefore the Gordon price at the growth
++rate
+ \begin{equation}
+- z_i=(1-\rho^H)\,\E_i[g]+\rho^H\,\E_i[z'],
++ z_i=(1-\theta)\,\E_i[g]+\theta\,\E_i[z'],\qquad \theta=\rho^H,
+  \label{eq:app-embedded-growth}
+ \end{equation}
+-where $z'$ is the growth rate embedded in the price at which she sells, and
+-$\rho$ and $D_G$ are evaluated at a growth rate near all the estimates. We
+-call $z_i$ her \emph{bid}. It is the valuation $\hat P_{i,t}$ of
+-Section~\ref{app:map}, stated as a growth rate. With a one-year holding
+-period in the example, her bid puts 2.4\% on her own forecast of the
+-business and 97.6\% on her forecast of the next bid.
+-
+-\paragraph{The game.}
+-Investors hold for $H$ periods and sell to a new cohort, which does the same.
+-The growth rate $g$ is constant, and no investor knows it. All see a
+-\emph{public estimate} $y=g+\epsilon_y$, such as management's guidance or
+-the published consensus. Investor $i$ also has a \emph{private estimate}
+-$s_i=g+\epsilon_i$ from her own research. The errors are independent
+-Gaussians with mean zero and precisions $\tau_y$ and $\tau_x$, where a
+-precision is an inverse variance, and investors know nothing else about $g$.
+-All investors have the same capacity and the price carries no concession. By
+-\eqref{eq:app-map-price} the price is then the average valuation, and to
+-first order the growth rate $z$ embedded in it is the average bid. Each
+-cohort has many investors, so their private errors average to zero. We make
+-three further assumptions.
+-\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+-\item Every cohort holds for the same $H$ periods and has private estimates
+-of the same precision.
+-\item Investors bid on $y$ and $s_i$ alone, without also inferring $g$ from
+-the price.
+-\item The public estimate stays at $y$ from one cohort to the next unless a
+-disclosure changes it. The earnings reported in between tell investors
+-little about long-run growth.
+-\end{enumerate}
+-
+-Write $\theta=\rho^H$. Equation~\eqref{eq:app-embedded-growth} is then
+-investor $i$'s \emph{best response},
+-$z_i=(1-\theta)\E_i[g]+\theta\E_i[z']$: the bid that is right for her given
+-the bid she expects from the next cohort. An \emph{equilibrium} is a rule
+-that gives each investor's bid as a function of $y$ and $s_i$ and is her best
+-response when every other investor, in her cohort and in later ones, follows
+-it. This is the \emph{beauty contest} game of \citet{morris2002social}, in
+-which each player wants her action close to an unknown state and close to
+-the average action of the others. In their game the weight on the others is a preference. Here it is
+-the share of the price recovered at sale, which the P/E, the payout and the
+-holding period determine. In Keynes's competition $\theta=1$.
+-
+-\paragraph{Common information.}
+-Suppose first that investors have only the public estimate. Each forecasts
+-growth at $y$ and knows that the others do. If the next cohort bids $z'$,
+-this cohort bids $z=(1-\theta)y+\theta z'$, so $z-y=\theta(z'-y)$. The same
+-holds between any two successive cohorts. The bid $n$ cohorts ahead
+-therefore differs from $y$ by $(z-y)/\theta^{n}$, which grows without bound
+-unless $z=y$. The price embeds the common forecast whatever the holding
+-period. A short holding period changes who collects the dividends and leaves
+-the price where it was. Resale affects the price only when investors know
+-different things.
+-
+-\paragraph{Forecasts of forecasts.}
+-Now give the investors their private estimates. Investor $i$'s forecast of
+-growth is
+-\[
+- \E_i[g]=y+k\,(s_i-y),\qquad k=\frac{\tau_x}{\tau_y+\tau_x},
+-\]
+-which is equation~\eqref{eq:app-kpi-forecast} with $y$ as the public mean.
+-Write $\Ebar$ for the average of the investors' expectations. The private
+-errors cancel in the average, so $\Ebar[g]=y+k(g-y)$, and the average
+-forecast lies between the public estimate and the truth. Next let investor
+-$i$ forecast that average. She does not know $g$ and puts her own forecast in
+-its place, which gives $\E_i\bigl[\Ebar[g]\bigr]=y+k(\E_i[g]-y)=y+k^2(s_i-y)$.
+-The average of these forecasts is $y+k^2(g-y)$. Each further round multiplies
+-the weight on $g$ by $k$,
+-\begin{equation}
+- \Ebar^{\,j}[g]=y+k^{\,j}\,(g-y),\qquad j=1,2,\dots,
+- \label{eq:app-iterated}
+-\end{equation}
+-where $\Ebar^{\,j}[g]$ is the average forecast of the average forecast, taken
+-$j$ times. With equally precise estimates $k=1/2$, and the weights on the
+-truth at the first three orders are $1/2$, $1/4$ and $1/8$. A private
+-estimate tells an investor more about growth than about what other investors
+-believe. Their beliefs rest on private estimates she has not seen, and her
+-best guess of those is her own forecast, which already leans on $y$. The
+-public estimate helps her forecast the next bid because the next buyers have
+-seen the same number \citep{allen2006beauty}.
++where $\E_i$ is her expectation and $z'$ the growth rate embedded in the
++price at which she sells. We call $z_i$ her \emph{bid} and $\theta$ her
++\emph{resale weight}. For a quantity of shorter life, $\theta$ is the share
++of its contribution to the price that is still unpaid, and still unknown to
++buyers, when she sells. That is about $1-H/T$ for a contract that adds the
++same profit in each of $T$ periods, and zero for a number that is reported
++before she sells, as for the desk of Section~\ref{app:clearing} that holds
++through the release. A manager should ask first when the quantity she is
++forecasting will be paid or reported.
++
++\paragraph{The weight of the price on public information.}
++Investors hold for $H$ periods and sell to a new cohort, which does the
++same. No investor knows $g$. All see a \emph{public estimate}
++$y=g+\epsilon_y$, such as management's long-term targets, and investor $i$
++has a \emph{private estimate} $s_i=g+\epsilon_i$ from her own research. The
++errors are independent Gaussians with mean zero and precisions $\tau_y$ and
++$\tau_x$, so by equation~\eqref{eq:app-kpi-forecast} she expects
++$\E_i[g]=y+k\,(s_i-y)$ with $k=\tau_x/(\tau_y+\tau_x)$. Capacities are equal
++and the price carries no concession, so by \eqref{eq:app-map-price} the
++growth rate $z$ embedded in the price is the average bid, to first order,
++and in a large cohort the private errors average to zero. We assume that
++(i) every cohort has the same resale weight and precisions, (ii) investors
++bid on $y$ and $s_i$ alone, without inferring $g$ from the price, and (iii)
++the public estimate stays at $y$ until a disclosure changes it. Each
++investor wants her bid close to $g$ and close to the bids of the others.
++This is the \emph{beauty contest} game of \citet{morris2002social}, after
++the newspaper competition to which \citet{keynes1936general} compared
++investing. In their game the weight on the others is a preference. Here it
++is the resale weight, which the P/E, the payout and the holding period
++determine.\footnote{An incentive to bid as her peers do, with weight
++$\omega$ on their average bid, replaces $1-\theta$ by
++$(1-\theta)(1-\omega)$.}
+ 
+ \begin{proposition}[Public information and the resale horizon]
+ \label{prop:app-ms-dcf}
+-Let investors bid according to \eqref{eq:app-embedded-growth}, with weight
+-$\theta\in[0,1)$ on the next cohort's bid, under the three assumptions above.
+-Among rules that are linear in $y$ and $s_i$ and the same for every cohort,
+-there is one equilibrium. The growth rate embedded in its price is
++Let investors bid according to \eqref{eq:app-embedded-growth}, with resale
++weight $\theta\in[0,1)$, under assumptions (i) to (iii). Exactly one rule
++that is linear in $y$ and $s_i$ and the same for every cohort is each
++investor's best bid when all the others follow it. The price then embeds
++the growth rate
+ \begin{equation}
+  z=w_{\rm pub}\,y+(1-w_{\rm pub})\,g,\qquad
+- w_{\rm pub}=\frac{\tau_y}{\tau_y+(1-\theta)\,\tau_x},
++ w_{\rm pub}=\frac{\tau_y}{\tau_y+(1-\theta)\,\tau_x}.
+  \label{eq:app-ms-dcf}
+ \end{equation}
+-and it is a weighted average of the forecasts of every order,
+-\begin{equation}
+- z=(1-\theta)\sum_{j\geq 1}\theta^{\,j-1}\,\Ebar^{\,j}[g].
+- \label{eq:app-orders}
+-\end{equation}
+ \end{proposition}
+ 
+ \begin{proof}
+-Averaging \eqref{eq:app-embedded-growth} over investors gives
+-$z=(1-\theta)\Ebar[g]+\theta\Ebar[z']$. When every cohort uses the same rule
+-$z'=z$, because $y$ and $g$ are unchanged and the private errors average to
+-zero in each cohort. For a candidate $z=wy+(1-w)g$, investor $i$ forecasts
++Write $\Ebar$ for the average of the investors' expectations. Averaging
++\eqref{eq:app-embedded-growth} gives
++$z=(1-\theta)\Ebar[g]+\theta\Ebar[z']$, and $z'=z$ when every cohort uses
++the same rule. The private errors cancel in the average, so
++$\Ebar[g]=y+k(g-y)$. For a candidate $z=wy+(1-w)g$, investor $i$ forecasts
+ $\E_i[z]=wy+(1-w)\E_i[g]$, so the coefficient on $g$ in $\Ebar[z]$ is
+-$(1-w)k$. Equating coefficients on $g$ gives $1-w=(1-\theta)k+\theta(1-w)k$.
+-Since $\theta k<1$ the solution is unique, $1-w=(1-\theta)k/(1-\theta k)$,
+-and substituting $k$ gives \eqref{eq:app-ms-dcf}. For
+-\eqref{eq:app-orders}, substitute the averaged equation into itself $n$
+-times to obtain
+-$z=(1-\theta)\sum_{j=1}^{n}\theta^{\,j-1}\Ebar^{\,j}[g]+\theta^n\Ebar^{\,n}[z]$.
+-The last term vanishes as $n$ grows. By \eqref{eq:app-iterated} the
+-coefficient of the series on $g$ is
+-$(1-\theta)\sum_{j\geq1}\theta^{\,j-1}k^{\,j}=(1-\theta)k/(1-\theta k)$, as
+-before.
++$(1-w)k$. Equating coefficients on $g$ gives $1-w=(1-\theta)k+\theta(1-w)k$,
++whose only solution is $1-w=(1-\theta)k/(1-\theta k)$. Substituting $k$
++gives \eqref{eq:app-ms-dcf}.
+ \end{proof}
+ 
+-\paragraph{The weight on the public estimate.}
+-Equation~\eqref{eq:app-orders} shows how the price is assembled. The weight
+-$(1-\theta)\theta^{\,j-1}$ on the forecast of order $j$ is, by
+-\eqref{eq:app-resale-share}, the fraction of the price that the $j$th cohort
+-collects in dividends. The dividends of the first $H$ periods are valued at
+-the investors' average forecast of growth. Those of the next $H$ periods are
+-valued at their average forecast of the next cohort's average forecast, and
+-so on through the later holders. The average order is
+-$\sum_{j\geq1}j\,(1-\theta)\theta^{\,j-1}=1/(1-\rho^H)$, which is about
+-$D_G/H$ when $H$ is short relative to $D_G$. This is the duration of the
+-stock counted in holding periods. On average, a dollar of the price is paid
+-out as a dividend to the holder that many places along the line. A stock of
+-long duration
+-held by investors who sell early is priced on forecasts of high order, and
+-by \eqref{eq:app-iterated} those are close to the public estimate.
++The price leans on the public estimate because each investor must forecast
++the forecasts of the others \citep{allen2006beauty}. The average forecast
++puts a weight $k$ on the truth, the average forecast of that average $k^2$,
++and so on, and the price weights the forecast of order $j$ by the share of
++the price that the $j$th holder in line collects in dividends. The average
++order is $1/(1-\theta)$, about $D_G/H$. A stock of long duration held by
++investors who sell early is therefore priced close to the public estimate.
++
++With equally precise estimates each investor's own forecast puts half its
++weight on the public estimate, and the price puts 97.6\% on it if the
++holders sell after one year and 82\% if they sell after ten. The investors
++together know $g$, yet the price is hardly more accurate than the public
++estimate. The holding period that matters is that of the investors whose
++bids set the price, and not the manager's own. If the active investors of
++Section~\ref{app:map} hold for different periods, $\theta$ is the mean of
++their resale weights, weighted by capacity, and the reciprocal of their
++annual turnover is a rough measure of $H$. If owners who never sell have
++30\% of the capacity and one-year holders the rest, the 97.6\% falls to
++76\%.
++
++These weights are upper limits. Under assumption (ii) anyone who knew
++$w_{\rm pub}$ could compute $g$ from the price and $y$, and capital that
++does so moves the price toward $g$, as in
++equation~\eqref{eq:app-kpi-readers}. When investors also learn from the
++price, the price is still farther from the truth than the average forecast
++in \citet{allen2006beauty}. It can be closer when the random supply of
++shares persists from one date to the next \citep{cespa2012dynamic}, and it
++does not drift when investors share a prior \citep{banerjee2009price}. The
++model gives the direction of the effect and what strengthens it. Its size
++has to be measured. The test is whether more of the price change around a
++scheduled disclosure comes before it in stocks of long duration and high
++turnover, as equation~\eqref{eq:app-catalyst-path} predicts. A large
++response of the price to guidance is not a test, since informative guidance
++has the same effect.
++
++\paragraph{The return to a forecast.}
++Let $U$ be the gap of Section~\ref{app:map} between a manager's valuation
++for an owner who never sells and the price, as a fraction of the price and
++after the shrinkage of equation~\eqref{eq:app-shrinkage}. If her own
++estimate is 20\% above the price and her error has twice the standard
++deviation of the market's, $U=4\%$.
++
++By equation~\eqref{eq:app-map-gap} her expected gain is the gap today less
++the present value of the gap she expects to remain when she sells. Let her
++hold for $H_A$ periods, with resale weight $\theta_A=\rho^{H_A}$. Let $p$
++be her probability that a disclosure changes what buyers believe before she
++sells, and $\phi$ the fraction of the gap that she expects it to remove.
++She expects a gap of $(1-p\phi)\,U$ times the sale price to remain, and by
++\eqref{eq:app-resale-share} the sale price has a present value of
++$\theta_AP$. Her expected gain $G$ of equation~\eqref{eq:app-map-gain}, as
++a fraction of the price, is therefore
++\begin{equation}
++ \alpha=\frac{\E^A[G]}{P}
++ =U\,\bigl[(1-\theta_A)+\theta_A\,p\,\phi\bigr]
++ \label{eq:app-beliefs-alpha}
++\end{equation}
++to first order, before costs. The first term is \emph{carry}: while she
++holds, earnings and dividends grow faster than the price assumes. By
++\eqref{eq:app-gordon-duration} it is about $U/D_G$ per period, the gap
++divided by the duration. A gap of 4\% in the example earns 10 basis points
++a year. A gap of 20\% earns 0.5\% a year at a duration of 40 and 2\% at a
++duration of 10. The second term needs a disclosure. Per period, with
++$1/D_G$ close to the dividend yield and $p\phi/H_A$ a re-rating speed,
++\eqref{eq:app-beliefs-alpha} is equation~\eqref{eq:body-realization} of
++Chapter~\ref{ch:idioreturns}.
++
++Take $U=4\%$ and a holding period of one year. Even odds of a disclosure
++that removes half of the gap add $0.976\times0.5\times0.5\times4\%$, about
++1\%, ten times the carry, and costs of 0.3\% are covered only if $p$
++exceeds about 10\%. The gap measures her research on the business. The
++bracket is the fraction of the gap that the position collects, and it
++depends on her holding period, on what will be published while she holds,
++and on what buyers will make of it.
++
++By the schedule~\eqref{eq:app-linear-demand} a holding is proportional to
++the expected gain per share, which is $\alpha P$ and not $UP$. When risk
++limits the position, equation~\eqref{eq:app-linear-risk} gives a holding of
++$\alpha/(\gamma\sigma^2)$ dollars, where $\gamma$ is her risk aversion and
++$\sigma$ the standard deviation of the stock-specific return over the
++holding period. In
++Table~\ref{tab:app-positions} the stock with the smallest gap receives the
++largest position.
+ 
+ \begin{table}[!htbp]
+ \centering
+ \small
+-\renewcommand{\arraystretch}{1.15}
+-\begin{tabular}{@{}lccccc@{}}
++\renewcommand{\arraystretch}{1.1}
++\begin{tabular}{@{}lcccccc@{}}
+ \toprule
+-Holding period $H$, in years & 1 & 5 & 10 & 28 & no sale \\
++Stock & Gap $U$ & $p$ & $\phi$ & Alpha $\alpha$ & Volatility $\sigma$ &
++Position, relative to B \\
+ \midrule
+-Share of the price recovered at sale, $\rho^H$ & 0.976 & 0.884 & 0.781 & 0.501 & 0 \\
+-Average order of the forecasts, $1/(1-\rho^H)$ & 41.0 & 8.6 & 4.6 & 2.0 & 1 \\
+-Weight of the price on the public estimate, $w_{\rm pub}$ & 0.976 & 0.896 & 0.820 & 0.667 & 0.500 \\
++A & 10\% & 10\% & 0.5 & 0.73\% & 30\% & 0.20 \\
++B & 4\% & 80\% & 0.5 & 1.66\% & 20\% & 1.00 \\
++C & 16\% & 5\% & 0.5 & 0.78\% & 40\% & 0.12 \\
+ \bottomrule
+ \end{tabular}
+-\caption{The beauty contest for a stock at a P/E of 20 that pays out half of
+-its earnings ($\rho=0.976$, $D_G=41$), when the public and private estimates
+-are equally precise. Each investor's own forecast of growth puts a weight of
+-0.5 on the public estimate.}
+-\label{tab:app-contest}
++\caption{Alpha over one year by equation~\eqref{eq:app-beliefs-alpha} and
++positions proportional to $\alpha/\sigma^2$, for three stocks with the
++duration of the example. The inputs are assumed.}
++\label{tab:app-positions}
+ \end{table}
+ 
+-Table~\ref{tab:app-contest} gives the numbers for the stock of the example
+-when the two estimates are equally precise. Each investor's forecast of
+-growth puts half its weight on the public estimate. The price puts 97.6\% on
+-it if investors hold for one year and 82\% if they hold for ten. A longer
+-holding period lets more of the private research into the price. Suppose the
+-public estimate of growth is 10 basis points too high. A price that embedded
+-the average forecast would embed 5 basis points too much, and with $D_G=41$
+-the stock would be about 2\% too expensive. With one-year holders the price
+-embeds 9.8 basis points too much and the stock is about 4\% too expensive.
+-In general the log multiple exceeds the one implied by the average forecast
+-by $D_G\,[w_{\rm pub}-(1-k)]\,(y-g)$, to first order. The private errors
+-average to zero, so the investors together know $g$, and the price is hardly
+-more accurate than the public estimate.
+-
+-\paragraph{Learning from the price.}
+-The second assumption is strong. In the model as written a single price would
+-reveal $g$, since $z$, $y$ and $w_{\rm pub}$ determine it.
+-\citet{allen2006beauty} treat the intermediate case. Their investors learn
+-from the price as well, and random supply keeps the price from revealing
+-everything. On average their price is still farther from the truth than the
+-average forecast at every trading date but the last. When the supply is so
+-noisy that the price reveals nothing, it becomes an average of forecasts of
+-forecasts of the kind in \eqref{eq:app-iterated}, which is the case solved
+-here. The sign of the effect does not depend on the second assumption, and
+-its size does.
+-
+-\paragraph{The return to a correct forecast.}
+-Take a manager whose research has told her $g$. A permanent owner who knew
+-$g$ would pay the Gordon price at $g$, and the market price embeds $z$. In
+-logs the gap between the two is $D_G(g-z)$. Suppose the public estimate is 10
+-basis points too low. With one-year holders the gap is about 4\%. About 2
+-points of it are the cash-flow part of equation~\eqref{eq:app-map-three},
+-the manager's disagreement with the average forecast. The other 2 are the
+-resale part, the amount by which investors bid below their own forecasts
+-because they will sell to buyers who rely on the public estimate.
+-
+-The manager buys at a price that embeds $z_{\rm buy}$ and sells $H$ periods
+-later at one that embeds $z_{\rm sell}$. By \eqref{eq:app-embedded-growth}
+-her valuation embeds $(1-\rho^H)g+\rho^H\E^A[z_{\rm sell}]$, where $\E^A$ is
+-her expectation. Her expected gain $G$ of equation~\eqref{eq:app-map-gain},
+-as a fraction of the price $P$, is therefore, to first order,
+-\begin{equation}
+- \frac{\E^A[G]}{P}
+- =D_G\Bigl[(1-\rho^H)\,(g-z_{\rm buy})
+-   +\rho^H\,\bigl(\E^A[z_{\rm sell}]-z_{\rm buy}\bigr)\Bigr].
+- \label{eq:app-beliefs-alpha}
+-\end{equation}
+-This is equation~\eqref{eq:app-map-alpha} with no concession. The first term
+-is \emph{carry}. Her dividends grow faster than the price assumed, and since
+-$(1-\rho^H)D_G=1+\rho+\dots+\rho^{H-1}$ by \eqref{eq:app-gordon-duration},
+-the carry is about $g-z_{\rm buy}$ per period. The second term is the present
+-value of the change in the price between her purchase and her sale.
+-
+-When no disclosure is in prospect, $z_{\rm sell}=z_{\rm buy}=z$ and only the
+-carry remains. The manager earns $g-z$ per period on a gap of $D_G(g-z)$,
+-that is, the gap divided by the duration. On the stock that is 4\% too
+-cheap she earns just under 10 basis points a year. The factor $1/D_G$ is
+-$(m-g)/(1+m)$, close to the dividend yield, so this is
+-equation~\eqref{eq:body-realization} of Chapter~\ref{ch:idioreturns} with a
+-re-rating speed of zero. A correct forecast of growth earns little while the
+-information behind it stays private.
+-
+-\paragraph{A scheduled disclosure.}
+-Suppose that at a known date a new public estimate $y_c=g+\eta$ will appear,
+-with an independent Gaussian error of precision $\tau_c$. An investor day at
+-which management publishes long-term targets is an example, or the first
+-accounts that report a new division separately. Practitioners call such a
+-date a \emph{catalyst}. After the disclosure the public estimate is the
+-precision-weighted mean of $y$ and $y_c$, its precision is
+-$\tau_y+\tau_c$, and Proposition~\ref{prop:app-ms-dcf} applies with that
+-precision. Number the cohorts backward from the disclosure. Cohort
+-1 buys before the disclosure and sells after it, cohort 2 sells to cohort 1,
+-and so on. Let $z_T$ be the growth rate embedded in the price cohort $T$
+-pays, $z_0$ the rate embedded in the price at which cohort 1 sells, and $z$
+-the rate of \eqref{eq:app-ms-dcf}, which holds when no disclosure is in
+-prospect.
+-
+-The game is solved backward from the disclosure. By the proposition
+-$g-z=w_{\rm pub}(g-y)$, and after the disclosure the same holds with the new
+-public estimate and its precision. Given $g$ and $y$, the new public estimate
+-is expected to lie a fraction $\tau_c/(\tau_y+\tau_c)$ of the way from $y$ to
+-$g$. Combining the two,
+-\[
+- \E[z_0\mid g,y]=z+\xi\,(g-z),\qquad
+- \xi=\frac{\tau_c}{\tau_y+(1-\theta)\tau_x+\tau_c}.
+-\]
+-On average the disclosure closes a fraction $\xi$ of the distance between
+-the embedded growth rate and the truth. Now consider cohort 1. Investor $i$
+-knows neither $g$ nor $z$ and expects to sell at
+-$\E_i[z]+\xi\,\E_i[g-z]$. Her bid is
+-$(1-\theta)\E_i[g]+\theta\E_i[z]+\theta\xi\,\E_i[g-z]$. The first two terms
+-average to $z$, as in the proof of the proposition. For the third,
+-$\Ebar[g-z]=w_{\rm pub}\Ebar[g-y]=k\,(g-z)$. The average investor expects the
+-distance to be $k$ times what it is. Hence $z_1=z+\theta k\,\xi\,(g-z)$.
+-Cohort 2 stands in the same relation to cohort 1, and repeating the step
+-gives
++\paragraph{Before a scheduled disclosure.}
++By equation~\eqref{eq:app-kpi-drift} of Section~\ref{app:clearing}, the
++price moves toward the reported number before an earnings release when some
++desks must sell before it. The same holds before any disclosure at a known
++date, which practitioners call a \emph{catalyst}. Let it be a
++new public estimate of $g$ with precision $\tau_c$, such as long-term
++targets published at an investor day. Afterwards
++Proposition~\ref{prop:app-ms-dcf} applies with the precision
++$\tau_y+\tau_c$, so on average the disclosure removes a fraction
++$\xi=\tau_c/[\tau_y+(1-\theta)\tau_x+\tau_c]$ of the distance $g-z$, where
++$z$ is the rate of \eqref{eq:app-ms-dcf}. Number the cohorts backward from
++the disclosure, so that cohort 1 sells after it and cohort 2 sells to
++cohort 1, and let $z_T$ be the growth rate embedded in the price that
++cohort $T$ pays. Each cohort gives the weight $\theta$ to the price at
++which it sells, and its average investor expects the distance $g-z$ to be
++$k$ times what it is, since $\Ebar[g-z]=w_{\rm pub}\Ebar[g-y]=k\,(g-z)$.
++Hence
+ \begin{equation}
+  z_T=z+\xi\,(\theta k)^{T}\,(g-z),\qquad T=1,2,\dots
+  \label{eq:app-catalyst-path}
+ \end{equation}
+-The disclosure affects earlier prices with a weight that falls by the factor
+-$\theta k$ for each holding period of distance. Each cohort gives weight
+-$\theta$ to the price at which it will sell and expects the distance $g-z$ to
+-be $k$ times its size. With $\theta=1$ and $\xi=1$ the weight on $g$ is
+-$k^T$, the price of \citet{allen2006beauty} for an asset that pays once, at a
+-known date, when the price reveals nothing.
+-
+-By \eqref{eq:app-catalyst-path} the expected change in the log price over
+-cohort $T$'s holding period is
+-\begin{equation}
+- D_G\,\E[z_{T-1}-z_T\mid g,y]
+- =\xi\,(1-\theta k)\,(\theta k)^{T-1}\,D_G\,(g-z).
+- \label{eq:app-catalyst-return}
+-\end{equation}
+-Take $k=1/2$, one-year holders and a disclosure that reveals $g$, so that
+-$\xi=1$. The holding period that contains the disclosure closes 51\% of the
+-gap $D_G(g-z)$, the one before it 25\%, and the two before that 12\% and
+-6\%. On the stock that is 4\% too cheap the manager expects price changes of
+-about 2\%, 1\%, 0.5\% and 0.25\% in those four years, and under 10 basis
+-points a year of carry. The price moves toward $g$ before the disclosure
+-although nothing new has been published. Each cohort bids closer to its
+-private estimates than the one before, because the price at which it will
+-sell gives them more weight. The same drift appears before an earnings
+-release in equation~\eqref{eq:app-kpi-drift}. If investors hold for a quarter
+-the fractions are almost the same, because $\theta$ is close to one in both
+-cases, and they then describe quarters. The shorter the holding period of
+-the investors in the stock, the closer to the date the price moves.
+-
+-The fraction $\xi$ depends on how much the disclosure adds to what is
+-already public. An investor with no private estimate would move her forecast
+-a fraction $\tau_c/(\tau_y+\tau_c)$ of the way to $y_c$. When investors sell
+-early $(1-\theta)\tau_x$ is small, and $\xi$ is close to that fraction. With
+-$\tau_y=\tau_x=1$, $\tau_c=2$ and one-year holders, $\xi=0.66$ against
+-$0.67$. The price had given private estimates little weight, so it responds
+-to the disclosure much as the public estimate does. A disclosure as precise
+-as the existing public estimate closes about half of the gap. One that adds
+-little to what is public closes little of it, however much the disclosed
+-fact matters to the business.
+-
+-\paragraph{Odds and prices.}
+-For an event with a few outcomes, such as a permit decision, the manager's
+-expected return has two terms. For outcome $s$, let $\pi_s^M$ be the
+-market's probability and $P_s^M$ the price it expects to follow. Use the
+-superscript $A$ for the manager's forecasts. If $P_0=\sum_s\pi_s^MP_s^M$,
+-adding and subtracting $\sum_s\pi_s^AP_s^M$ gives
+-\begin{equation}
+- \frac{\E^A[P_1]-P_0}{P_0}
+- =\frac{1}{P_0}\left[
+- \underbrace{\sum_s(\pi_s^A-\pi_s^M)P_s^M}_{\text{different odds}}
+- +\underbrace{\sum_s\pi_s^A(P_s^A-P_s^M)}_{\text{different prices given the outcome}}
+- \right].
+- \label{eq:app-odds}
+-\end{equation}
+-Take the manager of Section~\ref{app:map}, whose research has uncovered a
+-contract that will lift profits for five years and who must sell after next
+-quarter's report. The market gives even odds that management will disclose
+-the contract's margin on the call, and expects \$120 if it does and \$80 if
+-it confirms only the revenue, so the stock trades at \$100. She puts the
+-odds of disclosure at 60\%, and she expects buyers to pay \$125 once they
+-see the margin. The first term is $0.1\times 120-0.1\times 80=\$4$ and the
+-second is $0.6\times 5=\$3$, an expected return of 7\%. In the model of the
+-scheduled disclosure the manager and the market agree on the price that
+-follows each value of $y_c$, and the manager expects a different $y_c$, so
+-her whole expected gain is in the first term. The second term is earned by
+-a manager who knows better than the market how buyers will respond to a
+-given disclosure, for instance how precise they will take it to be.
+-Section~\ref{sec:simple-model-of-catalyst} works an example with two
+-outcomes.
+-
+-\paragraph{Peer incentives and reflexivity.}
+-Two other forces put weight on the average bid, and they enter the game
+-where resale does. A manager who is paid for her return relative to her
+-peers has a reason to bid as they do. Following \citet{morris2002social}, let
+-her bid put weight $\omega\in[0,1)$ on the average bid she expects from her
+-peers and $1-\omega$ on her valuation \eqref{eq:app-embedded-growth}.
+-
+-The share price can also change the business it finances, an effect known
+-as \emph{reflexivity} \citep{bond2012real}. A company whose shares are
+-expensive can raise capital
+-on good terms and use it to retire debt or to invest. Let $g_0$ be the growth
+-rate of the business when the price embeds exactly that rate, and suppose a
+-price that embeds $z$ moves growth a fraction $\gamma_{\rm ref}\in[0,1)$ of
+-the way toward $z$, so that $g=g_0+\gamma_{\rm ref}(z-g_0)$. The estimates
+-$y$ and $s_i$ are now estimates of $g_0$, and
+-$\E_i[g]=(1-\gamma_{\rm ref})\E_i[g_0]+\gamma_{\rm ref}\E_i[z]$. With both
+-forces the bid is $(1-\theta)\E_i[g_0]+\theta\E_i[z]$, where
+-\begin{equation}
+- 1-\theta=(1-\rho^H)\,(1-\omega)\,(1-\gamma_{\rm ref}),
+- \label{eq:app-theta}
+-\end{equation}
+-and Proposition~\ref{prop:app-ms-dcf} holds with this $\theta$ and $g_0$ in
+-place of $g$. Peer incentives and reflexivity act on the price as a shorter
+-holding period would. In dollars, a business worth $V_0$ when its price
+-equals its value is worth $V(P)=V_0+\gamma_{\rm ref}(P-V_0)$ at the price
+-$P$, and the gap is $P-V(P)=(1-\gamma_{\rm ref})(P-V_0)$. If a company
+-originally worth \$100 trades at \$110 and can use the high price to add \$4
+-of value per share, a short seller who expects convergence should value the
+-remaining decline at \$6 per share before costs.
+-
+-Imitation in \emph{holdings} has a different implication. With identical
+-risk costs, let $h_i$ be investor $i$'s holding above its baseline allocation
+-and $\bar h$ its average. Adding a quadratic cost $\psi(h_i-\bar h)^2/2$
+-adds $\psi(h_i-\bar h)$ to the investor's marginal cost. Those marginal
+-terms sum to zero. The penalty can bring positions closer together while
+-leaving the clearing price \eqref{eq:app-map-price} unchanged.
++The price is expected to move toward $g$ before the disclosure, although
++nothing new has been published, because each cohort sells at a price that
++gives the private estimates more weight than the price it pays.
++Equation~\eqref{eq:app-kpi-drift} is the case $T=2$ with $\theta=1$ and
++$\xi=1$, when run-up desks have all the early capacity.
++
++Of the expected change $\xi D_G(g-z)$ in the log price, a share
++$1-(\theta k)^n$ comes in the last $n$ holding periods of the investors in
++the stock. With $k=1/2$ that is about half in the period that contains the
++disclosure, three quarters in the last two and 94\% in the last four,
++whether the holders sell after a year or after a quarter. A manager who
++buys more than two such periods early adds at most a quarter of the change
++and carries the risk for longer. One who buys with $n$ periods to go finds
++a share $a=(\theta k)^n$ of the change already in the price, and should put
++$\phi=\xi(1-a)/(1-\xi a)$ in equation~\eqref{eq:app-beliefs-alpha}, with
++$p=1$. After the disclosure what remains of the gap earns the carry alone.
++
++When holders sell early, $\xi$ is close to $\tau_c/(\tau_y+\tau_c)$, the
++weight of the disclosure in the new public estimate. A disclosure as
++precise as what is already public removes about half of the gap, and one
++that adds little removes little, however much the disclosed fact matters to
++the business. A quarterly report of low precision $\tau_e$ removes about
++$\tau_e/\tau_y$ of it, which is the re-rating speed that
++equation~\eqref{eq:body-realization} takes as given. The precision is the
++one that buyers attribute to the disclosure, so the manager has to forecast
++how they will read it as well as what it will say. If earnings are 2\%
++above the forecast in the price and buyers expect the same growth as
++before, the price rises 2\%. If they take the excess as evidence of 10
++basis points more growth, the price rises about 4\% more.
++
++\paragraph{A company that sells shares at a high price.}
++The share price can change the value of the business, an effect known as
++\emph{reflexivity} \citep{bond2012real}. By \eqref{eq:app-ms-dcf} a price
++can stay above the investors' own forecasts of value until a disclosure
++corrects the public estimate, and in that time the company can sell shares.
++Suppose it has $N$ shares, each worth $v$ to an owner who never sells, and
++sells $n$ new ones at the price $P>v$. If the use of the cash adds $B$ to
++the value of the business beyond the cash itself, each share is then worth
++\begin{equation}
++ v'=\frac{Nv+nP+B}{N+n}=v+\frac{n\,(P-v)+B}{N+n}.
++ \label{eq:app-issuance}
++\end{equation}
++
++\begin{examplenev}{A short position after a sale of shares}
++A company has 100 million shares that are worth \$100 each and trade at
++\$110. A short seller expects to gain \$10 a share. The company sells 25
++million new shares at that price and retires \$2.75 billion of debt. The debt had cost it
++customers who doubted that it would pay, and the business is worth \$250
++million more without it. By \eqref{eq:app-issuance} each share is now worth
++$(10{,}000+2{,}750+250)/125=\$104$, and the short seller can expect \$6. Of
++the four dollars, two are the excess that the buyers of the new shares paid
++and two are the gain to the business. The interest saved is not a gain,
++because the shareholders have repaid a debt of the same value.
++\end{examplenev}
++
++The sale is finished, so the \$4 stays whatever the price does next. A
++benefit that lasts only while the price is high, such as acquisitions paid
++for in shares, ends as the price falls, and the price and the value still
++meet at \$100, only later. Before shorting a stock on valuation, a manager
++should ask whether the company can sell shares and has a use for the cash.
++By \eqref{eq:app-issuance} a sale adds most where the price is farthest
++above the value, which is where the short position looked best.
+ 
+ \paragraph{Conclusions.}
+-\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+-\item If investors share their information, the price embeds their common
+-forecast whatever the holding period. Resale changes the price only when
+-investors know different things, because each must then forecast what the
+-others will pay.
+-\item With private information the price is an average of forecasts of
+-forecasts, one order for each change of hands before the cash is paid. The
+-average order is the duration counted in holding periods, about $D_G/H$. For
+-a stock at 20 times earnings held one year at a time, the price puts 97.6\%
+-of its weight on the public estimate when the investors' own forecasts put
+-50\% on it. Most of what their research has found is missing from the price.
+-\item A manager who knows the growth rate earns the gap divided by the
+-duration in each period, about 10 basis points a year on a stock that is 4\%
+-too cheap. She is paid the rest when her information becomes public.
+-\item A disclosure at a known date closes a fraction $\xi$ of the gap on
+-average, and $\xi$ is close to the weight the disclosure receives in the
+-public estimate. Its effect on earlier prices falls by the factor $\theta k$
+-per holding period, so the price drifts toward the manager's forecast before
+-the date and most of her return comes in the last one or two holding periods.
+-Before buying on a forecast she should ask what will be disclosed, when, and
+-how much it adds to what buyers already know.
+-\item Pay that depends on peers and a business that depends on its share
+-price both raise the weight on the average bid, as a shorter holding period
+-would, by equation~\eqref{eq:app-theta}.
+-\end{enumerate}
++A stock of long duration whose holders sell early is priced close to the
++public estimate, and a better forecast earns only the gap divided by the
++duration until a disclosure changes what buyers believe. The manager
++therefore has to forecast what will be published before she sells, when,
++and how buyers will read it, and she should size the position on the alpha
++of equation~\eqref{eq:app-beliefs-alpha} and not on the gap.
+ 
+ \subsection{The Price Impact of an Index Purchase}
+ \label{app:flows}
+--- original/chapter_idioreturns_appendix.tex	2026-12-12 21:14:11.776537911 +0000
++++ revised/chapter_idioreturns_appendix.tex	2026-12-12 21:14:11.773024336 +0000
+@@ -160,10 +160,12 @@
+ 
+ 
+ Table~\ref{tab:gordon-excess-return} applies the decomposition to a firm that
+-pays out 40\% of earnings. With expected annual growth of 5\% and a required
+-return of 7\%, equation~\eqref{eq:gordon-multiple} gives a P/E of 21 and a
+-forward dividend yield of 2\%. If cash earns 3\%, the baseline excess return
+-is $2\%+5\%-3\%=4\%$. Each news example changes one assumption at a time.
++pays out half of its earnings. With expected annual growth of 4\% and a
++required return of 6.6\%, equation~\eqref{eq:gordon-multiple} gives a P/E of
++20 and a forward dividend yield of 2.6\%. If cash earns 3\%, the baseline
++excess return is $2.6\%+4\%-3\%=3.6\%$. Each news example changes one
++assumption at a time. Sections~\ref{app:map} and~\ref{app:beliefs} use the
++same firm.
+ 
+ \begin{table}[!htbp]
+ \centering
+@@ -176,22 +178,22 @@
+ \textbf{Source} & \textbf{Where it enters} & \textbf{Effect for this stock} \\
+ \midrule
+ Expected dividend & Cash-flow yield &
+-The expected dividend pays 2\% of the purchase price. \\
++The expected dividend pays 2.6\% of the purchase price. \\
+ \addlinespace
+ Expected earnings growth & Growth above the cash rate &
+-At a constant P/E, 5\% EPS growth adds 2 percentage points above the 3\% cash rate. \\
++At a constant P/E, 4\% EPS growth adds 1 percentage point above the 3\% cash rate. \\
+ \addlinespace
+ Current earnings surprise & Realized EPS and the dividend &
+-If EPS grows 6\% instead of 5\% and the P/E holds, the return rises by about
+-1.02 percentage points. The extra earnings also raise the dividend. \\
++If EPS grows 5\% instead of 4\% and the P/E holds, the return rises by about
++1.025 percentage points. The extra earnings also raise the dividend. \\
+ \addlinespace
+ Long-run growth revision & Change in the P/E &
+-Raising permanent growth from 5\% to 5.25\% lifts the P/E from 21 to 24.1,
++Raising permanent growth from 4\% to 4.25\% lifts the P/E from 20 to 22.2,
+ even with today's EPS unchanged. \\
+ \addlinespace
+ Required-return revision & Change in the P/E &
+-Raising the long-run cost of equity from 7\% to 7.25\% lowers the P/E
+-from 21 to 18.7. \\
++Raising the long-run cost of equity from 6.6\% to 6.85\% lowers the P/E
++from 20 to 18.2. \\
+ \addlinespace
+ Change in uncertainty & Change in the P/E &
+ If a patent renewal becomes uncertain, value the renewal and expiry cases
+@@ -388,9 +390,10 @@
+ \[
+  \frac{P_{t+1}}{P_{t+1}+\kappa e_{t+1}}=\frac{q_{t+1}}{q_{t+1}+\kappa}
+ \]
+-of what she collects. At a P/E of 20 and a payout of half of earnings the
+-fraction is $20/20.5$, or 97.6\%, so her valuation is mostly a forecast of
+-what the next buyer will pay. Section~\ref{app:beliefs} extends the
++of what she collects. For the firm of Table~\ref{tab:gordon-excess-return},
++with a P/E of 20 and a payout of half of earnings, the fraction is
++$20/20.5$, or 97.6\%, so her valuation is mostly a forecast of what the next
++buyer will pay. Section~\ref{app:beliefs} extends the
+ calculation to longer holding periods.
+ 
+ Her holding follows the linear schedule~\eqref{eq:app-linear-demand} of
+@@ -642,4 +645,3 @@
+ realized earnings growth and, if investors read it as lasting, through the
+ multiple. A change in what the next buyers will believe, or in the
+ concession, moves only the multiple.
+-b
+\ No newline at end of file

@@ -1,0 +1,16 @@
+{
+  "macro_source": "/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/newcommands.tex",
+  "macro_sha256": "59d7b59ae92a18a5d12e1eedf2092b221bd9cbb7873394148a1026426c5c076d",
+  "sources": [
+    {
+      "path": "/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/sources of alpha/synthesis_carbon/theory_of_alpha_carbon.tex",
+      "sha256": "7c563b2cddb2f0862559ac0354cfdd880efe8c2017f78af44b68af476bd804b3",
+      "bytes": 75443
+    },
+    {
+      "path": "/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/sources of alpha/synthesis_carbon/theory_of_alpha_fable5.2/theory_of_alpha_claude.tex",
+      "sha256": "a2d23165685723ab90e205282b434c70e5e0efe8c9666e8761786a1175e652fc",
+      "bytes": 78618
+    }
+  ]
+}

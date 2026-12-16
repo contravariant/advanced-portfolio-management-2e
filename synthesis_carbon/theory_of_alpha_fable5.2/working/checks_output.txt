@@ -1,0 +1,116 @@
+==============================================================================
+CALIBRATION
+  reliability b = 0.2000   coverage = 0.0900   kappa = 0.0180
+  h= 1: rho=0.0769 delta=0.1091 Var(R)=   8.183 nu=0.9400 shares truth/noise/decay/flows = 0.0723 0.8677 0.0033 0.0567
+  h= 3: rho=0.2000 delta=0.2929 Var(R)=  21.318 nu=0.9382 shares truth/noise/decay/flows = 0.1876 0.7505 0.0091 0.0528
+  h=12: rho=0.5000 delta=0.7500 Var(R)=  53.375 nu=0.9368 shares truth/noise/decay/flows = 0.4684 0.4684 0.0237 0.0395
+  h=36: rho=0.7500 delta=0.9844 Var(R)=  79.430 nu=0.9442 shares truth/noise/decay/flows = 0.7082 0.2361 0.0274 0.0283
+  h=60: rho=0.8333 delta=0.9990 Var(R)=  87.829 nu=0.9488 shares truth/noise/decay/flows = 0.7907 0.1581 0.0256 0.0256
+==============================================================================
+CHECK 1. Proposition 1 (two sources, who pays): tree with heterogeneous priors
+  max |alpha^i - (D^i[p'] - lam u)|              = 8.7e-15
+  max |sum_i w_i alpha^i + lam u|                = 2.2e-14
+  max |n_i - (w_i(nbar-u) + a_i D^i[p'])|        = 2.4e-14
+  max |sum_i a_i D^i[p']|  (active positions)    = 2.0e-13
+==============================================================================
+CHECK 2. Proposition 3.2 by exact backward induction (no conjectured form)
+  max |p - (m - (T-t)pi + Lambda(1-phi^(T-t))u)| over 110 nodes: 4.3e-14
+  coefficient on u: 1.6514 ten dates out, Lambda = 1.8500
+==============================================================================
+CHECK 3. Theorem 1 (anatomy of the horizon return) and Theorem 3 (forecast quality), h=12
+  variance shares, closed form : [0.4684 0.4684 0.0237 0.0395]   nu = 0.9368
+  variance shares, simulated   : [0.468  0.4686 0.0237 0.0395]   Var(R) 53.383 vs 53.375
+  check nu*rho, nu*(1-rho), (1-nu)*delta/2, (1-nu)*(1-delta/2): 0.4684 0.4684 0.0237 0.0395
+  kappa = Var(x)/Var(N): closed 0.0180  simulated 0.0180;  slope of N on raw view 0.2005 (b = 0.2000)
+  research only (knows m, ignores pressure) : IC^2 closed 0.00843  simulated 0.00849  calibration slope 1.004
+  research + pressure in place              : IC^2 closed 0.03214  simulated 0.03226  calibration slope 1.002
+  all four cells                            : IC^2 closed 0.05754  simulated 0.05773  calibration slope 1.001
+==============================================================================
+CHECK 4. Theorem 2 (alpha of a position): the gap and its composition, h=12
+  shares of the raw gap (truth found, own error, pressure): 0.1905 0.7619 0.0476
+  E[Q|G], E[eps|G], E[-Psi|G] slopes simulated: 0.1904 0.7619 0.0477
+  closure coefficient c = rho*wQ + delta*wP: closed 0.1310  simulated slope of R on G 0.1315
+  IC^2 of the gap: closed 0.01518  simulated 0.01527
+  dollar example: valuation 65, price 55, gap 10 -> truth 1.90, own error 7.62, pressure 0.48; alpha 1.31 = 2.4% of price
+  same gap, pressure identified at -3: view part 0.70 + pressure part 2.25 = 2.95
+  identified share of pressure 0.0: c = 0.1310; IC^2 closed 0.01518 simulated 0.01527; slope 1.004
+  identified share of pressure 0.5: c = 0.1159; IC^2 closed 0.02345 simulated 0.02354; slope 1.002
+  identified share of pressure 1.0: c = 0.1000; IC^2 closed 0.03214 simulated 0.03226; slope 1.002
+  published consensus as reference (sd of priced gap 5.0): slope of R on raw view closed 0.0643 simulated 0.0648
+==============================================================================
+CHECK 5. Recognition: binary example, profile, and the slope-by-horizon estimator
+  binary: view 6.00, expected price change 1.50, share 0.2500; (2*acc-1)^2 = 0.2500
+  h= 1: slope of R on raw view 0.0154 (b*rho_h = 0.0154);  slope on -Psi 0.1095 (delta_h = 0.1091);  Var(R) 8.18 vs 8.18
+  h= 3: slope of R on raw view 0.0404 (b*rho_h = 0.0400);  slope on -Psi 0.2923 (delta_h = 0.2929);  Var(R) 21.33 vs 21.32
+  h= 6: slope of R on raw view 0.0677 (b*rho_h = 0.0667);  slope on -Psi 0.4983 (delta_h = 0.5000);  Var(R) 35.60 vs 35.58
+  h=12: slope of R on raw view 0.1013 (b*rho_h = 0.1000);  slope on -Psi 0.7489 (delta_h = 0.7500);  Var(R) 53.48 vs 53.38
+  h=24: slope of R on raw view 0.1340 (b*rho_h = 0.1333);  slope on -Psi 0.9373 (delta_h = 0.9375);  Var(R) 70.97 vs 70.89
+  h=60: slope of R on raw view 0.1678 (b*rho_h = 0.1667);  slope on -Psi 0.9957 (delta_h = 0.9990);  Var(R) 87.94 vs 87.83
+  so rho_h = slope_h / slope at resolution, and b = slope at resolution (0.20)
+  components built from the simulated paths, h=12: shares [0.4683 0.4678 0.0237 0.0395]; largest correlation between components 0.0006
+  autocovariance of adjacent 12-month returns: simulated -1.285; closed -delta^2 sigma_Psi^2 = -1.266
+==============================================================================
+CHECK 6. Measuring kappa against a published consensus (release window: rho = 1)
+  priced gap only  F = W      : a=0.499 r=-0.001 tau=-0.003 tau*a^2=-0.001 Cov(F,Y)/Cov(S,Y)=-0.001
+  plug-in          F = W + x  : a=0.632 r=0.126 tau=0.497 tau*a^2=0.199 Cov(F,Y)/Cov(S,Y)=0.199
+  stripped         F = x      : a=0.387 r=0.206 tau=1.330 tau*a^2=0.199 Cov(F,Y)/Cov(S,Y)=0.200
+  b = corr(S,Y) = 0.401; omega = 0.25; kappa = 0.20; closed forms: plug-in a^2 = 0.400, r = kappa*b/a = 0.126; stripped r = b*sqrt(kappa/(1-omega)) = 0.207
+  reported sample: a=0.435, b=0.44, r=0.016: product 0.191, tau=0.084, tau*a^2=0.0158, a^2=0.189
+==============================================================================
+CHECK 7. Proposition 4 (book): IR = TC* IR*, the overlay identity, attainable ratio
+  IR(held) 0.1075 = TC* x IR* = 0.3957 x 0.2718 = 0.1075
+  IR(held) 0.1075 = TC IR(paper) + sqrt(1-TC^2) IR(overlay) = 0.6160 x 0.1983 + 0.7878 x -0.0185 = 0.1075;  product alone 0.1221
+  bound: IR(overlay)^2 0.0003 <= IR*^2 - IR(paper)^2 = 0.0345
+  E[IR*^2], 30 independent bets with IC^2=0.0084: simulated 0.2542, closed J IC^2/(1-IC^2) = 0.2541; sqrt = 0.504
+  budget K/tau_m = 0.05 over  1 names: sum kappa = 0.0476, sum kappa/(1-kappa) = 0.0500
+  budget K/tau_m = 0.05 over  5 names: sum kappa = 0.0495, sum kappa/(1-kappa) = 0.0500
+  budget K/tau_m = 0.05 over 50 names: sum kappa = 0.0500, sum kappa/(1-kappa) = 0.0500
+==============================================================================
+CHECK 8. Value of a forecast to a risk-limited investor
+  certainty equivalent simulated 0.00833; closed (1/2gamma) IC^2/(1-IC^2) = 0.00830;  expected P&L 0.01664 against (1/gamma) IC^2/(1-IC^2) = 0.01661
+  realized alpha as a covariance: mean(pos*R) 0.01664  Cov(pos,R) 0.01664
+==============================================================================
+CHECK 9. Worked numbers quoted in the text
+  12 months: shares [46.8 46.8  2.4  4. ] %, nu 0.937, sd of R 7.31 (13.3% of price)
+  research IC^2 0.0084 (IC 0.092); pressure in place 0.0237 (IC 0.154); both 0.0321 (IC 0.179)
+  knowing 5% of the noise: 0.0234; of the flows: 0.0020
+  knowing 10% of the noise: 0.0468; of the flows: 0.0040
+  h= 1: truth 7.2% noise 86.8% decay 0.3% flows 5.7%; research IC 0.036
+  h=12: truth 46.8% noise 46.8% decay 2.4% flows 4.0%; research IC 0.092
+  h=60: truth 79.1% noise 15.8% decay 2.6% flows 2.6%; research IC 0.119
+  book of 30 names, research only: attainable 0.505 (0.504 from the rounded inputs printed in Example 3.3); at TC*=1.0: 0.51
+  book of 30 names, research only: attainable 0.505 (0.504 from the rounded inputs printed in Example 3.3); at TC*=0.6: 0.30
+  at resolution (rho=nu=1): IC = sqrt(kappa) = 0.134; 30 names: 0.74
+  overlay example: IR*=2, paper 0.8, TC 0.6: product 0.48; overlay +-0.3 moves it by 0.24
+==============================================================================
+CHECK 10. Conditions and limits raised in review
+  short horizon: noise share 0.9413; limit (sN^2/H)/(sN^2/H + 2|ln phi| sPsi^2) = 0.9413
+  long horizon: truth share 0.9569; limit sN^2/(sN^2 + 2 sPsi^2) = 0.9569
+  fast recognition, large persistent pressure (sN 10, sPsi 10, H 1, half-life 100): truth share 0.487 0.711 0.787 0.669 0.464 0.336  at h = 1, 3, 12, 36, 120, 600
+  news share nu_h in the calibration: 0.9400 0.9382 0.9368 0.9442 0.9528  at h = 1, 3, 12, 36, 120
+  recognition of her part 0.50: IC^2 simulated 0.0084; nu rho kappa (rho_Q/rho)^2 = 0.0084; slope of R on x 0.498
+  recognition of her part 1.00: IC^2 simulated 0.0336; nu rho kappa (rho_Q/rho)^2 = 0.0337; slope of R on x 0.999
+  recognition of her part 0.10: IC^2 simulated 0.0003; nu rho kappa (rho_Q/rho)^2 = 0.0003; slope of R on x 0.098
+  price-anchored valuation: slope of R on the gap 0.1004 (rho*beta = 0.1000); slope of -Psi on the gap -0.0001
+  benchmark conditioning on pressure: Var 52.114 vs 52.109; research IC^2 0.00871 vs rho^2 kappa sN^2/Var = 0.00864
+  return to the payoff date: Var 102.20 vs sN^2 + sPsi^2 = 102.25; IC^2 of the view 0.0177 vs kappa sN^2/(sN^2+sPsi^2) = 0.0176; 30 names: 0.733 (pressure aside 0.742)
+  views against the price: slope at resolution 0.2388 (wQ+wPsi = 0.2381); slope ratio at 12 months 0.551 (c_h/(wQ+wPsi) = 0.550; rho = 0.5)
+  views against the market's belief: slope at resolution 0.2004 (beta 0.2); ratio at 12 months 0.501
+  blind calibrated forecaster: Cov(F,Y)/Cov(S,Y) = 0.251 against kappa = 0.2; her R^2 about N is 0.187
+  reaction coefficient 0.4: Cov(S,Y) 29.99 vs psi sN^2 = 30.00; kappa-hat of the plug-in forecaster 0.200
+  R^2 of her forecast of the noise against the announced surprise: 0.0251 vs (1-rho) kappa_eta = 0.0250
+  slope of R on -Psi-hat: conditional expectation 0.750 (delta 0.7500000000000001); truth plus measurement error of equal variance 0.377
+  sigma_Q 3.0, sigma_a 6.0: beta 0.20 -> 0.00 with correlation -0.5 between her error and what she found
+  sigma_Q 6.0, sigma_a 3.0: beta 0.80 -> 1.00 with correlation -0.5 between her error and what she found
+  budget over  1 names at 12 months: sum IC^2/(1-IC^2) = 0.02281
+  budget over 50 names at 12 months: sum IC^2/(1-IC^2) = 0.02341
+  stated alphas three times too large: slope 0.334, correlation^2 0.0323, Var(stated)/Var(R) 0.289
+==============================================================================
+CHECK 11. Statements added after the second review
+  news share monotone in 1631 of 4000 random draws; criterion H|ln phi| >= 2 agrees in 4000
+  calibration: H|ln phi| = 1.39; 2/|ln phi| = 17.3 months
+  maximizer of rho nu / h, as a multiple of H: largest over the draws 0.942
+  conditioning benchmark, half the pressure identified: coefficients [ 0.098  -0.0007]; rho sQ^2/(sQ^2+sA^2+se^2) = 0.0976; c_h of (10) = 0.1159
+  her part recognized in full: truth share 0.515, noise share 0.422 (uniform recognition: 0.468 each)
+  stated alpha with the raw view unshrunk: slope 0.282; correlation of the rescaled forecast with alpha 0.758; IC^2 0.0186 against 0.0323
+  autocorrelation of adjacent 12-month returns: -0.039

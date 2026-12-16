@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-11-27T20:46:48.010054+00:00",
+  "pdf": "/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/sources of alpha/synthesis_astra/integrated_theory_of_alpha/theory_of_alpha.pdf",
+  "pages": 18,
+  "conceptual_pages": 8,
+  "appendix_starts_page": 9,
+  "body_formulas": 0,
+  "build": "XeLaTeX via scholarly-paper-synthesis build_survey.py",
+  "warnings": [],
+  "all_pages_visually_inspected": true,
+  "dense_equations_and_table_inspected": true,
+  "independent_review": "ready for teaching; no outstanding required corrections",
+  "numerical_checks_passed": 89,
+  "numerical_checks_failed": 0,
+  "maximum_absolute_check_error": 7.993605777301127e-14,
+  "originals": [
+    {
+      "path": "/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/sources of alpha/synthesis_carbon/theory_of_alpha_carbon.tex",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/sources of alpha/synthesis_carbon/theory_of_alpha_fable5.2/theory_of_alpha_claude.tex",
+      "unchanged": true
+    }
+  ],
+  "macro_unchanged": true,
+  "pdf_sha256": "edb1ec1ec152a8286d68eef8e026563b98f416fc138e457a664fd1669a76928b",
+  "source_files": {
+    "theory_of_alpha.tex": "3cd323b709de3666f43e1d4dd5aad5346c477a259d70d12529badf2ed0d3f87c",
+    "sections/chapter.tex": "d2c9c9898e167c50a293c6e3698ca754aede4435a9e01c5e233d44e3594a95fb",
+    "sections/appendix.tex": "a8bf51f24ef120578eab4c6a5d8235e181a8b71f3892be5e403a05b7e547a3f0",
+    "references.bib": "73053095e326c2011773561e34eb62a3c0a7cfb75d82e97a6125a25c2659e6b8"
+  }
+}

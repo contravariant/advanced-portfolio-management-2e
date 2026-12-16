@@ -1,0 +1,110 @@
+Portfolio Management, Trading, and Team Leadership
+November 25, 2026
+
+Finding alpha and getting paid for it
+
+These are opinions I’ve developed over the years, not rules that work in every market. What’s true at one point may stop being true at the next. This is how I think about the job, and if one or two ideas are useful to you, that’s enough.
+
+I break portfolio management into a few jobs: build a team with a high concentration of talent, discover the best alpha signals, master AI and the other research tools at your disposal, and become an exceptional trader. Gappy talks about finding “the alphas,” plural. The way I put it is that you find the alphas and then you eat them. The whole team hunts for the edge. The PM’s job is to turn it into P&L.
+
+A lot of experienced PMs already know how to monetize an edge when they have one. What’s changing is how we find it. Traditional research still works, but investing is evolving faster than I’ve ever seen. We should keep asking what it will take to stay ahead.
+
+I borrow an exercise from Carl Rogers’s idea of the ideal self. Every Monday, I ask how I’d ideally show up that week and compare that with how I actually show up. Ideally, I’m coming up with ideas I’m proud of, organizing the team to do deep work, spending my time on the most valuable tasks, and putting on big positions calmly and confidently when everything lines up. In reality, I can show up down $1 million at the open, stop talking to my team, go for a walk, and lose sight of what will make us money in the future. I might trade reactively to tighten the book in a drawdown, stare at the screens, or spend the day on shallow work. I know the difference and still do some of those things.
+
+We’re already experienced, competitive, hardworking people with real subject-matter expertise. The exercise is about closing the gap between what we’re capable of and what we actually do, individually and as a team. Over the four years I ran the book, our Sharpe ratio was about 2.4. We reached 140 in dollar volatility at the peak, and the Sharpe held as we scaled. I attribute that to trying to do many small things better. There was no silver bullet or permanent checklist.
+
+Earning the right to trade a stock
+
+I think about excellence one stock at a time. An analyst starts with little knowledge of a company, then learns enough to know what everyone else knows. The middle of that curve is where plenty of people stop. I want to know what it would take to get much further: deeper company and industry knowledge, stronger infrastructure, better research, a clear idea of where our edge comes from, and the judgment to know when we have a good shot.
+
+I use Sharpe ratios of one, three, and five as shorthand for different points on that curve. I don’t mean that we can actually measure a single stock’s Sharpe that way. The point is that I want to aim for mastery, and until an analyst clears our bar on a particular stock, I don’t want to trade it.
+
+An analyst who joined me from private equity was exceptionally hardworking. When he dug into a company, he got to know it better than anyone. We traded six stocks in his coverage that year and made probably $40 million in them. If I’d asked him to be average on 30 names and trade tight pairs with little conviction, my guess is we’d have been somewhere around plus or minus $3 million. That’s a counterfactual, but it captures why I wanted him to concentrate on the names where he had a real edge.
+
+Six names done exceptionally well can work. Twenty is terrific. Someone who can do it across 40 names may be ready for senior analyst responsibilities and, eventually, a PM role. I call the standard “touching bottom”: you’ve gone deep enough on the company to know where you have an edge. If your internet, cable and telecom, semiconductor, and software analysts each reach that standard on the right number of names, the combined team can be exceptional.
+
+The opposite happens when an excellent specialist builds a team and loses half the time they used to spend on their own sector. They become less plugged in and less focused on where their view differs, while a group of junior analysts is still working its way up the curve. The team is larger, but the original edge has been diluted. For each sector, stock, and person, I ask what gives us the right to win.
+
+Think of the old specialists, like Gabe Plotkin, as gladiators. Exceptional work or novel data such as credit-card transactions could let them outfight the competition. Today the multimanagers are full of people with tight models, good data, and the willingness to work hard. I’d rather be the archer watching the arena from above, picking the moments when I actually want to take a shot.
+
+Why Sharpe matters
+
+Gappy calls Sharpe the golden measure of how good you are at this job. I also think of it as a measure of how happy you’re likely to be doing it. A quant once told me, “High Sharpe means high happy,” and I ran a simulation to see how often you’d be near your high-water mark at different Sharpe ratios.
+
+At a Sharpe of two, the simulation put you within 10% of your dollar volatility from the high-water mark on roughly half the days, and within 25% about three-quarters of the time. In the $100 million dollar-vol example, you were within $10 million of the high-water mark on 46% of days. At a Sharpe of 0.5, you spent almost the whole year away from the high-water mark. I know how differently I feel near the peak than when I’m $30 million or $40 million below it.
+
+Scale puts pressure on Sharpe. My rough rule is that doubling the portfolio can triple total trading costs. A bigger team and greater diversification can offset some of that, but I don’t assume the original Sharpe will survive on its own. As the book grows, I look for ways to improve it before the extra costs eat into it.
+
+Building a team
+
+Talent density means putting people together who raise each other’s standards. We launched with explicit values. Once you define what good work looks like, you have something concrete to point to when someone falls short and when they do something worth praising.
+
+The standard career ladder goes from associate to analyst to stock picker, then perhaps to a carve-out, an APM role, and finally a PM seat. That isn’t the right path for everybody. I like a phrase I heard from Shopify’s president, Harley Finkelstein: hire for arrowheads, not well-rounded stones. Find what someone does unusually well and sharpen it. The strength might be data science, AI, investment infrastructure, or one particular kind of analysis.
+
+I had an analyst who didn’t enjoy picking stocks. The expectation that he should pick them was getting in the way of his work. He was very good at building infrastructure and producing insights, and when I asked him to focus on that and feed the insights to me, he became enormously valuable. He was disappointed at first. Within a day, he was energized because he knew what good looked like and could concentrate on being exceptional at it. I had a similar conversation with a data scientist who considered becoming a fundamental analyst. I told him he had a chance to become one of the best in the world at what he already did. I think of an early people leader at Google who chose the discipline where he believed he could excel.
+
+Gregg Popovich’s approach was to tell players that they belonged to a group with high standards and that he believed they could meet them. He was direct, and his players knew why. I used to avoid confrontation; it didn’t make us better. Be direct about what needs to change, explain why it matters, and treat people well. People remember whether you helped them do their best work.
+
+I find Netflix’s keeper test useful: if someone walked in and quit, would you fight to keep them? If the honest answer is no, ask whether there’s a better role for them or whether the fit is wrong. I’ve delayed that conversation and told myself someone wasn’t that bad or was helpful in some narrow way. When I finally addressed the problem, whether by reorienting someone or making a change, it was usually a relief and the team improved.
+
+Apply the same honesty to hiring. I’ve seen teams hire seven people in two weeks and teams interview 60 or 70 people for one hire. I prefer the latter to filling seats for the sake of it. You wouldn’t assemble an NBA starting lineup by randomly picking college prospects and expect it to win. The same applies here. Also watch for the jerk, the slacker, and the downer: they can lower everyone else’s standard. If careless previews and weak work are tolerated, other people notice.
+
+Location matters. I cited an MIT study on the relationship between proximity and team effectiveness; people seated within a few feet of each other had more opportunities to exchange ideas. I’ve had an idea emerge because Garrett, Jacob, and I were sitting next to each other, pulling up the same app and talking through what we saw. It would have been harder to recreate that spontaneously from three locations. A distributed team can work, but you have to design for these interactions through more direct communication, regular contact, or even an always-on Zoom when that helps.
+
+Using AI without drowning in information
+
+Excellence applies to the tools as much as it applies to individual stocks. I want us to be excellent at using expert networks, data, AI, and corporate access, and at understanding flows, positioning, and execution.
+
+Before AI, the top of the research funnel was smaller, so it was easier to control what came out. AI widens it. Unless you sharpen the filter, the result is a fire hose. My filter is novelty and materiality: what’s new, and what matters? The AI team has built thoughtful ways of looking for novelty. An investor still has to define what would be material for a particular company or thesis.
+
+Trading an edge
+
+If you take one thing away, make it this: do great work, find where your view differs from the market’s, put on the trade, wait for the thesis to play out, and take it off. That loop can make the job simpler and more profitable. The best way to see whether you’re following it is to pull up the history of your favorite ideas, check when you put them on, and see how much of the opportunity you actually captured.
+
+I remember a year when NVIDIA doubled. The firm’s average position was about $500 million and it made about $170 million. I used that as an example of a trade worth reviewing: how much might we have captured with a simpler process instead of trading around the position? Firmwide turnover was above 20 times. My rough guess is that 10 to 15 times might be better on average, though the right number could be four to six for one strategy and 30 for another. What worries me is seeing books turn over more than 30 times without much P&L. If a trade isn’t driven by an edge, why do it?
+
+Take a hypothetical earnings short. You do the work, put it on, and the stock drops on the print. You get excited and press it. The stock snaps back and you cut to your original size. By the end you’ve made $500,000 less than you might have and spent five hours wrestling with a trade whose thesis you’d already worked out before the announcement. Once the information is public, you’re competing with people and systems that specialize in those moves.
+
+We looked at the numbers for my team. Our entry alpha was excellent and our exit alpha was poor. We were better off unwinding gradually once the thesis had played out than trying to nail the exit. Some people are good at that, and at times we were too. It had become harder that year. A stock you expect to rise 12% can open up 3% and then go down 10% if you don’t sell. That uncertainty is another reason I like to simplify.
+
+By my estimate, pre- and post-market trading contributed about 1% of total firm P&L even in the best years, and much of that came from about three PMs. Matt Jacobs was one of them. If you have an edge there, use it. If you spend a quarter of your earnings-season time trying to capture 1% of your P&L, ask whether the time would pay off elsewhere. The same applies to chasing a factor move or trading because the screen is making you uncomfortable. It’s fine to sit on your hands until there’s a reason to move.
+
+I aim for roughly 90% proactive trades and 10% reactive. A crowded position can warrant selling after a fundamental change, even if it’s already down. News you think is worth 15% when a stock is up only 3% might leave room to trade it to 10%. If a crowded short falls 25% on news you thought was worth 15%, that may be your cover point, or even a reason to look at the long. The point is to be selective about when you react.
+
+Trading costs and turnover
+
+Trading at a higher share of market volume costs more. Twenty turns a year at 20 basis points per turn is a 4% headwind. A 4% year can be respectable, which puts the drag in perspective. My estimate was that only about 5% of people at the firm had good T+3 alpha. If you don’t know whether you’re one of them, ask Gappy or Execution Research to look at your numbers. If you can get the same exposure more cheaply and don’t have a short-term timing edge to lose, take the cheaper execution.
+
+In a sample of PMs whose costs were straightforward to analyze, about 20 had annual trading costs greater than 150% of their dollar volatility. For a book with $100 million in dollar volatility, that means more than $150 million in annual costs. About 75% of that group were down on the year. Among those below 150% and trading at less than 5% of market volume on average, roughly 75% were up. Those were sample observations, not a rule about what will happen next year. I was in the low-cost camp: turn the book less, trade slowly when you can, and pay for speed when a genuinely good opportunity demands it.
+
+There’s a tension between reducing costs and increasing idea velocity. Better execution helps, but every trade still has to clear a quality bar. My turnover was high while we were scaling, settled near 30 times, came down to 20, and ended the year around 13. I still think 20% to 30% of my trades broke my own rules. I might have got down to 10 or even eight without giving up much. Those are figures for my book, not targets for everyone.
+
+Sizing and staying in the game
+
+I use half-Kelly as a way to think about sizing, not as a guarantee. In one stylized example, a book with $100 million in dollar volatility and a goal of staying inside a drawdown of 1.25 times dollar volatility lands at an average bet size of about $6 million. The framework reduces bet size as losses accumulate. In the idealized model, the bets can get small enough to produce a 100% survival result; that doesn’t carry over to a real book, particularly when several positions can move together on the same AI headline.
+
+Imagine 100 independent calls with a 52% hit rate. The most likely longest losing streak in the illustration was five, not the six and a half I had first said. Six, seven, or eight misses in a row can happen without your process having deteriorated. Garrett once told me he felt cold and wasn’t seeing the ball. I showed him the illustration to make the point that a streak like that can simply be part of the game.
+
+Eight $6 million losses would cost $48 million. In the example, that’s below a first drawdown cut of $70 million on a $100 million dollar-vol book. I used the calculation to illustrate why the sizing left room in roughly 95% of the toy scenarios, not to claim safety in a live book. The difference matters when ideas are correlated or losses arrive simultaneously.
+
+Near the high-water mark, my starting point is to be fully deployed or a bit above it. Around 30% of dollar volatility below the peak, I start to play more defense. I take down weaker ideas or positions where the facts are changing. The intent is to avoid having to overhaul the book in a panic after a cut. The quality of the current book still matters more than following a line on a chart: I’ll deploy when the book is good and get smaller when the ideas are stale.
+
+Two examples of finding an edge
+
+When Meta introduced Muse, we heard that it could make phone calls on a user’s behalf, including calls to negotiate bills. We didn’t have access to the feature. Garrett suggested asking the agent to file a ticket after our repeated requests went nowhere. The next day we had access to the beta. We spent part of the night working out how to test the feature. It would call businesses, not friends, so we had it call the Balyasny front desk and spoke to the agent ourselves. A reverse lookup associated the incoming number with Twilio. We took that as evidence that Twilio was involved and did the work to judge how large the opportunity might be.
+
+We built a large position as the first move was under way. The stock rose about 40% in under a month. By the time Wells Fargo wrote about the idea, we’d reduced the position from large to tiny. By then the thesis was widely known, and the stock subsequently fell. I like the example because the research took curiosity, urgency, and a willingness to try something that might not work. We still needed enough company and industry knowledge to size the position when we found the lead.
+
+Spotify is a different example. Investor relations was talking down gross margins, an important part of the thesis, and people started saying the stock was unownable. It fell for four or five days and then rose about 20% over the next month and a half. When everybody knows the same thing and draws the same conclusion, I want to test the other side of the argument.
+
+Balyasny has a culture of kindness and collaboration. I want to see that combined with excellence and urgency. If a support process is taking two weeks or a team isn’t getting what it needs, say so. If someone has found a way to do exceptional work that deserves more visibility or could be used across the firm, say that too. As the tools change, the standard for great work changes with them.
+
+Discussion
+
+What if you’re at your high-water mark but the market feels strange or your ideas feel weak? I wouldn’t ignore that. The deployment framework is a starting point for staying in the game over a career. I also have to judge the expected value of the book in front of me. I deploy more when I have a great book and less when it’s stale.
+
+How do you move analysts from B-minus to B-plus in the middle layer of research, where it’s easy to give a question to Claude and pass along the answer? Define what good looks like, show examples, and be direct when someone falls short. AI output is often weak. The analyst has to decide when it’s good enough to help the team, not hand off that judgment to the tool.
+
+How many names should an analyst cover, and how do you turn conviction into size? It depends on the strategy. I typically ran with effective breadth around 20 to 25 and attributed about 40% of my P&L to sizing. I cited a rough 75/25 split between direction and sizing on average. I start with how good the idea is and how large I can make it, then look at where the whole portfolio lands. Other PMs can run effective breadth of 60, 70, or 80 and do an excellent job. With a more concentrated book, more of your risk rides on each idea.
+
+For a strong idea I want to hold for six months to a year, I’m generally comfortable with 5% to 10% of idea risk. I don’t want to spend six months white-knuckling a position. When something like Twilio lines up, I might go above 10%, perhaps to 20% for a couple of weeks. That’s a very high bar, and it comes along once or twice a year.

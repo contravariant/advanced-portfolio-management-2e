@@ -1,0 +1,726 @@
+% Standalone companion. Compile with XeLaTeX; no shared book files are required.
+% Numerical examples are reproduced by long_only_portfolios_checks.py.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmainfont[BoldFont=texgyrepagella-bold.otf,
+ ItalicFont=texgyrepagella-italic.otf,
+ BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\usepackage{microtype,parskip}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem,needspace}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{25,62,102}
+\usepackage[colorlinks=true,allcolors=inkblue]{hyperref}
+\usepackage{bookmark}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\newtcolorbox{takeaway}{breakable,colback=inkblue!3,colframe=inkblue!45,
+ boxrule=.4pt,arc=1mm,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\setcounter{tocdepth}{1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TE}{\operatorname{TE}}
+\newcommand{\IR}{\operatorname{IR}}
+\newcommand{\RIR}{\operatorname{RIR}}
+\newcommand{\AS}{\operatorname{AS}}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\hypersetup{pdftitle={Long-Only Portfolio Management: Risk, Attribution, and Construction},
+ pdfsubject={A companion analysis for Advanced Portfolio Management, second edition}}
+\title{Long-Only Portfolio Management\\[4pt]
+\large Risk, Attribution, and Construction\\[5pt]
+\normalsize A companion to \emph{Advanced Portfolio Management}, second edition}
+\author{}
+\date{4 September 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\section{The benchmark changes the question, not the arithmetic}
+
+Moving from long--short to long-only management is not accomplished by crossing out the minus signs. A long-only manager can dislike a stock, express that opinion successfully, and still own it. She can hold no shares of another stock and discover that it is her largest active risk. She can beat her benchmark in a disastrous year and reasonably disappoint every investor who needed the money. These are not paradoxes. They are consequences of asking several different questions about the same portfolio.
+
+The book's organizing ideas remain valuable: distinguish investment insight from common exposures, understand the effect of sizing, diversify avoidable uncertainty, and construct a portfolio that can survive being wrong. What changes is the reference point. For a benchmark-relative long-only mandate, the starting position is an equity benchmark, not a market-neutral book. The manager spends an \emph{active-risk budget} by deviating from that benchmark. Investors nevertheless live with the risk of the entire portfolio, not just its deviations.
+
+This distinction creates three useful rules. First, manage \emph{holdings} for capital protection and liquidity, and \emph{active weights} for benchmark-relative decisions. Second, explain both absolute and relative results before claiming skill. Third, express views through a feasible portfolio: an underweight cannot exceed the shares that the benchmark gives you permission, metaphorically, not to own. A short seller's imagination is not the same thing as a long-only manager's opportunity set.
+
+\begin{takeaway}
+The central extension is to analyze two portfolios at once: the assets the investor actually owns, and the deviations through which the manager expresses active decisions. Neither can replace the other.
+\end{takeaway}
+
+\subsection{What this companion does and does not establish}
+
+This analysis builds on the book, the preceding diversification analysis, the private \emph{Portfolios From Rankings} manuscript, and the local hitting-and-sizing research underlying \citet{paleologo2023}. It connects those materials with the same academic literature, particularly constrained portfolio choice, risk measurement, and ordering information. The book's reference to \citet{davis2010} provides the bridge between sector and factor attribution. A few original attribution references clarify conventions; this is not a new broad literature survey.
+
+The main case is a fully invested, single-currency equity portfolio with no borrowing, short positions, or derivatives. A separate section introduces cash and an absolute-return objective. The six-stock examples are deliberately small and hypothetical. They are neither empirical estimates nor replications of published backtests. Their returns, risk assumptions, and forecasts are distinguished explicitly; knowing an illustrative expected return is an assumption, not an achievement of the analyst.
+
+Exact accounting identities are labeled by their definitions. Forecasting and optimization results are conditional on specified models. Practical recommendations describe judgments to test, not performance guarantees. Detailed derivations and numerical checks appear in the appendix. The book, its bibliography, the earlier analysis, and the private manuscripts are left unchanged.
+
+\section{One portfolio, three reference points}
+
+\subsection{Holdings and active weights}
+
+Let $w_i$ and $b_i$ be the portfolio and benchmark weights at the \emph{beginning} of a return period. Let $r_i$ be each security's total return, including distributions and appropriate corporate-action adjustments. Use the union of portfolio and benchmark constituents; assigning a missing portfolio holding weight zero is essential. For the main case,
+\begin{equation}
+ w_i\geq0,\quad b_i\geq0,\quad \one\trans w=\one\trans b=1,
+ \qquad a=w-b,\quad \one\trans a=0,\quad a_i\geq-b_i.
+ \label{eq:weights}
+\end{equation}
+The $a_i$ are \emph{active weights}. An active weight of $-3\%$ means owning three percentage points less than the benchmark, not borrowing and selling shares. If $b_i=0$, then $a_i=w_i\geq0$: an off-benchmark stock cannot supply a negative active position. If a name has a maximum holding $u_i$, its upper active bound is $u_i-b_i$.
+
+Benchmark choice therefore changes which opinions can be expressed and how strongly. A negative view of a stock with a 0.2\% benchmark weight has only 0.2\% of underweight capacity. The same view about a 10\% constituent has much more room. Identical forecasting skill can translate into different results under different benchmarks. This is a concrete long-only instance of the implementation constraints studied by \citet{clarke2002}.
+
+Weights must precede the returns being attributed. End-of-period weights partly incorporate the outcome and can accidentally award the manager clairvoyance. In a live account, flows and intraperiod trades require subperiod or transaction-aware accounting. The clean one-period identity below is the reference calculation, not an instruction to ignore the accounting ledger.
+
+\subsection{Return, active return, and residual return}
+
+Portfolio return, benchmark return, and active return are, respectively,
+\begin{equation}
+ R_p=w\trans r,\qquad R_b=b\trans r,\qquad A=R_p-R_b=a\trans r.
+ \label{eq:returns}
+\end{equation}
+To distinguish these from factor-adjusted outcomes, write
+\begin{equation}
+ r=r_f\one+Bf+e,\qquad e=\alpha+\varepsilon,
+ \quad \E[f]=\lambda,\quad\E[\varepsilon]=0.
+ \label{eq:factor-model}
+\end{equation}
+Here $r_f$ is the period's risk-free return; $B$ contains security exposures; $f$ is the vector of realized excess factor returns; $\lambda$ contains their conditional expected values; and $e$ is the model residual, whose conditional mean is $\alpha$. A residual is what this particular model leaves unexplained. It is not a certificate of skill or economic independence.
+
+Use three different performance labels:
+\begin{align}
+ \operatorname{SR}_p&=\frac{\E[R_p-r_f]}{\operatorname{sd}(R_p-r_f)},&
+ \IR_b&=\frac{\E[A]}{\operatorname{sd}(A)},&
+ \RIR_a&=\frac{\E[a\trans e]}{\operatorname{sd}(a\trans e)}.
+ \label{eq:ratios}
+\end{align}
+The last is an \emph{active residual information ratio}, deliberately distinguished from the benchmark information ratio. The residual performance of actual holdings, $w\trans e$, is yet another series. All expectations, standard deviations, and forecast horizons must be aligned. These expressions apply directly to fixed one-period exposures; historical strategy ratios use the actual time series of the relevant returns.
+
+If active factor exposures are nonzero, $\IR_b$ includes their expected returns and risk. It cannot generally be replaced by $\RIR_a$, or connected to total Sharpe by multiplying by the square root of an idiosyncratic-variance percentage. A long-only benchmark may intentionally carry rewarded market exposure. Removing that exposure is neither automatically feasible nor automatically desirable.
+
+\subsection{The six-stock laboratory}
+
+Throughout the note, stocks A--F belong to three sectors, with two stocks per sector. Percentages in the first four numerical columns below are weights or realized annual returns. The final column is a contribution to \emph{active} return, in basis points; one basis point is 0.01 percentage point.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+Stock & Sector & $b_i$ & $w_i$ & $a_i$ & $r_i$ & $a_i(r_i-R_b)$, bp\\
+\midrule
+A&I&30\%&35\%&5\%&10\%&22.5\\
+B&I&20\%&10\%&$-10\%$&4\%&15.0\\
+C&II&20\%&30\%&10\%&8\%&25.0\\
+D&II&15\%&15\%&0\%&$-2\%$&0.0\\
+E&III&10\%&10\%&0\%&$-6\%$&0.0\\
+F&III&5\%&0\%&$-5\%$&20\%&$-72.5$\\
+\midrule
+Total&&100\%&100\%&0\%&&$-10.0$\\
+\bottomrule
+\end{tabular}
+\caption{Beginning weights and one realized outcome. $R_p=5.40\%$ and $R_b=5.50\%$.}
+\label{tab:six}
+\end{table}
+
+The portfolio makes money but underperforms by 10 basis points. Underweighting B helps even though B rises: it rises less than the benchmark. Omitting F hurts even though the account never held it. D and E generate absolute losses but no active contribution under this convention because their weights equal the benchmark weights. A holdings-only performance report would miss much of this story.
+
+This is an outcome, not a verdict on the decisions. A successful forecast can lose on one realization; a bad decision can get lucky. The appropriate evidence accumulates over repeated, genuinely prospective choices, with dependence and implementation costs taken seriously.
+
+\section{Risk management: protect capital and control deviations}
+
+\subsection{Total risk is not tracking error}
+
+For a conditional covariance matrix $\Sigma$ with finite entries,
+\begin{equation}
+ \sigma_p^2=w\trans\Sigma w,\qquad
+ \sigma_b^2=b\trans\Sigma b,\qquad
+ \TE^2=a\trans\Sigma a.
+ \label{eq:risks}
+\end{equation}
+Since $w=b+a$, the exact relationship is
+\begin{equation}
+ \sigma_p^2=\sigma_b^2+\TE^2+2b\trans\Sigma a.
+ \label{eq:covariance-bridge}
+\end{equation}
+The last term is twice the covariance between benchmark return and active return. Calling the active portfolio an ``overlay'' does not make that covariance disappear. This is ordinary covariance arithmetic in the tradition of \citet{markowitz1952}, but it prevents a surprisingly common mistake.
+
+For example, let benchmark volatility be 20\% and tracking error 5\%. If the correlation between benchmark and active returns is $+0.6$, total portfolio volatility is 23.35\%. If it is $-0.6$, total volatility is 17.46\%. The same tracking-error budget supports rather different experiences for the investor. Setting the covariance term to zero without evidence would report 20.62\% for both.
+
+For our six stocks, use one market factor with annual volatility 15\%, exposures
+\[
+ \beta=(1.2,0.9,1.1,0.8,1.0,1.4)\trans,
+\]
+and mutually uncorrelated residual volatilities
+\[
+ \sigma_e=(20,15,25,20,18,30)\trans\%.
+\]
+The assumed covariance is $\Sigma=0.15^2\beta\beta\trans+D$, with $D=\operatorname{diag}(\sigma_{e,i}^2)$. The benchmark's volatility is 18.24\%, the portfolio's 19.30\%, and tracking error 3.43\%. Benchmark and portfolio market betas are 1.05 and 1.06. Almost all \emph{active} variance is residual in this model, yet the investor still owns a portfolio with substantial market risk.
+
+\subsection{Two factor decompositions and two sets of contributions}
+
+Assume factor and residual shocks are conditionally uncorrelated, with factor covariance $F$ and residual covariance $D$. Then $\Sigma=BFB\trans+D$, and
+\begin{align}
+ \sigma_p^2&=(B\trans w)\trans F(B\trans w)+w\trans Dw,\\
+ \TE^2&=(B\trans a)\trans F(B\trans a)+a\trans Da.
+ \label{eq:factor-risk}
+\end{align}
+The first line concerns what the investor owns; the second concerns the manager's departures. Factor bounds in a benchmark-relative mandate should normally constrain $B\trans a$ around stated active targets. A separate absolute-risk limit may constrain $B\trans w$. These are different controls, and the mandate must say which is intended.
+
+Security contributions to variance are $w_i(\Sigma w)_i$ for total variance and $a_i(\Sigma a)_i$ for tracking-error variance. They sum to their respective totals; contributions to volatility divide these expressions by the relevant volatility. Correlated hedging effects can make an individual contribution negative. Simply squaring positions and calling the resulting positive shares ``total risk contributions'' discards those effects.
+
+A practical dashboard should show both sets of factor exposures and both risks. Otherwise a manager can celebrate a high residual percentage of active risk while the benchmark carries the very macroeconomic scenario the client fears. Conversely, aggressively reducing absolute beta may create a large benchmark-relative bet. Neither is necessarily wrong; neither should happen by accident.
+
+\subsection{Holdings concentration, active concentration, and active share}
+
+The effective number of equal-dollar holdings is $N_w=1/\sum_iw_i^2$. For signed active weights, a notional concentration measure is $N_a=(\sum_i|a_i|)^2/\sum_i a_i^2$. For diagonal residual covariance, replace $|a_i|$ by $q_i=|a_i|\sigma_{e,i}$ to obtain a residual-risk breadth measure,
+\begin{equation}
+ N_{a,e}=\frac{(\sum_iq_i)^2}{\sum_iq_i^2},
+ \qquad \AS=\frac12\sum_i|a_i|.
+ \label{eq:breadth}
+\end{equation}
+Active share $\AS$ measures the amount shifted away from the benchmark; $N_{a,e}$ measures how that active exposure is distributed after standalone residual-risk scaling. Tracking error additionally depends on correlations and exposure size. None of these measures identifies the number of independent research discoveries.
+
+In our example, there are five holdings, $N_w=3.92$, notional active breadth $N_a=3.60$, residual-risk breadth $N_{a,e}=3.60$ after rounding, and active share 15\%. Only four securities have nonzero active weights, including F, which is not held. Doubling feasible active tilts would double active share and tracking error while leaving their breadth unchanged. At $a=0$, active share and tracking error are zero, while active breadth and active information ratios are undefined: there is no active portfolio to normalize.
+
+An index tracker can have highly diversified holdings and no active breadth at all. A concentrated benchmark can have zero tracking error and considerable issuer risk. A broad stock list can contain one correlated economic bet. The useful question is not ``Which metric wins?'' It is ``Which failure am I trying to prevent?'' The preceding diversification analysis explains why ticker counts alone are inadequate; these distinctions specify the long-only version.
+
+\subsection{Stress losses, redemption pressure, and the benchmark's blind spots}
+
+Apply a stress-return vector $s$ to both portfolios. The approximate absolute loss is $-w\trans s$; the active loss is $-a\trans s$. Use actual scenario repricing for nonlinear or path-dependent effects rather than forcing them into a constant covariance. A manager who loses 24\% when the benchmark loses 25\% has outperformed by one percentage point. That result may deserve credit for relative positioning, but it does not repair the client's balance sheet.
+
+An isolated 50\% decline in a 10\% holding costs 5\% of capital before other effects. If the benchmark held 15\%, the underweight contributes relative protection; it does not generate a separate cash gain. Stress tests should include both adverse moves in overweight names and sharp rallies in large underweights, especially omitted benchmark constituents. A popular winner can punish a manager who never owned a share.
+
+Historical correlation is not sufficient protection against joint extremes. Tail dependence and downside asymmetry motivate separate scenario work \citep{longin2001,embrechts2002}. In a long-only portfolio, the common loss may already be present in the benchmark. Risk-based active diversification can improve tail outcomes at comparable active volatility in particular empirical settings, as studied by \citet{bagnara2025}; it does not make benchmark risk vanish or establish a universal constraint that preserves alpha.
+
+Use valuation language from the book to make scenarios concrete. Which holdings and benchmark underweights depend on low discount rates, high terminal growth, pricing power, or cheap refinancing? Several sector labels can hide one Gordon-model assumption. ``The names are different'' is not a response to ``What if the discount rate moves?'' Diversify the economic dependency where the mandate permits, and disclose the dependency where it does not.
+
+The main case has no portfolio borrowing, so it does not inherit every margin-spiral mechanism of a leveraged hedge fund. It still faces redemptions, cash settlement, illiquid positions, and counterparties or market-makers with constrained financing. Funding and market liquidity can reinforce each other in the surrounding market \citep{brunnermeier2009}. For liquidation capacity, use the \emph{actual} holding $w_i$ times assets, not the smaller active weight. A benchmark-sized position is not free to sell merely because its active risk is zero.
+
+Expected Shortfall is useful for comparing tail losses under a stated, integrable loss model, but subadditivity is not a guarantee that a particular benchmark-relative trade reduces total tail risk \citep{artzner1999}. Drawdown adds a path question: selling to meet a redemption can crystallize a loss before an eventual recovery. A terminal return quantile is not a maximum-drawdown promise, and a stop-loss instruction cannot guarantee an executable price during a gap.
+
+\begin{takeaway}
+Keep two loss budgets: what the investor can lose in money, and how far the manager may depart from the benchmark. Add liquidity and stress constraints that can bind even when tracking error looks comfortable.
+\end{takeaway}
+
+\section{Attribution: three explanations, one return}
+
+\subsection{Start with security-level accounting}
+
+Equation~\eqref{eq:returns} can be written in either of two exact ways:
+\begin{equation}
+ A=\sum_i a_i r_i=\sum_i a_i(r_i-R_b).
+ \label{eq:security-attribution}
+\end{equation}
+The sums agree because active weights sum to zero. Individual contributions differ, however. We use the second convention for the stock table because it connects a positive contribution to overweighting a benchmark outperformer or underweighting a benchmark underperformer. The reference return is a reporting convention, not an additional traded position.
+
+For F, the raw active contribution is $-5\%\times20\%=-100$ basis points. Relative to the benchmark return, its contribution is $-5\%\times(20\%-5.5\%)=-72.5$ basis points. Both conventions reconcile when applied consistently to all stocks. Choosing whichever looks better for each stock does not. This small example explains why two correct attribution reports can disagree about a name while agreeing on the total.
+
+The benchmark must also be fixed ex ante. Comparing a fund with whichever index performed least well after the fact changes the question and contaminates skill assessment. Benchmark composition can evolve according to its published rules, but the correct contemporaneous constituent weights must enter each period's calculation. Omitted, delisted, and newly added names belong in that history.
+
+\subsection{Sector allocation, selection, and interaction}
+
+Let $W_g$ and $B_g$ denote portfolio and benchmark weights in sector $g$, and let $R_{p,g}$ and $R_{b,g}$ be their within-sector weighted returns. The Brinson--Fachler convention used here separates active return into
+\begin{align}
+ \mathcal A_g&=(W_g-B_g)(R_{b,g}-R_b),&&\text{allocation},\\
+ \mathcal S_g&=B_g(R_{p,g}-R_{b,g}),&&\text{selection},\\
+ \mathcal I_g&=(W_g-B_g)(R_{p,g}-R_{b,g}),&&\text{interaction},\\
+ A&=\sum_g(\mathcal A_g+\mathcal S_g+\mathcal I_g).
+ \label{eq:brinson}
+\end{align}
+Allocation rewards overweighting sectors whose benchmark portfolios beat the overall benchmark. Selection compares the securities held within a sector with that sector's benchmark portfolio. Interaction records the combination of changing the sector weight and changing its within-sector return. The appendix derives the reconciliation. This is a specified accounting decomposition, not three independent estimates of economic skill \citep{brinson1985}.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Sector & $B_g$ & $W_g$ & Allocation, bp & Selection, bp & Interaction, bp\\
+\midrule
+I&50\%&45\%&$-10.50$&53.33&$-5.33$\\
+II&35\%&45\%&$-17.86$&33.33&9.52\\
+III&15\%&10\%&14.17&$-130.00$&43.33\\
+\midrule
+Total&100\%&100\%&$-14.19$&$-43.33$&47.52\\
+\bottomrule
+\end{tabular}
+\caption{Sector attribution of the same $-10$ basis points. Displayed figures are rounded.}
+\label{tab:brinson}
+\end{table}
+
+Sector III supplies a useful dialectic. ``We were underweight the weak sector.'' Correct: allocation earns 14.17 basis points. ``Therefore our decisions there worked.'' Not so fast: the fund held losing E while omitting winning F, producing a negative within-sector selection effect. Interaction offsets part of that effect because the manager allocated less capital to the sector. The explanation becomes clearer when the three components are considered together, not converted into three separate trophies.
+
+Zero sector weights require an explicit convention. If a portfolio sector is empty but the benchmark sector is not, set its otherwise undefined portfolio-sector return equal to the benchmark-sector return; selection and interaction are zero under that convention. If the benchmark sector is empty but the portfolio holds it, use the overall benchmark return as its reference sector return. The off-benchmark sector's active contribution then appears in interaction. These choices preserve the total but are not uniquely determined economic explanations. Disclose them; security-level contributions remain available without inventing a sector return. Empty sectors on both sides contribute zero.
+
+\subsection{Factor attribution is a different explanation of that same total}
+
+Using Equation~\eqref{eq:factor-model},
+\begin{equation}
+ A=(B\trans a)\trans f+a\trans e.
+ \label{eq:active-factor-return}
+\end{equation}
+There is no cash-rate contribution because $\one\trans a=0$. Each active factor exposure multiplies the corresponding realized factor return. The residual contribution compares the portfolio's residual return with the benchmark's, not simply the residual return of the portfolio alone.
+
+For the six-stock outcome, choose realized $r_f=1\%$ and market-factor excess return $f=4\%$. Define each residual as $e_i=r_i-r_f-\beta_i f$; this is an accounting construction for the illustration. Portfolio return is $100+424+16=540$ basis points from cash rate, market, and residuals. Benchmark return is $100+420+30=550$ basis points. Subtraction gives active market contribution $+4$ and active residual contribution $-14$, again totaling $-10$.
+
+The sector selection total of $-43.33$ basis points is plainly not the active residual total of $-14$. Sector attribution does not by itself strip out style exposures or differences in beta within sectors. \citet{davis2010} show how a specially constructed factor model can replicate Brinson attribution and extend it to distinguish style and industry effects. Their insight is particularly useful here: a conventional ``stock-selection'' category can contain systematic exposures that a richer factor model identifies separately.
+
+These are alternative views of the same result. Do not add the sector allocation table to the factor table; that would count the same return twice. Nor is a Brinson interaction effect the book's sizing contribution. Interaction is a cross-product between sector weights and sector returns. Sizing asks whether the amount allocated to an idea helped relative to a stated alternative. Similar vocabulary does not make the underlying questions identical.
+
+\subsection{Costs, linking, and the boundary between explanation and skill}
+
+If the hypothetical account pays 12 basis points of trading and management costs during this period, while the comparison benchmark has no such deduction, net portfolio return is 5.28\% and net active return is $-22$ basis points. Show the $-10$ gross attribution and a separate $-12$ cost line. If returns are already net of those costs, do not subtract them again. Intraperiod trading effects that are absent from the beginning-weight calculation should be reconciled explicitly to actual account PnL, not silently called stock-selection alpha.
+
+Over several periods, percentage returns compound. Suppose the next period produces $-10\%$ for the fund and $-8\%$ for the benchmark. Their two-period compounded returns are $-5.14\%$ and $-2.94\%$: the difference is $-2.20$ percentage points, not the $-2.10$ obtained by adding the two period active returns. The appendix supplies an exact linking convention for attribution to the difference in terminal wealth from equal initial capital. Relative wealth growth, $\prod_t(1+R_{p,t})/\prod_t(1+R_{b,t})-1$, is a different statistic and should be labeled separately.
+
+Attribution explains what happened under a model and convention. Skill is a statement about conditional expectations and repeatability. A positive factor contribution may represent a deliberate rewarded exposure, a temporary timing insight, or luck. A positive residual contribution may reflect information or omitted common risk. Preserve the decision record, test hypotheses prospectively, and avoid promoting every unexplained outcome to evidence of genius.
+
+\section{Sizing skill when the negative positions are underweights}
+
+\subsection{The selection--breadth--sizing identity survives, with a qualification}
+
+Consider a fixed set of $n$ nonzero active positions over one forecast horizon. Assume residual covariance $D$ is diagonal, with strictly positive residual volatilities. Define
+\begin{equation}
+ q_i=|a_i|\sigma_{e,i},\qquad
+ s_i=\frac{\sgn(a_i)\alpha_i}{\sigma_{e,i}},\qquad
+ \Cov_{\rm cs}(q,s)=\frac1n\sum_i(q_i-\bar q)(s_i-\bar s).
+\end{equation}
+Then the exact conditional identity is
+\begin{equation}
+ \RIR_a
+ =\frac{\sum_iq_is_i}{\sqrt{\sum_iq_i^2}}
+ =\underbrace{\bar s\sqrt{N_{a,e}}}_{\text{selection and breadth}}
+ +\underbrace{\frac{n\Cov_{\rm cs}(q,s)}{\sqrt{\sum_iq_i^2}}}_{\text{sizing}}.
+ \label{eq:sizing}
+\end{equation}
+This extends the distinction in \citet{paleologo2023} to active weights. Unequal risk exposures reduce breadth but can help if they favor better risk-adjusted expected residual payoffs. All terms are conditional on the given active directions. Negative residual forecasts are useful only where the long-only constraints permit a corresponding underweight; positive residual forecasts need not all be overweights when budget and covariance are considered.
+
+The qualification matters: Equation~\eqref{eq:sizing} is not generally the benchmark information ratio. It excludes active factor risk and expected factor returns, and its simple denominator requires diagonal residual covariance. It also does not imply that equal risk exposures are feasible or optimal under the long-only budget constraints. In particular, positive and negative \emph{notional} active exposures must balance. Equalizing every $q_i$ may violate that balance when volatilities differ.
+
+For realized attribution, replace $\alpha_i$ by the subsequently observed residual $e_i$. The resulting equality describes that outcome. Averaging daily normalized outcomes does not automatically produce a strategy's realized time-series information ratio, especially when risk budgets vary. The book's hit-rate shortcut also requires stronger distributional and independence assumptions; no general long-only sizing rule follows from a success percentage alone.
+
+\subsection{Build a feasible equal-sizing counterfactual}
+
+Equalizing \emph{actual holdings} changes the manager's benchmark deviations. It is therefore not a clean way to remove active sizing. Instead, freeze the benchmark, active directions, opportunity set, and decision date. Let $O$ contain overweights, $U$ underweights, and $K=\AS$ be the active notional on each side. The raw equal-active-dollar target assigns $K/|O|$ to each overweight and $-K/|U|$ to each underweight. A raw equal-active-residual-risk target assigns magnitudes proportional to $1/\sigma_{e,i}$ \emph{within each side}, then normalizes each side to total $K$.
+
+The within-side qualification is not pedantry: financing requires equal notional totals on the two sides, whereas equal standalone risk may require different totals. These targets equalize risk within each side, not necessarily across all active positions. Their purpose is to define transparent counterfactuals, not to assert that equalization is an economic optimum.
+
+In our example $K=15\%$, with two overweights and two underweights. The raw dollar target is $(7.5,-7.5,7.5,0,0,-7.5)\%$. It would require a $-2.5\%$ actual holding in F, whose benchmark weight is only 5\%. That is a prohibited short. Calling the result a long-only simulation does not cure the problem.
+
+Project the target onto feasible active weights while preserving the two side totals and weak directions. Keep originally inactive names inactive in this diagnostic. Apply nonnegative-holding and position limits, and any additional mandate constraints that the comparison is intended to preserve. The appendix gives a convex projection objective for both targets. Binding limits may make the result unequal; label it \emph{feasible equalized}, rather than pretending the constraint has disappeared.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Actual holdings, \%&A&B&C&D&E&F\\
+\midrule
+Original&35.00&10.00&30.00&15.00&10.00&0.00\\
+Feasible equal-active-dollar&37.50&10.00&27.50&15.00&10.00&0.00\\
+Feasible equal-active-risk&38.33&10.00&26.67&15.00&10.00&0.00\\
+\bottomrule
+\end{tabular}
+\caption{All three portfolios are fully invested and have active share 15\%.}
+\label{tab:equalized}
+\end{table}
+
+For these comparisons, impose a 40\% holding cap, a 4\% tracking-error cap, a market active-beta band of $\pm0.05$, and sector active-weight bands of $\pm15$ percentage points. All displayed portfolios satisfy them. They do not have exactly identical factor exposures: active market beta is 0.0100, 0.0125, and 0.0133, respectively. To isolate residual sizing, examine residual performance separately; for a stricter factor-controlled experiment, add equality of active factor exposures to the projection and report the resulting, possibly more constrained, alternative.
+
+\subsection{Compare at equal activity and at equal risk}
+
+For a prospective comparison, now stipulate annual residual expected returns
+\[
+ \alpha=(6,2,5,3,0,-4)\trans\%.
+\]
+These are illustrative true expectations, \emph{not} estimates reverse-engineered from the realized returns in Table~\ref{tab:six}. Assume zero expected factor excess return for this experiment, so expected active return is $a\trans\alpha$. This assumption isolates sizing; the general construction model below can include factor premia.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Allocation & Expected active, \% & TE, \% & $\IR_b$ & $\RIR_a$\\
+\midrule
+Original&0.800&3.431&0.233&0.233\\
+Feasible equal-active-dollar&0.825&3.209&0.257&0.257\\
+Feasible equal-active-risk&0.833&3.177&0.262&0.263\\
+\bottomrule
+\end{tabular}
+\caption{Same active share, before costs. Full and residual ratios nearly coincide here because active market risk is small.}
+\end{table}
+
+The original allocation gives more active risk to C than A, although A has the better expected residual payoff per unit of risk. Equalization improves the stipulated trade-off. This is a demonstration under known inputs, not evidence that these simple rules will improve an actual manager's results. A different expected-return vector can reverse the conclusion.
+
+For a risk-matched comparison of candidates with positive tracking error, choose a common target no larger than the smallest tracking error. Set $k_j=\TE_* /\TE_j$ and use $w_j^*=b+k_ja_j$. Here $\TE_*=3.177\%$. Expected active returns become 0.741\%, 0.817\%, and 0.833\%. The first two active shares fall to 13.89\% and 14.85\%; the third remains 15\%. We have changed the question from equal activity to equal risk and should say so. A zero-tracking-error benchmark candidate supplies no positive risk target; do not divide by zero or report an information ratio for it.
+
+When $0\leq k_j\leq1$ and both the benchmark and candidate are feasible under convex holding and exposure constraints, this scaling remains feasible. It does not require borrowing: $w_j^*=(1-k_j)b+k_jw_j$. It also leaves each candidate's forecast information ratio unchanged before costs. Total volatility need not match because the covariance with benchmark return can differ. Turnover limits relative to current holdings need a separate feasibility check; the benchmark itself may be expensive to reach.
+
+\subsection{What evidence would justify unequal sizing?}
+
+Run these comparisons using the information and execution opportunities available on each historical date. Preserve the original research universe and benchmark, include unheld benchmark names, and predefine how negligible or transitional active positions are treated. Otherwise the counterfactual can quietly select its own winners or exclude the original manager's awkward constraints.
+
+Report both gross and implementable net results. A small name may be small because it cannot be accumulated before an event without unacceptable impact. Enlarging it instantly in a spreadsheet measures a fictional opportunity. Equalized targets also create turnover, and forcing factor matching can leave little freedom to equalize. If the desired diagnostic constraints conflict, disclose the infeasibility instead of relaxing the inconvenient one silently.
+
+Separate ordering skill, payoff calibration, and risk forecasting. Repeatable evidence that larger active positions have better conditional risk-adjusted payoffs supports unequal sizing. A high realized sizing contribution alone does not. Use held-out periods and uncertainty estimates that account for common events, overlapping holdings, and repeated testing. Daily marks on the same six theses are not six fresh independent research successes every morning.
+
+\begin{takeaway}
+Equalize active decisions, not automatically actual holdings; respect underweight capacity; and compare the alternatives at both equal activity and equal risk. The difference between two portfolios is evidence about sizing only to the extent that the other relevant differences have been controlled.
+\end{takeaway}
+
+\section{Construction: turn views into feasible deviations}
+
+\subsection{A benchmark-relative objective}
+
+Let $\widehat\mu$ be the forecast vector of security excess returns for the investment horizon, $\widehat\Sigma$ the matching predictive covariance, and $w^{\rm pre}$ the pre-trade portfolio. A useful reference problem is
+\begin{equation}
+\begin{aligned}
+ \max_a\quad &a\trans\widehat\mu-\frac\gamma2 a\trans\widehat\Sigma a
+                  -C(b+a-w^{\rm pre})\\
+ \text{subject to}\quad
+ &\one\trans a=0,\qquad 0\leq b_i+a_i\leq u_i,\\
+ &a\trans\widehat\Sigma a\leq\tau^2,\\
+ &\ell\leq B\trans a\leq h,\qquad
+   \ell_G\leq Ga\leq h_G.
+\end{aligned}
+\label{eq:optimization}
+\end{equation}
+Here $\gamma>0$ sets the trade-off against active variance, $C$ estimates transaction-cost and implementation drag as a fraction of capital, $\tau$ is the tracking-error ceiling, $u_i$ are holding caps, and $G$ aggregates sector weights. Exposure targets can be nonzero if the mandate authorizes them. The penalty expresses the preferred trade-off; the risk ceiling remains a hard limit. With positive-semidefinite covariance and convex costs, this is a convex optimization problem when written as minimization of the negative objective.
+
+Add absolute stress-loss, concentration, and liquidity constraints where required. An optimizer that maximizes a relative objective should not be expected to infer a client's absolute loss tolerance. For a large redemption, also test liquidation of actual positions, not merely the active trade. Implementation must reserve costs and respect cash settlement using a consistent net-asset base; the compact objective treats cost as a forecast return drag rather than a complete trading ledger.
+
+The return input must match the stated views. Under Equation~\eqref{eq:factor-model}, use $\widehat\mu=B\widehat\lambda+\widehat\alpha$. If the research process supplies total expected excess returns, do not add factor premia again. If it supplies residual alpha, explain whether expected factor returns are deliberately set to zero, supplied separately, or eliminated by active factor-neutrality constraints. Risk exposures are not expected returns: knowing beta alone does not specify a market premium.
+
+Adding a common constant to every forecast leaves the fully invested active objective unchanged because $\one\trans a=0$. This is why ``positive expected return'' is not synonymous with ``overweight.'' What matters is the opportunity relative to alternatives, its covariance with them, and the constraints. In the cost-free reference problem, zero active forecasts produce $a=0$ if the benchmark is feasible and covariance is positive definite on the active-weight subspace. That limiting case is a useful test of the implementation.
+
+Sometimes the benchmark itself violates the fund's holding cap or an exclusion rule. Then $a=0$ is infeasible, minimum achievable tracking error is positive, and part of the portfolio's active risk is imposed by the mandate rather than chosen for alpha. Report that distinction. Do not silently raise the risk budget, or invent a different benchmark after observing the result, to make an infeasible problem appear solved.
+
+\subsection{Why clipping and renormalizing is not optimization}
+
+An unconstrained solution can contain shorts. Replacing them with zero and dividing the remaining weights by their sum generally changes every position without respecting the covariance trade-off. A three-coordinate mathematical illustration makes the point. Suppose the desired vector is $(0.8,0.4,-0.2)$ and the objective is squared distance from that vector on the long-only simplex. Clipping and renormalizing gives $(2/3,1/3,0)$; the true Euclidean projection is $(0.7,0.3,0)$. Their squared errors are approximately 0.06222 and 0.06000. In the simplest possible geometry, the shortcut is already wrong; a covariance-weighted objective is less forgiving.
+
+Constraint effects are not always harmful in practice. \citet{jagannathan2003} explain how nonnegativity can regularize estimated portfolios, while \citet{ledoit2004} provide a principled covariance-shrinkage approach. \citet{demiguel2009} document how estimation error can overwhelm theoretical allocation gains in out-of-sample comparisons. These results support modest, testable forecasts and stable construction, not a universal claim that equal weights are best or that constraints improve every population optimum.
+
+With known inputs, removing a constraint expands the feasible set and cannot worsen the optimum of the same objective. With estimated inputs, restricting the optimizer may improve realized performance by limiting sensitivity to error. There is no contradiction: the first statement concerns the modeled optimum, the second the reliability of its inputs. The book's sizing simulations should be read with that distinction in mind.
+
+\subsection{Rankings supply views, not permission to short}
+
+The private rankings paper maps noisy ordinal information to a posterior over true rankings. With a specified distribution of latent expected returns, its cardinal forecast has the form
+\begin{equation}
+ \widehat\alpha_i=\sum_{k=1}^N P_{ik}m_k,
+ \label{eq:rank-mean}
+\end{equation}
+where $P_{ik}$ is the posterior probability of true rank $k$ and $m_k$ is the corresponding expected order statistic. Here $P$ denotes a probability matrix, not portfolio weights. The prior supplies payoff scale; a rank alone says nothing about the economic distance between adjacent names. Ordering information as an input to covariance-aware construction also has a direct precedent in \citet{almgren2006}.
+
+For long-only use, feed calibrated forecasts into Equation~\eqref{eq:optimization}. Do not translate negative forecasts into actual shorts. They may justify underweights, whose capacities depend on $b_i$, or simply no holding in off-benchmark names. A very bad forecast about an already unheld benchmark stock cannot be expressed more strongly by making its actual weight negative. Information can be correct and still be unavailable for further monetization under this mandate.
+
+The prior analysis's qualifications remain. Specify whether observations rank latent expected returns or noisy realized returns. The paper's comparison-skill parameter is not a realized sign-hit rate. Combining several analysts requires attention to shared errors. The exact posterior probabilities preserve row and column sums; a convenient approximation need not. In the no-information limit, forecasts must revert to the prior rather than explode at extreme ranks. The manuscript's boundary-sensitive normal-rank approximation needs validation against exact small cases or posterior simulation before it determines aggressive weights.
+
+Likewise, an increase in universe size is not automatically an increase in independent economic edge. The paper's unit-norm-alpha simulation holds the oracle opportunity fixed, while the information supplied by its ranking experiment changes with breadth. Use it to discuss calibration efficiency, not to promise a universal long-only performance gain from adding stocks. If posterior uncertainty is incorporated into predictive covariance, include cross-security uncertainty and avoid adding variation already present in the risk estimate.
+
+\subsection{Correct rankings can still concentrate the wrong active risk}
+
+Return to the six stocks and the stipulated $\alpha$ vector. Solve Equation~\eqref{eq:optimization} with $\gamma=10$, zero costs, the stated covariance, and the same caps and bands used for the equal-sizing comparisons. Compare calibrated forecasts with a monotone but distorted transformation. Set $x_i=\alpha_i-\bar\alpha$ and $\widetilde\alpha_i=cx_i^3$, choosing $c>0$ so $\|\widetilde\alpha\|_2=\|x\|_2$. The order of every stock is unchanged; relative payoff gaps are not. The appendix gives the resulting holdings.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Evaluated using the true stipulated expectations & Calibrated & Distorted ranks unchanged\\
+\midrule
+Expected active return &0.944\%&0.586\%\\
+Tracking error &2.910\%&1.915\%\\
+Information ratio &0.324&0.306\\
+Active share &14.43\%&6.95\%\\
+Effective residual-risk breadth &4.59&2.98\\
+Largest share of active residual variance &37.46\%&61.51\%\\
+\bottomrule
+\end{tabular}
+\caption{Identical ordinal information need not produce equally useful active weights.}
+\label{tab:calibration}
+\end{table}
+
+The distorted portfolio looks quieter by tracking error and uses less active share. Yet its active residual risk is more concentrated, and its true information ratio is lower. The largest active residual-variance contribution is the omission of F: it is a substantial underweight, even though its actual holding is zero. This is precisely the risk that a report limited to owned stocks can miss.
+
+The calibrated portfolio maximizes the specified mean--variance objective, not every possible performance measure; its higher information ratio here is an example, not a general theorem about a fixed penalty parameter. Shrinking it toward the benchmark to the distorted portfolio's 1.915\% tracking error preserves its 0.324 information ratio and produces expected active return about 0.621\%, versus 0.586\%. The comparison remains long-only and before costs. Correct ordering is useful, but magnitude calibration still has work to do.
+
+\section{The contrast: absolute-return objectives and cash}
+
+A benchmark-relative objective asks how to use deviations productively. An absolute-return objective asks how much risky exposure the investor should hold at all. The difference is not semantic. A manager required to stay fully invested may have limited ability to reduce a broad equity drawdown; a manager allowed to hold cash can reduce exposure, at the cost of lagging when equities rise.
+
+Let $c\in[0,1]$ be the cash weight and $v$ a fully invested long-only equity allocation. Then
+\begin{equation}
+ R_p=c r_f+(1-c)v\trans r,
+ \qquad w=(1-c)v.
+ \label{eq:cash}
+\end{equation}
+For cash treated as risk-free over the chosen horizon, the relevant excess-return mean is $(1-c)v\trans\mu$ and variance is $(1-c)^2v\trans\Sigma v$. A mean--variance absolute objective penalizes \emph{total} variance and can include drawdown, liquidity, or scenario-loss requirements. Merely maximizing an unconstrained Sharpe ratio does not select the amount of cash: scaling a given risky basket with risk-free cash leaves that ratio unchanged under the idealized assumptions. Risk tolerance or another capital objective must choose the scale.
+
+Take an 80\% allocation to the benchmark basket and 20\% to cash earning 1\% over the period. If equities lose 30\%, portfolio return is $0.8(-30\%)+0.2(1\%)=-23.8\%$. If equities gain 20\%, it is 16.2\%. Cash softens the first loss and causes 3.8 percentage points of underperformance in the rally. Neither outcome, by itself, establishes timing skill. An ex-ante risk policy and an opportunistic timing forecast should be evaluated as different decisions.
+
+To retain benchmark attribution when cash is allowed, include cash as an additional asset, with benchmark cash weight zero for a fully invested equity benchmark. The equity active weights now sum to $-c$, and the cash active weight $+c$ restores a zero total. Applying the earlier zero-sum identities to equities alone would be wrong. When the risky basket equals the benchmark and cash return is deterministic, tracking error is $c\operatorname{sd}(R_b-r_f)$ even as total volatility falls. More absolute protection can mean more relative risk.
+
+Cash is not protection against every economic loss: its nominal value and purchasing power answer different questions. Nor does a portfolio's long horizon eliminate interim spending needs or redemption obligations. The benchmark-relative manager and the absolute-return investor should agree in advance about which losses are unacceptable and what flexibility the mandate permits. A benchmark cannot consent on the investor's behalf.
+
+\Needspace{24\baselineskip}
+\section{A practical reading of the extension}
+
+The book's basic results survive as conditional tools, with the benchmark made explicit. Covariance still determines aggregation risk. Diversification still spreads uncertainty, but diversifying active bets is different from diversifying owned wealth. Sizing still allocates scarce risk toward better opportunities, but underweights have asymmetric capacities. Attribution still helps diagnose outcomes, provided that its labels do not outrun what its model identifies.
+
+For each portfolio review, ask five questions:
+\begin{enumerate}
+ \item What did the investor earn or lose, and what did the benchmark earn or lose?
+ \item Which holdings drive absolute stress and liquidity risk, and which deviations drive active risk?
+ \item Do sector, factor, and security explanations reconcile, including costs and compounding?
+ \item Would a feasible, executable sizing alternative have used the same information more effectively?
+ \item Which decisions are supported by repeatable evidence, and which are imposed by the benchmark or mandate?
+\end{enumerate}
+
+\begin{takeaway}
+Long-only management is not long--short management with the difficult half deleted. It is constrained active management on top of a substantial risky investment. Measure the investment, measure the deviations, and never let a favorable answer to one question substitute for an answer to the other.
+\end{takeaway}
+
+\Needspace{12\baselineskip}
+\appendix
+\section{Derivations and conventions}
+
+\subsection{Risk aggregation and marginal contributions}
+
+For fixed beginning weights and finite second moments, linearity gives $\Var(w\trans r)=w\trans\Sigma w$. Substituting $w=b+a$ and expanding the quadratic form yields Equation~\eqref{eq:covariance-bridge}. Under conditional orthogonality of factor and residual shocks, the cross term between $Bf$ and $\varepsilon$ vanishes, giving $\Sigma=BFB\trans+D$. Substitution of $w$ and $a$ gives the two lines of Equation~\eqref{eq:factor-risk}. Orthogonality to the included factors does not require $D$ to be diagonal.
+
+For $v(x)=\sqrt{x\trans\Sigma x}>0$ with symmetric $\Sigma$,
+\[
+ \frac{\partial v}{\partial x_i}=\frac{(\Sigma x)_i}{v(x)},\qquad
+ \sum_i x_i\frac{\partial v}{\partial x_i}=v(x).
+\]
+Thus $x_i(\Sigma x)_i/v(x)$ are additive Euler volatility contributions. Using $x=w$ attributes total volatility; using $x=a$ attributes tracking error. At zero volatility, this derivative normalization is undefined. With diagonal residual covariance the residual-variance contributions are $a_i^2\sigma_{e,i}^2$, but that special positive decomposition should not be substituted for a full-covariance one.
+
+\subsection{Security and Brinson--Fachler reconciliation}
+
+Since $\sum_i a_i=0$, subtracting any common reference return $c$ leaves $\sum_i a_i(r_i-c)=a\trans r$. The main text chooses $c=R_b$. For sector attribution, expand the definitions:
+\begin{align*}
+ \sum_g(\mathcal A_g+\mathcal S_g+\mathcal I_g)
+ &=\sum_g\left[(W_g-B_g)(R_{b,g}-R_b)
+                      +W_g(R_{p,g}-R_{b,g})\right]\\
+ &=\sum_g(W_gR_{p,g}-B_gR_{b,g})
+                    -R_b\sum_g(W_g-B_g)\\
+ &=R_p-R_b.
+\end{align*}
+For an empty portfolio sector, $W_g=0$, any chosen $R_{p,g}$ drops out of the total because selection and interaction cancel their dependence on it. Setting $R_{p,g}=R_{b,g}$ makes both zero. For an empty benchmark sector, $B_g=0$, the total depends on $W_g(R_{p,g}-R_b)$ but not on the otherwise undefined sector benchmark return. Choosing $R_{b,g}=R_b$ assigns the contribution to interaction. These conventions determine labels, not the total; another disclosed reference convention can give a different allocation/interaction split.
+
+If within-sector returns contain factor exposures, their differences can too. A Brinson selection term therefore need not equal a factor residual. The single-factor numerical example defines $e=r-0.01\one-0.04\beta$, giving
+\[
+ e=(4.2,-0.6,2.6,-6.2,-11.0,13.4)\trans\%.
+\]
+Then $a\trans\beta=0.01$ and $a\trans e=-0.0014$, so active return is $0.01(0.04)-0.0014=-0.0010$. The realized residual vector is not the forecast $\alpha$ used in the construction examples.
+
+\Needspace{12\baselineskip}
+\subsection{Selection, breadth, and sizing}
+
+For diagonal $D$ and $q_i=|a_i|\sigma_{e,i}$, the denominator of conditional residual performance is $\|q\|_2$. With $s_i=\sgn(a_i)\alpha_i/\sigma_{e,i}$, its numerator is $\sum_iq_is_i$. Expanding population cross-sectional covariance gives
+\[
+ n\Cov_{\rm cs}(q,s)=\sum_iq_is_i-n\bar q\bar s
+                   =\sum_iq_is_i-\bar s\sum_iq_i.
+\]
+Divide by $\|q\|_2$ and use $\sqrt{N_{a,e}}=\sum_iq_i/\|q\|_2$ to obtain Equation~\eqref{eq:sizing}. The factor $n$, rather than $\sqrt n$, follows from this explicitly stated covariance normalization. Replacing $\alpha$ with realized $e$ gives the corresponding one-period realized identity.
+
+Under idealized equal independent opportunities and equal risk allocations, the familiar selection-times-square-root-of-breadth relationship follows. It is not a general guarantee for long-only portfolios: the budget, underweight bounds, correlated risks, forecast deterioration, and changing opportunity set can all prevent the ideal allocation. The broader forecast-quality and implementation distinction is developed by \citet{grinold1989} and \citet{clarke2002}.
+
+\Needspace{14\baselineskip}
+\subsection{The feasible equalization problem}
+
+For a frozen set of positive and negative active directions $O,U$, let $K=\sum_{i\in O}a_i=-\sum_{i\in U}a_i>0$. Define scale $d_i=1$ for equal-active-dollar targets and $d_i=\sigma_{e,i}$ for equal-active-risk targets. Their raw target is
+\[
+ t_i=\begin{cases}
+ Kd_i^{-1}/\sum_{j\in O}d_j^{-1},&i\in O,\\
+ -Kd_i^{-1}/\sum_{j\in U}d_j^{-1},&i\in U,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+A specific feasible projection is
+\begin{equation}
+\begin{aligned}
+ \min_z\quad&\sum_i d_i^2(z_i-t_i)^2\\
+ \text{subject to}\quad
+ &\sum_{i\in O}z_i=K,\quad\sum_{i\in U}z_i=-K,\\
+ &z_i\geq0\ (i\in O),\quad z_i\leq0\ (i\in U),\quad
+   z_i=0\ (i\notin O\cup U),\\
+ &0\leq b_i+z_i\leq u_i,
+ \quad\text{and any stated additional convex mandate constraints.}
+\end{aligned}
+\label{eq:projection}
+\end{equation}
+The metric penalizes squared deviations in active dollars or standalone residual-risk units, respectively. Additional constraints may include risk caps or exact factor matching. They must be specified before inspecting performance. In the numerical equalization example, solving the holding-bound projection alone already satisfies all reported risk and exposure bands; adding those bands therefore leaves its solution unchanged. For $K=0$, return $z=0$ without dividing by side counts or volatilities. If the candidate and diagnostic restrictions are inconsistent, report no feasible comparison.
+
+Risk matching chooses $k=\TE_*/\sqrt{z\trans\Sigma z}\leq1$ and replaces $z$ by $kz$. Convex constraints containing both $b$ and $b+z$ also contain $b+kz$. The proof does not apply to mandatory minimum activity, fixed side totals, or a turnover ball that excludes the benchmark. Side totals intentionally change in the risk-matched comparison; they remain fixed only in the equal-activity comparison.
+
+\subsection{Construction first-order conditions and forecast uncertainty}
+
+Ignoring inequalities and costs, the active problem with positive-definite $\Sigma$ has Lagrangian first-order condition
+\[
+ \gamma\Sigma a=\widehat\mu-\eta\one,
+ \qquad
+ \eta=\frac{\one\trans\Sigma^{-1}\widehat\mu}
+                 {\one\trans\Sigma^{-1}\one}.
+\]
+Hence $a=\gamma^{-1}\Sigma^{-1}(\widehat\mu-\eta\one)$. The budget removes a common-return component; it does not guarantee $b+a\geq0$. Binding inequalities introduce additional multipliers, which is why the constrained solution is not generally obtained by clipping this vector.
+
+If expected returns are uncertain conditional on information $\mathcal F$, predictive covariance obeys
+\[
+ \Cov(r\mid\mathcal F)=
+ \E[\Cov(r\mid\mu,\mathcal F)\mid\mathcal F]
+ +\Cov(\E[r\mid\mu,\mathcal F]\mid\mathcal F).
+\]
+When the inner conditional mean is $\mu$, the second term is $\Cov(\mu\mid\mathcal F)$. A posterior over ranked expected returns can supply this uncertainty, but marginal posterior variances alone do not supply the cross-security covariances. A historical or predictive risk estimate may already include some of this variation; adding it twice is not prudent conservatism.
+
+For the rank-distortion comparison, the unweighted mean of the stipulated alpha vector is 2\%. Its centered vector, in percentage points, is $(4,0,3,1,-2,-6)\trans$. Cubing and rescaling to the same Euclidean norm preserves all ranks and changes relative gaps. The optimal holdings are:
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Holdings, \%&A&B&C&D&E&F\\
+\midrule
+Calibrated&38.9039&18.0807&24.1020&16.4259&2.4875&0.0000\\
+Distorted&35.5446&19.4834&21.4067&14.7623&8.8030&0.0000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both satisfy full investment, the 40\% holding cap, 4\% tracking-error ceiling, $\pm0.05$ active-beta band, and $\pm15$-percentage-point sector bands. Independent enumeration of the box-constrained quadratic problem's faces reproduces the numerical solutions; the other constraints are satisfied without binding in this example. No conclusion about empirical forecasting skill follows from assuming that the first input vector equals the truth.
+
+\Needspace{12\baselineskip}
+\subsection{An exact multiperiod linking convention}
+
+Let $p_t=1+R_{p,t}$ and $b_t^*=1+R_{b,t}$ denote gross portfolio and benchmark returns over subperiods with consistently treated external flows. If each period has contributions $c_{j,t}$ satisfying $\sum_jc_{j,t}=R_{p,t}-R_{b,t}$, define
+\begin{equation}
+ L_t=\prod_{s<t}p_s\prod_{s>t}b_s^*,\qquad
+ C_j=\sum_{t=1}^TL_tc_{j,t}.
+ \label{eq:link}
+\end{equation}
+Successively replacing benchmark gross-return factors with portfolio factors gives the telescoping identity
+\[
+ \prod_{t=1}^Tp_t-\prod_{t=1}^Tb_t^*
+ =\sum_{t=1}^T\left(\prod_{s<t}p_s\right)
+       (p_t-b_t^*)\left(\prod_{s>t}b_s^*\right)
+ =\sum_jC_j.
+\]
+This assigns contributions to the difference in compounded returns, equivalently the terminal-wealth difference per unit of equal initial capital. For the two-period example, $L_1=0.92$, $L_2=1.054$, and $0.92(-0.001)+1.054(-0.02)=-0.022$. Simple arithmetic summation would give $-0.021$.
+
+This linking convention is exact but asymmetric and not unique. Its future benchmark multipliers are ex-post linking coefficients, not information assumed available to the manager. Include costs as additional period contributions if explaining net returns, and compute the linking factors from the corresponding net portfolio returns. For a money-account attribution with material external flows, reconcile subperiod capital and cash flows before interpreting the result as a dollar contribution.
+
+\section{Verification and source notes}
+
+The accompanying verification program contains the six-stock inputs, sector convention, risk model, forecasts, projection rules, and constrained objectives. It verifies the security, sector, factor, and cost reconciliations; total-risk and active-risk identities; equal-activity and risk-matched feasibility; the zero-forecast and zero-active-risk cases; and the absent-sector conventions. It checks the sizing identity for both expected and realized residuals and the compounding identity over the worked example and 100 reproducible randomized cases.
+
+The constrained forecast allocations are checked with a numerical optimizer and an independent enumeration of box faces. Numerical optimization checks use unrounded inputs; displayed table totals may differ slightly because of rounding. These are reproducibility checks of the stated examples, not tests of whether a risk model or forecast would have worked in a real portfolio.
+
+Source access varies. The book and supplied local manuscripts were read directly in preparing this companion and its preceding analysis. Published claims are limited to the accessible original-paper material, publisher records, and author or institutional copies consulted; this note does not claim to have replicated their data. The early rankings manuscript remains private and preliminary. The references below are self-contained and do not modify the book's shared bibliography.
+
+\Needspace{8\baselineskip}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+
+\bibitem[Almgren and Chriss(2006)]{almgren2006}
+Almgren, R., and N. Chriss (2006).
+Optimal portfolios from ordering information.
+\emph{Journal of Risk} 9(1), 1--47.
+\source{https://www.risk.net/journal-risk/2161042/optimal-portfolios-ordering-information}{Publisher record}.
+
+\bibitem[Artzner et~al.(1999)]{artzner1999}
+Artzner, P., F. Delbaen, J.-M. Eber, and D. Heath (1999).
+Coherent measures of risk.
+\emph{Mathematical Finance} 9(3), 203--228.
+\source{https://doi.org/10.1111/1467-9965.00068}{DOI}.
+
+\bibitem[Bagnara and Vaucher(2025)]{bagnara2025}
+Bagnara, M., and B. Vaucher (2025).
+Risk diversification and extreme risk mitigation.
+\emph{Journal of Empirical Finance} 83, 101649.
+\source{https://doi.org/10.1016/j.jempfin.2025.101649}{DOI}.
+
+\bibitem[Brinson and Fachler(1985)]{brinson1985}
+Brinson, G. P., and N. Fachler (1985).
+Measuring non-U.S. equity portfolio performance.
+\emph{Journal of Portfolio Management} 11(3), 73--76.
+\source{https://doi.org/10.3905/jpm.1985.409005}{DOI}.
+
+\bibitem[Brunnermeier and Pedersen(2009)]{brunnermeier2009}
+Brunnermeier, M. K., and L. H. Pedersen (2009).
+Market liquidity and funding liquidity.
+\emph{Review of Financial Studies} 22(6), 2201--2238.
+\source{https://doi.org/10.1093/rfs/hhn098}{DOI}.
+
+\bibitem[Clarke et~al.(2002)]{clarke2002}
+Clarke, R., H. de Silva, and S. Thorley (2002).
+Portfolio constraints and the fundamental law of active management.
+\emph{Financial Analysts Journal} 58(5), 48--66.
+\source{https://doi.org/10.2469/faj.v58.n5.2468}{DOI}.
+
+\bibitem[Davis and Menchero(2010)]{davis2010}
+Davis, B., and J. Menchero (2010).
+Beyond Brinson: Establishing the link between sector and factor models.
+MSCI Barra Research Paper 2010-14, April 20.
+\source{https://doi.org/10.2139/ssrn.1601929}{Author-deposited record}.
+
+\bibitem[DeMiguel et~al.(2009)]{demiguel2009}
+DeMiguel, V., L. Garlappi, and R. Uppal (2009).
+Optimal versus naive diversification: How inefficient is the $1/N$ portfolio strategy?
+\emph{Review of Financial Studies} 22(5), 1915--1953.
+\source{https://doi.org/10.1093/rfs/hhm075}{DOI}.
+
+\bibitem[Embrechts et~al.(2002)]{embrechts2002}
+Embrechts, P., A. J. McNeil, and D. Straumann (2002).
+Correlation and dependence in risk management: Properties and pitfalls.
+In \emph{Risk Management: Value at Risk and Beyond}, 176--223.
+\source{https://people.math.ethz.ch/~embrecht/ftp/pitfalls.pdf}{Author-hosted 1998 preprint}.
+
+\bibitem[Grinold(1989)]{grinold1989}
+Grinold, R. C. (1989).
+The fundamental law of active management.
+\emph{Journal of Portfolio Management} 15(3), 30--37.
+\source{https://doi.org/10.3905/jpm.1989.409211}{DOI}.
+
+\bibitem[Jagannathan and Ma(2003)]{jagannathan2003}
+Jagannathan, R., and T. Ma (2003).
+Risk reduction in large portfolios: Why imposing the wrong constraints helps.
+\emph{Journal of Finance} 58(4), 1651--1683.
+\source{https://doi.org/10.1111/1540-6261.00580}{DOI}.
+A proof correction by Jagannathan, Ma, and Zhang (2019) is available
+\source{https://doi.org/10.1111/jofi.12824}{here}.
+
+\bibitem[Ledoit and Wolf(2004)]{ledoit2004}
+Ledoit, O., and M. Wolf (2004).
+A well-conditioned estimator for large-dimensional covariance matrices.
+\emph{Journal of Multivariate Analysis} 88(2), 365--411.
+\source{https://doi.org/10.1016/S0047-259X(03)00096-4}{DOI}.
+
+\bibitem[Longin and Solnik(2001)]{longin2001}
+Longin, F., and B. Solnik (2001).
+Extreme correlation of international equity markets.
+\emph{Journal of Finance} 56(2), 649--676.
+\source{https://doi.org/10.1111/0022-1082.00340}{DOI}.
+
+\bibitem[Markowitz(1952)]{markowitz1952}
+Markowitz, H. (1952).
+Portfolio selection.
+\emph{Journal of Finance} 7(1), 77--91.
+\source{https://doi.org/10.1111/j.1540-6261.1952.tb01525.x}{DOI}.
+
+\bibitem[Paleologo(2023)]{paleologo2023}
+Paleologo, G. A. (2023).
+Information Ratio = Selection $\times$ Breadth + Sizing.
+\emph{Journal of Portfolio Management} 49(8), 71--82.
+\source{https://doi.org/10.3905/jpm.2023.1.517}{DOI}.
+The supplied local manuscript informs the normalization used here.
+
+\end{thebibliography}
+\end{document}

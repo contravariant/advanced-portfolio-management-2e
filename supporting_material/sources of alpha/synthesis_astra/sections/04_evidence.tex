@@ -1,0 +1,131 @@
+\section{Simulations or empirical analysis}
+\label{sec:evidence}
+\subsection{What the evidence can and cannot establish}
+The supplied corpus contains secondary discussions of published studies, internal diagnostic summaries, and theoretical examples. It does not contain a return panel, raw forecast vintages, or a reproducible investment backtest. The four primary theory papers used above establish mechanisms under assumptions; their examples do not estimate current market alpha. The empirical studies below test particular links in the chain, using different samples, units, and identification strategies. Their coefficients cannot be pooled into a universal estimate of the sources of alpha.
+
+Table~\ref{tab:evidence} records the central comparisons. The subsequent numerical illustrations use artificial data generated for this survey. They confirm arithmetic and explain mechanisms. They provide no evidence that the assumed information is available in real time or that a strategy earns net returns.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.22\textwidth}p{.28\textwidth}X@{}}
+\toprule
+Study or object & Design and target & Interpretation limit \\
+\midrule
+Schafh\"autle--Veenman & Crowdsourced versus analyst forecasts; earnings beats and announcement returns. & Predicting a published-consensus error is not equivalent to predicting market news. \\
+Martineau & Earnings-surprise sorts/regressions across time, size, and return windows. & The existence of drift depends on era, surprise measure, size, and entry delay. \\
+Haddad--Huebner--Loualiche & Institutional holdings demand system and structural passive-share counterfactual. & Active reaction offsets part of a passive shift; stock elasticity differs from aggregate elasticity. \\
+Sammon--Shim & Quarterly passive demand, holdings, and corporate supply; October 2024 draft. & Issuers respond asymmetrically; quarterly responses are not instantaneous trading counterparties. \\
+Internal KPI scores & Reported correlations for actual-input and forecast-input scores. & No raw panel, primary notes, or verifiable sampling design supplied. \\
+New illustrations & Exact enumeration and seeded artificial draws. & Checks of model implications, not market replication or profitable strategy evidence. \\
+\bottomrule
+\end{tabularx}
+\caption{Evidence is organized by the link being tested, rather than by a common performance ranking.}
+\label{tab:evidence}
+\end{table}
+
+\subsection{Forecasting a beat versus forecasting the price response}
+\citet{schafhautle2024} study 48,586 covered firm-quarters from 2012--2020. Their crowd-minus-Street forecast gap predicts earnings beats but has no significant incremental association with announcement returns (Table 3). Earnings-pessimism announcement spreads decline from 68.2 basis points before coverage to 16.0 afterwards; the latter has $t=1.16$ (Table 4). Revenue results differ, and coverage is nonrandom. The sample favors large firms, with mean CRSP size decile 8.1. Firm and year-quarter clustering addresses dependence within the authors' specification, not selection into crowdsourced coverage. The evidence fits an already-priced-information channel without establishing its universality or proving that crowd coverage alone causes all the change.
+
+This result is consistent with $W$ accounting for much of the extra forecast accuracy in \eqref{eq:whisperdef}. It does not identify $W$ for every company, prove that all competing forecasts are redundant, or show that earlier acquisition of the same information had no value. The appropriate follow-up is to timestamp when each information advantage first becomes available and measure returns after that timestamp.
+
+\citet{martineau2022} use Compustat events through 2019 and I/B/E/S data from 1984--2019, with size splits and alternative surprise measures. In the accepted draft's Table 3, analyst surprises do not positively predict days 2--60 returns outside microcaps from 2006 onward. Shorter-window microcap effects and firms without analyst coverage qualify the conclusion. The paper distinguishes immediate incorporation from later drift; it does not establish that all earnings-related strategies disappeared. Its principal sample ends in 2019, so it is not direct evidence about the current 2026 market. The separate Internet Appendix was not retrieved here.
+
+Taken together, these studies argue against assuming that a known event has a stable, slowly paid return response. They support evaluating the anticipation window, the immediate release, and the executable post-release window separately. They do not select one universal horizon or negate the possibility of private information before a public announcement.
+
+\subsection{Demand elasticity, strategic response, and corporate supply}
+\citet{haddad2025} estimate demand using U.S. institutional portfolios for 2001--2020. Their strategic-response coefficient is 2.97 with standard error 0.47 (Table 2, p.999). A structural counterfactual attributes an approximately 11\% reduction in stock-level demand elasticity to increased passive investment after active investors offset roughly two-thirds of the direct effect (Section V.A). This is model-based inference, not an observed before-and-after causal experiment. Their investor-universe and assets-under-management instruments require exclusion restrictions about omitted demand. Table 3's mean stock elasticity of 0.438 and the distinction from aggregate equity elasticity in footnote 37 preclude treating one multiplier as universal. Their informativeness estimate is imprecise.
+
+The implication for the local linear model is that $A$ is endogenous to the behavior of other investors. A passive share does not remove the same amount of effective risk-bearing capacity in every equilibrium. Nor does a predictable index event identify the response to an unexpected market-wide cash flow. Shock, horizon, denominator, and counterparty all matter.
+
+\citet{sammon2024} examine indexed U.S. stocks over 2002--2021 in the accessible October 3, 2024 draft. Firms accommodate 0.642 percentage points of shares per percentage point of passive demand overall (Table 1), and 0.953 conditional on passive buying (Table 2). Selling is absorbed mainly by a residual group. Their main instrumental-variables estimate is $-0.864$ with standard error 0.389 under their demand sign convention; first-stage $F=23.26$ (Table 4). The instrument uses dissimilar stocks held by the same funds, conditional on earnings surprises and industry-quarter effects. Exclusion remains substantive. Compensation and other issuance account for more than 80\% of accommodation in the decomposition (Section 5.3). These are quarterly equilibrium changes, and the residual group includes measurement error. The 2026 published version exists, but its full text was inaccessible; the coefficients here are explicitly from the 2024 draft.
+
+This evidence motivates the supply slope in \eqref{eq:elasticity}. It does not estimate that slope directly, since the regression relates quantities to quantities and allows other simultaneous adjustments. The asymmetry suggests a testable extension: issuer accommodation may dampen inflow pressure without providing equally strong support during outflows. A firm's payout and issuance policies then affect the realization and downside of a flow thesis, rather than constituting a separate additive alpha stream.
+
+A different shock illustrates why these results need not conflict. In the June 2023 draft of \citet{greenwood2023}, S\&P 500 addition returns from announcement-minus-one to implementation-plus-one, net of the index, average 7.25\% in the 1990s, 5.14\% in the 2000s, and 0.804\% in 2010--2020 (Table 2, PDF p.50). Robust standard errors are 0.8, 0.7, and 0.5 percentage points. The sample excludes specified corporate events and requires holdings data; it is not all index changes. The authors emphasize migration offsets and liquidity provision; SmallCap effects persist. These draft estimates differ from numbers in the later published abstract, so the versions are not mixed here. A statistically insignificant recent mean is not proof of zero impact.
+
+An index-reconstitution event, a structural change in the passive investor share, and quarterly passive inflows are different experiments. Better liquidity around a predictable event can coexist with less elastic ordinary demand and issuer accommodation over a quarter. The appropriate synthesis retains these distinctions instead of averaging the reported multipliers.
+
+Measurement can also generate apparent pressure. \citet{wardlaw2020} identifies a mechanical return component in a standard mutual-fund outflow-pressure measure; the published abstract reports a negligible quarterly decline and no subsequent reversal after removing the direct return terms. This challenges particular measures and instruments, not every liquidity mechanism. Only the author/publisher abstract and bibliographic record were accessible here, so the paper is not represented as fully reviewed. Its role is an explicitly limited methodological warning.
+
+\subsection{The internal KPI evidence is an audit target}
+K reports score correlations $a=.435$, $b=.440$, and $r=.016$. Recomputing from these rounded inputs gives
+\begin{align}
+ ab&=.1914,&\Delta&=r-ab=-.1754,\notag\\
+ q&=\frac{-.1754}{\sqrt{(1-.435^2)(1-.440^2)}}\simeq-.217,
+ &\tau&=\frac{.016}{.1914}\simeq.0836.
+ \label{eq:reported}
+\end{align}
+Thus the attractive product calculation is far from the reported forecast-fed correlation. The chart supplied with K labels 8,692 observations and a residual Pearson correlation of approximately $-.217$, consistent with the recomputation. Neither the count nor a plotted regression slope identifies an effective independent sample size.
+
+These are secondary reported statistics, not independently replicated estimates. The underlying primary notes, label construction, training sample, Appendix E definitions, and event panel are missing. P's rough error calculations hold parts of the denominator fixed and assume cell counts. They do not support a new confidence interval for $\tau$, a test that full transfer is rejected, or an inference that attainable alpha is zero. Joint uncertainty in $(a,b,r)$ and clustered events must be modeled.
+
+The six KPI cells in K show small reported correlations with the return target and larger forecast-to-actual correlations. This pattern motivates the same audit but does not prove one common mechanism. The pooled scalar row is internally inconsistent: its displayed $(r,a,b)=(.008,.38,.13)$ imply $\Delta=-.0414$, rather than the printed $-.037$. We therefore do not use that pooled row for quantitative inference. Ordinary rounding does not reconcile the discrepancy.
+
+An additional caution concerns aggregation. Suppose two equally weighted strata are each centered and standardized, have $q_s=0$, and use $(a_s,b_s)=(.9,.1)$ and $(.1,.9)$. Within each stratum, $r_s=.09=a_sb_s$ and $\tau_s=1$. Pooling gives $a=b=.5$, $r=.09$, and $\tau=.36$. A low pooled ratio can result from a negative association between forecasting ease and return sensitivity even when transfer is exact within each stratum. This is an artificial example; it is not offered as an explanation of the team's numbers without the raw data.
+
+The practical object to diagnose is therefore the entire frozen pipeline: information vintages, outcome definition, universe, weights, feature transformations, fitted reaction map, and execution time. K's report that missing-input routing performs similarly to or better than plug-in forecasts is a useful reason to include that baseline. It is not enough to establish why the forecast block underperforms.
+
+\subsection{New numerical illustrations and reproducibility}
+\label{sec:numerics}
+The accompanying \texttt{calculations.py} uses a fixed seed, \texttt{20261126}, and 200,000 independent artificial draws. It saves analytic calculations, simulation estimates, and figures. Exact finite-state enumeration checks the catalyst formulas; Gaussian draws check the forecast-transfer identity. These are new illustrations, not reproductions of the empirical papers.
+
+\paragraph{Catalyst resolution.}
+For the permit payoff with $P_0=100$, $p=.65$, and terminal advantage $6$, Table~\ref{tab:capture} varies only public-signal accuracy. All costs and risk compensation remain zero. The table follows exact enumeration. At 75\% accuracy, the seeded simulation gives an expected gain of 1.4604 dollars with Monte Carlo standard error 0.02212, compared with the exact 1.50 dollars. This is a check of the same assumed mechanism.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Signal accuracy $a_Z$ & Capture $\chi$ & Expected dollar gain by exit \\
+\midrule
+0.50 & 0.00 & 0.00 \\
+0.60 & 0.04 & 0.24 \\
+0.75 & 0.25 & 1.50 \\
+0.90 & 0.64 & 3.84 \\
+1.00 & 1.00 & 6.00 \\
+\bottomrule
+\end{tabular}
+\caption{Exact artificial catalyst calculations. Since the entry price is 100, dollar gains also equal percentage returns numerically.}
+\label{tab:capture}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/capture.pdf}
+\caption{The catalyst's posterior resolution governs the fraction of a fixed terminal disagreement realized by exit. Exact curves and exact grid-point markers from the binary model; the separate simulation check is reported in the text. No market parameters are estimated.}
+\label{fig:capture}
+\end{figure}
+
+\paragraph{KPI accuracy without news.}
+Set $\sVar(W)=.25$, $\sVar(N)=.75$, $\ell=1$, and $\sVar(\varepsilon)=2.765625$, as in K's illustration. With $F=W$, the exact values are $a=.5$, $b=.4$, $q\simeq-.252$, and $r=0$. Adding independent forecast noise $\eta$ worsens KPI correlation. Removing that noise improves KPI correlation but leaves return correlation zero. Introducing a genuinely pre-event signal represented ex post by $F=W+.2N$ instead gives $a\simeq.756$, $r\simeq.151$, and $\tau=.5$; $q$ remains approximately $-.252$. This explicitly refutes the idea that eliminating a negative partial correlation is the correct economic target.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/transfer.pdf}
+\caption{Accurate prediction of already-priced information can improve the KPI leg while leaving the return leg at zero. Analytic correlations and simulated checks use the stated artificial Gaussian process. The signal containing $N$ is a covariance representation, not use of future news as a live feature.}
+\label{fig:transfer}
+\end{figure}
+
+The simulation's sampling discrepancy is not parameter uncertainty about a real trading strategy. It only reflects a finite random sample from a fully specified artificial distribution. Repeating the experiment with another seed would add no economic identification. The exact identities, rather than a favorable random draw, support the deductions.
+
+\subsection{Research designs implied by the synthesis}
+The original deductions suggest falsifiable comparisons, not immediate trading recommendations. Each design needs point-in-time data and a predetermined decision rule. The following sequence preserves the distinction between forecasting and trading skill.
+
+\paragraph{Experiment 1: distinguish consensus correction from price news.}
+For each event, store the publication time of the consensus, the analyst or model forecast, each revision, any guidance, the release, and the first feasible execution quote. Compare a controls-only baseline, a direct-return model, a KPI plug-in model, and a model adding an independently timestamped market-expectation proxy. Evaluate both forecast errors and returns after the forecast timestamp. Improvement in KPI error with no incremental executable return supports a transfer problem; it does not identify its cause. A proxy that adds predictive power only after the release is not a pre-release feature.
+
+\paragraph{Experiment 2: vary the realization clock.}
+Estimate separate targets for pre-release anticipation, release-to-first-executable-quote movement, and returns from feasible entry to several fixed exits. Fit outcome probabilities and conditional reactions separately. The binary proposition predicts, in its regime, that more resolving events transmit a larger fraction of a given valuation disagreement. Testing that prediction requires an independently specified state and likelihood, or a transparent proxy for resolution. Regressing realized returns on a fitted ``capture'' ratio built from the same returns would be circular. The extension to multiple business states is not generally one scalar coefficient; different disclosures reveal different directions of the payoff vector.
+
+\paragraph{Experiment 3: test the forecast interface.}
+Train one reaction model on realized inputs and another on archived forecasts available at deployment, using identical training cutoffs and controls. A third model integrates the joint conditional distribution of KPI outcomes. This diagnoses sensitivity to a mismatch between training and served inputs, but does not by itself identify whether the forecasts reconstruct already-priced information. Distinguishing those explanations also requires the independent expectation proxies and timing comparisons in Experiments 1 and 2. There is a relevant analytical precedent in \citet{marzban2006}, who distinguish statistical fitting on model forecasts from fitting on observations and later substituting forecasts. Their linear-model comparisons also acknowledge finite-sample estimation costs. That is a methodological analogy from meteorology, not financial evidence. Success here must be demonstrated on the same executable return target after estimated transaction costs.
+
+\paragraph{Experiment 4: test counterparties and funding jointly.}
+Forecast group-level orders and corporate supply responses at matched daily, monthly, and quarterly horizons. Interact anticipated buying and selling with predetermined issuance capacity and leverage or funding exposure. The supply extension predicts weaker impact where the relevant side of supply is more elastic; the funding model predicts that apparent event alpha may be lost before exit. Test price paths and actual stopping rules, not just scheduled endpoint returns. Firm decisions and fund flows both respond to information, so a causal interpretation requires a defensible instrument or a carefully delimited structural model. Delayed ownership and share-count reports cannot be used as if observed contemporaneously.
+
+\paragraph{Evaluation common to all four.}
+Use forward chronological splits with label-availability checks, event grouping, and a buffer where return windows overlap. All estimates of normalizations, surprise scales, price-response functions, and cost models belong inside the training procedure. Select model complexity and exit rules on validation data; use an untouched final period or a genuinely prospective ledger for the reported decision. For language-model forecasts, a historical timestamp in a prompt is not evidence that the model's training data excluded the future event. Contamination can bias comparisons in either direction, so a suspect historical result is not automatically an upper bound.
+
+Report paired differences in forecast loss, IC, gross and net return, turnover, tail loss, and the incremental portfolio objective. Use dependence-aware uncertainty: event grouping for repeated forecast vintages, date blocks for common shocks, and an explicit treatment of firm persistence. Jointly resample $a,b,r$ before deriving $\Delta$ or $\tau$; avoid ratio inference when the denominator is weak. Record the family of tried specifications and adjust the inferential claim for selection. A single large $t$ statistic is not a universal multiple-testing correction.
+
+The stopping decision for research should be equally explicit. Reject a proposed trading use if prospective net incremental performance fails its prespecified threshold, even if KPI accuracy improves. Retain a forecast as a business-analysis tool if it is useful there. Revisit the market model if odds are calibrated but conditional reactions systematically fail. Revisit funding and execution if the event forecast works but the implemented position does not survive or capture it. These outcomes distinguish where the chain fails and what additional evidence could repair it.

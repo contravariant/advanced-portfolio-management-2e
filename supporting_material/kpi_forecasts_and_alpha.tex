@@ -1,0 +1,252 @@
+% Compile independently with: latexmk -pdf kpi_forecasts_and_alpha.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.02in,top=.87in,bottom=.87in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,newpxtext,newpxmath,microtype,booktabs}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{182D36}
+\definecolor{accent}{HTML}{17655E}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={What number must earnings beat?},pdfsubject={KPI forecasts, market clearing and event alpha}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}KPI forecasts and earnings-event alpha}
+\fancyhead[R]{\sffamily\small\color{ink}\nouppercase{\rightmark}}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.04}
+\raggedbottom
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{accent}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{1pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\J}{\mathcal J}
+\begin{document}
+\markright{Market clearing}
+\section*{What number must earnings beat?}
+A restaurant is about to report same-store sales growth. The published forecast is
+4\%, John expects 5\%, and the stock is priced for 6\%. Sales come in at 5\%.
+John called the number exactly. If stronger sales raise value and this is the only
+news, the stock falls. John's forecast supports a short if he can also tell what
+other investors have priced. Where does the 6\% come from, and how could he know it
+before the release?
+
+\subsection*{One report, two clearing prices}
+Let \(K\) be the reported key performance indicator (KPI), measured here in
+percentage points, so \(K=5\) means 5\% growth. Investor \(i\)'s pre-release
+forecast is \(x_i\). She values everything else in the business at \(a_i\)
+dollars per share. Each extra point of growth adds \(\beta>0\) dollars per share
+to her valuation. The positive sensitivity \(\beta\) is common across investors.
+Her valuation is therefore \(a_i+\beta x_i\) before the release and
+\(a_i+\beta K\) afterward.
+
+At either auction, let \(d_i>0\) be the additional shares she will hold for each
+dollar by which her valuation exceeds the price. A larger \(d_i\) means more
+capital is available to act on her view. Write \(P_-\) for the price just before
+the release and \(P_+\) for the price just after. Her desired holdings are
+\[
+ q_i^-=d_i(a_i+\beta x_i-P_-),\qquad
+ q_i^+=d_i(a_i+\beta K-P_+).
+\]
+A desk facing a risk charge of \(q^2/(2d_i)\) dollars on a position of \(q\)
+shares buys until its marginal charge \(q/d_i\) equals its expected gain per
+share. This gives the demand schedules above. Investors submit them simultaneously
+at each auction and can use earlier quotes when forming forecasts. Hold
+\(a_i,d_i\) and the supply \(S\) that these investors must hold fixed across
+the release. The firm reports the KPI exactly, while uncertainty about the
+rest of the business remains.
+
+Let \(D=\sum_i d_i\), \(w_i=d_i/D\), and \(\bar a=\sum_i w_i a_i\).
+Both auctions must allocate the same \(S\) shares. Summing the bids and solving
+for each clearing price gives
+\[
+ P_-=\bar a+\beta m-S/D,\qquad P_+=\bar a+\beta K-S/D,
+ \qquad m=\sum_i w_i x_i .
+\]
+\begin{equation}
+ \boxed{\;P_+-P_-=\beta(K-m).\;} \label{eq:price}
+\end{equation}
+The \emph{priced forecast} \(m\) is the KPI number that leaves the share price
+unchanged on release. A desk that trades twice as many shares per dollar of
+disagreement gets twice the weight. Even after John observes \(P_-\), he can be unsure
+of \(m\) because the same price can reflect a higher sales forecast and a lower valuation
+of the rest of the business. If he knows \(\beta\) and \(\bar a-S/D\), he can
+instead solve for \(m\) directly.
+
+If each desk attaches its own fixed positive dollar sensitivity \(\beta_i\)
+to sales, the same derivation gives
+\[
+ P_+-P_-=\bar\beta(K-m_\beta),\qquad
+ \bar\beta=\sum_i w_i\beta_i,\qquad
+ m_\beta=\frac{\sum_i d_i\beta_i x_i}{\sum_i d_i\beta_i}.
+\]
+A desk's forecast then matters to the extent that a sales revision changes
+its valuation \emph{and} it trades on that change. Below we use a common
+\(\beta\) to isolate the effect of disagreement about the number.
+
+\newpage
+\markright{Public and private forecasts}
+\section*{What does John know at entry?}
+\subsection*{The published number is a starting point}
+Let \(C\) be the published sell-side consensus. Suppose the public information
+available when forecasts are formed gives a conditional mean \(\mu_0\) and
+variance \(v_0\) for \(K\). If guidance has changed since some analysts last
+updated, \(\mu_0\) can differ from \(C\). Investor \(i\) also observes
+\(s_i=K+\epsilon_i\), a private reading with zero-mean error of variance
+\(v_i>0\). For a Gaussian public prior and Gaussian error independent of
+the KPI and public information, her forecast is
+\[
+ x_i=\mu_0+k_i(s_i-\mu_0),\qquad k_i=\frac{v_0}{v_0+v_i}.
+\]
+Substituting these forecasts into the clearing price gives
+\[
+ m-C=(\mu_0-C)+\sum_i w_i k_i(s_i-\mu_0).
+\]
+One part of an anticipated beat is visible to anyone who updates stale estimates.
+The other comes from private readings backed by capital. Errors can be correlated
+across desks. Five desks using the same card feed can bid up the price on the
+same faulty reading. The identity \(K-C=(m-C)+(K-m)\) always holds. The two terms
+on the right are orthogonal if \(m\) is a calibrated conditional expectation
+given information that includes \(C\). Market clearing alone does not establish
+that property.
+
+\subsection*{Two forecasts on John's ticket}
+Treat John as a small trader. Given his entry information, let \(j\) be his
+forecast of \(K\) and \(h\) his forecast of \(m\). By (\ref{eq:price}), his expected
+gain on one long share is \(\beta(j-h)\). Divide by the entry price for an
+expected return. In an event window with cash and factor returns hedged, this
+is his forecast of gross residual return. If the all-in round-trip cost is \(c\)
+dollars per share on either side, the trade he expects to earn money is long
+when \(\beta(j-h)>c\), short when \(\beta(h-j)>c\). Otherwise he passes.
+
+\subsection*{When does extra information earn money?}
+Write \(Y=K-m\). Let \(\G\) be public information at entry, including the
+executable price, and \(\J\) the same information plus John's research. Under the
+actual distribution, his incremental forecast of the unpriced surprise is
+\[
+ g=\E[Y\mid\J]-\E[Y\mid\G].
+\]
+A signal that raises John's estimate of both \(K\) and \(m\) by one point leaves
+\(g\) unchanged. For a position of \(t g\) shares, with \(t>0\) fixed and \(\beta\)
+constant, expected gross dollar profit satisfies
+\begin{equation}
+ \E[tg(P_+-P_-)]=t\beta\,\E[g^2]. \label{eq:edge}
+\end{equation}
+Indeed, \(\E[g\mid\G]=0\) and \(\E[gY]=\E[g\,\E(Y\mid\J)]=\E[g^2]\).
+The quantity \(\E[g^2]\) is also the reduction in mean squared forecast error for
+\(K-m\) from adding John's information. This rule covers costs in expectation
+if \(\beta\,\E[g^2]>c\,\E[|g|]\). With an estimated signal \(\widehat g\), the
+corresponding test is \(\beta\,\E[\widehat gY]>c\,\E[|\widehat g|]\).
+
+\newpage
+\markright{A worked earnings event}
+\section*{Who buys when the stock falls?}
+Three desks set the price of the restaurant stock. John is small enough to
+trade at their clearing price. Assume \(\beta=\$2\) per percentage point of sales
+growth. The desks' forecasts and capacities before the release are shown below.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Desk & Forecast \(x_i\) & Shares per \$1, \(d_i\) & Weight \(w_i\) & Trade on release\\
+\midrule
+A & 4\% & 1,000 & 25\% & \(+4{,}000\) shares\\
+B & 6\% & 1,000 & 25\% & \(0\)\\
+C & 7\% & 2,000 & 50\% & \(-4{,}000\) shares\\
+\bottomrule
+\end{tabular}
+\end{center}
+The priced forecast is \(0.25(4)+0.25(6)+0.50(7)=6\). At a \$100 entry price,
+a report of 5\% moves the price by \(\$2(5-6)=-\$2\), to \$98. If John expected
+5\% and estimated the hurdle at 6\%, he shorts. With round-trip costs of \$0.20
+per share, he realizes \$1.80 per share. Using the 4\% published consensus as
+his hurdle would have led him to buy on the same business forecast.
+
+Desk A buys into the drop. Sales beat \emph{its} forecast by one point, so its
+valuation rises \$2. The stock price falls \$2. The gap between its valuation and
+the price widens by \$4, enough to buy 4,000 shares. Desk B cuts its valuation by
+the same \$2 as the price decline and holds still. Desk C sells 4,000 shares.
+The trades sum to zero. In general, subtracting each desk's two demand
+schedules and using (\ref{eq:price}) gives
+\begin{equation}
+ \Delta q_i=d_i\beta(m-x_i),\qquad
+ \underbrace{\tfrac12\sum_i|\Delta q_i|}_{\text{shares changing hands}}
+ =\tfrac{\beta}{2}\sum_i d_i|x_i-m|. \label{eq:volume}
+\end{equation}
+The mean forecast sets the price hurdle. Dispersion around that mean determines
+how much stock investors trade among themselves. In this example, even a 6\%
+report would induce the same 4,000-share transfer at an unchanged price. This
+sharp prediction comes from the common sensitivity and fixed demand slopes.
+
+\subsection*{What if the same report also brings margin news?}
+Suppose the 5\% report also reveals that fewer discounts were needed to attract
+customers. If the margin news lifts the desks' weighted valuation of the rest
+of the business by \$3 per share, the stock gains \$1 despite missing the 6\%
+sales hurdle. More generally, allow the non-KPI valuations and the supply that
+active investors must absorb to change, while keeping \(d_i,\beta\) fixed. Then
+\[
+ \Delta P=\beta(K-m)+\sum_i w_i\Delta a_i-\frac{\Delta S}{D}.
+\]
+John can forecast this second component too. Given a particular sales print,
+what will buyers learn about margins or guidance, and how much will that change
+what they are willing to pay?
+
+\newpage
+\markright{Evidence and critique}
+\section*{How would we tell if this works?}
+\subsection*{Collect forecasts before anyone sees the answer}
+Start with restaurant same-store sales and use each company's published
+definition. Before each release, freeze the Street consensus, John's KPI estimate
+and his estimate of the number priced. Ask other desks privately for their
+own forecasts and the size of their position change for a \$1 improvement in
+expected value. Keep the submissions sealed until the cutoff. Sharing estimates
+can change subsequent forecasts, as Da and Huang found by varying forecast
+visibility on Estimize [1]. Record the entry quote, the first public release,
+concurrent margin and guidance news, and a fixed executable exit.
+
+\subsection*{Give the theory three separate tests}
+\textbf{Price.} Form a pre-release estimate \(\widehat m\) from the panel,
+excluding John. Across held-out announcements compare the explanatory power of
+the public surprise \(K-C\) with that of \(K-\widehat m\), controlling for other
+release news and factor moves. Within a group with common \(\beta\), the model
+predicts coefficients \(+\beta\) on \(K-C\) and \(-\beta\) on \(m-C\) when the
+true hurdle is observed. At the same reported beat, a stock with a higher
+pre-recorded hurdle should rise less. Compare equal weights with capacity weights
+and use disjoint panels to gauge how noisy the estimate of \(m\) is. A convenience
+sample may miss the desks setting the price.
+
+\textbf{Trading.} On the same held-out quarters, score John's forecast against
+the Street consensus, the sealed panel, and his own estimate of the hurdle.
+Trade each difference using sizing and cost rules fixed before the test. Grade KPI
+errors against reported sales and trades against net residual returns. In the
+sample of Schafhäutle and Veenman [2], the gap between crowd and sell-side forecasts
+predicted earnings and revenue surprises and had no significant association with
+announcement returns.
+
+\textbf{Volume.} Equation (\ref{eq:volume}) predicts more reallocation with more
+pre-release disagreement, even for small price changes. Test the prediction on
+signed position changes if available. Exchange volume also includes liquidity
+trades and repeated turnover. A dependence on the size of the sales surprise
+after fixing disagreement would point toward heterogeneous sensitivities or
+changing capacity. Kim and Verrecchia [3] analyze a related mechanism in which
+differences in information precision affect announcement trading.
+
+\subsection*{Connection to the book}
+Equation (6.3), p.~93, separates the published surprise into the priced whisper
+and the unpriced innovation. Here the whisper is \(m-C\), constructed from bids.
+In the restaurant example in \S6.3.1, pp.~96--98, lowering the chance of a rally
+\emph{given} strong sales from 80\% to 70\% changes expected net profit from
+\(+\$0.90\) to \(-\$0.15\) while the sales forecast stays fixed. That is the
+practical reason to elicit John's view of the reaction as well as the report.
+
+{\footnotesize\raggedright
+[1] Da and Huang (2020), \href{https://doi.org/10.1287/mnsc.2019.3294}{Harnessing the Wisdom of Crowds}.
+\enspace [2] Schafhäutle and Veenman (2024), \href{https://doi.org/10.2308/TAR-2021-0055}{Crowdsourced Forecasts and the Market Reaction to Earnings Announcement News}.
+\enspace [3] Kim and Verrecchia (1991), \href{https://doi.org/10.2307/2491051}{Trading Volume and Price Reactions to Public Announcements}.\par}
+\end{document}

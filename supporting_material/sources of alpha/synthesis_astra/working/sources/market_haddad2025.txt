@@ -1,0 +1,2626 @@
+American Economic Review 2025, 115(3): 975–1018
+https://doi.org/10.1257/aer.20230505
+
+
+
+
+                    How Competitive Is the Stock Market?
+               Theory, Evidence from Portfolios, and Implications
+                       for the Rise of Passive Investing†
+                   By Valentin Haddad, Paul Huebner, and Erik Loualiche*
+
+                The conventional wisdom in finance is that competition is fierce
+                among investors: if a group changes its behavior, others adjust their
+                strategies such that nothing happens to prices. We estimate a demand
+                system with flexible strategic responses for institutional investors in
+                the US stock market. When less aggressive traders surround an inves-
+                tor, she adjusts by trading more aggressively. However, this strate-
+                gic reaction only counteracts two-thirds of the impact of the initial
+                change in behavior. In light of these estimates, the rise in passive
+                investing over the last 20 years has made the demand for individual
+                stocks 11 percent more inelastic. (JEL G11, G14, G23, G41)
+
+
+         What happens to equilibrium prices when a subset of investors change their
+      behavior? For example, what are the implications of investors switching to pas-
+      sive strategies, which has occurred on a large scale over the last few decades?1
+      Answering such questions relies crucially on how other investors react to changes.
+      Under the common view that financial market participants compete fiercely with
+      each other, the answer is simple: nothing happens because other investors pick up
+      any slack left by those changing their behavior.2 Casually said, if you stop looking
+      for $20 bills on the floor, someone else will replace you. This paper proposes a
+      framework to quantify these strategic responses, combining information from prices
+
+          * Haddad: UCLA Anderson School of Management and NBER (email: vhaddad@ad.ucla.edu); Huebner:
+      Stockholm School of Economics (email: paul.huebner@hhs.se); Loualiche: University of Minnesota Carlson School
+      of Management (email: eloualic@umn.edu). Mikhail Golosov was the coeditor for this article. We thank the edi-
+      tor and three anonymous referees as well as Hengjie Ai, Philip Bond, Hui Chen, Judith Chevalier, Alex Chinco,
+      Carole ­ Comerton-Forde, Shaun Davies, Victor DeMiguel, Xavier Gabaix, Sergei Glebkin, Matthieu Gomez,
+      Johan Hombert, Harrison Hong, Marcin Kacperczyk, Ralph Koijen, Peter Kondor, Hanno Lustig, Mina Lee, Rob
+      Richmond, Marco Sammon, Dimitri Vayanos, Laura Veldkamp, Moto Yogo, and seminar participants at CU Boulder,
+      Unil/EPFL, Harvard Business School, INSEAD, Minnesota Carlson, Nova, SAIF, Stockholm School of Economics,
+      NYU, Princeton University, UCLA, University of Maryland, USC, Washington University in Saint Louis, UIC,
+      WU Vienna, University of Wisconsin at Madison, Virtual Finance Workshop, Asian Finance Association meetings,
+      EUROFIDAI, NBER Asset Pricing Summer Institute, NBER ­Long-Term Asset Management, PHBS Workshop,
+      UBC Winter Finance, Adam Smith Workshop, SFS Cavalcade, ­HEC-CEPR Conference, LSE Dysfunctional Finance
+      Conference, WFA, NBER Industrial Organization Summer Institute, Minnesota Macro Workshop, EFA, Q Group
+      Fall Seminar, and AFA. Haddad acknowledges financial support from the Fink Center for Finance and Investments at
+      UCLA Anderson. Huebner acknowledges financial support from the Swedish House of Finance.
+          † Go to https://doi.org/10.1257/aer.20230505 to visit the article page for additional materials and author
+      disclosure statement(s).
+          1
+            For example, the ICI fact book (Investment Company Institute 2020) reports that the total assets of passive
+      mutual funds in the United States have increased from $11 billion to $2.8 trillion between 1993 and 2020.
+          2
+            In his discussion of Fama’s work on efficient markets, Cochrane (2013, p. 2) emphasizes how intensely finan-
+      cial market participants look for investment opportunities: “other fields are not so ruthlessly competitive as financial
+
+                                                                975
+976                                  THE AMERICAN ECONOMIC REVIEW                                    MARCH 2025
+
+
+
+and portfolio positions. We implement the framework for the US stock market and
+study its implications for the rise of passive investing.
+   We find that investors react to the behavior of others in the market: when an inves-
+tor is surrounded by less aggressive traders—that is, with a lower price elasticity of
+demand—she trades more aggressively. While this reaction mitigates the equilib-
+rium consequences of changes in individual behavior, it is not nearly as strong as in
+the common view of irrelevance of market organization. For instance, our estimates
+suggest that this strategic response reduces the direct impact of an increase in pas-
+sive investing by two-thirds. An increase as large as the one observed over the last
+20 years leads to substantially more inelastic aggregate demand curves for individ-
+ual stocks, by 11 percent.
+   To get to these answers, we proceed in three steps. Intuitively and in line with
+many theories, we first formalize the degree of strategic response between investors:
+How much does my demand elasticity respond to the elasticity of others? When
+investors compete strongly for trading opportunities, their strategies respond more
+to how others are trading. Second, we provide a framework to quantify these stra-
+tegic responses and their implications for prices. We write down a demand system
+(à la Koijen and Yogo 2019) where not only prices but also demand elasticities
+are the equilibrium result of investors’ interactions. Third, we estimate the model
+using detailed portfolio positions of institutional investors in the US stock market.
+We quantify the impact of a rise in passive investing and decompose the sources of
+evolution in demand for individual stocks.
+   Why is the degree of strategic response so central to financial markets? A more
+elastic demand curve implies more aggressive trading: the investor increases their
+position a lot when the asset is cheap. In standard price theory, only a consumer’s
+preferences determine their demand elasticity; your demand for apples depends on
+how you trade off money and apples. In contrast, an investor’s choice of elasticity
+in financial markets also depends on the behavior of other investors. If others are
+not trading aggressively, investment opportunities arise, and you have more incen-
+tives to trade aggressively. In an idealized view, there is always somebody on the
+lookout for good deals, and this response is so strong that it compensates for any
+initial change in investor behavior. In practice, many aspects limit the strength of
+this reaction. Changing your strategy might require new information to identify
+profitable trades (Grossman and Stiglitz 1980), overcoming contractual frictions
+(e.g., investment mandates) that limit flexibility in setting trading strategies, hav-
+ing incentives to maximize ­risk-adjusted returns (Chevalier and Ellison 1997), or
+having high cognitive sophistication (Eyster, Rabin, and Vayanos 2019). More
+generally, investors face limits to arbitrage (Shleifer and Vishny 1997). Finally,
+while the issue of how investors compete in setting their trading strategies is dis-
+tinct from whether there is perfect competition for the asset (­price-taking behav-
+ior), market power also weakens the degree of strategic response (Kyle 1989).3
+
+markets.” Thaler (2015) also discusses the common view among economists that even if investors blunder, prices
+fix themselves in equilibrium, what he calls the “invisible handwave argument.” While rarely formalized, this view
+underlines most of the literature assuming away the structure of the financial sector and focusing on representative
+agent models.
+     3
+       Going back to Kreps and Scheinkman (1983), it is understood that ­price taking is not the only aspect shaping
+competition.
+VOL. 115 NO. 3              HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                              977
+
+
+
+ Despite their pervasiveness in the theoretical literature, strategic responses have
+ been absent from the recent literature building empirical equilibrium models of
+ investor demand.4
+    We entertain all of these mechanisms by taking a s­emistructural approach:
+investors follow exogenous but flexible investment strategies, and the market must
+be in equilibrium. We assume that each investor’s demand elasticity combines
+an i­nvestor-specific component and a reaction to the aggregate demand elasticity
+prevalent in the market. The degree of strategic response is the intensity of this
+reaction. An equilibrium combines two layers. First, the elasticities of all investors
+must be consistent with each other: the average of all investor elasticities must
+be equal to the aggregate elasticity. Second, the asset price is such that the sum
+of all demand curves evaluated at this price equals the supply of the asset. The
+simplicity of this framework does not impede its richness. We show that all of the
+aforementioned foundations for investor strategic responses map to the structure
+of our model.5
+    What happens when a group of investors becomes passive? Their investment strat-
+egy turns irresponsive to the price of the asset; hence, their demand elasticity goes to
+zero. This change pushes the aggregate elasticity down, prompting other investors to
+respond, potentially compensating for the direct effect. When the strategic response
+is strongest, this reaction completely offsets the direct effect. The equilibrium mar-
+ket elasticity remains unchanged, and so is the behavior of the asset price. This situ-
+ation corresponds to the null hypothesis of “fiercely competitive financial markets.”
+On the other extreme, if investors do not react, the elasticity provided by the traders
+who became passive is just lost. More generally, we derive a simple formula for the
+­pass-through of a rise in ­passive investing to aggregate elasticities as a function of
+ the degree of strategic response.
+    We parameterize the demand system in the style of Koijen and Yogo (2019a) to
+ take it to the data. In particular, the specification entertains rich heterogeneity across
+ investors. However, unlike in Koijen and Yogo (2019a), one cannot independently
+ estimate the demand of each institution. Because of the strategic response, the
+ demand elasticities of all investors are intertwined and must be solved simultane-
+ ously. This elasticity equilibrium creates three challenges that we overcome.
+    First, the interaction between investors through their elasticity decisions intro-
+ duces a reflection problem (Manski 1993): a market with high elasticity could result
+ from either high individual elasticities or strong positive spillovers. The ­cross sec-
+ tion of stocks provides a solution to this issue: the same investor faces a different
+ mix of competing investors for each stock, therefore a different aggregate demand
+ elasticity. This variation allows us to isolate the spillover from the ­individual-specific
+ component of elasticity. This argument faces a ­chicken-and-egg question. We need
+ to know the elasticities of other investors to implement this comparison. But esti-
+ mating these investors’ elasticities requires knowing the initial investor’s elasticity
+
+
+
+     4
+       As such, our framework addresses a common Lucas critique of these models that the demand for assets is not
+a fixed characteristic of investors.
+     5
+       Vives (2011) and Rostek and Weretka (2012) are theoretical antecedents of this approach by formalizing the
+notion of equilibrium in linear demand schedules when there are finitely many players and market power.
+978                                  THE AMERICAN ECONOMIC REVIEW                                    MARCH 2025
+
+
+
+in the first place. We derive and verify conditions on the graph of i­nvestor-stock
+connections under which these problems can be solved simultaneously.
+    Second, both the price and the aggregate elasticity are equilibrium quantities
+and therefore depend on portfolio decisions, leading to an endogeneity challenge
+in demand estimation. We construct an instrument for each of these variables using
+variations in investment universe across investors. Stocks that more investors can
+buy naturally have more money chasing them and a higher price, an instrument
+introduced in Koijen and Yogo (2019a). For the aggregate elasticity, we introduce
+a new ­model-based instrument combining the variation in investment universe with
+the estimated individual component of elasticities.
+    Third, the inclusion of rich investor heterogeneity, the need to solve for an elas-
+ticity equilibrium, and the presence of a ­model-based instrument all concur to a
+seemingly intractable estimation. We develop a computationally efficient algorithm
+that estimates the model.
+    Our estimates suggest a substantial amount of strategic response. If the aggregate
+elasticity for a stock increases by one, an individual investor decreases her elas-
+ticity of demand by three. We confirm the robustness of this finding to deviations
+from our identification assumptions in a battery of specifications: alternative con-
+structions of the instruments, more weights on large investors, additional controls,
+etc. Across these specifications, the estimated strategic response remains between
+2.30 and 3.27. The positive value of χ supports theories of strategic responses
+emphasizing substitutability (e.g., based on endogenous information acquisition)
+rather than complementarity (e.g., based on market power). This competition among
+investors stabilizes the levels of aggregate elasticity. Intuitively, when a very aggres-
+sive investor trades a specific stock, other investors in this stock adjust by becoming
+less aggressive. This force implies about 50 percent less ­cross-sectional variation in
+elasticity across stocks than estimates that ignore strategic interactions, highlighting
+the importance of these interactions.
+    We use these estimates to assess the impact of a rise in passive investing. To
+do so, we ask how equilibrium elasticities change when a fraction of investors
+exogenously becomes passive. We obtain a simple formula for the ­pass-through
+of a change in the fraction of active investors to the aggregate elasticity. This
+­pass-through solely depends on the degree of strategic response and the initial
+ fraction of active investors. It is decreasing in both quantities. Empirically, we find
+ this ­pass-through to be about 0.33. A third of a change in the fraction of active
+ investors translates into a reduction in demand elasticity. Given the 32 percent
+ decrease in active investing over the last 20 years that we observe in the data, this
+ effect yields a reduction in elasticities of 11 percent. This is a sizable change: in
+ the context of many models, it would lead to less informative and more volatile
+ prices, as well as more price impact—we confirm these connections empirically
+ in the ­cross section. This result is our main empirical conclusion: while the effects
+ of competition in strategies are strong, the stock market is far from the common
+ view.6
+
+
+    6
+      In this case, the ­pass-through is zero: a rise in passive investing has no impact. On the other hand, without
+strategic effects, the ­pass-through is 1, leading to a 32 percent decrease in elasticity.
+VOL. 115 NO. 3              HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                              979
+
+
+
+    A potential concern is that the model ignores some forces to maintain tracta-
+bility. For example, some theories predict that the strategic response depends on
+who is switching to passive investing beyond their initial elasticity. Or, these inter-
+actions could occur not only through existing investors changing their strategies
+but also through the entry or exit of new investors. To assess the presence of these
+other mechanisms, we regress changes in aggregate elasticity on changes in passive
+investing at the stock level, zooming in on several sources of variation. Confirming
+our model estimate, we find a ­pass-through of about a third irrespective of whether
+we include stock or date fixed effects or even instrumenting for passive investing
+using index inclusions.
+    The model also provides an account of the actual evolution of the demand for
+stocks over the last 20 years. Our model finds two important sources of changes
+in elasticity. First, the fraction of passive investors has increased steadily over our
+sample. Second, the ­investor-specific component of the elasticity of active investors
+has also experienced significant changes: initially increasing until 2007, then trend-
+ing downward, and dropping overall. This second dimension is interesting because
+it suggests a role for ­market-wide shifts in individual strategies beyond the rise of
+passive investing, such as developments in computing power and access to big data.7
+The presence of these other l­ong-term changes in investor behavior also highlights
+the danger of assessing theories of the impact of passive investing purely based on
+aggregate trends, an issue that our structural approach steers clear of. We also find
+that strategic responses played an important role: active investors also increased
+their equilibrium elasticity in response to the broad decrease in aggregate elastici-
+ties. In a counterfactual exercise in which we shut down the strategic responses, we
+find that elasticities would have decreased about twice as much. In contrast, with
+strong strategic responses, they would have barely moved.
+    Taken together, our results highlight the importance of a more nuanced approach
+to how investors compete in financial markets. No, it is not the case that “financial
+markets are fiercely competitive” and that all shocks are fully absorbed by other
+investors. But also, no, it does not mean that investors do not interact at all. This
+framework is a first step toward quantifying the degree of strategic response and its
+implications. Our estimates suggest that these interactions played an essential role
+in shaping the response to the rise of passive investment. This strategic response
+is likely important for many other questions about investor demand; we sketch the
+implications of our framework beyond the rise in passive investing. What happens
+when a large set of financial institutions must change their trading because of new
+regulations? What happens when some sophisticated specialized investors get in
+financial trouble?
+
+   Contribution to the Existing Literature.—The idea that investors compete with
+each other when choosing their strategies has a long history in finance. Grossman
+and Stiglitz (1980) first formalize the notion of competition for information between
+investors and show it does not lead to informationally efficient markets.8 Kyle
+
+   7
+     Farboodi and Veldkamp (2020) develop a theory of the effect of growth in financial data technology.
+   8
+     Coles, Heath, and Ringgenberg (2022) show that an increase in passive investing does not affect price infor-
+mativeness in this baseline model.
+980                         THE AMERICAN ECONOMIC REVIEW                     MARCH 2025
+
+
+
+ (1989) highlights how market power also creates interactions among investors.
+ These seminal contributions have led to a large theoretical literature pointing out
+ rich ways in which investors react to each other and choose their trading strategies.
+ Veldkamp (2011) and Rostek and Yoon (forthcoming) review the work on infor-
+ mation and market power, respectively. In the context of the rise of passive invest-
+ ing, Subrahmanyam (1991) is an early contribution highlighting liquidity concerns.
+ More recent work includes Bond and García (2022); Malikov (2019); Lee (2020);
+ Buss and Sundaresan (2023); and Kacperczyk, Nosal, and Sundaresan (2024).
+ Kacperczyk, Van Nieuwerburgh, and Veldkamp (2016) focus on cyclical changes
+ in investor attention. Gârleanu and Pedersen (2018, 2022) focus on the interac-
+ tion between the market for asset managers and the market for assets. Farboodi
+ and Veldkamp (2020) focus on the choice between information about fundamen-
+ tals or about demand in the context of the rise in big data. However, these theories
+ are rarely confronted to portfolio data. Our new approach, summarizing strategic
+ responses through choices of demand elasticity, allows us to bring the theory to the
+ data.
+     We also contribute to a recent literature on estimating demand systems account-
+ ing for the large heterogeneity in portfolio holdings, started by Koijen and Yogo
+ (2019). Koijen et al. (2021); Koijen and Yogo (2020); Koijen, Richmond, and Yogo
+ (2023); Jiang, Richmond, and Zhang (2024); van der Beck (2022); and Huebner
+ (2023) also apply this approach. Balasubramaniam et al. (2023) estimate a factor
+ model of portfolio holdings. Dou, Kogan, and Wu (forthcoming) study how mutual
+ funds change their portfolios in response to common fund flows. Gabaix and Koijen
+ (2020) estimate the aggregate demand for stocks. Our key innovation on that front is
+ to incorporate strategic interactions between investors, a l­ong-theorized feature we
+ find to be quantitatively important.
+     More broadly, our paper relates to a wider literature studying the relation between
+ portfolio quantities and asset prices. DeLong et al. (1990) argue that noise trader
+ shocks can affect prices. These ideas have found applications across multiple asset
+ classes: stocks (Shleifer 1986; Warther 1995), government bonds (Vayanos and Vila
+ 2021; Greenwood and Vayanos 2014; Haddad and Sraer 2020), options (Gârleanu,
+ Pedersen, and Poteshman 2009), currency markets (Gabaix and Maggiori 2015;
+ Greenwood et al. 2023; Gourinchas, Ray, and Vayanos 2019), or corporate bonds
+ (Haddad, Moreira, and Muir 2021). While our estimates concentrate on the stock
+ market, we bring to the forefront the importance of strategic interactions between
+ investors, which likely also matter in other markets.
+     Finally, our results provide new insights in the debate on the consequences of the
+ ­long-term rise in passive investing. French (2008) and Stambaugh (2014) provide
+  empirical evidence of a shift toward passive investing. Zooming in on portfolios,
+  we uncover how passive investing is altering how all investors trade and therefore
+  its equilibrium implications. Other work focuses on ­quasi-natural experiments
+  around index or ETF inclusion, such as Chang, Hong, and Liskovich (2014);
+­Ben-David, Franzoni, and Moussawi (2018); or Coles, Heath, and Ringgenberg
+ (2022). Sammon (2024) studies the response of stock prices around earn-
+ ings announcements. Bai, Philippon, and Savov (2016); Dávila and Parlatore
+ (2018a,b); and Farboodi et al. (2021) document l­ong-term trends in price
+ informativeness.
+VOL. 115 NO. 3                 HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                              981
+
+
+                               Table 1—The ­Two-Layer Model of Asset Market
+
+                                         Individual decision                               Equilibrium condition
+                                    ​​di​​​  = ​​ d   _ ​i​​  − ​​i​​  × ​(p − ​p ​)​            ​∫ ​Di​​​​(p)​  = S​
+                  Demand                                                         –
+
+                  Elasticity                ​​i​​​  = ​​​​i​​  − χ × ​​agg​​              ​∫ ​i​​​ ​Di​​​  / S = ​​agg​​
+                                                          ¯
+
+
+
+
+       I. An Equilibrium Model of Financial Markets with Investor Competition
+
+   We present our framework of investor interactions in financial markets. The
+key idea is that there are two layers to an equilibrium in financial markets. First,
+the price is such that the sum of investor demands equals the supply of the assets.
+Second, investors compete with each other in setting their strategies: they choose
+how aggressively they trade as a function of how others trade. This aggressiveness
+is measured by their demand elasticity. First, we introduce the two layers, then we
+highlight the implications of our framework for the rise of passive investing. Table 1
+summarizes the model.
+
+      A. First Layer: The Asset Price Clears the Market Given Demand Curves
+
+   For the sake of simplicity, we focus on the case of a single asset in fixed supply
+S and a continuum of investors indexed by i. We generalize to multiple assets when
+moving to the data in Section III. In an equilibrium, each investor decides how many
+shares they buy as a function of the price P of the asset: a demand curve ​​Di​​​ ​(P)​,​
+                                                                    –
+which we can log linearize around a baseline value for the price ​​P ​:
+
+(1)                                                       _ ​i​​  − ​​i​​  × ​(p − ​p ​)​,​
+                                            ​​di​​​  = ​​ d                          –
+
+
+where lowercase letters represent log values.9 The elasticity of this demand curve,​​
+​i​​, determines how aggressive the investor is.10 An investor with ​​i​ ​​  = 0​does not
+react to changes in prices, while an investor with large ​​​i​​ increases her position a lot
+when the asset is cheap. Beyond the price, other aspects can also affect the choice
+of positions. For example, an investor could care about the risk profile of the asset
+or have a preference for environmental, social, and governance (ESG) investing. We
+collect these other aspects inside the constant ​​​ d   _ ​i​​; the empirical analysis will be more
+flexible about modeling ​​​ d        _ ​i​​.
+      Investors’ elasticities play an important role in the determination of equilibrium
+prices. The aggregate demand curve is ​​D​agg​​​(P)​ = ∫ ​D​i​​​(P),​​ and the equilibrium
+price solves ​​D​agg​​​(​P​​  *​)​  = S​. Aggregate demand has elasticity
+
+                                                                         ∫ ​i​​​ ​Di​​​
+(2)                                                       ​​​agg​​  = ​ _           ​.​
+                                                                          ∫ ​Di​​​
+
+
+    9
+      The assumption of demand curves does not necessarily imply ­price taking. For example, in the rational expec-
+tation equilibrium with imperfect competition of Kyle (1989), investors also post demand curves.
+    10
+       Similarly, Gabaix and Koijen (2020) consider ­log-linear demand curves around a reference price level.
+982                                  THE AMERICAN ECONOMIC REVIEW                                     MARCH 2025
+
+
+
+The (­holdings-weighted) average of individual elasticities measures how strongly
+aggregate demand for the asset responds to the price. This aggregate elasticity shapes
+the behavior of the equilibrium price. If investors are very aggressive, aggregate
+demand is perfectly elastic, ​​​agg​​  → ∞​, and prices are pinned down at a fixed level.
+                                                                      _ ​i​​ or in supply ​S​ do
+In such a situation, changes in individual investor characteristics ​​​ d
+not affect the price. This is what people sometimes describe as “efficient markets”:
+any deviation of the price from a fundamental value is immediately traded away
+by aggressive investors. On the other hand, when demand is more inelastic, small
+changes in the market structure can have a large effect on prices because investors
+are unwilling to change their positions.
+   For example, if elasticities are constant, a small uniform change ​Δ​ d           _ ​ to the
+demand of all investors results in a price change of
+
+(3)                                                    agg​ ​× Δ​  d
+                                            ​Δp = ​​  −1         _ ​.​
+
+If all investors want to increase the size of their position by 1 percent, the price
+increases by the multiplier ​​Ma​gg​​  = ​​  −1
+                                              agg​​percent. Consequently, more inelastic mar-
+kets experience larger price variation due to changing investor demands and are
+therefore more volatile.11 A change in supply would have the opposite effect on the
+price with a multiplier ​− ​M​agg​​. More ­fleshed-out models such as the ones we present
+in Section II also relate the aggregate elasticity to other equilibrium properties, such
+as price informativeness, liquidity, or limits to arbitrage. We confirm these relations
+empirically in the “Behavior of Asset Prices” subsection of Section VC.
+
+   B. Second Layer: Investors Set Their Demand Elasticity in Response to Others
+
+   In standard price theory, the elasticity of demand reflects only an individual’s
+preference for a good. In particular, it does not depend on the decisions of other mar-
+ket participants. When choosing how many apples to put in your shopping cart, it
+does not matter what other shoppers are doing beyond their effect on the price level.
+However, in financial markets, it matters why the price is moving, and consequently,
+demand elasticities are not fixed.12 Investors compete for trading opportunities. For
+example, a common theoretical prediction is that, if many investors trade aggres-
+sively, fewer good deals are available; therefore, there are also fewer incentives to
+trade with a high elasticity.
+   This relation adds a second layer to the equilibrium, which captures how investors
+compete when choosing their strategies. At the individual level, the elasticity responds
+to the aggregate demand elasticity. But conversely, the aggregate demand elasticity is
+an average of individual elasticities. Formally, we represent this feedback by endoge-
+nizing individual demand elasticities as a function of the aggregate demand elasticity:
+
+    i​​​  = ​​
+(4)	​         _​i​​  − χ ​agg
+                           ​ ​​.​
+
+
+    11
+       See also Gabaix and Koijen (2020) for a discussion of the role of the elasticity of aggregate demand in finan-
+cial markets.
+    12
+       A similar phenomenon arises in auction settings: a bidder’s optimal bidding strategy often responds to the
+strategies of other participants in the auction.
+VOL. 115 NO. 3               HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                    983
+
+
+
+The parameter χ controls the strength of the response to the aggregate elasticity; it
+measures the extent of strategic substitution in demand elasticities.13_    ​​​ ​​i​​ is a baseline
+level of elasticity reflecting the investor’s own preferences for the asset, for example,
+shaped by her risk aversion or her beliefs about the payoffs. Together, the individual
+decision equation (4) and the aggregation condition of equation (2) pin down the
+equilibrium of elasticities.
+   We refer to the parameter χ as the degree of strategic response. Large values of χ
+capture the narrative that “financial markets are fiercely competitive.” If a group of
+sophisticated investors goes away, other investors pick up the slack by trading more
+aggressively. In the extreme case where χ goes to infinity, the strategic response
+is so strong that the equilibrium aggregate elasticity ​​​agg​​ is pinned down at a fixed
+level.14 Changes in individual investor behavior or the composition of investors do
+not affect the aggregate elasticity.
+   On the other hand, when ​χ = 0​, individual investors do not respond to the aggre-
+gate elasticity. We are back to standard price theory: each investor follows a strategy
+that is independent of the actions of other investors. Under this view, if a group of
+sophisticated investors goes bankrupt, nobody else steps in to take advantage of the
+opportunities that are left untouched: the aggregate elasticity drops sharply.
+   The parameter χ offers a simple and flexible way to capture strategic interactions
+and their consequences. We do not take a stand on a specific microfoundation for
+the parameter χ. In many theories, demand elasticities are a key feature of investors’
+strategies and exhibit substitutability or complementarity; we devote Section II to
+these theories.15 Rather than restricting ourselves to a specific foundation—many of
+these theories are operating side by side—we measure strategic responses directly
+from trading and portfolio data.
+   This specification of strategic responses implies a few restrictions relative to a
+completely general setting. First, it assumes that the aggregate demand elasticity is
+a sufficient statistic for what aspect of others’ strategies investors respond to. This
+feature arises in the examples of Section II; it is also an assumption in the equilib-
+ria as a fixed point in price impacts of Vives (2011); Rostek and Weretka (2012);
+and Rostek and Yoon (forthcoming). Second, we assume that all investors have the
+same degree of strategic response χ. We make this choice for the sake of tractabil-
+ity in estimation. Supplemental Appendix A.4 discusses how the model changes
+with ­investor-specific χ, and Section IVB implements diagnostics that confirm that
+this assumption is not consequential for our inference. Third, this model does not
+feature strategic entry and exit of investors, or, when we turn to the data, flows in
+and out of specific institutions. The tests of Section VC suggest that this extensive
+margin is not substantial in our application, which focuses on the demand for indi-
+vidual stocks.16 However, it might be more relevant when considering changes in
+
+     13
+        We consider strategic substitutes and complements in the sense of Bulow, Geanakoplos, and Klemperer
+(1985) and defined in chapter 4 of Veldkamp (2011).
+     14
+        Equation (4) might suggest that elasticities are lower when χ is large, but it is not necessarily the case, as
+economies with a large χ will tend to also have a large ​​​_
+                                                           ​i​​. See, for example, the calculation in the next section.
+     15
+        Technically, other aspects of investor decisions may be the source of substitutability (e.g., information acqui-
+sition or social interactions). However, because elasticities are directly related to these other decisions, the substi-
+tutability manifests itself in the demand elasticity.
+     16
+        Relatedly, Azarmsa and Davis (2023) find much stronger elasticity of demand within institution than at the
+extensive margin across institutions.
+984                                  THE AMERICAN ECONOMIC REVIEW                                     MARCH 2025
+
+
+
+the aggregate demand for stocks or broad asset classes, with larger movements fol-
+lowing the performance of broad asset classes.
+   Next, we show how the degree of strategic response plays a crucial role in sev-
+eral applications. First, we study the effect of a rise in passive investing—our main
+empirical application. Second, we show that understanding how institutions react to
+each other in setting their strategies is central for intermediary asset pricing. Finally,
+Supplemental Appendix A.2 and A.3 consider implications for the asymmetry of
+mispricing and the dynamics of limits to arbitrage.
+
+                            C. The Effect of a Rise in Passive Investing
+
+   Accounting for strategic responses is essential in evaluating the effect of a rise
+in passive investing. Consider the following thought experiment. We start from an
+economy with homogeneous investors who, in this initial equilibrium, have elas-
+ticity ​​i​​​  = ​​0​​. The aggregate elasticity is therefore also ​​​0​​. What happens when a
+fraction ​1 − α​of these investors become passive, that is, keep the same holdings
+but reduce their elasticity to zero?
+   The direct effect of this change is that now only a fraction ​α​of investors contrib-
+ute to the aggregate elasticity. If we only consider this effect, the aggregate elasticity
+decreases to ​​​agg​​  = α​i​​​ (from the aggregation equation (2)). But the story does not
+end here; the remaining active investors adjust their strategies. This is exactly what the
+degree of strategic response ​χ​captures. Active investors change their own elasticity
+in response to the aggregate: ​Δ​i​​​  = −χΔ​​agg​​ (from equation (4)). This response
+compensates the direct effect when ​χ > 0​. Each active investor responds again to the
+response of other active investors, until they reach a new equilibrium.17 Supplemental
+Appendix Figure IA.2 illustrates this process. The new aggregate elasticity is
+                                                                                  αχ
+(5)                          ​​​NEW​​  = ​ ​α​​0​​ ​​  + ​​​(1 − α)​​
+                                                                        ​0​​ ​  _   ​ ​.​
+                                                                                       ​​​
+                                             ⏟
+                                          direct effect      
+                                                                                1 + αχ
+                                                                strategic response
+
+
+With a large degree of strategic response, χ is large, and ​​​NEW​​  = ​​0​​, the aggregate
+elasticity is unchanged. The drop in elasticity due to the investors who became pas-
+sive is exactly compensated by a greater elasticity of the remaining active investors.
+In contrast, when investors are insensitive to market conditions, χ close to zero, only
+the direct effect operates, and the elasticity declines by a factor α.
+   What does this imply quantitatively? Over the last 20 years, the fraction of active
+investors has decreased by about 30 percent, so we set ​α = 70 percent​.18 In the
+estimation of Section IV, we find a degree of strategic response χ of three. This
+implies that the initial elasticity is multiplied by a factor of ​70% + 30%​(70% × 3)​  / ​
+(1 + 70% × 3)​  = 0.90​. The rise of passive investing leads to a substantial drop in
+elasticity of 10 percent. This is a third of the direct effect that would have led to a
+decrease of 30 percent. However, it is still much more than the zero predicted by the
+common view.
+
+    17
+       Formally, we do not model this tâtonnement and instead focus directly on equilibria. We present details of the
+calculation in Supplemental Appendix A.1.
+    18
+       Section VA reviews estimates of this quantity.
+VOL. 115 NO. 3              HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                               985
+
+
+
+   In Section III, we fully specify our framework to account for heterogeneity across
+investors and stocks and estimate it using portfolio holdings data.19 This allows us
+to revisit the question of the rise in passive investing in the context of a realistic
+quantitative model in Section VA.
+
+                                    D. Intermediary Asset Pricing
+
+   How do markets change when some financial institutions get distressed or when
+they are more tightly regulated? As these institutions trade less aggressively, they
+provide less elasticity to the market, and we expect more unstable prices. Two
+aspects shape this response: how large the direct shock to the institutions is but
+also how other competing investors respond. Consider how the aggregate elasticity
+responds to a combination of shocks to individual elasticities ​​​{Δ ​​_  ​i​​}​​i​​; for example,
+only the affected institutions receive a negative shock to their elasticity. For simplic-
+ity, we assume that the price is at its baseline, ​p = ​p– ​, and leave the general case to
+Supplemental Appendix A.20 We show that the change in the aggregate elasticity is
+
+(6)                                                     _​  E​[Δ ​​ ​​​],​​
+                                       ​Δ ​​agg​​  = ​  1
+                                                        1+χ     _i
+
+where ​E[​⋅]​​denote the ­demand-weighted population average.21 The change in aggre-
+gate elasticity combines the average direct elasticity shock ​E​[Δ ​​_
+                                                                      ​​i​​]​​and a mitigating
+factor due to the strategic response ​1 / ​(1 + χ).​​ With strong responses, ​χ → ∞​  ,
+the shock to some investors has no effect on the aggregate elasticity. This is the
+view of those arguing that intermediaries cannot matter for asset prices. However,
+for lower values of χ, the direct effect is not mitigated. Theoretical models cen-
+tered on intermediaries often assume ​χ = 0​ (e.g., He and Krishnamurthy 2013 and
+Brunnermeier and Sannikov 2014).
+   As such, when analyzing how the financial health of intermediaries matters for
+asset pricing and the economy, one must also take into account how other institu-
+tions compete with them. Consistent with this idea, Haddad and Muir (2021) show
+that in markets that are more sophisticated and hence with less intense competition,
+periods of distress in the financial sector are associated with stronger movements in
+risk premium. Eisfeldt, Lustig, and Zhang (2023) also emphasize this role of inves-
+tor competition in markets for complex assets, such as ­mortgage-backed securities.
+Siriwardane, Sunderam, and Wallen (2022) document many situations in which
+shocks to one intermediary are imperfectly compensated by the reaction of other
+intermediaries.22
+
+
+    19
+       Supplemental Appendix A.4 shows that when χ differs across investors, what matters for the rise of passive
+investing is the ­demand-weighted average value among active investors.
+    20
+       Unlike in the precedent calculation, we assume that there are no passive investors.
+    21
+       Formally, this corresponds to
+
+ E[​​xi​​​]​ = ​∫ ​  ​​​xi​​​ ​ _i ​.​
+                                ​D​​​
+	​
+                                 S
+   22
+      Other examples of large effects of intermediary health in specialized markets include Gabaix, Krishnamurthy,
+and Vigneron (2007) and Siriwardane (2019).
+986                                     THE AMERICAN ECONOMIC REVIEW                                          MARCH 2025
+
+
+
+                 II. The Origins of Strategic Interactions in Financial Markets
+
+   In an idealized view of financial markets, investors are constantly on the look-
+out for good opportunities and swiftly come in if another market participant steps
+down. This corresponds to ​χ → + ∞​in our framework. In practice, many forces
+limit this process of strategic response. We discuss the most prominent ones in this
+section: costly information acquisition, bounded rationality, liquidity, peer effects.
+Supplemental Appendix C discusses the role of institutional frictions and endoge-
+nous risk. We show that our ­two-layer equilibrium model captures the main insights
+of these theories in a parsimonious way.
+
+                                     A. Costly Information Acquisition
+
+    A basic idea of how investors interact with each other is that if some active inves-
+tors exit the market, there are more investment opportunities to take advantage of,
+and other investors go after them by trading more aggressively. In practice, know-
+ing that there are more investment opportunities is not enough; investors have to
+evaluate them. The costs of this process of learning (information gathering, hiring
+analysts, etc.) naturally limit the ability to compete.
+    We formalize this intuition in a model in the style of Grossman and Stiglitz (1980),
+with information acquisition as in Veldkamp (2011), and show it maps tightly to our
+­two-layer equilibrium.23 We focus here on the main results and leave details of the
+ setting and derivations to Supplemental Appendix B.
+    There is one period, one asset, and a continuum of agents indexed by i. Each agent
+ has CARA preferences with risk aversion ​​ρi​​​. The gross ­risk-free rate is 1, and the
+ (random) asset payoff is f. The asset is in noisy supply ​​x–​ + x​, with ​​x–​ a fixed value
+ and ​x ∼  ​(0, ​σ​  2x​  ​).​​ Initially, each agent is endowed with an independent signal ​​μi​​​
+ of the fundamental f, distributed ​​μi​​​  ∼  ​( f, ​σ​  2i​  ​)​.​24 Obtaining more precise signals
+ is more costly. Each agent can acquire an additional private signal ​​η​i​​  ∼  (​ f, ​σ​  2i,η​)​​
+ at monetary cost ​​c​i​​​(​σ​  −2i,η​​ + ​σ​  i​  ​)​,​ with ​​c​i​​​(⋅)​​a ­nondecreasing positive function. The
+                                               −2                                                                       25
+
+ signal being private implies in particular that signal realizations are uncorrelated
+ across agents conditional on the fundamental ​f​.
+    Optimal asset demand is linear in the price: ​​d​i​​  = ​​ d                       _ ​i​​  − ​​i​​  p​.26 The slope of the
+ demand curve characterizes how aggressively an investor changes her portfolio
+ when the price moves. We find (Supplemental Appendix B.3)
+
+(7)                                                       ​ρ​​​ ​​(​σ​  i​  ​ + ​σ​  iη​  ​)​.​
+                                             ​​i​​​  = ​ _1 −2                      −2
+                                                             i
+
+
+    23
+          Bond and Garcí­a (2022) and Malikov (2019) provide theoretical analyses of the rise of passive investing in
+this family of theories.
+    24
+          Following Veldkamp (2011), we assume agents start with a flat prior on f; hence, their initial belief is f​ ∼
+​(μ​i,​ ​σ​2i​​)​.
+    25
+          This parameterization is without loss of generality relative to a cost function that would only depend on the
+acquired signal ​​ση​,i​.​
+    26
+          For all of this subsection, we do a small abuse of notation: lowercase letters represent levels rather than log-
+arithms, and ​​i​​​denotes the slope of the demand curve, rather than the elasticity sensu stricto. This approach lends
+itself to the linearity of the ­CARA-Normal framework but is less appealing for empirical applications. Petajisto
+(2009) finds that such linear models lead to counterfactually high elasticities of the order of 6250.
+VOL. 115 NO. 3               HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                        987
+
+
+
+   Two elements shape the investor’s demand elasticity: her risk aversion and her
+private information. An investor with more precise information about the asset is
+more confident in her forecast of the asset returns and therefore trades more aggres-
+sively. Looking ahead, we can already see that constraints to the ability to change
+information acquisition will limit the ability of the investor to change her elasticity.
+   Before that, we show that the aggregate elasticity, ​​​agg​​  = ​∫i​  ​​​​i​​  di​, is the appropri-
+ate notion for how the collective actions of all investors shape the price. In equilib-
+rium, the price follows
+
+(8)                                                                 agg​ ​x,​
+                                                  ​p = A + f − ​​  −1
+
+where A is a constant. The price responds ­one-to-one to the fundamental ​f​but is also
+affected by noise trading x. The aggregate elasticity controls the impact of noise:
+if everybody trades aggressively against abnormal price movements, noise traders
+cannot push the price far away from fundamentals. In line with this intuition, a
+market with higher aggregate elasticity also has less volatile returns (​var​[ f − p]​
+       agg​ ​σ​  x​  ​​) and more informative prices (​var​​[ f  | p]​​  ​ = ​​  agg​ ​σ​  x​  ​​).
+= ​​  −2        2                                                      −1        2         −2
+
+   The strategic responses of investors to one another occur through information
+choices. The aggregate elasticity impacts price dynamics, which in turn affects the
+incentives to acquire information and trade in an elastic way. When choosing how
+much information to acquire, investors trade off the cost of a more precise signal
+with the benefit of a more informed trading strategy. The utility gain from precise
+information is proportional to knowledge of the fundamental, which combines pri-
+vate information (corresponding to ​​i​​​) and information learned from prices (corre-
+sponding to ​​a​gg​​). Focusing on elasticities, this leads to the following optimization
+problem:
+
+                                                 ( i i                 agg x​  ​)​ − ​ρi​​​ ​ci​​​​(​ρi​​​ ​i​​​)​.​
+(9)                        ​ ​
+                             max​         _​  log​ ​ρ​​​ ​​​​  + ​​  2 ​ ​σ​  −2
+                                    ​ ​ ​  1
+                              ​i​​​ 2
+
+This problem is the counterpart to equation (4): the choice of individual elastic-
+ity ​​​i​​ depends on the aggregate elasticity ​​​agg​​. To a ­first-order approximation, the
+degree of strategic response is the sensitivity of the optimal individual elasticity to
+the aggregate elasticity: ​χ = − ∂ ​i​ ​​  / ∂ ​a​ gg​​.27 In this model, the degree of strategic
+response χ is always positive. If others acquire less information and become less
+aggressive, there are incentives to look for information and step in to replace them.
+However, these forces only partially offset the initial change, ​χ < ∞​. In particular,
+costs to adjust information limit the ability to react and result in lower χ. Formally,
+we show in Supplemental Appendix B.5 that χ is decreasing in the curvature of the
+information cost function.28
+
+
+
+
+     27
+        The relation between ​​i​​​and ​​
+                                         ​agg​​is not linear in general. In Supplemental Appendix B.4 we find a
+­two-parameter family of simple cost functions under which this relation is exactly linear as in equation (4). Each of
+ the two parameters maps in ­closed form to the degree of strategic response χ and individual elasticity ​​​_
+                                                                                                          ​0,i​​.
+     28
+        Coles, Heath and Ringgenberg (2022) show a full degree of strategic substitution in the baseline setup of
+ Grossman and Stiglitz (1980) without adjustment costs.
+988                                  THE AMERICAN ECONOMIC REVIEW                                   MARCH 2025
+
+
+
+                                         B. Bounded Rationality
+
+     Strategic interactions between investors rely on their understanding of market
+structure. For example, in the rational expectations equilibrium of Section IIA, each
+investor knows the strategies followed by everyone else. Practically, how would
+investors figure out other people’s strategies? Both in our model and in the the-
+ories described above, investors only need to know the aggregate elasticity ​​​agg​​,
+but not the actions of each of the other investors. In the real world, institutions can
+track changes in investment styles directly (e.g., industries, factors, arrival of activ-
+ist investors) or through their impact on prices (e.g., price impact, volatility, price
+informativeness). While this information is useful, it is still a leap to assume inves-
+tors can follow exactly the optimal policies in frictionless models.
+     First, the information available to investors about the aggregate elasticity might
+be imperfect.29 In such a setting the response to other investors is dampened. For
+example, assume an investor wants to react to aggregate elasticity with a coefficient​​
+χ​0​​, but she only observes a noisy signal about ​​​agg​​. Then, her elasticity choice can
+be written as
+
+(10)                                  ​​i​​​  = ​​
+                                                  _i​​​  − ​χ​0​​  θ ⋅ ​​agg​​  + ϵ.​
+
+Because the investor cannot separate the noise from the information about ​​a​ gg​​  , she
+responds to her signal with a Bayesian shrinkage factor ​0 < θ < 1​. The residual ϵ
+is due to the noise in the signal. Supplemental Appendix C.4 provides derivations and
+explicit expressions for these quantities. The effective degree of strategic response is​​
+χ​0​​  θ​and incorporates the baseline strategic response ​​χ0​ ​​ with the dampening factor θ.
+       Second, investors have to be sophisticated enough to understand their strategy
+should react to what other investors are doing. A recent strand of research considers
+equilibria in which investors miss the actions of others (Eyster and Rabin 2005;
+Greenwood and Hanson 2014; Eyster, Rabin, and Vayanos 2019; Bastianello and
+Fontanier 2021).30 Neglecting equilibrium forces can either amplify or mitigate the
+degree of strategic response. On the one hand, investors could simply ignore how the
+elasticity choice of others affects their investment opportunities. In this case, we will
+not observe any strategic response. On the other hand, investors might understand
+the direct effect of changes in elasticity but fail to realize that others react to those as
+well, a form of partial equilibrium thinking as in Bastianello and Fontanier (2021).
+For example, all investors understand there is a rise in passive investing but fail to
+realize that others will react by trading more aggressively. We include partial equi-
+librium thinking into the calculation from Section IC on the effect of a rise in passive
+investing. We show in Supplemental Appendix C.5 that the new aggregate elasticity
+becomes
+
+(11)                                     NEW​ ​ = α ​​0​​  + ​(1 − α)​χα ​0​​​.​
+                                   ​​​  PET
+
+    29
+       Imperfect information about other investors’ strategies is different from imperfect information about funda-
+mentals or noise traders.
+    30
+       The neglect of actions by others is relevant beyond financial markets. For example, Angeletos and Lian
+(2018); Farhi and Werning (2019); and Gabaix (2020) show it has profound implications for monetary and fiscal
+policy.
+VOL. 115 NO. 3               HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                   989
+
+
+
+Because investors do not account for the response of others, they overreact to the
+initial change in elasticity. With partial equilibrium thinking, the strategic response
+is stronger than in the baseline (see equation (5)) by a factor ​1 + αχ​. This leads to
+a relatively higher final level of aggregate elasticity, bringing the economy closer to
+the idealized view of financial markets.
+
+                                    C. Strategic Complementarities
+
+   Finally, some forces generate strategic complementarity rather than substitutabil-
+ity, which yields negative values of the parameter χ. In these situations, when some
+investors become less aggressive, other investors also pull out of markets instead of
+replacing them.
+   One such case arises when investors worry about the price impact of their trades.
+In Supplemental Appendix C.3, we show that a model of market power in the style
+of Kyle (1989) yields a negative value of χ.31 Specifically, the standard CARA
+elasticity becomes
+
+(12)                                               ________________  ​.​
+                                      ​​i​​​  = ​                            1
+                                                    ​ρi​​​ ​σ​​  2​  + ​​​​(​​agg​​ 
+                                                                                      − ​​i​​)
+                                                                                        ​ ​     ​​​  −1​​
+                                                                      
+                                                                                   ​λ​−i​​
+
+The investor responds to the price based on her risk aversion and the risk of the
+asset, ​​ρ​i​​ ​σ​​  2,​​ and the slope of the residual demand curve for the asset, what Kyle
+(1989) calls ​​λ​−i​​. When other investors are more price elastic, it enhances liquidity
+in the market. In turn, this facilitates my ability to trade, and I can be more respon-
+sive to prices. This type of complementarity holds in a broader family of theories of
+liquidity, such as Vayanos and Wang (2007).32
+   Strategic complementarities can also arise through social interactions. When
+investors follow their peers, as in Hong, Kubik, and Stein (2004), changes in some
+investors are amplified by similar decisions from other investors.33 If I see others
+around me trade a stock more aggressively, I also want to trade that stock more
+aggressively. This herding leads to negative values of χ.
+
+                         III. Estimating the Degree of Strategic Response
+
+   In this section, we estimate the degree of strategic response χ and demand elas-
+ticities in the context of the US stock market. First, we enrich our model to account
+for the heterogeneity of stocks and investors. Then, we design and implement a new
+identification strategy for demand estimation in the presence of strategic interactions.
+
+
+
+
+    31
+       We also show that the measure of price impact of Kyle’s (1989) ​λ​is closely related to the inverse of aggregate
+elasticity.
+    32
+       Rostek and Yoon (forthcoming) review models of price impact.
+    33
+       Hirshleifer (2020) more broadly emphasizes the importance of social interactions in finance.
+990                                                 THE AMERICAN ECONOMIC REVIEW                                                              MARCH 2025
+
+
+
+                                                           A. Quantitative Model
+
+       Individual Decisions.—In practice, agents invest in many assets. Therefore, an
+empirical model must make sure that portfolio positions add up to total assets for
+each investor. In addition, it should also account for the portfolio aspect of financial
+decisions, that is, substitution across assets. Koijen and Yogo (2019) show that a
+logit framework satisfies both of these requirements. We denote each security by
+the index k, the total assets of an investor by ​​Ai​​​, and the portfolio share of investor
+i in security k by ​​w​ik​​. Therefore, ​​dik              ​ ​​  = log​(​wik   ​ ​​ ​Ai​​​)​ − ​pk​​​. The framework of Koijen
+and Yogo (2019a) corresponds to specifying a ­log-linear model for relative portfolio
+shares ​​wi​k​​  / ​wi​0​​ instead of the individual demand directly, with index ​0​being the out-
+side asset.34 We follow this approach. For each investor, we take as given total assets
+under management, ​​A​i​​, and the investment universe, ​​​i​​, that is, the set of assets they
+can invest in.
+       Second, we need to specify the baseline levels of demand and elasticity ​​​ d                                               _ ​i​​ and ​​​_        i​​​  .
+We assume that each of those combines potentially distinct sets of asset character-
+istics using i­nvestor-specific coefficients. Going back to the setting of Section II,
+an interpretation of this assumption is that investors form priors on different assets
+based on their characteristics; for example, characteristics could capture factor load-
+ings. This corresponds to expressing the baseline demand as ​​​ d                                         _ ​ik​​  = ​​ d              _​ ​′1i ​  ​Xk​​​  + ​
+                                                                                                                        _ ​0i ​​  + ​​ d
+ϵ​ik​​ and the baseline elasticity as ​​​_             ​ik​​  = ​​ ​ ​​  + ​​
+                                                                  _0i _ 1i k     ​  ′ ​
+                                                                                       ​
+                                                                                       X    ​​​ , where ​
+                                                                                                        X
+                                                                                                        ​ ​
+                                                                                                          k​​ is   the  vector         of char-
+acteristics. We also account for unobservable ­asset-specific changes in demand by
+including a shock ​​ϵi​k​​ in ​​​ d     _ ​ik​​. For example, this shock captures the private signal η and
+noise trading x of the model of Section II.
+       Third, the elasticity of demand controls not only how demand responds to the
+price ​​p​k​​ but also to the reference price ​​​p– ​k​​. We assume that the reference price is a
+function of the characteristics ​​Xk​​​. The product of this component with the baseline
+elasticity ​​​_   i​k​​ yields terms that are only functions of characteristics and are there-
+fore absorbed in ​​​ d       _ ​ik​​. However, the multiplication with the strategic response ​χ​a​gg,k​​
+yields two additional terms: a linear loading on ​​a​gg,k​​ and an interaction of ​​​agg,k​​
+with the characteristics ​​Xk​​​. We parameterize these terms by the coefficients ξ and ζ ,
+respectively.
+       Finally, we let demand parameters and all equilibrium quantities change over
+time, making the estimation focused on information from the ­cross section of stocks.
+Specifically, we allow all quantities and parameters of the model to depend on time,
+except ​​(χ, ξ, ζ)​.​ For ease of notation, we drop the subscript t except when ambiguous
+in the remainder of the paper. Putting it all together, our model of portfolio demand
+is 35
+                       ​w​ikt​​
+(13)          ​log  ​ _
+                      ​w​  ​ − ​​​ pk​t​​  = ​​ d              _​ ​′1it
+                                                _ ​0it​​  + ​​ d      ​                                    ​ ​​  + ​ζ′ ​ ​agg,kt
+                                                                        ​X​kt​​  − ​​ikt​​ ​p​kt​​  + ξ ​agg,kt          ​ ​​ ​Xkt
+                                                                                                                                  ​ ​​  + ​ϵ​ikt​​,​
+                       i0t
+
+(14)                                            ​​ikt
+                                                   ​ ​​  = ​​           _​  ′1it
+                                                            _​0it​​  + ​​      ​ ​X​kt​​  − χ​agg,kt
+                                                                                                ​ ​​.​
+
+
+
+      34
+           Supplemental Appendix D.4 details the empirical definition of the outside asset.
+                                                                              ​A​​​wi​k​
+                                                                              _
+      35
+           To match equation (13) with equation (1), recall that ​​dik
+                                                                    ​ ​ = log ​ ​Pi ​​
+                                                                                       ​.​
+                                                                                                      k
+VOL. 115 NO. 3                  HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                         991
+
+
+
+Starting from the relative shares ​​ϑik
+                                     ​ ​​  = ​w​ik​​  / ​wi0
+                                                          ​ ​​, the actual shares can be obtained by
+
+                                                                 ​ϑ​ik​​
+(15)                                              ​ ​​  = ​ __________
+                                               ​​wik                               ​,​
+                                                            1 + ​∑k∈​  ​​ ​ϑ​
+                                                                         i​​ ik​​
+
+
+
+(16)                                           ​​wi​0​​  = ​ _________
+                                                                   1               ​.​
+                                                             1 + ​∑k∈​
+                                                                      ​​​ϑ​
+                                                                       i​​​​ ik​​
+
+
+Interestingly, the demand system of Koijen and Yogo (2019) is a special case of this
+framework. In their model, demand elasticities are fixed structural parameters.36
+                               _​​1i​​  = 0​ and ​​​(χ, ξ, ​ζ′​)​​ = 0​. Therefore, their model
+This corresponds to setting ​​​                                ′
+implicitly assumes no strategic response. Consequently, when some investors are
+removed from the markets, the other ones do not step in with larger elasticities. This
+is the polar opposite from the common view of “fiercely competitive financial mar-
+kets,” which corresponds to ​χ → ∞​. Our framework lets us quantify how close or
+far reality is from these two extremes.
+
+   Passive Investors.—We account separately for passive investors. By passive, we
+mean that these are investors whose demand does not respond to prices. Index funds
+are a specific example of such investors. Our notion is broader though because it
+accommodates arbitrary fixed portfolios. To represent such behavior, we simply
+replace equation (14) by ​​i​k​​  = 0​.37 Separating out these investors is important, not
+only because of their low level of elasticity but also because they do not respond
+to aggregate trading conditions. We denote the set of active investors for asset k by​
+Activ​ek​​​, and the fraction of asset k held by this group of investors as ​|Activ​ek​​​|​.
+
+    Equilibrium Prices and Elasticities.—Going from individual decisions to an
+equilibrium relies on market clearing. As in the model of Section I, two equilib-
+rium objects play a role in individual decisions: prices, ​​p​k​​, and aggregate elasticities,​​
+​agg,k​​. The corresponding equilibrium conditions are
+
+(17)                                            ∑
+                                                ​​ ​  ​​​w​ik​​ ​Ai​​​  = ​P​k​​,  ∀ k,​
+                                                 i
+
+                                                      ​w​ ​​ ​A​​​
+(18)                                            ∑
+                                                ​​ ​  ​​ ​ _ik i
+                                                                 ​ ​​ ​​  = ​​agg,k​​,  ∀ k.​
+                                                           ​P​​​ ik
+                                                  i         k
+
+We normalize the number of shares available to 1 to obtain the ­market-clearing
+condition for assets, equation (17). Said otherwise, ​​pk​​​ denotes the log market
+capitalization.
+
+
+    36
+       Technically, in the logit model the demand elasticity is ​1 − ​(1 − ​wi​k​)​(1 − ​i​k​).​​ For values of ​​wi​k​​that are
+small relative to one, as in the data, this expression is close to ​​​ik.​​ Hence, we refer to ​​i​k​​as the demand elasticity
+throughout the paper.
+    37
+       Importantly, the elasticity that we measure is for individual stocks, that is, to the relative price of different
+stocks. It is possible that passive institutions contribute to the elasticity of the aggregate demand for stocks. Neither
+our model nor any other empirical model to our knowledge accommodates simultaneously these different levels of
+aggregation.
+992                                THE AMERICAN ECONOMIC REVIEW                                 MARCH 2025
+
+
+
+                                                  B. Data
+
+    We estimate the model for the US stock market. We obtain ­stock-level data from
+CRSP: price, dividends, and shares outstanding. We merge the CRSP monthly
+stock file (Center for Research in Security Prices 1995–2020) with COMPUSTAT
+(Standard and Poor’s 1996–2020a, b) for balance sheet information and compute
+additional ­stock-level characteristics: book equity, operating profitability, and net
+investment rate.
+    We use log book equity, profitability, investment, and the dividend yield (total
+dividends divided by book equity) to construct the vector of characteristics. We
+transform these variables so that they follow normal distributions because this bet-
+ter captures the nonlinearity of their relation with valuations than raw values.38 To
+this set of variables, we add the square of the normalized book equity to form ​​X​k​​  .
+Furthermore, for the sake of tractability, our baseline analysis only includes book
+equity in the determination of the individual elasticity and the reference price. That
+                _​1i​​ and ζ to be equal to 0 on all dimensions but book equity.
+is, we restrict ​​​
+    We obtain portfolio holdings data from the 13F filings to the SEC from 2001
+to 2020. We build the dataset from the SEC EDGAR website (US Securities and
+Exchange Commission 2017–2020) following the method of Backus, Conlon, and
+Sinkinson (2021, 2020). The SEC requires that every institution with more than
+$100 million of assets under management files a quarterly report of their stock
+positions. We find that collectively the holdings reported in the 13F filings account
+for 80 percent of the total stock market capitalization. We follow Koijen and Yogo
+(2019) to construct the final panel dataset. Like them, we define the investment uni-
+verse of an institution as the set of stocks it holds at any point between the current
+date and three years before.
+    Section IVB studies the impact of varying these implementation choices.
+Supplemental Appendix D provides additional details on data construction.
+
+                                      C. Identification Strategy
+
+   To estimate the model described above, we have to overcome three difficulties: (i)
+a reflection problem induced by the interactions between investors; (ii) the classic
+problem of endogeneity in demand estimation; and (iii) how to implement the esti-
+mation given that one of the “regressors,” the aggregate elasticity, is unknown. We
+explain our identification strategy, starting from an ideal experiment and progres-
+sively introducing the challenges brought on by the real world.
+
+  The Reflection Problem.—In our setting, individual investor elasticities ​​i​k​​ depend
+                                ​ik​​, and on the aggregate elasticity ​​​agg,k​​:
+on an ­investor-specific term, ​​​_
+
+(19)                                     ​​​ik​​  = ​​
+                                                      _​ik​​  − χ​agg,k
+                                                                   ​ ​​.​
+
+
+
+   38
+      This procedure is analogous to the widespread practice in empirical asset pricing (e.g., Fama and French
+1992) of using quantiles of characteristics instead of their values.
+VOL. 115 NO. 3           HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                     993
+
+
+                                                Barbora
+
+
+
+
+                            GameStop                                   Tesla
+
+
+
+
+                                    Cléo                           Ziggy
+
+                                           Kelsey         Olivia
+                          Isabeau                                          Charlie
+
+
+                          Figure 1. Illustration of Identification Strategy
+
+
+
+
+We need to disentangle whether investors are elastic because of their own character-
+istics or in response to other investors in the market. For example, if in a market we
+see that all investors behave in a very elastic manner, it could be that each of them
+is fundamentally very elastic, high ​​​_ ​​ik​​. But it could also be the consequence of a
+strong positive feedback where ​χ < 0​. This identification problem is the reflection
+problem (Manski 1993): Are individual actions the fruit of individual traits or a
+reflection of the behavior of others?
+    The ideal experiment to answer this question would be to see two parallel worlds
+where the same investor faces different trading counterparts of known fixed elastic-
+ities for the same stock. Then, we would estimate the relation between the elasticity
+of this investor and the elasticity of the investors she is facing.
+    The real world provides us with a closely related situation: the same investor
+trades multiple stocks, each with a different mix of investors. Even assuming that
+investors are exogenously allocated and stocks are identical (so that ​​​_    i​k​​  = ​​
+                                                                                         _i​​​), this
+is not quite the same as the ideal experiment. There is a ­chicken-and-egg problem: to
+estimate one investor’s elasticity decisions, we need to already know how the other
+investors choose their elasticities. Figure 1 illustrates this idea: we need to compare
+how Barbora trades differently when facing different groups of other investors, such
+as for GameStop and Tesla. To do so, we simultaneously need to figure out the elas-
+ticity for Isabeau, Cléo, Kelsey, etc. In particular, these investors’ elasticities likely
+respond to others’ elasticities, including Barbora’s.
+    The following theorem shows conditions under which we can back out the
+degree of strategic response from individual observations of demand elastici-
+ties. For simplicity, we focus on the case of constant i­ndividual-specific compo-
+nents _​​​ ​ik​​  = ​​
+                      _​i​​.
+
+THEOREM 1: A decomposition of demand elasticities ​​​{​​ik​​}​​i,k​​ into individual elastic-
+ities {      ​​i​​}​​i​​ and the degree of strategic response ​χ​is unique if
+      ​​​ ​​_
+
+   (i)   The graph ​​of ­investor-stock connections is connected.
+994                                             THE AMERICAN ECONOMIC REVIEW                                                      MARCH 2025
+
+
+
+      ­(ii)	Position-weighted averages of demand elasticities are not constant across
+                                                                      ​wi​k​​                                   ​wi​​k′ ​​ ​
+             stocks: there exists ​k​and ​​k′ ​ such that ​​∑i∈​
+                                                               ​​ ​   _
+                                                                Ik​​​ ​P​ ​ ​​​ Ai​​​ ​​_
+                                                                                         ​i​​  ≠ ​∑i∈​
+                                                                                                      ​​ ​     __
+                                                                                                       Ik′​​​ ​ ​P​′ ​ ​​​ A​i​​ ​​_
+                                                                                                                                    ​i​​.
+                                                                         k                                          ​k  ​
+
+
+       Intuitively, this result states that if there is enough mixing in the allocation of
+investors to stocks, we can recover χ. For example, if investors are isolated (violating
+part (i) of Theorem 1) or if in aggregate the composition of demand for each stock
+is the same (violating part (ii) of Theorem 1), it is not possible to escape the reflec-
+tion problem. We derive and discuss this theorem in more depth in Supplemental
+Appendix E.2. In particular, we explain that the two conditions for the result to
+apply are satisfied in our setting.
+       While this result explains how we can separate individual components of elastic-
+ities from strategic responses, it leaves aside some other challenges to identification.
+                                                                                  ​ik​​ varies
+First, the same investor can behave differently for different stocks; that is, ​​​_
+across stocks k within i. For example, the investor might trade differently small
+and large stocks, irrespective of who the other investors are in these stocks. Our
+model incorporates variation in individual elasticity across stocks conditional on
+observable characteristics of these stocks—the characteristics ​​Xk​​​ in equation (14).
+Theorem 1 still applies conditional on these characteristics.
+       Second, the demand of investors for various stocks also depends on the residual​​
+ϵ​ik​​ (equation (13)), which are typically correlated across investors. Said otherwise,
+similar unobserved common determinants of demand affect different investors.
+Because elasticities are estimated from data on demand, these correlated residuals
+could contaminate the estimation of the degree of strategic response. Outside of our
+model, a related issue would arise if the individual elasticity varied due to unob-
+served sources of variations correlated across investors.39 To overcome these chal-
+lenges, one needs to compare situations where differences in aggregate elasticity​​
+​agg,k​​ are the result of exogenous variation in the allocation of investors. We propose
+using instrumental variables that are plausibly exogenous to investor demand. This
+is the same issue as basic demand estimation, in which the price ​​p​k​​ is correlated
+with residual demand ​​ϵi​k​​. The next section presents this approach and discusses the
+specific instruments of our implementation.
+
+   Instrumental Variables.—To understand better why instruments are crucial to the
+estimation, assume for a moment the aggregate elasticity for each stock, ​​a​gg,k​​, is
+measured in our data.40 Then, by combining equations (13) and (14), the model is a
+standard linear regression equation:
+              ​wi​k​​
+(20) ​log  ​ _        ​​ pk​​​  = ​​ d
+             ​w​  ​ − ​                            _​ ​′1it
+                                     _ ​0i​​  + ​​ d      ​ ​X​k​​  − ​(_                                       ​ ​​)​ ​p​k​​  + ξ ​agg,k
+                                                                                       _​  ′1i ​  ​X​k​​  − χ ​agg,k
+                                                                        ​​ ​0i​​  + ​​                                             ​ ​​ 
+                    i0
+
+                                          + ​ζ′ ​ ​​agg,k​​ ​Xk​​​  + ​ϵ​ik​​.​
+
+
+
+       This would correspond to changing equation (14) to ​​i​k​ = _              _​  ′1 ​
+                                                                    ​​ ​0i​​  + ​​     i   ​X​k​− χ ​a​gg,k​+ ​ν​ik,​​with ​​νi​k​​correlated
+    39
+
+across investors. While the instruments we use would overcome the identification problem from these residuals, we
+do not include such residuals in the model because the estimation becomes numerically intractable.
+    40
+       The discussion of the previous section explains how to deal with the elasticity equilibrium. We come back to
+this in our discussion of how to implement the estimation altogether.
+VOL. 115 NO. 3              HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                 995
+
+
+
+                     _ ​0i​​, ​​ d
+The parameters are ​​​ d         _ ​1i​​, ​​​_         _​​1i​​, and ​​(χ, ξ, ζ).​​ Challenges to identification come
+                                              ​​0i​​, ​​​
+down to the correlation of the residual demand ​​ϵ​ik​​ and the regressors, in particular,
+the equilibrium objects ​​pk​​​ and ​​​agg,k​​.
+   The simplest possible identifying assumption takes residual demand as exoge-
+nous to all other variables to get the moment condition
+
+(21)                                     ​E​[​ϵik
+                                               ​ ​​  | ​Xk​​​, ​p​k​​, ​agg,k
+                                                                         ​ ​​]​  = 0.​
+
+
+Then, we could estimate (20) using ordinary least squares. The independence of ​​ϵik                             ​ ​​
+from ​​Xk​​​ is naturally motivated by taking the supply of assets as exogenous, as in
+endowment economies (Lucas 1978). Furthermore, the independence from ​​pk​​​ and​​
+​agg,k​​ relies on the logic that residual demands do not matter for equilibrium out-
+comes because they “cancel out” in the aggregate. This rules out both the presence
+of ­nonatomistic investors and correlated demand shocks. Both of these last assump-
+tions are not likely to hold for institutional investors. For example, there could be a
+fad where a large group of investors are enthusiastic about a specific stock, meaning
+a high ​​ϵ​ik​​ for this stock. This increase in demand would push the price ​​pk​​​ higher;
+see the equilibrium conditions in equations (17) and (18). This would generate a
+positive correlation between ​​pk​​​ and ​​ϵ​ik​​, which leads to a downward bias in estimates
+of elasticity.
+    Because the simple identifying assumption is not plausible, we relax it and pro-
+pose an alternative identification strategy. We look for sources of variation in the
+aggregate variables that are orthogonal to the residual demand. Specifically, using
+instruments ​​(​​pˆ ​​k​​, ​​ˆ ​agg,k​​)​​for the aggregate variables ​​(​p​k​​, ​a​gg,k​​)​​allows us to weaken
+the moment condition (21) to
+
+(22)                                    ​E[​ ​ϵ​ik​​ ​|​​ ​Xk​ ​​, ​​pˆ ​​i,k​​, ​​ˆa​gg,k​​]​  = 0.​
+
+
+Provided that our instruments are relevant, we could estimate the model using
+­two-stage least squares, again, assuming that ​​​agg,k​​ is known.
+   To construct these instruments, we use variation in total assets and the investment
+universe of institutions, an approach introduced by Koijen and Yogo (2019a). The
+instrument for the price of asset k follows
+
+
+
+                                                      ( j≠i                             )
+                                                                         1​{k ∈​  ​j​​}​
+(23)                               ​​pˆ ​​k,i​​  = log​ ​∑​  ​​ ​A​j​​ ​  ________     ​  ,​​
+                                                                             |​j​​​|
+
+
+where ​1​{k ∈​  ​j​​}​​is an indicator variable of when stock k is in investor j investment
+universe. This instrument corresponds to how much money would flow to stock k
+if all investors other than i had an ­equal-weighted portfolio. For example, a stock
+with large investors has more money flowing toward it. Given our assumption of
+­downward-sloping demand for stocks, a larger exogenous demand generates higher
+ prices that are uncorrelated with residual demand.
+996                                                THE AMERICAN ECONOMIC REVIEW                                                                     MARCH 2025
+
+
+
+   In addition to the price of each asset, our setting includes another equilibrium
+variable, the aggregate elasticity ​​a​gg,k​​, for which we develop a new instrument:
+
+                                                          ​∑j∈Activ​
+                                                              ​​​A​ek​​​​ j​​  / |​j​​​| ⋅ 1​{k ∈ ​  j​​​}​  ⋅ ​​
+                                                                                                                  _​jk​​
+(24)                                  ___________ ​ ​      
+                   ​​​ˆ​agg,k​​  = ​       1              ________________________
+                                                                                                                ​.​
+                                       1 + χ|​​ˆ
+                                             Active​​k​​|       ​∑j​   ​​ ​Aj​​​  / |​j​​​| ⋅ 1​{k ∈ ​
+                                                                                                      j​​​}​
+
+
+The instrument is the solution to the elasticity equilibrium defined by equations (14)
+and (18), where we have replaced the endogenous weights ​​wik              ​ ​​ with counterfactual
+weights under the assumption that each investor holds an ­equal-weighted portfo-
+lio.41 The variation in this instrument also comes from variation across investors’
+investment universes. However, the asset flows are weighted by individual elastic-
+ity: a stock with more intrinsically inelastic investors (for example, passive mutual
+funds) will tend to have a lower aggregate elasticity. The degree of strategic response
+χ is the response of asset demand to the interaction of aggregate elasticity with the
+price (see equation (20)).
+   The instrument ​​​ˆ​agg,k​​ depends on the model parameters (​​​_   ​0i​​ and _
+                                                                                   ​​​ ​1i​​). This is not
+an issue for identification, as parameters are by definition not endogenous. However,
+this precludes us from using standard methods such as t­wo-stage least squares to
+estimate the model; anyways, the elasticity equilibrium already prevents us from
+using these standard methods. As part of the estimation, we look for a fixed point
+in which the estimated values of ​​​_    ​jk​​ coincide with those for the construction of the
+instrument in equation (24).42
+   Why is it plausible that these instruments satisfy the identifying restriction in the
+moment condition equation (22)? For both instruments, it is sufficient to assume
+that the variation in total assets and the investment universe is exogenous to the
+residual demand, an assumption shared with Koijen and Yogo (2019). The invest-
+ment universe is often determined by mandates, which are predetermined rules on
+which assets can be held. To the extent that investment universes are determined
+by mandates—predetermined rules on which assets can be held—correlated shifts
+in demand such as fads do not affect them. Section IVB discusses threats to these
+identification assumptions and implements diagnostics to assess their importance.
+   Supplemental Appendix E.1 lists the unconditional moments derived from condi-
+tion (22) that we use for estimation. In the “Implementation” subsection below, we
+detail our numerical procedure for estimating the model.
+
+      41
+           Our instrument for aggregate elasticity is the solution to the following problem:
+
+                                                                                                            ​Aj​​​
+                                                                                                       [ exp(​​ ˆp​​k​​) ]
+​​                                                  ​​ik​​  − χ ​​ˆa​​ gg,k​​;  ​∑​ ​​​  ​ ˆwj​​ k​​​ ​ ______ ​ ​​​ˆ​​jk​​  =​ ​ˆ​​agg,k​​​,
+                                  ​ˆ ​​ik​​  =​​  _
+                                                                                    j
+
+where the counterfactual weights ​​w
+                                   ˆ ​​jk​​ are defined as
+
+                 1​{k ∈ ​j​​​}​
+    ˆ ​​jk​​ = ​  ___________
+​​	​w                           ​​.
+                      ​|​j​​​|​
+
+    42
+       Supplemental Appendix E.3 explains how we construct the initial guess from a model without strategic
+interactions.
+VOL. 115 NO. 3                HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                      997
+
+
+Panel A. Price: F-statistic fifth pct.                            Panel B. Price: F-statistic first pct.
+
+
+15                                                                15
+
+
+
+10                                                                10
+
+
+
+  5                                                                5
+
+
+
+  0                                                                0
+      0 10   25      50              100                               0   10      25             50            75
+
+Panel C. Price × aggregate elasticity: F-statistic
+
+
+
+20
+
+
+
+
+10
+
+
+
+
+  0
+      0                50                  100                                   200
+
+
+                   Figure 2. Relevance Condition for the Price and Elasticity Instruments
+
+Notes: Figure 2 shows the ­F-statistic of the ­first-stage regression for the price and aggregate elasticity variables. For
+the price, we estimate the ­F-statistic (­Kleibergen-Paap) at the manager level for each quarter. We summarize these
+statistics at every date with the fifth percentile (panel A) and first percentile (panel B). The vertical red dashed line
+indicates the critical value of 10. In panel C, we regress the elasticity interacted with the price onto their instru-
+mented version and report the ­F-statistic for each date. The sample period is 2001–2020.
+
+
+
+   Relevance Condition.—To evaluate the strength of our instruments, we run what
+would be a ­first-stage regression in a standard t­wo-stage least square estimation.
+First, we regress the price onto the instrument and the other characteristics for each
+manager. For each date, we compute the first and the fifth percentile of the Kleibergen
+and Paap (2006) ­F-statistics across managers. Figure 2 reports the histogram of
+these percentiles across all dates. At least 95 percent of the ­F-statistics in any given
+date are above 18 (panel A); panel B reports the first percentile. We also confirm
+the relevance of the elasticity instrument. In the panel, we regress the product of the
+price interacted with the aggregate elasticity onto their instrumented version and the
+other characteristics. We represent the histogram of the ­F-statistic of this regression
+for each date in panel C; the ­F-statistic is always above 10. Moreover, we find that
+the ­F-statistic of a pooled ­first-stage regression of the aggregate elasticity and its
+interactions with price and book equity onto their instruments is greater than 100.
+
+   Implementation.—Last, we need to implement the estimation free of the identifi-
+cation issues discussed above. We cannot estimate (20) using ­off-the-shelf methods.
+This is because the degree of strategic response χ and the aggregate elasticities ​​​agg,k​​
+must not only satisfy moment conditions but also respect the ­two-layer equilibrium
+998                                   THE AMERICAN ECONOMIC REVIEW                                       MARCH 2025
+
+
+
+relations. A naïve approach to solve all these conditions simultaneously is computa-
+tionally untractable due to the large dimension of the parameter space.
+    However, we develop an algorithm that leads to rapid computation. The basic
+idea of our method is to focus on two nested equilibrium questions. On the one hand,
+if one knows the coefficient on aggregate elasticity, solving the values of aggregate
+elasticities can be done using an iteration process: run standard instrumental regres-
+sions at the i­nvestor-date level to estimate their demand, then update aggregate
+elasticities using equation (18); repeat until obtaining convergence. On the other
+hand, if one knows the equilibrium quantities, finding the coefficient on the inter-
+action of prices and aggregate elasticities involves a single large panel regression.
+Put together, finding a set of elasticity estimates and the parameters for strategic
+interactions ​​(χ, ξ, ζ)​​that are internally consistent with one another corresponds to
+a l­ow-dimensional ­fixed-point problem that we solve using the standard Newton
+method. Supplemental Appendix E.3 details this estimation procedure.
+                                                  IV. Estimates
+
+                                   A. Degree of Strategic Response χ
+
+    The first row of Table 2 reports our baseline estimates. The estimated value of
+the degree of strategic response is ​χ = 2.97​. We construct GMM standard errors
+for this estimate that account for the equilibrium feature of our demand model;
+Supplemental Appendix F details this procedure. With a standard error of 0.47, the
+parameter χ is precisely estimated.
+    A degree of strategic response of 2.97 implies substantial reactions at the indi-
+vidual level. If all other investors become more aggressive and increase their elas-
+ticity by 1, an atomistic investor would respond by decreasing her elasticity by 2.97.
+However, this estimate of χ points to an equilibrium behavior far from both the
+common view of ​χ → +∞​and the ­no-strategic-response benchmark of ​χ = 0​.
+For example, our simple calculation in equation (5) shows that we need large values
+of χ for strong equilibrium effects. Making 50 percent of investors passive, a value
+of χ of at least 18 is necessary to compensate 90 percent of the drop in aggregate
+elasticity. This is an order of magnitude larger than our main estimate of 2.97, and
+actually than all of our estimates. Going back to the theories of Section II, a pos-
+itive value for χ suggests that theories based on strategic substitution (e.g., mod-
+els of information acquisition as in Grossman and Stiglitz 1980) better explain the
+data than those featuring complementarity (e.g., models of market power as in Kyle
+1989). Furthermore, the low value of χ suggests the presence of significant frictions
+impeding investor reaction. We investigate the quantitative implications of our value
+of χ for the impact of the rise of passive investing in Section V.
+    Table 2 also reports the coefficient ζ, which captures the flip side of χ: how much
+changes in the aggregate elasticity affect the response to the reference value of the
+price ​​​p– ​k​​, mediated by stock characteristics. Consistent with the model of Section I,
+this coefficient takes the opposite sign from χ: investors respond to the deviation
+from the benchmark price.43 The estimated value of − 0.48 is statistically significant.
+
+    43
+       Recall that the characteristic for this value is book equity; hence, larger values of ​​X​k​​correspond to larger
+values of ​​​p– ​k​​.
+VOL. 115 NO. 3                       HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                                                  999
+
+
+            Table 2—Estimates of the Degree of Strategic Response χ under Alternative
+                                         Specifications
+
+                                                                                           Estimates for χ                     Estimates for ζ
+                                                                                       Estimate                SE          Estimate                SE
+        (1) Baseline specification                                                         2.97               0.47         − 0.48                  0.14
+        (2) Instruments using ­1yr-lagged AUM                                              2.71               0.49         − 0.41                  0.15
+        (3) Instruments using ­2yr-lagged AUM                                              2.71               0.30         − 0.47                  0.13
+        (4) Instruments using 2yr investment universe                                      3.23               0.31         − 0.54                  0.25
+        (5) Instruments using 4yr investment universe                                      2.80               0.69         − 0.44                  0.15
+        (6) Additional fundamental: Book equity squared                                    2.84               0.33         − 0.55                  0.13
+        (7) Additional fundamental: Profitability                                          3.27               0.13         − 0.80                  0.22
+        (8) Additional fundamental: Investment                                             3.06               1.58         − 0.52                  0.16
+        (9) Additional fundamental: Dividend yield                                         3.01               0.35         − 0.56                  0.14
+        (10) ­AUM-weighted estimation                                                      2.53               0.23         − 0.33                  0.25
+        (11) Book ­AUM-weighted estimation                                                 2.65               ​0.41​       − 0.40                  0.12
+        (12) Alternative characteristic normalization                                      3.01                0.30        − 1.46                  0.23
+        (13) ­Investor-type grouping                                                       3.12                2.89        − 0.43                  0.37
+        (14) ­BE-weighted instrument for ​​​agg​​                                         2.30                0.75        − 0.31                  0.44
+        (15) No instrument for ​​​agg​​                                                   0.04                0.22          0.47                  0.06
+        (16) No instruments                                                                0.63                0.29          0.47                  0.16
+
+        Notes: Table 2 presents statistics of estimates of χ across dates (2001:I–2020:IV) under vari-
+        ous specifications. Our baseline specification (1) estimates the model
+
+                      ​w​ikt​​
+        (25)	​log  ​ _
+                     ​w​  ​ − ​​​ pk​t​​  = ​​ d             _​ ​′1it
+                                               _ ​0it​​  + ​​d      ​ ​X​kt​​  − ​(​​_             _​  ′1it
+                                                                                      ​0it​​  + ​​      ​ ​X​kt​​  − χ ​​agg,kt​​)​ ​p​kt​​ 
+                                   i0t
+
+                                                           + ξ ​​agg,kt​​  + ​ζ′ ​ ​ ​agg,kt​​ ​X​kt​​  + ​ϵ​ik​​,​
+
+        where ​​X​kt​​ contains log book equity and log book equity squared, profitability, investment, and
+        dividend yield; and ​​​ _​1it​​ and ​ζ​are restricted to only load on log book equity. Active investors
+        with fewer than 1,000 stock holdings are pooled together based on their assets under man-
+        agement, such that each group on average contains 2,000 stock holdings. Observations are
+        weighted such that each date receives equal weight, and within each date, each investor group’s
+        weights sum to the same constant. Specifications (2) and (3) use a ­one-year and ­two-year lag
+        for institutions’ AUM (​Aj​​​ in equations (23) and (24)) in the construction of the instruments.
+        Specifications (4) and (5) vary the empirical definition of an institution’s investment universe
+        by reducing and extending the l­ook-back period for i­nvestment-universe construction by one
+        year. Specifications (6) to (9) add interactions between the aggregate elasticity ​​​agg​​ and the
+        characteristics book equity squared, operating profitability, investment, and dividend yield.
+        That is, restrictions on interactions in ​​ζ′ ​ are relaxed one at a time. Specification (10) weighs
+        observations within date by each investors’ AUM. Specification (11) similarly weighs obser-
+        vations by the book value of assets under management. Specification (12) uses an alternative
+        normalization of stock characteristics by projecting log market equity onto stock characteris-
+        tics via polynomial regressions in the ­cross section of stocks. Specification (13) groups inves-
+        tors both by investor type and AUM. Institutional investors whose type we cannot determine
+        are bundled together in a separate group. Specification (14) shows estimates of χ based on
+        a ­book-equity weighted instrument. Specification (15) reports results without instrumenting
+        for the aggregate elasticity ​​​agg​​. Specification (16) additionally removes the instrument for
+        prices. GMM standard errors clustered by institution and stock are computed as described in
+        Supplemental Appendix F.
+
+
+
+
+                                                     B. Threats to Identification
+
+   We consider potential threats to our identification strategy. To do so, we design
+variations of our baseline specification to detect whether these threats affect our
+estimation. Table 2 reports the results of the estimation for these alternative speci-
+fications in rows 2 to 14. Overall, the estimates of competition χ do not vary sub-
+stantially across specifications—all but one value are within 1 standard error (0.47)
+of our baseline estimate—and are consistently statistically significant, with the
+1000                               THE AMERICAN ECONOMIC REVIEW                                 MARCH 2025
+
+
+
+exception of rows 8 and 13. The estimates of ζ are all negative, with all but one
+value between − 0.3 to − 0.8 and all rows except 10, 13, and 14 being statistically
+significant.
+    First, recall that our instruments depend on AUM (see equations (23) and (24));
+hence, they are valid if variation in AUM is exogenous. This assumption is violated
+if flows into institutions respond to shocks that are correlated with asset demand.
+Consistent with this view, Sirri and Tufano (1998) and Chevalier and Ellison (1997)
+show that mutual fund flows follow fund performance. While such behavior might
+bias our estimates, two elements suggest its importance is likely to be limited. First,
+­flow-performance sensitivity only explains a small fraction of the variation in fund
+ flows. Second, each individual stock only contributes modestly to the overall perfor-
+ mance of a fund. Still, we assess whether endogenous flows affect our conclusions.
+ To do so, we replace current AUM by its lagged value for each institution in the
+ construction of the instruments. Rows 2 and 3 report the estimates using a ­one-year
+ or a ­two-year lag and find values of χ of 2.71 and 2.71, a small deviation from our
+ baseline estimate, both statistically and economically.44
+    The second ingredient of our instruments is the investment universe of each inves-
+tor. We compute these sets over a long interval of three years to ensure that they are
+not sensitive to transitory shifts in demand. The key assumption is that investment
+universes are strongly persistent. Supplemental Appendix Table IA.1 measures their
+evolution over time and finds support for this assumption. Still, one could worry
+about persistent demand shocks yielding slow changes in the investment universe.
+Rows 3 and 4 of Table 2 shrink and expand the window for estimating the universes
+by one year. These variations yield values of χ very close to our baseline.
+    Our estimation accounts for the fact that investors look at diverse signals when
+evaluating stocks by including multiple firm characteristics. However, for the sake
+of tractability, the baseline specification only interacts aggregate elasticity with
+book equity to estimate the parameter ζ. To evaluate whether this simplification is
+consequential for the estimation, we include interactions of aggregate elasticity with
+each of the other characteristics in ​​X​k​​ one by one in rows 6 to 9 of Table 2. These
+additional terms do not lead to substantial changes in the estimated χ, with the only
+noticeable change of a less precise estimate in row 8.
+    One limitation of our framework is that it assumes that all investors react to the
+aggregate elasticity in the same way: χ is constant across investors. Supplemental
+Appendix A.4 shows that in a setting with heterogeneous degrees of strategic
+response, what matters for the rise in passive investing is heterogeneity in χ related
+to investor size. In our baseline estimation, all investors contribute equally to the
+estimate of χ. In row 10, we weigh observations proportionally to their assets under
+management with a maximum weight of 5 percent. Row 11 repeats the same exer-
+cise using AUM computed using book values. If our model was misspecified and the
+competitive response varied by investor size, this different specification would lead
+to different estimates. This is not the case here, with close estimates to our baseline,
+suggesting that we capture the empirically relevant moment for the rise in passive
+investing.
+
+   44
+      In Section VA, we show how these different estimates of χ map into close values for the ­pass-through of
+passive investing to aggregate elasticity.
+VOL. 115 NO. 3                 HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                             1001
+
+
+
+
+   1
+                                                                                                 agg,k (fixed elasticities)
+                                                                                                 agg,k (our model)
+0.75
+
+
+
+
+ 0.5
+
+
+
+
+0.25
+
+
+
+
+   0
+             7                     8                       9                      10                        11
+                                               Market capitalization (log 10)
+
+
+                            Figure 3. Aggregate Elasticity at the Stock Level: ​​​agg,k​​​
+
+Notes: Figure 3 represents estimates of the aggregate elasticity ​​​agg,k​​ as a function of their market capitalization (in
+logarithm) for the date 2011:III. Each point represents a stock; green circles are our estimates, while red squares
+correspond to a model where elasticities are fixed.
+
+
+
+
+    We then consider variation in some of the details of the implementation. In
+row 12 of Table 2, instead of normalizing book equity to follow a normal distribu-
+tion, we first estimate a regression of log market capitalization on log book equity
+and its square to estimate the shape of the ­nonlinear relation between these vari-
+ables; note that this ancillary regression could create some endogeneity because it
+uses ​​pk​​​. This alternative approach leads to a tiny change in estimated value. In the
+baseline, active investors with fewer than 1,000 stock holdings are grouped together
+based on their assets under management such that each group on average contains
+2,000 stock holdings.45 A finer way to construct these groups is to make them based
+on investor types, but data coverage is incomplete. The estimates in row 13 update
+our estimation based on these data (Koijen and Yogo 2019b and Wharton Research
+Data Services 2024), which results in little change in point estimate but large stan-
+dard errors. Finally, row 14 considers an alternative construction of the instrument
+where the counterfactual portfolio positions are weighted by book equity instead of
+being equally weighted. While these weights are potentially more realistic and can
+strengthen the relevance condition, their ­ad hoc nature might weaken the plausibility
+of the exogeneity condition. This leads to an estimated χ of 2.30, the furthest spec-
+ification to our baseline but only a less than 25 percent reduction in the estimate.
+    Finally, we also estimate the model without using instruments. Row 15 of Table
+2 removes the instrument for aggregate elasticity. In this case, we find an average
+value of χ of 0.04, and ζ becomes positive at 0.47. These estimates, far away from
+any other specification, confirm that it is important to account for the endogeneity
+
+
+   45
+        This grouping ensures enough observations for each group to avoid incidental parameter issues.
+1002                              THE AMERICAN ECONOMIC REVIEW                               MARCH 2025
+
+
+
+of elasticities because they depend on actual portfolio weights, which themselves
+depend on residual demand. Also removing the instruments for prices—row 16—
+still leads to strong deviations in the estimates, reinforcing this conclusion.
+
+                                    C. ­Stock-Level Elasticities
+
+    The model delivers estimates of aggregate elasticity, ​​                   ​agg,k​​, for each stock.
+ Figure 3 represents these elasticities as a function of stock market capitalization for
+ 2011:III. Each green dot corresponds to an elasticity estimate of one stock in our
+ model for that date. We compare our estimates to a model where i­ndividual-level
+                                           _​1,i​​  = 0​ and ​​​(χ, ξ, ​ζ′)​ ​​ = 0​. These estimates
+ elasticities are fixed, that is, where ​​​                                 ′
+ are represented by red squares.
+    There is substantial ­cross-sectional variation in elasticities, lending credence to
+ our ability to identify the degree of strategic response χ. In both sets of estimates,
+ the demand curve for individual stocks is inelastic, with average values around 0.4.
+ This magnitude is far from the ­asset-pricing benchmark of perfectly horizontal
+ demand curves with infinite elasticity.46 However, it is consistent with other empiri-
+cal estimates, in particular, based on portfolio data; see, for example, the discussion
+in Chang, Hong, and Liskovich (2014) and Koijen and Yogo (2019).
+    Figure 3 demonstrates a few ways in which accounting for the endogeneity of
+demand elasticities is important. First, the full model estimates exhibit less varia-
+tion than the model with constant elasticities. With constant individual elasticities,
+variation in investor composition directly translates into variation in aggregate elas-
+ticities. However, with a positive degree of strategic response χ, investors react to
+each other and soften such variation. For example, if an active investor with high
+elasticity takes a position in a stock, other investors respond by trading less aggres-
+sively. Thus, stocks become more similar to each other.
+    Second, the full model exhibits a stronger negative relation between the size of
+a stock and its elasticity. Koijen and Yogo (2019) point out that large stocks tend
+to have more inelastic investors overall. Once we allow individual elasticities to
+respond to stock characteristics and the aggregate elasticity, the data reveal an addi-
+tional source for this relation: the same investor behaves more inelastically for large
+stocks than small stocks. This additional source of variation within investor rather
+than across investors leads to a steeper relation between size and elasticity. For com-
+putational tractability, we estimate a linear relation between size and elasticity at the
+i­nvestor level; this linearity yields the tiny values of elasticity for the very largest
+ stocks.
+    Table 3 shows that these conclusions hold not only for this specific date but across
+ our sample. We report the distribution across dates of various statistics of the ­cross
+ section of ​​​agg​​. In particular, we confirm that our estimates have a steeper relation
+ between elasticity and stock size (panel B) and less residual variation in elasticity
+ across stocks (panel C), by about 50 percent. These conclusions also remain unal-
+ tered under alternative specifications; Supplemental Appendix Tables IA.2 and IA.3
+ show the same summary statistics for ​​​agg​​ estimates from the specifications using
+
+    46
+       Petajisto (2009) shows that standard models with risk aversion and many assets also imply very large
+elasticities.
+VOL. 115 NO. 3                    HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                                      1003
+
+
+                                   Table 3—Properties of Aggregate Elasticity ​​​agg​​​
+
+                                                                  Average           25th pct.           Median            75th pct.
+          Panel A. Statistics of average elasticity across stocks
+          Elasticity ​​agg
+                        ​ ​​                           0.438                          0.386              0.444              0.512
+          Fixed elasticity                              0.39                          0.358              0.389              0.443
+
+          Panel B. Regression coefficient (by dates) of elasticity on size
+          Elasticity ​​​agg​​                     − 0.0777        − 0.0858                           − 0.0728           − 0.067
+          Fixed elasticity                         − 0.0286        − 0.0307                           − 0.0273           − 0.0249
+
+          Panel C. Residual ­cross-sectional standard deviation of elasticity
+          Elasticity ​​​agg​​                       0.0395        0.0339                               0.0376             0.0438
+          Fixed elasticity                           0.0842        0.0739                               0.0828             0.0915
+
+          Notes: Table 3 presents statistics of the aggregate elasticity ​​​agg,k,t​​. We estimate the elastici-
+          ties in our baseline model and in a specification with fixed elasticities (​χ = 0​as in Koijen
+          and Yogo (2019)). Panel A has summary statistics of the average elasticity by date. Panel B
+          shows summary statistics of the coefficient ​​βt​​​ from the regression ​​​agg,k,t​​  = ​α​t​​  + ​β​t​​ ​pk​,t​​  + ​ε​k,t​​
+          by date. Panel C reports summary statistics of the ­cross-sectional standard deviation of the
+          residual from the regression described in panel B. The sample period is 2001–2020.
+
+
+
+
+one-year lagged AUM for instrument construction and weighting investors by AUM
+(rows 2 and 10 in Table 2).
+   The negative relation between size and elasticity might appear surprising given
+existing evidence suggesting that large stocks are more informationally efficient.47
+However, there are good reasons to think that institutions are more reluctant to
+change their positions for large stocks than for small stocks. Mechanically, the
+largest stocks occupy a larger share of portfolios. As of July 2021, the 5 largest
+corporations in the US stock market account for about 18 percent of total market
+capitalization.48 As a consequence, a large change in portfolio weight would have a
+large effect on an institution’s portfolio return. Many institutions are either bench-
+marked to the index or have hard dollar limits on how much they can trade a given
+stock, and hence, they would be unwilling to take on such large changes. As an illus-
+tration, Figure 4 decomposes trading activity—the sum of squared relative change in
+portfolio position—across percentiles of portfolio weights; Supplemental Appendix
+G details this calculation. There is much less trading activity for the larger portfolio
+positions: the top 50 percent of portfolio positions only account for 9 percent of
+trading activity. As such, the interpretation of our results is not so much that large
+stocks experience more mispricing but rather that high investor elasticity cannot be
+the explanation for the evidence on their returns.49
+
+
+
+
+    47
+       See Lo and MacKinlay (1990); Jegadeesh and Titman (1993); Lakonishok, Shleifer, and Vishny (1994); and
+Hong, Lim, and Stein (2000).
+    48
+       The total market capitalization of Apple, Microsoft, Amazon, Alphabet (Google), and Facebook amount to
+$8.8 trillion for total US market capitalization of $49 trillion.
+    49
+       In the model of Section II, both elasticity and the quantity of noise trading determine price informativeness.
+Farboodi et al. (2021) use a richer structural model to decompose informativeness into data, growth, and volatility.
+1004                                                         THE AMERICAN ECONOMIC REVIEW                     MARCH 2025
+
+
+
+                                            1
+
+
+
+
+          Cum. fraction of trading vol.
+                                          0.75
+
+
+
+                                           0.5
+
+
+
+                                          0.25
+
+
+
+                                            0
+                                                 0             0.25                0.5                 0.75   1
+                                                                      Percentile of portfolio weight
+
+
+                                                     Figure 4. Trading Activity across Portfolio Positions
+
+Notes: Figure 4 presents the cumulative share of trading activity (defined in equation (IA.188) in the Supplemental
+Appendix) by quantiles of investor portfolio weights. The dashed line is the 45-degree line.
+
+
+
+                                                                      V. Implications
+
+                                                           A. The Rise of Passive Investing
+
+   The last 20 years have seen a large increase in passive investing, a fact docu-
+mented in French (2008). More recently, Stambaugh (2014) shows that both the
+fraction of mutual funds that are actively managed and the active share of the port-
+folio of active equity mutual funds have declined. The share of passive funds of the
+US stock market has grown from nearly 0 at the beginning of the 1990s to more than
+15 percent in 2019. Concurrently, the share of active funds topped out at the end of
+the 1990s and has declined from 20 percent to 15 percent from 2000 to 2019 (see
+Supplemental Appendix Figure IA.4).50 Our model takes a more comprehensive
+view of who are the passive investors, not restricting ourselves to mutual funds.51
+With this approach, we find in Figure 5 that the share of passive strategies has grown
+by 22 percentage points from 19 percent to 41 percent over the last 20 years. These
+larger numbers are consistent with the view that some institutions beyond mutual
+funds follow passive strategies, or that some funds follow “closet indexing” strate-
+gies (Cremers and Petajisto 2009). Chinco and Sammon (2024a,b) find such a large
+passive investing share in line with our estimates in a completely different empirical
+strategy using excess volume around index reconstitutions.
+   Has the shift to passive portfolios impacted the behavior of prices? Understanding
+how investors react to changes in the behavior of other investors is crucial to answer
+
+    50
+       We report the dollar numbers in Supplemental Appendix Figure IA.5. Net assets of passive funds have grown
+from virtually zero to $5.4 trillion in 2019, whereas the net assets of active funds only increased from $600 billion
+in 1993 to $5.5 trillion in 2019.
+    51
+       Our methodology for measuring passive investing as inelastic demand is described further in Supplemental
+Appendix D.3. Each institution files a single 13F form, so this approach does not separate active and passive funds
+within the same institution.
+VOL. 115 NO. 3                     HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                     1005
+
+
+
+
+                     75 81.4%
+
+
+
+
+                                                                                                                  59.5%
+                     50
+
+           Percent
+
+
+                     25
+
+
+
+
+                     0
+                     2000:IV           2004:IV            2008:IV           2012:IV            2016:IV           2020:IV
+
+
+                                            Figure 5. Fraction of Active Investors
+
+Notes: Figure 5 reports the fraction of active investors according to our model. For each stock, we compute the ratio
+of total position of active investors and the market capitalization. We report the median across stocks.
+
+
+
+this question. In the common view of “fiercely competitive markets,” when some
+investors stop looking for profitable trading opportunities, some other investors step
+in to replace them; prices do not change. In contrast, if investors do not respond
+to others, the demand for stocks becomes more inelastic, which strongly affects
+the behavior of prices. For example, in the theory of Section IIA, more inelastic
+demand leads to prices that are more volatile and less informative. Our model, and
+in particular, the parameter χ, accounts for the strength of this reaction. We use the
+estimated parameters to quantify the impact of the rise in passive investing on aggre-
+gate demand elasticities.
+   Starting with the demand system from Section III, we consider the following
+counterfactual: we impose an exogenous change in the fraction of active investors
+and compute the new equilibrium elasticities. Of course, the rise of passive investing
+is not a purely exogenous phenomenon. However, most plausible explanations of
+this phenomenon are independent from the rest of the demand system. For example,
+the development of financial technology made it cheaper to pursue passive strat-
+egies: fees on passive funds have dropped dramatically, and ETFs have become
+available. Or, one subset of investors, maybe after listening to finance professors,
+realized they were making mistakes when pursuing active strategies.52 Such shocks
+are equivalent to an exogenous change in the fraction of passive investors as long as
+they do not directly affect the demand of the remaining investors.
+   Computing the effect of the rise of passive investing corresponds to the calculation
+of equation (5), accounting for heterogeneous investors. Combining the individual
+demand elasticity ​​​ik​​ in equation (14) with the equilibrium condition of (18), we have
+
+                                                                        ​w​ik​​ ​Ai​​​
+                                                 (                                                                   )
+                 ​​​agg,k​​  = |Activ​ek​​​| × ​ ​∑i∈Activ​
+                                                      ​​​          __________
+(26)                                                       ek​​​  ​   ​  ⋅ ​​                    _​ik​​  − χ ​agg,k
+                                                                                                                ​ ​​ ​.​
+                                                                   ​∑j∈Activ​
+                                                                       ​​​w​   ek​​​​ jk​​ ​Aj​​​
+
+
+   52
+        Bhamra and Uppal (2019) estimate sizable welfare costs from lack of diversification.
+1006                                                THE AMERICAN ECONOMIC REVIEW                                                                      MARCH 2025
+
+
+
+The aggregate elasticity combines three terms: (i) the fraction of the asset held by
+active investors, |​Activ​ek​​​|​; (ii) the average baseline elasticity among active inves-
+tors, weighted by their respective positions; and (iii) an adjustment for the strategic
+response of active investors to the aggregate elasticity, which depends on χ.53
+   From this expression, we obtain the effect of a change in the fraction of active
+investing. Changing ​|Activ​ek​​​|​while holding everything else constant corresponds to
+the assumption that the set of active investors who become passive is a representa-
+tive sample of the active population. This leads to a simple formula:
+
+
+                                              _
+                                                 d log ​​ ​​
+(27)                                               ​  = ​ ___________
+                                              ​ ​              1      ​.​
+                                                  agg,k
+                                               d log |Activ​ek​​​|                     1 + χ|Activ​ek​​​|
+
+The ­pass-through from a rise in active investment to aggregate elasticity is deter-
+mined by two numbers: the degree of strategic response χ and the fraction of active
+investors.54 When χ is large, the aggregate elasticity does not respond to a shift in
+ passive investing, and the ­pass-through is zero. At the opposite end, when ​χ = 0​
+such that investors do not respond to market conditions, the ­pass-through is 100 per-
+cent; an increase in the fraction of passive investors translates into a ­one-to-one
+decrease in aggregate demand elasticity. Furthermore, because only active investors
+change their elasticities in response to others (passive investors always have an elas-
+ticity of zero), starting with a larger fraction of active investors leads to a smaller
+­pass-through.
+    We can readily compute the ­pass-through: it solely depends on two observ-
+ able quantities, χ and |​Activ​ek​​​|.​ In Section IV, we estimated the degree of strategic
+ response and found that ​χ = 3​. Recall we measure the total quantity of passive
+ investors as investors with an elasticity of zero in a ­Koijen-Yogo demand system.
+ Not surprisingly, we find a trend down from 81 percent in 2001 to 59 percent in
+ 2020. Taking the average across dates for the share of active investors, 68 percent,
+ and for the degree of strategic response, ​χ = 3​, we find a value of the ­pass-through
+of 55
+
+(28)                                ​ ​___________
+                                            1              ​  = ​ _
+                                                                       1       ​  = 33%.​
+                                       1 + χ|Activ​ek​​​|         1 + 3 × 0.68
+
+
+
+
+     53
+          Using equation (26), we can solve for the equilibrium value of aggregate elasticity:
+
+                                                          ​w​ik                                                                   1
+                       ​agg,k​​ = ​  ∑ ​​  ​ ​                                            _​​ik​​  × ​|​Active​k​​|​  × ​ ___________
+                                                   ___________ ​​​  A​i​​
+​​                                                                                   ​  ⋅ ​​                                                   ​​.
+                                     i∈​Active​k​​ ​∑ j∈​Active​
+                                                        ​​ ​w​      ​​k jk​​​  A​j​​                                       1 + χ ​|​Active​k​​|​
+
+    54
+       Supplemental Appendix A.4 shows that with i­nvestor-specific ​​χi​,​​ this expression remains unchanged, other
+than what matters now is the ­position-weighted average ​​χi​​​among active investors.
+    55
+       When the share of active investors is at 81 percent as in 2001, the ­pass-through is 29 percent, while when
+this share is at its lowest value of 59 percent at the end of the sample, it is 36.1 percent. Alternatively, if we vary
+the degree of strategic response χ across the estimates from the robustness checks of Table 2, rows 2 to 14, the
+­pass-through ranges from 31 percent (​χ = 3.27​) to 39 percent (​χ = 2.3​).
+VOL. 115 NO. 3                 HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                     1007
+
+
+
+
+            0.75
+
+
+
+              0.5
+
+
+
+            0.25
+
+
+
+                0
+
+                2000:IV          2004:IV           2008:IV          2012:IV           2016:IV          2020:IV
+
+
+                          Figure 6. Distribution of Aggregate Elasticity across Stocks
+
+Notes: Figure 6 traces out the distribution of aggregate elasticity ​​​agg,k​​ over time. The bold line represents the aver-
+age elasticity across stocks for each year. The solid lines represent the ­twenty-fifth and ­seventy-fifth percentiles, and
+the dashed lines the tenth and ninetieth percentiles.
+
+
+
+
+This implies that the strategic response is strong enough to compensate about two-
+thirds of the direct effect of a rise in passive investing. While substantial, this effect
+is far from the full cancellation of the idealized view of financial markets.
+    We multiply this ­pass-through by the rise in the proportion of passive investing
+to obtain the total effect on elasticity. We consider different takes for the size of the
+exogenous change. First, we use our comprehensive measure of passive investing.
+The decline from 81 percent to 59 percent corresponds to a 32 percent drop, lead-
+ing to elasticities lowered by ​33% × 32% = 11%​. Translating the elasticities into
+price multipliers, this implies that the rise in passive investing causes an increase
+in the price impact of buying $1 of a stock roughly from $2.5 to $2.8. Second, we
+look at a narrower measure of the rise in passive investing centered around the assets
+under management of passive mutual funds and ETFs. Their fraction of total market
+capitalization has increased by 15 percentage points in the last 30 years. Starting
+from a baseline of 81 percent of active investors, this change represents a 19 percent
+drop in the total fraction of active investors. With our ­pass-through of 0.33, this
+increase in passive investing by mutual funds reduces elasticities by 6.3 percent.
+
+                    B. Decomposing the Evolution of the Demand for Stocks
+
+   In the previous exercise, we isolated the causal effect of a change in passive
+investing on equilibrium demand elasticities. Next, we propose a positive account
+of the data: we decompose the actual changes in elasticity over the last 20 years in
+light of our model.
+
+   The Evolution of Aggregate Elasticity.—Figure 6 presents the time series of the
+distribution of equilibrium elasticities across stocks. For each date, we compute
+quantiles of the ­cross section of aggregate elasticities, ​​​agg,k​​. Elasticities increase
+until before the financial crisis and have been decreasing since. The average elas-
+ticity (bold solid line) goes from 0.41 to 0.27. This pattern holds throughout the
+     1008                                     THE AMERICAN ECONOMIC REVIEW                                            MARCH 2025
+
+
+
+     distribution of elasticities. Despite the growth of passive investing, the episode of
+     declining elasticities in the second part of the sample might be surprising because
+     of the intuition that markets are continuously becoming more liquid due to the evo-
+     lution of trading technologies. However, such a trend is not specific to our model
+     estimates: Koijen and Yogo (2019a, b) find similar behavior toward the end of their
+     sample, and Koijen, Richmond, and Yogo (2023) attribute a large part of the decline
+     in active trading to a decrease in elasticity between 2007 and 2019. Consistent with
+     slower improvements in trading, microstructure measures of liquidity also do not
+     particularly improve over the latter part of the sample. For example, Chordia, Roll,
+     and Subrahmanyam (2011) document sharp improvements in ­Lee-Ready effective
+     spreads until the early 2000s, which then plateau (see also Frazzini, Israel, and
+     Moskowitz 2018 and Rösch, Subrahmanyam, and van Dijk 2016). In the next sec-
+     tion, we further our understanding of what is behind the evolution of demand elas-
+     ticities through a simple decomposition.
+
+   Sources of Change in Elasticity.—In Section IV, we estimated the demand elas-
+ticities for each ­investor-stock in each quarter from 2001 to 2020. While our identi-
+fication strategy focuses on the ­cross section, we can use the ­time series dimension
+of our estimates as a description of the evolution of the demand for stocks over
+time.
+   We decompose changes in elasticity from year to year into three components by
+                                                  ​ik​​⟩​the ­position-weighted average of
+differentiating equation (26). We denote by ​⟨ ​​_
+the i­ndividual-specific component of the elasticity of active investors, ​​​_  i​k​​; this cor-
+responds to the second term in equation (26). We derive the effect of a change in
+investor composition,
+
+                      d ​​agg,k​​
+                   _____                                 d|Activ​ek​​​|                                     d⟨ ​​
+                                                                                                                 _​ik​​⟩
+     (29) ​​  
+                   ​​              ​​     ​​  = ​ _
+                                                      ​​                ​​ ​​  + ​         
+                                                                                         ​|Activ​ ek​​​| ⋅ ​_____        ​​​ ​​
+                       ​​agg,k​​                                                                           ​​agg,k​​
+          Change in⏟
+                                                          |Activ​ek​​​|
+                                                                                    
+                      aggregate elasticity       Share of active investors        Individual elasticity of active investors
+
+
+                                                                            d ​​agg,k​​
+​	                                                    − ​​χ|Activ​e
+                                                                    k​​​|  ​_____  ​ ​​​.​​
+                                                                             ​a​gg,k​​
+                                                         
+                                                             Strategic response
+
+
+
+
+     The first component accounts for changes in the share of active investors over time
+     and their ultimate effect on the elasticities. The second component corresponds to
+     changes in the average i­ndividual-level elasticity component of active investors:
+     how their own characteristics contribute to the elasticity. These forces correspond,
+     respectively, to the extensive and intensive margin of individual elasticities. The last
+     component corresponds to the strategic response to these two changes. If ​χ = 0​  ,
+     there is no strategic response, and this term disappears. Otherwise, the strategic
+     response compensates the direct effects of both the share of active investors and
+     their composition.
+        We accumulate the three terms of this decomposition over time in Figure 7
+     (Supplemental Appendix Figures IA.7 and IA.8 find similar results for alternative
+VOL. 115 NO. 3               HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                               1009
+
+
+
+
+              1.5                                                    Change in active elasticity
+                                                                     Change in share of active investors
+                                                                     Strategic response
+                 1                                                   Change in aggregate elasticity: agg,k
+
+
+
+              0.5
+
+
+                 0
+
+
+            −0.5
+
+
+              −1
+
+              2000:IV          2004:IV         2008:IV         2012:IV            2016:IV            2020:IV
+
+
+                        Figure 7. Decomposition of the Change in Aggregate Elasticity
+
+Notes: Figure 7 shows the decomposition derived in equation (29) over time. We compute each term of the decom-
+position for each date and accumulate the changes over time, scaled by the initial aggregate elasticity.
+
+
+
+
+model specifications).56 We smooth the series to make the secular trends easier to
+identify. Consistent with the importance of the rise in passive investing discussed
+in Section VA, we find that the direct effect of the decrease in the fraction of active
+investors has a similar magnitude to the total change in aggregate elasticities.
+Interestingly, investors also change their own elasticities at the intensive margin.
+While individual elasticities increase until the financial crisis, they experience a
+sharp drop afterward, driving the ­hump-shaped evolution of aggregate elasticities
+in Figure 6. Supplemental Appendix Figure IA.6 confirms this pattern holds in the
+entire ­cross section of investors. Consistent with this move toward more passive
+strategies at the intensive margin, Pavlova and Sikorskaya (2023) document a trend
+down in the tracking error of active mutual funds. In net, this second direct force
+also contributes to a drop in aggregate elasticities. However, the strategic response
+strongly mitigates these individual changes in equilibrium. The strategic response
+reverses around two-thirds of the decline.
+
+   Evolution under Counterfactual Degrees of Strategic Response.—Finally, we
+ask how the changes in the individual components of investor demand would have
+affected the aggregate elasticities under different strategic regimes. We start from
+the equilibrium levels of demand elasticity at the beginning of our sample (2001:I).
+We feed into the model the two direct components highlighted above: how individ-
+                      ​ik​​, change over time and who becomes passive. We make different
+ual elasticities, ​​​_
+assumptions on how investors react to changes in the behavior of others. We show
+the time series of the results in Figure 8. The solid black line represents the actual
+evolution of the average aggregate elasticity across stocks; the colored dashed and
+dotted lines show the counterfactual results.
+
+   56
+      Because we cannot continuously integrate equation (29), we use the natural discrete approximation of the first
+and third terms and compute the second one as a residual.
+1010                                 THE AMERICAN ECONOMIC REVIEW                                         MARCH 2025
+
+
+
+                                                                      Baseline
+           0.75                                                       Full strategic response, χ = +∞
+                                                                      No strategic response, χ = 0
+
+
+
+             0.5
+
+
+
+
+           0.25
+
+
+
+
+               0
+
+
+               2000:IV         2004:IV         2008:IV          2012:IV          2016:IV             2020:IV
+
+
+        Figure 8. The Evolution of Aggregate Elasticity under Alternative Competition Regimes
+
+Notes: Figure 8 shows the evolution of aggregate elasticity ​​​agg,k​​ under alternative strategic regimes. The bold
+black line presents our baseline estimate. The dotted red line shows the elasticity with strong strategic response
+(​χ → ∞​  ). The dashed green line shows the elasticity with no strategic response (​χ = 0​).
+
+
+
+
+   We first consider the case where interactions are strongest, corresponding to​
+χ → + ∞​. In this situation, any change in individual behavior is completely coun-
+teracted by other investors. The aggregate elasticities for each stock are pinned down
+at their initial level. The only source of variation in the average elasticity over time
+are changes in the composition of the universe of stocks. This is the dotted red line
+in Figure 8, which experiences very little change over our sample. This result also
+confirms that the patterns in aggregate elasticities we have documented is not the
+consequence of changes in which stocks are traded.
+   The other extreme is the situation where investors do not react to others at all
+and ​χ = 0​. Then, all the changes in individual investor behavior directly feed into
+aggregate elasticities. This leads to a more dramatic drop in elasticities over time
+than our baseline estimates. This is the dashed green line in Figure 8. We observe a
+strong decrease, about twice as large as the baseline.
+   Overall, these results confirm that changes in the behavior of investors have pro-
+foundly changed the aggregate demand curves for individual stocks. Competition
+among investors in setting their strategies played an important role in mitigating
+the total impact of those changes. However, the strategic response was not strong
+enough to fully negate the course of a downward trend in aggregate elasticities.
+
+                          C. Implications in the ­Cross Section of Stocks
+
+   The Strategic Response in the ­Cross Section.—In our model, the response to a
+change in the share of passive investors occurs through the strategic response: the
+other active investors change their elasticity. However, other types of adjustments
+could happen. For example, the composition of active investors could change. Also,
+the identity of who becomes passive might shape the response beyond their demand
+elasticity, as is the case in some more sophisticated theories.
+VOL. 115 NO. 3                HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                 1011
+
+
+                     Table 4—Changes in Aggregate ­Stock-Level Elasticity ​​​agg,k​​​on
+                                          the Active Share
+
+                                                               log change in elasticity
+                                                 (1)          (2)           (3)           (4)         (5)
+                  Change in active share 0.259              0.385         0.368         0.346        0.336
+                                         (0.059)           (0.022)       (0.022)       (0.021)      (0.055)
+
+                  Date fixed effects                          Yes           Yes           Yes         Yes
+                  Stock fixed effects                                       Yes
+                  Controls                                                                Yes         Yes
+
+                  Estimator                     OLS          OLS           OLS           OLS           IV
+
+                  Observations                 50,292       50,292        49,661        50,292      10,619
+                  ​​R​​  2​​                    0.028        0.612         0.637         0.695       0.696
+                    ­First-stage F-statistic                                                         9.754
+                     ­First-stage p-value                                                            0.000
+
+                  Notes: Table 4 reports a panel regression of annual log change in stock-level
+                  elasticity ​​​agg,k​​ on the annual log change in the active share ​|Activ​ek​​​|​. Column 2
+                  adds date fixed effects. Column 3 adds stock fixed effects. Column 4 uses date
+                  fixed effects and controls for lagged book equity and annual log changes of
+                  log book equity. Column 5 instruments the log change in the active share​
+                  |Activ​ek​​​|​between quarter 1 and quarter 2 in any given year by two indicator
+                  variables corresponding to stocks switching between Russell 1000 and 2000
+                  in either direction. In this column, the sample is restricted to stocks with
+                  CRSP market capitalization ranked between 500 and 1500 as of the end of
+                  quarter 1. The sample period is 2001–2020 for columns 1–4 and 2007–2020
+                  for column 5. Standard errors are ­two-way clustered by date and stock.
+
+
+
+
+   While these possibilities are not explicitly part of our empirical model, they
+would manifest themselves through the changes in aggregate elasticity in response
+to changes in passive investing. We investigate their presence by zooming in on
+sources of variation in passive investing different from the ones driving our baseline
+estimates. We regress annual log changes in ­stock-level elasticity on changes in the
+fraction of active investors:
+
+(30) ​log​(​​agg,k,t​​)​  − log​(​​agg,k,t−1​​)​  = β​[log​(|Activ​ek​,t​​|)​  − log​(|Activ​ek​,t−1​​|)​]​ 
+
+                                                           + ​αk​​​  + ​γ​t​​  + ​e​k,t​​.​
+
+The inclusion of time and stock fixed effects allows us to focus on variation
+independent of the average variation. A benchmark value for the coefficient β
+is the ­pass-through from equation (27), about one-third. However, if changes in
+i­ndividual-level elasticities, or other types of changes in investor composition,
+ are correlated with the active share, this would push β away from the theoretical
+ ­pass-through. So effectively, we are assessing whether changes in investor behavior
+  beyond the strategic response are correlated with changes in passive investing.
+     Table 4 presents the results. Column 1 is a univariate regression; columns 2
+  and 3 add date then stock fixed effects. We find coefficients close to the theoretical
+  ­pass-through of a third in all specifications but the raw OLS case, with a value of
+1012                                    THE AMERICAN ECONOMIC REVIEW                                          MARCH 2025
+
+
+
+   0.26.57 This result supports the interpretation that our measured degree of strategic
+   response is the main driver of the response of aggregate elasticity to changes in
+   passive investing.
+      We also consider what happens around index inclusions and exclusions. For
+   these events, the source of the variation in passive investing is known because index
+   funds are forced to change their portfolio after reclassification. Following Chang,
+   Hong, and Liskovich (2014); ­Ben-David, Franzoni, and Moussawi (2018); and
+   Chinco and Sammon (2024a,b), we exploit the mechanical rule that allocates stocks
+   between the Russell 1000 and 2000 indexes. We use the ­index-switching event as an
+   instrument for the share of passive investors; column 5 of Table 4 reports the result.
+   In the first stage, reclassification changes active ownership by about 5 percent, a
+   significant relation with a ­Kleibergen-Paap ­F-statistic of 9.8 (see Supplemental
+Appendix Table IA.5).58 The coefficient is 0.34, again very close to the theoretical
+­pass-through.
+      Supplemental Appendix Figure IA.3 further confirms the robustness of the
+ ­pass-through. We estimate the model over samples of one year or one quarter. While
+  the estimated ­pass-through exhibits noise due to the shorter samples, no particular
+  time trend emerges, suggesting stability over time in strategic responses. This result
+  is further substantiated by Supplemental Appendix Table IA.4, which shows that the
+  ­pass-through based on quarterly estimates for χ is still robust to focusing on differ-
+   ent sources of variation in passive investing.
+
+   Behavior of Asset Prices.—Our empirical model focuses on the estimation of
+demand elasticities for two reasons. First, elasticities are the quantity through which
+investor strategic interactions manifest themselves across many theories. Second,
+these elasticities are a key determinant of the behavior of asset prices. For example,
+all else equal, aggressive investors limit the influence of excess fluctuations in prices,
+which often results in less volatility or more price informativeness.59 Similarly, an
+asset with highly elastic investors will tend to be more liquid because these investors
+are willing to provide liquidity. In this section, we document the relation between
+aggregate elasticity and some of these aspects of asset prices in the ­cross section.
+   In the spirit of our structural model, we run the following regressions:
+
+(31)                            ​​Yk​,t​​  = β​  ​agg,k,t​​  + ​γ​  ′t​ ​ ​X​k,t​​  + ​α​t​​  + ​e​k,t​​,​
+
+where ​​Yk​,t​​ is a ­stock-level outcome, ​​X​k,t​​ controls for stock characteristics, and ​​α​t​​
+are time fixed effects. This OLS specification is likely biased because ​​​agg,k,t​​ cor-
+relates with unobserved aspects of the stocks, in particular the demand shocks ​​ϵ​i,k,t​​  .
+Therefore, our preferred specification is 2SLS, in which we instrument for ​​​agg,k,t​​
+using ​​​ˆ​​agg,k,t​​. Supplemental Appendix Table IA.6 confirms that the first stage is
+strongly significant, like for the model of the “Instrumental Variables” subsection
+of Section IIIC.
+
+    57
+       Statistical significance is not completely meaningful in this setting because the l­eft-hand side of the regres-
+sion is ­model generated.
+    58
+       Glossner (2024) documents no change in institutional ownership around reclassifications. This suggests our
+variation is coming from a change in the composition of institutions.
+    59
+       In the theories we considered, this corresponds to holding the quantity of noise trading constant.
+VOL. 115 NO. 3               HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                                  1013
+
+
+                 Table 5—Stock-Level Elasticities ​​​agg,k​​​and the Behavior of Asset Prices
+
+                   Total volatility      Idiosyncratic volatility   Price informativeness           Illiquidity
+                   (1)          (2)         (3)           (4)         (5)           (6)          (7)          (8)
+Elasticity     − 0.059      − 0.383      − 0.034      − 0.288        0.019        0.258        0.750       − 0.396
+                (0.049)      (0.123)      (0.041)      (0.100)      (0.186)      (0.474)      (0.067)       (0.131)
+
+Controls          Yes           Yes        Yes           Yes          Yes          Yes          Yes           Yes
+Estimator         OLS           IV         OLS           IV           OLS          IV           OLS           IV
+
+  Observations 222,359       222,359      222,261      222,261       67,376       67,376      219,780       219,780
+​​R​​  2​​      0.218         0.208        0.248        0.240        0.020        0.018        0.714         0.619
+
+ Notes: Table 5 reports panel regressions of measures of volatility, price informativeness, and illiquidity on stock-
+ level elasticity ​​​agg,k​​. All variables are de-meaned and standardized for each date. Odd columns show results
+from OLS regressions. Even columns show results from instrumental variables regressions that use our instru-
+ment for stock elasticity defined in equation (24). For columns 1 and 2, we compute the total daily volatility of
+stocks from daily return data (Center for Research in Security Prices 1999–2020). For columns 3 and 4, we com-
+pute daily idiosyncratic volatility with respect to the Fama and French (1993) t­hree-factor model based on daily
+CRSP data (Center for Research in Security Prices 1999–2020) and daily factor return data (French 1999–2020)
+within a quarter. Columns 5 and 6 take the measure of price informativeness provided by Dávila and Parlatore
+(2018a,b). Columns 7 and 8 use the Amihud (2002) measure for illiquidity as the dependent variable, calculated
+again based on daily CRSP data (Center for Research in Security Prices 1999–2020) within a quarter. All specifi-
+cations are weighted by lagged market equity. We follow our main specification for the estimation of elasticity and
+control ­nonlinearly for book equity. The sample period starts in 2001 for all columns and ends in 2020 for spec-
+ifications 1–4 and 7–8, and 2017 for specifications 5–6, based on respective data availability. Standard errors are
+­two-way clustered by date and stock.
+
+
+
+
+    Table 5 reports the results. In columns 1 to 4, we measure the effect of aggre-
+gate elasticity on daily stock volatility. The first two columns use total volatility,
+and the latter two use idiosyncratic volatility (from the ­three-factor model of Fama
+and French 1993). While the relation is weak without instrumenting, the IV spec-
+ifications reveal a strongly negative relation. Consistent with most theories, stocks
+with more elastic investors have less volatile returns. This result also ties together
+our mechanism with the results of ­Ben-David, Franzoni, and Moussawi (2018)
+on index inclusions. When a stock has more passive investors following an index
+switch, its aggregate elasticity declines due to a low value of χ (Table 4), which
+results in more volatility, as documented in their paper.
+    Columns 5 and 6 consider the measure of price informativeness of Dávila
+and Parlatore (2018a,b). The point estimates suggest that assets with more elastic
+demand have more informative prices, but the estimates are not statistically signifi-
+cant. The large standard errors reveal that the relation is difficult to estimate precisely
+rather than a tight zero. A number of papers attempt to measure directly the effect
+of passive investing on price informativeness, with conflicting findings. Sammon
+(2024) shows that an increase in passive ownership leads to a decrease in price
+informativeness, while Coles, Heath, and Ringgenberg (2022) estimate that there is
+no effect. Columns 7 and 8 of Table 5 use the illiquidity measure of Amihud (2002).
+The IV specification is consistent with the theory: illiquidity is lower for stocks with
+more elastic investors. An interesting aspect of this connection is that our elasticity
+estimates focus on l­ow-frequency aspects of portfolios, while the Amihud (2002)
+measure highlights ­high-frequency properties of returns.
+    Similarly to the case of volatility, the OLS estimate is larger than the IV estimate.
+To understand the source of this pattern, note that demand shocks ​​ϵi​kt​​ increasing
+1014                            THE AMERICAN ECONOMIC REVIEW                           MARCH 2025
+
+
+
+demand from active investors relative to passive investors lead to higher aggregate
+elasticity than accounted by the instrument. The difference between specifications
+suggests that such demand shocks directly lead to higher return volatility—e.g., if
+their level is correlated with their volatility—and illiquidity, and that this direct link
+dominates their impact through changes in aggregate demand elasticity.
+   Overall, these results support the view that estimating the demand for stocks
+is useful to get to a better understanding of the behavior of financial markets.
+Specifically, demand elasticities appear to shape many aspects of this behavior.
+
+                                        VI. Conclusion
+
+   The idea that investors interact with each other is fundamental in financial mar-
+kets. A classic hypothesis, motivated by the view of “fiercely competitive mar-
+kets,” states that changes in a group of investors’ behavior have no impact on prices
+because others step in to compensate. Many theories of financial decisions work
+through strategic responses: how others trade affects how you trade. While strate-
+gic responses permeate all of finance, an empirical understanding of their impor-
+tance remains elusive. We put forward a framework that enables measurement of the
+degree of strategic response and the analysis of its impact on equilibrium outcomes.
+   In the US stock market, we find evidence that investors do react to each other:
+when an investor is surrounded by less aggressive traders, she trades more aggres-
+sively. However, this response is much weaker than anticipated by the classic
+hypothesis. Strategic responses compensate only two-thirds of the effect of changes
+in investor behavior on the aggregate demand for a stock. This implies that the rise
+in passive investing leads to substantially more inelastic markets.
+   The ability to measure strategic responses opens a new path to address many
+other important issues in finance. To assess the impact of financial regulation on
+some market participants, for example, the Basel III leverage constraint on banks,
+one cannot ignore how other institutions will respond. Likewise, to understand how
+the distress of some financial institutions creates ­fire sale spillovers, one must realize
+that other investors will step up. Our framework measures how many actually will.
+Recent work in international finance emphasizes the importance of ­cross-border
+flows and global imbalances. What happens if a large sovereign institution stops
+investing in one market, like China with US treasuries? Again, strategic interactions
+among investors will be a crucial input in determining the final impact of such a
+momentous shift. Moreover, the rise and availability of big data promises to change
+the landscape of how financial institutions compete with each other.
+
+                                         REFERENCES
+
+Amihud, Yakov. 2002. “Illiquidity and Stock Returns: Cross-Section and Time-Series Effects.” Journal
+   of Financial Markets 5 (1): 31–56.
+Angeletos, George-Marios, and Chen Lian. 2018. “Forward Guidance without Common Knowledge.”
+   American Economic Review 108 (9): 2477–2512.
+Azarmsa, Ehsan, and Carter Davis. 2023. “Is Asset Demand Elasticity Set at the Household or Inter-
+   mediary Level?” Preprint, SSRN. http://dx.doi.org/10.2139/ssrn.4677517.
+Backus, Matthew, Christopher Conlon, and Michael Sinkinson. 2021. “Common Ownership in Amer-
+   ica: 1980–2017.” American Economic Journal: Microeconomics 13 (3): 273–308.
+VOL. 115 NO. 3           HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                     1015
+
+
+Backus, Matthew, Christopher T. Conlon, and Michael Sinkinson. 2020. Common Ownership Data:
+   Scraped SEC form 13F Filings for 1999–2017. Distributed by Harvard Dataverse. https://doi.
+   org/10.7910/DVN/ZRH3EUV1, UNF:6:YGhiiDQlgB5GRDaun4olzA== [fileUNF].
+Bai, Jennie, Thomas Philippon, and Alexi Savov. 2016. “Have Financial Markets Become More Infor-
+   mative?” Journal of Financial Economics 122 (3): 625–54.
+Balasubramaniam, Vimal, John Y. Campbell, Tarun Ramadorai, and Benjamin Ranish. 2023. “Who
+   Owns What? A Factor Model for Direct Stockholding.” Journal of Finance 78 (3): 1545–91.
+Bastianello, Francesca, and Paul Fontanier. 2021. “Partial Equilibrium Thinking in General Equilib-
+   rium.” Unpublished.
+Ben-David, Itzhak, Francesco Franzoni, and Rabih Moussawi. 2018. “Do ETFs Increase Volatility?”
+   Journal of Finance 73 (6): 2471–2535.
+Bhamra, Harjoat S., and Raman Uppal. 2019. “Does Household Finance Matter? Small Financial
+   Errors with Large Social Costs.” American Economic Review 109 (3): 1116–54.
+Bond, Philip, and Diego García. 2022. “The Equilibrium Consequences of Indexing.” Review of Finan-
+   cial Studies 35 (7): 3175–3230.
+Brunnermeier, Markus K., and Yuliy Sannikov. 2014. “A Macroeconomic Model with a Financial Sec-
+   tor.” American Economic Review 104 (2): 379–421.
+Bulow, Jeremy I., John D. Geanakoplos, and Paul D. Klemperer. 1985. “Multimarket Oligopoly: Stra-
+   tegic Substitutes and Complements.” Journal of Political Economy 93 (3): 488–511.
+Buss, Adrian, and Savitar Sundaresan. 2023. “More Risk, More Information: How Passive Ownership
+   Can Improve Informational Efficiency.” Review of Financial Studies 36 (12): 4713–58.
+Center for Research in Security Prices. 1990–2020. CRSP Daily Stock File, 1999–2020. Wharton
+   Research Data Services. https://wrds-www.wharton.upenn.edu/pages/get-data/center-research-
+   security-prices-crsp/annual-update/stock-security-files/daily-stock-file/ (accessed May 2021).
+Center for Research in Security Prices. 1995–2020. CRSP Monthly Stock File, 1995–2020. Whar-
+   ton Research Data Services. https://wrds-www.wharton.upenn.edu/pages/get-data/center-research-
+   security-prices-crsp/annual-update/stock-security-files/monthly-stock-file/ (accessed May 2021).
+Chang, Yen-Cheng, Harrison Hong, and Inessa Liskovich. 2014. “Regression Discontinuity and the
+   Price Effects of Stock Market Indexing.” Review of Financial Studies 28 (1): 212–46.
+Chevalier, Judith, and Glenn Ellison. 1997. “Risk Taking by Mutual Funds as a Response to Incen-
+   tives.” Journal of Political Economy 105 (6): 1167–200.
+Chinco, Alex, and Marco Sammon. 2024a. “The Passive Ownership Share Is Double What You Think
+   It Is.” Journal of Financial Economics 157: 103860.
+Chinco, Alex, and Marco Sammon. 2024b. Replication Data for: “The Passive Ownership
+   Share is Double What You Think It Is.” [recon events.csv] https://www.dropbox.com/scl/fi/
+   psgr7dfx4i7d1vwybkrzy/ recon_events.zip (accessed July 2024).
+Chordia, Tarun, Richard Roll, and Avanidhar Subrahmanyam. 2011. “Recent Trends in Trading
+   Activity and Market Quality.” Journal of Financial Economics 101 (2): 243–63.
+Cochrane, John H. 2013. “Eugene Fama: Efficient Markets, Risk Premiums, and the Nobel Prize.”
+   Unpublished.
+Coles, Jeffrey L., Davidson Heath, and Matthew C. Ringgenberg. 2022. “On Index Investing.” Journal
+   of Financial Economics 145 (3): 665–83.
+Cremers, K. J. Martijn, and Antti Petajisto. 2009. “How Active Is Your Fund Manager? A New Mea-
+   sure That Predicts Performance.” Review of Financial Studies 22 (9): 3329–65.
+Dávila, Eduardo, and Cecilia Parlatore. 2018a. “Identifying Price Informativeness.” NBER Working
+   Paper 25210.
+Dávila, Eduardo, and Cecilia Parlatore. 2018b. Data for: “Identifying Price Informativeness.” [rolling
+   q.csv]. NBER Working Paper (accessed September 2020).
+DeLong, J. Bradford, Andrei Shleifer, Lawrence H. Summers, and Robert J. Waldmann. 1990. “Noise
+   Trader Risk in Financial Markets.” Journal of Political Economy 98 (4): 703–38.
+Dou, Winston Wei, Leonid Kogan, and Wei Wu. Forthcoming. “Common Fund Flows: Flow Hedging and
+   Factor Pricing.” Journal of Finance.
+Eisfeldt, Andrea L., Hanno Lustig, and Lei Zhang. 2023. “Complex Asset Markets.” Journal of
+   Finance 78 (5): 2519–62.
+Eyster, Erik, and Matthew Rabin. 2005. “Cursed Equilibrium.” Econometrica 73 (5): 1623–72.
+Eyster, Erik, Matthew Rabin, and Dimitri Vayanos. 2019. “Financial Markets Where Traders Neglect
+   the Informational Content of Prices.” Journal of Finance 74 (1): 371–99.
+Fama, Eugene F., and Kenneth R. French. 1992. “The Cross-Section of Expected Stock Returns.”
+   Journal of Finance 47 (2): 427–65.
+Fama, Eugene F., and Kenneth R. French. 1993. “Common Risk Factors in the Returns on Stocks and
+   Bonds.” Journal of Financial Economics 33 (1): 3–56.
+1016                             THE AMERICAN ECONOMIC REVIEW                            MARCH 2025
+
+
+Farboodi, Maryam, Adrien Matray, Laura Veldkamp, and Venky Venkateswaran. 2021. “Where Has
+   All the Data Gone?” Review of Financial Studies 35 (7): 3101–38.
+Farboodi, Maryam, and Laura Veldkamp. 2020. “Long-Run Growth of Financial Data Technology.”
+   American Economic Review 110 (8): 2485–2523.
+Farhi, Emmanuel, and Iván Werning. 2019. “Monetary Policy, Bounded Rationality, and Incomplete
+   Markets.” American Economic Review 109 (11): 3887–3928.
+Frazzini, Andrea, Ronen Israel, and Tobias J. Moskowitz. 2018. “Trading Costs.” Preprint, SSRN.
+   http://dx.doi.org/10.2139/ssrn.3229719.
+French, Kenneth R. 2008. “Presidential Address: The Cost of Active Investing.” Journal of Finance
+   63 (4): 1537–73.
+French, Kenneth R. 1999–2020. Fama/French 3 Factors Daily. Kenneth R. French Data Library.
+   https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_
+   CSV.zip (accessed July 2024).
+Gabaix, Xavier. 2020. “A Behavioral New Keynesian Model.” American Economic Review 110 (8):
+   2271–2327.
+Gabaix, Xavier, and Ralph S. J. Koijen. 2020. “In Search of the Origins of Financial Fluctuations: The
+   Inelastic Markets Hypothesis.” Preprint, SSRN. http://dx.doi.org/10.2139/ssrn.3686935.
+Gabaix, Xavier, Arvind Krishnamurthy, and Olivier Vigneron. 2007. “Limits of Arbitrage: Theory
+   and Evidence from the Mortgage-Backed Securities Market.” Journal of Finance 62 (2): 557–95.
+Gabaix, Xavier, and Matteo Maggiori. 2015. “International Liquidity and Exchange Rate Dynamics.”
+   Quarterly Journal of Economics 130 (3): 1369–1420.
+Gârleanu, Nicolae, and Lasse Heje Pedersen. 2018. “Efficiently Inefficient Markets for Assets and
+   Asset Management.” Journal of Finance 73 (4): 1663–1712.
+Gârleanu, Nicolae, and Lasse Heje Pedersen. 2022. “Active and Passive Investing: Understanding
+   Samuelson’s Dictum.” Review of Asset Pricing Studies 12 (2): 389–446.
+Gârleanu, Nicolae, Lasse Heje Pedersen, and Allen M. Poteshman. 2009. “Demand-Based Option Pric-
+   ing.” Review of Financial Studies 22 (10): 4259–99.
+Glossner, Simon. 2024. “Russell Index Reconstitutions, Institutional Investors, and Corporate Social
+   Responsibility.” Critical Finance Review 13 (1–2): 117–50.
+Gourinchas, Pierre-Olivier, Walker Ray, and Dimitri Vayanos. 2019. “A Preferred-Habitat Model of
+   Term Premia and Currency Risk.” Unpublished.
+Greenwood, Robin, and Samuel G. Hanson. 2014. “Waves in Ship Prices and Investment.” Quarterly
+   Journal of Economics 130 (1): 55–109.
+Greenwood, Robin, Samuel Hanson, Jeremy C. Stein, and Adi Sunderam. 2023. “A Quantity-Driven
+   Theory of Term Premia and Exchange Rates.” Quarterly Journal of Economics 138 (4): 2327–89.
+Greenwood, Robin, and Dimitri Vayanos. 2014. “Bond Supply and Excess Bond Returns.” Review of
+   Financial Studies 27 (3): 663–713.
+Grossman, Sanford J., and Joseph E. Stiglitz. 1980. “On the Impossibility of Informationally Efficient
+   Markets.” American Economic Review 70 (3): 393–408.
+Haddad, Valentin, Alan Moreira, and Tyler Muir. 2021. “When Selling Becomes Viral: Disruptions
+   in Debt Markets in the COVID-19 Crisis and the Fed’s Response.” Review of Financial Studies
+   34 (11): 5309–51.
+Haddad, Valentin, and David Sraer. 2020. “The Banking View of Bond Risk Premia.” Journal of
+   Finance 75 (5): 2465–2502.
+Haddad, Valentin, and Tyler Muir. 2021. “Do Intermediaries Matter for Aggregate Asset Prices?”
+   Journal of Finance 76 (6): 2719–61.
+He, Zhiguo, and Arvind Krishnamurthy. 2013. “Intermediary Asset Pricing.” American Economic
+   Review 103 (2): 732–70.
+Hirshleifer, David. 2020. “Presidential Address: Social Transmission Bias in Economics and Finance.”
+   Journal of Finance 75 (4): 1779–1831.
+Hong, Harrison, Jeffrey D. Kubik, and Jeremy C. Stein. 2004. “Social Interaction and Stock-Market
+   Participation.” Journal of Finance 59 (1): 137–63.
+Hong, Harrison, Terence Lim, and Jeremy C. Stein. 2000. “Bad News Travels Slowly: Size, Analyst
+   Coverage, and the Profitability of Momentum Strategies.” Journal of Finance 55 (1): 265–95.
+Huebner, Paul. 2023. “The Making of Momentum: A Demand-System Perspective.” Preprint, SSRN.
+   http://dx.doi.org/10.2139/ssrn.4395945.
+Investment Company Institute. 2020. Investment Company Fact Book: A Review of Trends and Activi-
+   ties in the Investment Company Industry, 60th edition. Investment Company Institute.
+Jegadeesh, Narasimhan, and Sheridan Titman. 1993. “Returns to Buying Winners and Selling Losers:
+   Implications for Stock Market Efficiency.” Journal of Finance 48 (1): 65–91.
+VOL. 115 NO. 3           HADDAD ET AL.: HOW COMPETITIVE IS THE STOCK MARKET?                    1017
+
+
+Jiang, Zhengyang, Robert J. Richmond, and Tony Zhang. 2024. “A Portfolio Approach to Global
+   Imbalances.” Journal of Finance 79 (3): 2025–76.
+Kacperczyk, Marcin, Jaromir Nosal, and Savitar Sundaresan. 2024. “Market Power and Price Infor-
+   mativeness.” Review of Economic Studies. https://doi.org/10.1093/restud/rdae077.
+Kacperczyk, Marcin, Stijn Van Nieuwerburgh, and Laura Veldkamp. 2016. “A Rational Theory of
+   Mutual Funds’ Attention Allocation.” Econometrica 84 (2): 571–626.
+Kleibergen, Frank, and Richard Paap. 2006. “Generalized Reduced Rank Tests Using the Singular
+   Value Decomposition.” Journal of Econometrics 133 (1): 97–126.
+Koijen, Ralph S. J., François Koulischer, Benoît Nguyen, and Motohiro Yogo. 2021. “Inspecting the
+   Mechanism of Quantitative Easing in the Euro Area.” Journal of Financial Economics 140 (1):
+   1–20.
+Koijen, Ralph S. J., Robert J. Richmond, and Motohiro Yogo. 2023. “Which Investors Matter for
+   Equity Valuations and Expected Returns?” Review of Economic Studies 91 (4): 2387–2424.
+Koijen, Ralph S. J., and Motohiro Yogo. 2019a. “A Demand System Approach to Asset Pricing.” Jour-
+   nal of Political Economy 127 (4): 1475–1515.
+Koijen, Ralph S. J. and Motohiro Yogo. 2019b. Replication Data for: "A Demand System Approach
+   to Asset Pricing.” [Manager.dta]. https://www.journals.uchicago.edu/doi/suppl/10.1086/701683
+   (accessed July 2024).
+Koijen, Ralph S. J., and Motohiro Yogo. 2020. “Exchange Rates and Asset Prices in a Global Demand
+   System.” NBER Working Paper 27342.
+Kreps, David M., and Jose A. Scheinkman. 1983. “Quantity Precommitment and Bertrand Competition
+   Yield Cournot Outcomes.” Bell Journal of Economics 14 (2): 326–37.
+Kyle, Albert S. 1989. “Informed Speculation with Imperfect Competition.” Review of Economic Stud-
+   ies 56 (3): 317–55.
+Lakonishok, Josef, Andrei Shleifer, and Robert W. Vishny. 1994. “Contrarian Investment, Extrapola-
+   tion, and Risk.” Journal of Finance 49 (5): 1541–78.
+Lee, Jeongmin. 2020. “Passive Investing and Price Efficiency.” Preprint, SSRN. http://dx.doi.
+   org/10.2139/ssrn.3725248.
+Lo, Andrew W., and A. Craig MacKinlay. 1990. “When Are Contrarian Profits Due to Stock Market
+   Overreaction?” Review of Financial Studies 3 (2): 175–205.
+Lucas, Robert E., Jr. 1978. “Asset Prices in an Exchange Economy.” Econometrica 46 (6): 1429–45.
+Malikov, George. 2019. “Information, Participation, and Passive Investing.” Preprint, SSRN. http://
+   dx.doi.org/10.2139/ssrn.3299280.
+Manski, Charles F. 1993. “Identification of Endogenous Social Effects: The Reflection Problem.”
+   Review of Economic Studies 60 (3): 531–42.
+Pavlova, Anna, and Taisiya Sikorskaya. 2023. “Benchmarking Intensity.” Review of Financial Studies
+   36 (3): 859–903.
+Petajisto, Antti. 2009. “Why Do Demand Curves for Stocks Slope Down?” Journal of Financial and
+   Quantitative Analysis 44 (5): 1013–44.
+Rösch, Dominik M., Avanidhar Subrahmanyam, and Mathijs A. van Dijk. 2016. “The Dynamics of
+   Market Efficiency.” Review of Financial Studies 30 (4): 1151–87.
+Rostek, Marzena, and Marek Weretka. 2012. “Price Inference in Small Markets.” Econometrica
+   80 (2): 687–711.
+Rostek, Marzena J., and Ji Hee Yoon. Forthcoming. “Imperfect Competition in Financial Markets: Recent
+  Developments.” Journal of Economic Literature.
+Sammon, Marco. 2024. “Passive Ownership and Price Informativeness.” Management Science https://
+   pubsonline.informs.org/doi/abs/10.1287/mnsc.2023.00836.
+Shleifer, Andrei. 1986. “Do Demand Curves for Stocks Slope Down?” Journal of Finance 41 (3):
+   579–90.
+Shleifer, Andrei, and Robert W. Vishny. 1997. “The Limits of Arbitrage.” Journal of Finance 52 (1):
+   35–55.
+Siriwardane, Emil N. 2019. “Limited Investment Capital and Credit Spreads.” Journal of Finance
+   74 (5): 2303–47.
+Siriwardane, Emil, Aditya Sunderam, and Jonathan Wallen. 2022. “Segmented Arbitrage.” NBER
+   Working Paper 30561.
+Sirri, Erik R., and Peter Tufano. 1998. “Costly Search and Mutual Fund Flows.” Journal of Finance
+   53 (5): 1589–1622.
+Stambaugh, Robert F. 2014. “Presidential Address: Investment Noise and Trends.” Journal of Finance
+   69 (4): 1415–53.
+1018                            THE AMERICAN ECONOMIC REVIEW                            MARCH 2025
+
+
+Standard & Poor’s. 1996–2020a. North America Annual Compustat, 1996–2020. Wharton Research
+   Data      Services.     https://wrds-www.wharton.upenn.edu/pages/get-data/compustat-capital-iq-
+   standard-poors/compustat/north-america-daily/fundamentals-annual/ (accessed May 2021).
+Standard & Poor’s. 1996–2020b. North America Quarterly Compustat, 1996–2020. Wharton
+   Research Data Services. https://wrds-www.wharton.upenn.edu/pages/get-data/compustat-capital-
+   iq-standard-poors/compustat/north-america-daily/fundamentals-quarterly/ (accessed May 2021).
+Subrahmanyam, Avanidhar. 1991. “A Theory of Trading in Stock Index Futures.” Review of Financial
+   Studies 4 (1): 17–51.
+Thaler, Richard. 2015. Misbehaving: The Making of Behavioral Economics. W.W. Norton & Com-
+   pany.
+US Securities and Exchange Commission. 2017–2020. 13F SEC EDGAR Holdings Data, 2017–2020.
+   US Securities and Exchange Commission Electronic Data Gathering, Analysis, and Retrieval Sys-
+   tem. https://www.sec.gov/search-filings (accessed May 2023).
+van der Beck, Philippe. 2022. “On the Estimation of Demand-Based Asset Pricing Models.” Preprint,
+   SSRN. http://dx.doi.org/10.2139/ssrn.4111329.
+Vayanos, Dimitri, and Jean-Luc Vila. 2021. “A Preferred-Habitat Model of the Term Structure of Inter-
+   est Rates.” Econometrica 89 (1): 77–112.
+Vayanos, Dimitri, and Tan Wang. 2007. “Search and Endogenous Concentration of Liquidity in Asset
+   Markets.” Journal of Economic Theory 136 (1): 66–104.
+Veldkamp, Laura L. 2011. Information Choice in Macroeconomics and Finance. Princeton Univer-
+   sity Press.
+Vives, Xavier. 2011. “Strategic Supply Function Competition with Private Information.” Econometrica
+   79 (6): 1919–66.
+Warther, Vincent A. 1995. “Aggregate Mutual Fund Flows and Security Returns.” Journal of Financial
+   Economics 39 (2–3): 209–35.
+Wharton Research Data Services. 2024. WRDS 13F Data. Wharton Research Data Services. https://
+   wrds-www.wharton.upenn.edu/data-dictionary/wrdssec_all/ (accessed July 2024).
+

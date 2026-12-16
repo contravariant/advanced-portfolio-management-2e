@@ -1,0 +1,2344 @@
+                                     The Disappearing Index Effect*
+
+
+
+                                         Robin Greenwood & Marco Sammon
+                                                Harvard Business School
+
+
+                                                    Revised, June 2023
+
+
+
+
+                                                         Abstract
+         The abnormal return associated with a stock being added to the S&P 500 has fallen from an average
+of 3.4% in the 1980s and 7.6% in the 1990s to 0.8% over the past two decades. This has occurred despite a
+significant increase in the share of stock market assets linked to the index. A similar pattern has occurred for
+index deletions, with large negative abnormal returns on average during the 1980s and 1990s, but only -0.6%
+between 2010 and 2020. We investigate the drivers of this surprising phenomenon and discuss the
+implications for market efficiency. Finally, we document a similar decline in the index effect among other
+families of indices.
+
+
+
+
+* We thank Robert Ialenti for excellent research assistance and Paige Frasier for editorial assistance.
+                                                                                             We received helpful
+comments from Lloyd Blankfein, Alex Chinco, Adam Denny, Taro Hornmark, Bill Jacques, Owen Lamont, Ananth
+Madhavan, Victor Martin, Adam Morrissey, Lubos Pastor, David Rabinowitz, John Shim, Andrei Shleifer, Erik Stafford,
+Nogie Udevbulu, and seminar participants at Harvard.
+         One of the early and persuasive challenges to the efficient markets hypothesis is the observation that
+
+stock prices react to investor demand unrelated to fundamentals. Shleifer (1986) and Harris and Gurel (1986)
+
+showed that stocks added to the S&P 500 index experienced abnormal returns of approximately 3 percent
+
+around the announcement of the index change. Since then, an extensive literature has documented similar
+
+price impact in other stock indices such as the Russell and the MSCI, as well as many other settings in which
+
+investors buy or sell for reasons unrelated to fundamentals, including mutual fund inflows, mechanical
+
+reinvestment of dividends, price pressure around mergers, and Treasury auctions.1
+
+         The initial studies of S&P 500 changes were performed during a time when index investing was
+
+nascent. Shleifer (1986) notes that S&P 500 announcement returns were smaller prior to 1976 than in the
+
+1976-1983 period he focuses on, consistent with more dollars tracking the index leading to more price
+
+pressure. Over the past 40 years, driven by inflows into passive mutual funds and ETFs, index tracking has
+
+continued to grow at a rapid pace. We estimate that funds tracking the S&P 500 in the form of mutual funds
+
+or ETFs have grown from essentially zero in the 1980s to approximately 7 percent of market capitalization in
+
+recent years. Other estimates, based on trading volume (Chinco and Sammon 2022) or sell-side research,
+
+suggest even higher levels of investor indexation to the S&P 500 today.
+
+         What has happened to the price impact associated with being added to or removed from the S&P
+
+500? A natural starting point would be to assume a demand curve with a constant elasticity, hit by a shock
+
+that has been growing in magnitude over time:
+
+
+                                            𝑃𝑟𝑖𝑐𝑒 𝐼𝑚𝑝𝑎𝑐𝑡 = 𝑀 × 𝐷                         (1)
+
+
+where 𝑃𝑟𝑖𝑐𝑒 𝐼𝑚𝑝𝑎𝑐𝑡 denotes the percentage change in price, 𝐷 refers to the percentage of capitalization
+
+of stock 𝑖 bought upon index addition or sold upon index deletion, and the multiplier M denotes minus 1
+
+over the demand elasticity. Given the rise of indexation, this logic would predict substantially growing price
+
+
+
+
+1 See e.g., Warther (1995), Mitchell, Pulvino and Stafford (2005), Ben-Rephael, Kandel and Wohl (2010), Lou, Yan and
+
+Zhang (2013) and Hartzmark and Solomon (2022).
+
+
+                                                          2
+impact from the 1980s onwards. Conforming to this intuition, we show that the average price impact grew
+
+from the 1980s to the 1990s, from an average total return of 3.4% in the 1980s to 7.3% in the 1990s.
+
+Surprisingly, however, and consistent with Bennett, Stulz and Wang (2020), we show that the average price
+
+impact decreased somewhat in the first decade of the 2000s to 5.1%, and then fell further to 0.8% in the most
+
+recent decade, statistically indistinguishable from zero, even though indexation has continued to tick upwards.
+
+A similar pattern has occurred with index deletions. The average effect of being removed from the S&P 500
+
+was -4.6% in the 1980s, -16.1% in the 1990s, -12.4% from 2000-2009, and -0.6% from 2010-2020. Again, the
+
+average return in the past decade is not statistically distinguishable from zero. Taken at face value, this would
+
+seem to imply a multiplier M that was declining substantially over the sample.
+
+    Why did the S&P 500 index effect seemingly disappear? And if so, can we interpret this change from the
+
+lens of market efficiency and a lower multiplier, as an initial look at the data would suggest? We consider four
+
+broad classes of explanations:
+
+    1) Changing composition of additions and deletions: We quickly rule out that the effects we document
+
+are driven by changes in the characteristics of additions and deletions since the 1980s, although such shifts do
+
+account for some of the changes. For example, the size of additions and deletions relative to the total
+
+capitalization of the S&P 500 has been shrinking over time. This could partially explain the disappearance of
+
+the index inclusion and deletion returns, because empirically, the size of the added or dropped firm is strongly
+
+related to the magnitude of the index effect. We use a simple regression-based approach to show that changes
+
+in the composition (as measured by Wurgler and Zhuravskaya (2002)’s “arbitrage risk”, trading volume, size
+
+relative to total index capitalization and coverage by sell-side analysts) account for only a small portion of
+
+changes in the average index addition and deletion returns that we have observed over our sample.
+
+    2) Migrations: A second class of explanation is that the net demand shock D experienced by the typical
+
+index addition or deletion is smaller than it appears. We show that in recent years, an increasing percentage of
+
+index additions and deletions are “migrations” from the S&P MidCap index. When these stocks are added to
+
+the S&P 500 index, they simultaneously leave the S&P MidCap. In these cases, forced buying by S&P 500-
+
+tracking funds is simultaneously matched with forced selling from S&P MidCap-tracking funds, leading to a
+
+                                                        3
+smaller net demand shock. From the 1990s to the present day, migrations went from about 50% of additions
+
+to over 70%.The trend toward more migrations is even stronger among S&P 500 index deletions.
+
+    The differences in returns for migrations reflects the increasing importance of the S&P MidCap index
+
+over time. In the mid-1990s, migration and non-migration additions had average returns of 6.7% and 6.4%,
+
+respectively. By the late 2010s, however, direct additions had returns of 2.2%, while migrations had returns
+
+of -2.3%. This divergence coincides with the rise of MidCap-focused funds. More speculatively, it seems
+
+possible that one of the reasons for an increased percentage of index migrations is that the S&P 500 index
+
+committee has sought to minimize the price impact associated with rebalancing trades.
+
+    3) Front running: A third class of explanation is that index additions and deletions have become more
+
+predictable over time, attracting arbitrageurs who front-run index demand. In this explanation, sophisticated
+
+market participants who anticipate index changes purchase additions and sell deletions before the
+
+announcement day, leading the price to move before the official announcement. In the extreme case, in which
+
+index changes could be perfectly anticipated, we would expect no abnormal returns at all during the window
+
+of time between announcement and when the index change occurs. While we do not have position-level data
+
+to measure front-running activity, we can measure pre-event returns, finding mixed evidence to support this
+
+hypothesis. In recent years, a larger share of the total return leading up to the index change is found to occur
+
+before announcement, although the reason for this is subject to interpretation. In addition, a simple rule of
+
+selecting the largest eligible firm has become a better indicator of future S&P 500 addition, further suggestive
+
+evidence of predictability. That said, predicting which precise stocks get added is still difficult, and we find
+
+very little change in the returns experienced in the 20-trading day period before announcement, where one
+
+would expect to see higher returns if there were substantial anticipation of index changes.
+
+    4) Increased liquidity: The last explanation is that the stock market has simply become more efficient in
+
+the context of providing liquidity to S&P 500 index additions and deletions. Or, in the context of Equation
+
+(1), that M has declined. We show that even after accounting for the increased migrations changing our
+
+estimate of the average demand shock D, M has indeed declined by a factor of approximately 20 for index
+
+
+
+
+                                                         4
+additions, and even more so for index deletions. We then evaluate this hypothesis in conjunction with all the
+
+other drivers, reaching the same conclusion.
+
+         Why has the market for index changes become so much more elastic? Part of the answer is that the
+
+stock market is more liquid today than in the past, in the sense that trading costs in other settings have also
+
+declined since the 1980s and 1990s. However, this is only part of the story, as trading costs have fallen at
+
+most by a factor of 10 between the 1990s and the late 2010s. Moreover, the decline in market-wide trading
+
+costs predates the disappearance of the index effect.
+
+         Several market changes are likely to have facilitated the greater provision of liquidity around index
+
+events. First, over the past 15 years, Wall Street trading desks have increased personnel and computing
+
+resources devoted to index trading, with several large players (UBS, Goldman Sachs) having specialized sell-
+
+side teams. Large passive investors also employ large teams to study and improve liquidity around
+
+rebalancing. Second, the distribution of trading volume has become more concentrated around index change
+
+events, facilitating liquidity provision (Chinco and Sammon, 2022). Third, despite the large size of the
+
+demand shock experienced by additions and deletions, much of it appears to be accommodated by other
+
+institutions. Specifically, although index trackers now buy about 7-8% upon index addition, total institutional
+
+ownership barely moves around index changes. We interpret this as professional active investors providing
+
+liquidity to passive buyers and sellers.
+
+         Overall, the findings suggest an account along the following lines. In the 1980s, index changes were
+
+unanticipated, index funds were small, and there was mispricing in the market. As index funds grew larger,
+
+the mispricing deepened and turned into an opportunity. As a result, the market adjusted to take advantage of
+
+this opportunity, in part by better anticipating inclusions, but mostly by creating arrangements where other
+
+institutions stood ready to sell to indexers upon inclusions. This worked to eliminate the anomaly on average,
+
+despite demand shocks that continued to grow in magnitude over the 2000s and 2010s. In this sense, the
+
+decline of the index effect is much like the evidence for other anomalies: they decline once they are well
+
+recognized by the market (McLean and Pontiff, 2016).
+
+
+
+                                                        5
+         Our results raise the obvious question of whether the index effect has declined in other settings, such
+
+as for the Russell 1000 and other well-tracked indices. Other papers (Madhavan (2003), Petajisto (2011)) have
+
+shown index addition effects outside of the S&P 500. To this end, we apply our methodology to several
+
+other families of indices, specifically the Russell 1000 and 2000, as well as the Nasdaq 100 and other S&P
+
+mid- and small-cap indices. Overall, we find similar results for these indices in the sense that addition and
+
+deletion returns have declined over the past decade, although the details and magnitude vary by index.
+
+         There is a long and vibrant literature on downward sloping curves and price pressure for individual
+
+stocks. Beginning with Shleifer (1986); Harris and Gurel (1986), and Lynch and Mendenhall (1997), dozens of
+
+studies analyze the implications of index changes for stock returns.2 Cai (2007) and Shahrbabaki (2022)
+
+distinguish between fundamental news and price pressure. Most closely related to our paper is Bennett, Stulz,
+
+and Wang (2022), who first noted the decline in the index inclusion effect among additions between 1997 and
+
+2017. Preston and Soe (2021) also document the decline in index inclusion effect among additions and
+
+deletions beginning in 1995. Finally, Vijh and Wang (2022) document the lower absolute returns associated
+
+with migrations from the S&P MidCap to the S&P 500.
+
+         A more recent literature has studied the effects of rising passive ownership, including Qin and Singal
+
+(2015), Bond and Garcia (2018), Garleanu and Pedersen (2018), Kacperczyk et. al. (2018), Buss and
+
+Sundaresan (2020), Ernst (2020), Malikov (2020), Lee (2020), Coles et. al. (2022). Koijen and Yogo (2019) and
+
+Gabaix and Koijen (2022) study implications for inelastic demand curves for stock prices and the aggregate
+
+market. Several papers focus specifically on estimating a price elasticity, i.e., how much prices can be expected
+
+to move for a demand shock of a given size (e.g., Scholes (1972), Loderer, Cooney and Van Drunen (1991),
+
+Bagwell (1992), Kandel, Sarig and Wohl (1999) Kaul, Mehrotra and Morck (2000), Wurgler and Zhuravskaya
+
+
+
+
+2 For additional evidence on S&P 500 index addition/deletion effects, see e.g., Wurgler and Zhuravskaya (2002), Morck
+
+and Yang (2002) and Petaijsto (2011). For evidence on addition/deletion effects in other indices see e.g., Kaul, Mehrotra,
+Morck (2000), Madhavan (2003), Greenwood (2005), Chang, Liskovich, Hong (2015), Patel and Welch (2017) and
+Madhavan et. al. (2022).
+
+
+                                                            6
+(2002), Petajisto (2011), Chang, Liskovich and Hong (2015)), which we do as well, although there is currently
+
+no consensus in the literature.3
+
+         The paper proceeds as follows. In Section 1, we lay out the puzzle, documenting both the increase in
+
+mechanical demand driven by index changes, as well as the puzzling disappearance, on average, of an effect
+
+on returns. Section 2 considers, in turn, each of the potential explanations. Section 3 documents the decline
+
+of addition and deletion effects in other families of indices. Section 4 concludes.
+
+
+
+
+1.       Index tracking and the index inclusion effect 1980-2020
+
+         In this section we present the main facts. We first describe how we assemble a list of additions and
+
+deletions, before turning to how we identify funds that track the S&P 500. We then present statistics on
+
+announcement, effective date, and total returns associated with index changes. Last, we examine whether
+
+there is any correlation between net purchases by mutual funds and ETFs tracking the S&P 500 and the
+
+returns we observe.
+
+1.1 Data
+
+         The S&P 500 index is designed to track the performance of US large market capitalization stocks and
+
+be representative of the US economy. To be added, the firm must file 10-K reports and be primarily based in
+
+the US. Further, as of 2023, the firm must have a market capitalization of $12.7B or greater, a float-adjusted
+
+market capitalization that is at least 50% of this threshold, and an investible weight factor of at least 0.1 i.e.,
+
+10% of the shares outstanding must count toward the float. Finally, the firm must meet criteria for minimum
+
+float-adjusted liquidity, have the sum of the most recent four consecutive quarters of GAAP earnings be
+
+positive, and have positive GAAP earnings in the most recent quarter.4 A natural concern with using S&P
+
+500 additions is that at any given point in time, several stocks may meet these inclusion criteria, but a
+
+
+
+3 For example, Wurgler and Zhuravskaya (2002) highlight that estimates from these papers can range from -3,000 to -
+
+1.65. More recent papers including Petajisto (2011) and Chang et. al. (2015) find estimates between -1.5 and -0.84.
+4
+  For more details, see e.g., Petajisto (2011) and S&P’s documentation on their index methodology.
+
+                                                            7
+committee inside S&P decides which stock is added to the index. According to S&P documentation, “Stocks
+
+are added to make the index representative of the U.S. economy and is not related to firm fundamentals
+
+(S&P, 2017).”
+
+         We obtain data on S&P 500 additions and deletions between 1980 and 2020 from Siblis Research.
+
+For each index change, Siblis provides the date the change was announced (announcement date) as well as the
+
+date the change was implemented (effective date). If the index changes occur on a weekend or trading
+
+holiday, we mark the next trading day in CRSP as the announcement or effective date. We merge these
+
+events to CRSP on date and ticker, and hand match cases on names when either (1) there are multiple CRSP
+
+permnos associated with that ticker or (2) there are no CRSP permnos associated with that ticker. Using this
+
+method, we can match 752 of the 755 additions and 749 of the 750 deletions between Siblis and CRSP.
+
+Before 1990, Siblis does not provide information on announcement dates, so for the pre-1990 additions and
+
+deletions, we use data from Barberis, Shleifer and Wurgler (2005).
+
+         For purposes of measuring returns, the full sample we just described is sufficient. But, to have a
+
+consistent sample to perform all of our analysis, we remove observations which cannot be matched to the
+
+Thompson S12 mutual fund holding data on CUSIP either the quarter before or the quarter after the index
+
+change. We also exclude cases where the firm was either listed, acquired, delisted for reasons other than an
+
+acquisition or was an acquirer (i.e., had an ACPERM in CRSP) within 100 days of the index change. 5 These
+
+filters exclude e.g., spin-offs, where a security can be added to the index and then quickly removed.
+
+         Columns 2 and 5 of Appendix Table A1 contain the number of observations we can match between
+
+Siblis and CRSP each year, while columns 3 and 6 contain the final sample size after we apply all our filters.
+
+The number of additions and deletions can differ slightly each year when S&P retains an extra security
+
+(because of these retentions, the S&P 500 currently has 505 securities) or due to the small number of
+
+
+
+
+5 We exclude cases where the firm is an acquirer because if in the case of a stock merger, there could be significant
+
+effects on the number of shares outstanding, which could contaminate our estimates of mechanical buying and selling by
+S&P 500 index-tracking funds.
+
+
+                                                             8
+observations we cannot match between CRSP and Siblis. Appendix Table A2 verifies that our conclusions
+
+about absolute addition and deletion returns declining are not sensitive to sample selection criteria.
+
+1.2 Identifying S&P 500 index trackers
+
+    To quantify the amount of money tracking the S&P 500 index, we leverage the Thompson S12 data on
+
+the quarterly holdings of mutual funds and ETFs. Our goal is to identify funds that tend to buy additions, or
+
+sell deletions, around the time of S&P 500 index change. To this end, for each fund, we count the number of
+
+times an added stock is not held by the fund the quarter before the addition, and the stock is held by the fund
+
+the quarter after addition. Similarly, we count the number of times a dropped stock is held by the fund the
+
+quarter before the addition, and the stock is not held by the fund the quarter after the addition. We then
+
+divide the sum of these counts by the total number of additions and deletions each year to compute the
+
+fraction of index-tracking trades made by each fund.
+
+    We classify funds as S&P 500 trackers if, on average across all years that they are present, they perform at
+
+least 50% of index-tracking trades each year. According to this methodology, the largest S&P 500 trackers in
+
+2020 were the Vanguard 500 Investor Shares (VFINX) and Admiral Shares (VFIAX), the SPDR S&P 500
+
+ETF Trust (SPY), the Fidelity 500 Index Fund (FXAIX) and the iShares Core S&P 500 ETF (IVV).6 To allay
+
+concerns of overreaching with our classification of S&P 500 funds, in Appendix Figure A1 we show that we
+
+obtain a slightly larger estimate for the size of the S&P 500 tracking industry when identifying funds based on
+
+their objective codes and names, instead of changes in holdings.
+
+    Having identified the S&P 500 tracking funds, we measure net buying and selling by these funds around
+
+index changes by adding up the shares held by all trackers the quarter before and after the index change.
+
+Then, we define net trading by trackers as: 𝑁𝑒𝑡 𝑇𝑟𝑎𝑑𝑖𝑛𝑔 , = 100 × (Δ𝑆ℎ𝑎𝑟𝑒𝑠 ℎ𝑒𝑙𝑑 ,(                 ,   ) )/
+
+
+
+
+6 To identify funds based on objective codes we use CRSP objective codes SP and SPSP.    To identify funds based on
+names we follow Appel et. al. (2016) and use variants of “S&P 500”, “S and P 500” and “SP 500”. We prefer our
+method of identifying S&P 500 trackers based on changes in holdings to this alternative method because before 1999,
+the CRSP objective codes (and more broadly, the flag for index funds) are sparsely populated.
+
+
+                                                          9
+𝑆ℎ𝑎𝑟𝑒𝑠 𝑜𝑢𝑡𝑠𝑡𝑎𝑛𝑑𝑖𝑛𝑔 ,           , where both shares held, and change in shares outstanding are split-adjusted
+
+using the CRSP cumulative factor to adjust shares outstanding.
+
+    Figure 1 shows the average net trading by trackers across additions and deletions each year. Consistent
+
+with the aggregate rise of passive ownership, in the early 1990s, net buying by trackers of additions was close
+
+to 0% of shares outstanding, while now it is over 6%. This pattern is mirrored for deletions, going from
+
+approximately zero to almost 8% of shares outstanding.
+
+    We believe our estimate of net trading by trackers is a lower bound for several reasons. First, our
+
+estimates are based only on S12 data i.e., mutual funds and ETFs. There are surely institutions of other types,
+
+such as pension funds and endowments, with assets that directly replicate the index, and which are not
+
+included in our calculations. In fact, as argued by Chinco and Sammon (2022), the direct replication industry
+
+(i.e., investors who internally replicate indices rather than buy index funds) may be larger than the AUM of
+
+explicitly passive funds. Another reason our estimates may be too small is that there are shadow indexers who
+
+closely track the S&P 500, but not often enough to be classified as index trackers by our method
+
+(Mauboussin, Callahan and Majd, 2017). Sell-side research estimates the size of S&P 500 index tracking
+
+industry in 2022 to be approximately 13%, about fifty percent higher than our estimate. 7
+
+1.3. Addition and deletion returns
+
+         Figure 2 presents statistics on average returns for S&P 500 index additions and deletions by year.
+
+Table 1 presents statistics by year and Table 2 presents statistics based on 10-year periods. We define the
+
+abnormal return as:
+
+
+                                               𝐴𝑅 = 𝑅 − 𝑅 &              ,                              (2)
+
+
+
+
+7 Authors’ calculation obtained by dividing predicted net purchases by market capitalization for index additions in the
+
+2022 UBS S&P 500 report. We obtain estimates of a similar magnitude to the UBS estimate when we instead identify
+tracking trades as funds increasing the number of shares they hold of index additions, or decreasing the numbers of
+shares they hold of index deletions, instead of requiring holding no shares before or after the index change.
+
+
+                                                            10
+        For announcement returns, R is measured as the cumulative return between the trading day before
+
+the announcement and the trading day after the announcement. Effective date abnormal returns are also
+
+defined according to (3) as the cumulative abnormal return between the day before the implementation of the
+
+index change and the trading day after the change. For additions, the average period between the
+
+announcement and the effective date is 4.8 days; for deletions it is 5.8 days. Our main interest is the total
+
+return, defined as the cumulative market-adjusted return from the last trading day before the announcement
+
+to the first trading day after the implementation. In principle, the total return captures the price impact
+
+resulting from the market absorbing net demand from index traders. For most of our sample, index changes
+
+are pre-announced with much of the return (to the extent that there is a return) occurring on announcement.
+
+In the early part of our sample, however, index changes are not pre-announced.
+
+        Panel A of Figure 2 plots the average index inclusion and deletion effect by year. For additions, the
+
+index inclusion effect was 3.4% in the early 1980s, increasing to 7.3% by the 1990s. This is where the effect
+
+peaked, as it declined to 5.1% by the 2000s before declining to a statistically insignificant 0.8% in the 2010s.
+
+Our results mirror those in Bennett, Stulz and Wang (2022), who show a decline in the index addition effect
+
+between 1997 and 2017. We find the deletion effect has followed a similar trend toward zero, albeit in a less
+
+smooth way. In the 1980s, firms removed from the S&P 500 had abnormal returns of -4.6%, while in the
+
+90s, they had returns of -16.1%. The deletion effect fell in magnitude to -12.4% in the 2000s and disappeared
+
+in the 2010s, with an average abnormal return of -0.6%.
+
+        One data point that stands out in Figure 2 is the increase in the inclusion effect in 2020, which drove
+
+the uptick in the overall inclusion effect in the late 2010s and 2020. This is due to Tesla being added to the
+
+index in November 2020, which, as a fraction of the S&P 500’s total market capitalization, was the largest
+
+addition of all time (Arnott, Kalesnik, Wu, 2021). Excluding Tesla, the average inclusion effect in 2020 was -
+
+3 basis points. In Section 2.1, we examine whether characteristics e.g., a firm’s size relative to the total index
+
+capitalization can explain cross-sectional and time series variation in the index inclusion effect.
+
+
+
+
+                                                        11
+         Table 2 breaks the total index inclusion and deletion effect into the announcement return and the
+
+implementation return.8 The 2nd row of Panel A shows that, for additions, the announcement return has
+
+been declining over time. In the 1980s, it was 3.4%, falling to 4.0% by the 2000s and to 1% by the late 2010s.
+
+The 3rd row shows that this pattern is mirrored for effective day returns. Specifically, in the 1980s, the
+
+effective date return was around 3.4%, declining to 1.3% by the 2000s and close to zero by the late 2010s.
+
+The last column reports the difference in average returns between the 2000-2009 and 2010-2020 periods.
+
+Across the total, announcement, and implementation returns, this difference is highly statistically significant.
+
+         Panel B of Table 2 replicates Panel A, but for firms dropped from the S&P 500. Like the results for
+
+additions, the implementation and announcement returns became indistinguishable from zero by the 2010s.
+
+Also like the additions, this difference is strongly statistically significant.
+
+         At this point, the puzzle is clear: returns to index changes grew in the 1990s in a manner that is
+
+consistent with the growing importance of index funds, but then declined slightly in the 2000s and
+
+disappeared, on average, in the 2010s, despite a growing index fund industry. Another potentially more direct
+
+way to illustrate the puzzle is to compare, event-by-event, the return to the size of assets tracking the index.
+
+We show this in Figure 3, which plots the index inclusion return against net purchases by index trackers,
+
+defined as the total change in split-adjusted shares held by index trackers between the quarter before and the
+
+quarter after the index change, divided by split-adjusted shares outstanding (multiplied by 100). There is no
+
+apparent relationship between net purchases and the index inclusion effect, for either additions or deletions.
+
+Specifically, for additions, a regression of inclusion returns on net purchases has a negative slope and an R-
+
+squared of 2%, while for deletions the same regression has a negative slope and an R-squared of 6%.
+
+
+
+
+2. Explanations
+
+
+
+8 Note that in this table, the announcement return, and implementation return do not necessarily add up to the total
+
+return, as there are typically over 6 days between the announcement and implementation i.e., not all these days are
+included in the t-1 to t+1 window around each event.
+
+
+                                                           12
+        In this section we explore four explanations for the declining index effect in the face of increased
+
+index tracking.
+
+2.1     Explanation 1: Changing composition of additions and deletions
+
+        We have shown that the average returns of S&P 500 additions have been declining over time. A
+
+natural first hypothesis is that this trend is driven by a change in the composition of added and deleted firms,
+
+rather than a decline in the nature of the index inclusion effect. For example, larger firms typically experience
+
+larger inclusion returns, a phenomenon perhaps driven by benchmarked investors being more likely to buy
+
+additions that form a large share of the index, as doing so helps them avoid tracking error (this should not
+
+apply to index trackers or ETFs, which should aim to track the index perfectly). As a specific application of
+
+this, Tesla was the largest ever firm added to the S&P 500 index, relative to the S&P 500’s total market
+
+capitalization (over 2%). And, as mentioned above, in 2020 Tesla drove a positive overall average addition
+
+effect, experiencing a cumulative market-adjusted announcement return of 5.2% and implementation return
+
+of 4.5%.
+
+        Another potential change in composition is related to the notion of “arbitrage risk” associated with
+
+added and deleted stocks, as discussed by Wurgler and Zhuravskaya (2002). They show that stocks with closer
+
+substitutes, and thus lower arbitrage risk, should experience lower price pressure. This is closely related to the
+
+idea that price impact should be correlated with fundamental volatility (Kyle 1985, Chacko, Jurek, Stafford
+
+2008). There have been changes in arbitrage risk over time, such as the addition of high risk internet stocks in
+
+the late 1990s.
+
+        A third potential change in composition has to do with the amount of investor attention associated
+
+with index changes. In the past, index inclusions may have been a large shock to institutional investor
+
+attention, leading to increases in sell-side analyst coverage. In more recent years, however, with greater
+
+average information production, the effect of index changes on attention may be relatively less important.
+
+        To quantify the effect of firm characteristics on the inclusion and deletion effects, we run the
+
+following regression separately for additions and deletions:
+
+                                                        13
+      𝑇𝑜𝑡𝑎𝑙 𝑅𝑒𝑡𝑢𝑟𝑛 = 𝑏 𝑡𝑢𝑟𝑛 ,        + 𝑏 𝑠𝑖𝑧𝑒 ,    + 𝑏 𝑊𝑍 ,     + 𝑏 𝑐𝑜𝑣𝑒𝑟 ,    +∑      𝛾 1        +𝑒               (3)
+where 𝑇𝑜𝑡𝑎𝑙 𝑅𝑒𝑡𝑢𝑟𝑛 is the cumulative return from the day before the announcement to the day after the
+
+implementation. 𝑡𝑢𝑟𝑛 ,       is the average turnover (defined as volume divided by shares outstanding) in stock
+
+i over the month before the index changes. To account for the time-series trend toward increased trading
+
+volume, we subtract the value-weighted average turnover across all ordinary common shares (share codes 10
+
+and 11) traded on major exchanges (exchange codes 1, 2 and 3) in CRSP over the same period. 𝑠𝑖𝑧𝑒 ,            is
+
+the firm’s market capitalization on the last day before the announcement of the index change relative to the
+
+total market capitalization of the S&P 500 on the same day. We include this, rather than the level of market
+
+capitalization on its own, to account for time-variation in firm size and total index capitalization. 𝑊𝑍 ,     is
+
+the Wurgler and Zhuravskaya (2002) measure of arbitrage risk, computed as the variance of CAPM regression
+
+residuals over the year before the announcement of index addition or deletion. 𝑐𝑜𝑣𝑒𝑟 ,         is the number of
+
+analysts covering the stock in the last earnings announcement before the index change, based on data from
+
+IBES. 1         are dummy variables for 10-year periods e.g., 1980-1989. Note that because we include
+
+separate dummies for each era, there is no constant term in the regression.
+
+        We start by running the regression in Equation 4 without controls for past turnover, size, arbitrage
+
+risk, and analyst coverage. This recovers average returns for each of the decades. Results are shown for
+
+additions and deletions in Columns 1 and 3, respectively, of Table 3. Note that the averages differ slightly
+
+from those shown in Table 2 because we lose a handful of observations where we do not have information
+
+on all the characteristics. In the last 3 rows, we compare the coefficients between the various decades.
+
+        Column 2 of Table 3 shows the full regression results including controls. The first quantities of
+
+interest are the 𝛾 i.e., the residual average index inclusion effect not explained by the past intensity of trading
+
+volume or relative firm size. For the 1980s, 1990s, and 2000s, these coefficients are positive, and statistically
+
+significant in the 1990s, suggesting that the index inclusion effect in the 1990s was not entirely explained by
+
+these firm-level characteristics. Further, consistent with our previous results, these coefficients shrink from
+
+the 1990s to the 2000s. Finally, these coefficients become negative and significant in the 2010s. Comparing
+
+
+                                                        14
+the difference between e.g., the 1990s and 2010s, we can see that the decline in the index effect is slightly
+
+smaller (in absolute terms) once we condition on the changing characteristics (6.6% vs. 5.5%). The
+
+difference, however, is still economically large, and statistically significant, suggesting that changing
+
+characteristics cannot explain our results.
+
+         Next, we turn to the role of the firm characteristics themselves. The logic of including turnover in
+
+the regression is that more liquid firms (i.e., firms with more past trading volume) would potentially have
+
+relatively smaller index inclusion effects, because the demand shock upon inclusion is a smaller fraction of
+
+average past volume. The first row shows that the effect of past turnover for additions has the expected sign
+
+i.e., the estimated coefficient is negative, but is statistically insignificant.
+
+         The second row shows that the size of the firm being added to the index matters, and the magnitude
+
+is economically large. Specifically, being 1% larger relative to total index capitalization would imply an 18%
+
+larger inclusion effect. Admittedly, an addition of this size is rare, because the average addition is 9 basis
+
+points of total index capitalization while the average deletion is 3 basis points of total index capitalization.
+
+Further, additions shrank in relative size between 1980 and 2019, going from an average of 12 basis points to
+
+7 basis points of total index capitalization. But our regression estimates imply this would only explain roughly
+
+50 basis points of the decline in the index inclusion effect.
+
+         The third characteristic is arbitrage risk, WZ, which is related to stock-level volatility. Consistent
+
+with theory and Wurgler and Zhuravskaya (2002), WZ attracts a positive and significant coefficient.
+
+         Finally, we find that the effect of analyst coverage is negative and insignificant, suggesting prior sell-
+
+side attention is not an important driver of index addition effects.
+
+         Column 4 of Table 3 replicates column 2 for S&P 500 index deletions. The coefficients are negative
+
+each decade and statistically significant in the 1990s and 2000s. The difference between the 1990s and 2010s
+
+is of similar magnitude once we control for characteristics (14.5% vs. 14.3%), suggesting that changing
+
+characteristics of deletions cannot explain the decline in the index removal effect. Turning to the
+
+characteristics, turnover surprisingly attracts a negative coefficient, which is not the expected sign, however it
+
+                                                            15
+is not statistically significant. Size is marginally significant and positive. A possible explanation for this is that
+
+large firm deletions are likely to migrate to the S&P MidCap index, which we discuss in the next subsection.
+
+Finally, we find that arbitrage risk and analyst coverage have the expected sign, but are insignificant.
+
+         The bottom line from Table 3 is that the decline in index effects is not explained by a simple shift in
+
+the composition or characteristics of the firms being added or deleted from the index. While not the focus of
+
+our paper, composition effects are important for a handful of years, such as the anomalous large average
+
+return in 2020 driven by the Tesla inclusion.
+
+2.2      Explanation 2: Index Migrations
+
+         A second explanation is that we have mismeasured the net demand D (in Eq. 1), and that properly
+
+measured demand for additions has fallen, with similar results for deletions. A notable type of index change
+
+for which this holds are so-called index “migrations”. An index change is a migration when the stock moves
+
+from the S&P MidCap index to the S&P 500 or vice versa. An example of this would be Targa Resources,
+
+which was dropped from the MidCap and added to the S&P 500 on October 6, 2022. This differs from
+
+direct additions, where a firm is added to the S&P 500 from outside the MidCap or SmallCap universe. An
+
+example of this is PG&E which was directly added to the S&P 500 on October 3, 2022.
+
+         When a stock migrates from the S&P MidCap to the S&P 500, MidCap-tracking funds sell, and 500-
+
+tracking funds buy. Further, over the last 30 years, the passive ownership of mid-cap stocks (i.e., the fraction
+
+of these stocks’ shares outstanding) has grown dramatically. As mid-cap focused funds have grown, so has
+
+the magnitude of the negative demand shock, which we would expect to reduce the price impact of a firm
+
+being added to the S&P 500. Jointly, these facts imply that migrations should have smaller index inclusion
+
+effects than direct additions, and the difference between migrations and non-migrations should be increasing
+
+over time.9
+
+
+
+
+9 A similar phenomenon is documented by Burnham, Gakidis, and Wurgler (2018) in the context of country
+
+reclassifications in the MSCI index.
+
+                                                          16
+        To quantify differences between migrations and direct additions, we start by obtaining data on S&P
+
+MidCap index changes from Siblis Research. Unlike our dataset on S&P 500 index changes, which starts in
+
+1980, the MidCap changes dataset starts in 1995. We follow a similar procedure to the one described in
+
+Section 1.1 to match these observations to CRSP. We define a migration as any stock which is added to
+
+(dropped from) the S&P 500 and dropped from (added to) the S&P MidCap within 5 calendar days. Figure 4
+
+shows that migrations have become an increasingly large share of additions and especially deletions. In the
+
+mid-1990s, migrations were about 60% of additions and 0% of deletions. In recent years, they both make up
+
+over 70% of index changes. This pattern is even more dramatic when we consider all additions and deletions,
+
+rather than just among index changes in our sample, as by requiring e.g., that a firm does not delist within 100
+
+days of index deletion explicitly rules out index changes that cannot be migrations.
+
+        To fully understand the impact of migrations, we need to estimate capital linked to S&P MidCap
+
+index. This is more challenging than identifying funds tracking the S&P 500 because the largest S&P MidCap
+
+funds infrequently report their holdings for much of the sample period. Instead, each year, we identify S&P
+
+MidCap 400 index funds based on names and correlations. To identify funds based on names we require that
+
+the fund name contain either variants of “S&P”, “SPDR” or “S and P” as well as variants of “400” or
+
+“MidCap”. To identify funds based on correlations, we first restrict to the universe of mid-cap focused
+
+equity funds (those with either CRSP objective code “EDCM” or a Lipper objective code that starts with
+
+MC) that do not include variants of “Vanguard” or “Russell” in the name. Among these funds, we classify
+
+them as S&P MidCap 400 trackers if their returns have a correlation of at least 99.5% with the index itself for
+
+three consecutive years. According to this methodology, the largest S&P MidCap trackers in 2020 were the
+
+iShares Core S&P Mid-Cap ETF (IJH), the SPDR S&P MidCap 400 ETF (MDY), and the iShares S&P Mid-
+
+Cap 400 Growth and Value ETFs (IJK and IJJ).
+
+        Figure 5 shows the sum of these funds’ AUM, scaled by the total market capitalization of the S&P
+
+MidCap 400 index. As can be seen, dollars tracking the MidCap have grown substantially over time, reaching
+
+nearly 8% of capitalization, slightly more than that of the S&P 500, which we showed earlier. All of this
+
+
+
+                                                      17
+suggests that in recent years, stocks that were added to the S&P 500 from the MidCap experienced a slight
+
+net selling pressure by index funds (see e.g., Appel et. al., 2106).
+
+         We now turn to comparing the average returns by year of migrations to and from the S&P MidCap
+
+to direct additions and deletions with the following regression specification:
+
+
+                       𝑇𝑜𝑡𝑎𝑙 𝑅𝑒𝑡𝑢𝑟𝑛 = ∑          𝛾 1       + ∑     𝜙 1,              ×1        + 𝑒 , (4)
+
+where 𝑇𝑜𝑡𝑎𝑙 𝑅𝑒𝑡𝑢𝑟𝑛 is the abnormal return from the day before the announcement to the day after the
+
+implementation, measured in percent. 1             are dummy variables for 10-year periods, while 1
+
+are dummy variables indicating that the event was a migration. We find that in each decade, the returns to
+
+migration additions are statistically significantly lower than direct additions, and this gap has been growing
+
+over time. Specifically, for direct additions, the index inclusion effect was 10.5% in the late 90s, 8.6% in the
+
+2000s, and 5.3% in the 2010s. The large positive return in the last period is driven by Tesla, which as
+
+previously discussed, had a massive return between its announcement and effective dates. 10 For migrations,
+
+the index inclusion effect was 6.4% in the late 1990s and 2.7% in the 2000s . By the 2010s, this effect became
+
+negative, at -1.8%. These results are consistent with results in Vijh and Wang (2022), who document smaller
+
+absolute returns for migrations between the S&P 500 and the S&P MidCap indices.
+
+         Based on the results for migration additions, we would expect that deletions to the MidCap would
+
+have returns which become less negative over time. This is true, but the effect is smaller in magnitude than
+
+for additions. For direct deletions, the index removal effect was -11.9% in the late 1990s, -13.4% in the 2000s
+
+and -5.3% in the 2010s. For deletions which are also migrations, the index removal effect was -16 basis points
+
+in the late 1990s, -4.1% in the 2000s, and 62 basis points in the 2010s.
+
+         We visualize these trends in Figure 6. The top left panel shows that (except for 2020) direct
+
+additions to the S&P 500 have experienced a decline in the index inclusion effect over the past 25 years. The
+
+
+
+10 Another way that Tesla’s addition was unusual is that there was a 32-day gap between the announcement of its
+
+addition and the implementation of the index change, while the typical gap is fewer than 10 days. So, the total
+cumulative market adjusted return to Tesla may also be high because other good news about Tesla was released between
+the announcement date and effective date.
+
+                                                          18
+top right panel shows that, consistent with the increased size of the offsetting demand shock due to the rise
+
+of MidCap funds, there has been an even larger decline in the index inclusion effect for migrations. The
+
+bottom left panel shows the returns to direct deletions steadily declined in magnitude, while the results in the
+
+bottom right panel are noisier for migration deletions.
+
+         To sum up, migrations are helpful for understanding some of the decline in the returns associated
+
+with index changes, and especially for additions. We return to the migrations in section 2.4 where we account
+
+for the effect of migrations in assessing the impact for price elasticity.
+
+2.3      Explanation 3: Predictability of Index Changes
+
+         As the amount of money tracking various indices has grown, so has the industry of investors trying
+
+to take advantage of the trades they make. For example, an article in Bloomberg describes how a 20-person
+
+team at Goldman Sachs earned $700 million a year in profit betting on index additions and deletions across a
+
+variety of indices. This behavior is not restricted to proprietary trading desks. In fact, many investment banks
+
+(e.g., UBS) publish short-lists of stocks they think will be added to various indices for their wealth-
+
+management clients.
+
+         If index additions have become more predictable, we should see certain patterns emerge in pre- and
+
+post- addition returns. Suppose, to start, that index changes were completely unpredictable. In this case
+
+prices should rise around announcement, followed by reversion over very long horizons. Alternatively, if
+
+additions become more predictable, we should see an increase in price before announcement, coupled with
+
+reversion in the long run. It is hard to test this scenario, however, because of the endogeneity of index
+
+additions. Namely, non-index stocks that increase in value are more likely to be added to the index in the first
+
+place.
+
+         We start by looking at cumulative pre-addition returns. To this end, we calculate the cumulative
+
+market-adjusted returns starting 100 trading days before the announcement of the index change to 14 trading
+
+days after the announcement. Figure 7 shows that over the past 30 years, the total price change over this
+
+period has been roughly equal (in the 1980s, the total price change was less). The difference, however, is that
+
+                                                         19
+the price spike on the announcement of the index change has become less sharp over time. Specifically, the
+
+cumulative market-adjusted return up to the day before the announcement was 9.6% in the 1990s, 14.1% in
+
+the 2000s and 18.5% in the 2010s. Then, the cumulative return up to the day after the announcement was
+
+16.3% in the 1990s, 17.2% in the 2000s and 17.1% in the 2010s.
+
+        As we noted, one issue with Figure 7 is that all of this is defined ex-post i.e., we are looking at the
+
+firms that ended up getting added. It could be, however, that S&P has become more likely to add firms which
+
+went up a lot in the pre-announcement period over time. In short, while the evidence is consistent with
+
+higher predictability, it is not dispositive, because one could equally interpret this evidence as saying that S&P
+
+500 has become better at adding the best performing stocks, as we show below.
+
+        Table 5 summarizes the pre-announcement returns shown in Figure 7. For each era, and separately
+
+for additions and deletions, we show average abnormal returns for the window beginning k days before
+
+announcement and ending one day before the announcement, for k = 10, 20, 50, and 100. For purposes of
+
+discussion, we focus on the shorter windows because they are less confounded by selection, and because
+
+front-running activity seems more likely in the immediate window before the event. As can be seen, additions
+
+had average [-20,-1] abnormal returns of 2.15% in the 1990s compared to 2.47% in the 2010s. Deletions had
+
+average [-20,-1] abnormal returns of -14.7% in the 1990s compared to -2.4% in the 2010s. In the immediate
+
+window preceding the event, then, there is no evidence of front running for additions and the evidence goes
+
+the other way for deletions. At longer windows, however, the picture is murkier. Additions had average [-
+
+100,-1] abnormal returns of 10.29% in the 1990s compared to 19.3% today.
+
+        Another way to test whether additions have become more predictable is to see whether, in fact, we
+
+can predict which stocks are added to the index. Here we focus on the most salient characteristics of index
+
+additions, namely that they are large stocks that are not in the index and develop a simple model of S&P’s
+
+index inclusion rule. To quantify this, each month, we compute the market capitalization rank of all ordinary
+
+common shares traded on major exchanges outside the index.
+
+
+
+
+                                                        20
+         Then, in Figure 8, we plot the average rank of firms that end up getting added, as well as the 25 th and
+
+75th percentile of these ranks.11 While this is an imperfect ranking system12, Panel A shows that over time, the
+
+S&P has moved to picking larger firms, with a smaller interquartile size range. This, however, does not mean
+
+that it is easy to predict which particular stocks will be added at any given time, as the average rank of firms
+
+added in the last 10 years is around 50. Further, as can be seen, the interquartile range can be quite large,
+
+spanning about 40 ranks, suggesting significant randomness in which firms end up getting added.
+
+         One concern with the results in Panel A is that the number of publicly listed firms has been declining
+
+(Doidge, Karolyi and Stulz, 2017). This trend could mechanically increase the rank of added firms if S&P
+
+always chose firms in the same part of the firm-size distribution. To address this concern, in Panel B, we plot
+
+the percentile rank of added firms. The time-series trend is similar to the pattern in Panel A, suggesting that
+
+the decline in the universe of public firms does not explain this result.
+
+         To sum up, the evidence on front-running is mixed. Index changes are more forecastable in the last
+
+decade than they were in the past. But we do not observe meaningful changes in returns in the short windows
+
+leading up to announcement, leading us to be skeptical that index change predictability is responsible for the
+
+patterns that we see. We return to the predictability section in the next section, when we consider it in
+
+conjunction with the other explanations.
+
+2.4 Explanation 4: Higher liquidity
+
+         A fourth class of explanation is that the market is more efficient today at accommodating the
+
+required changes in ownership associated with index addition and deletion. Or, in the context of Equation 1,
+
+that the multiplier M on demand shocks has declined.
+
+         2.4.1 Preliminary estimates
+
+
+11 In a small subset of years, the mean is above the 75 th percentile – these are years where one or two extremely low
+
+ranked firms were added to the index.
+12
+  This ranking system does not account for other index criteria such as (a) the float-adjustment made by S&P (b) the
+fact that S&P may add non-ordinary common shares and (c) S&P’s other rules such as profitability, size, liquidity, and
+insider ownership.
+
+                                                            21
+         To estimate how much M has changed, we take means of Equation 1 by decade, and rewrite it to
+
+reflect the fact that the average net demand shock D varies for index migrations compared to non-migrations:
+
+
+        𝑃𝑟𝚤𝑐𝑒 𝐼𝑚𝑝𝑎𝑐𝑡 = 𝑀 × 𝐷 = 𝑀 × (𝑤 ∙ 𝐷                          + (1 − 𝑤) ∙ 𝐷                    )             (5)
+
+
+Our goal is to estimate how much M has declined. This exercise is only possible beginning in 1995, when we
+
+have information on index migrations. The top 6 rows of Table 6 show these results, separately for index
+
+additions and deletions. For example, in the 2010-2020 period, the average abnormal return for 155 additions
+
+was 0.80%. 63% of additions were migrations with an average net demand shock of 0.23% of market cap; the
+
+remaining 37% of additions experienced a net average demand shock of 2.22%. This yields an estimate of M
+
+of 0.36, or equivalently, a demand elasticity of -2.76. Repeating this episode era by era, the multiplier M has
+
+fallen by a factor of more than 20, from 6.76 in the late 1990s to 0.36 in the last decade. A similar pattern
+
+appears for index deletions, with M falling from 10.76 in the late 1990s to 0.43 in the last decade. In
+
+summary, even after accounting for the impact of index migrations, liquidity has increased substantially.
+
+
+         Our estimate of the multiplier can be converted into an elasticity by taking −1/𝑀. We can then
+
+benchmark this against the large range of different price elasticity estimates from the literature on index
+
+changes. For example, Wurgler and Zhuravskaya (2002) provide a summary table of these estimates, which
+
+range from -1 (inferred from Shleifer 1986) to -37.2. (Kandel, Sarig, and Wohl 1999). Our estimate is -0.15 to
+
+-0.09 in the 1990s, -0.28 to -0.17 in the 2000s and -2.76 to -2.33 in the 2010s.
+
+         One reason that our calculations of price elasticity are smaller in magnitude than previous estimates
+
+in the literature (i.e., for a given demand shock, we find higher price impact) is because our estimates for the
+
+demand shock are smaller in magnitude. For example, Petajisto (2011) assumes a 10% demand shock, which
+
+is larger than the average demand shock we measure at the end of our sample.13
+
+
+
+
+13
+  . Another paper that computes elasticities from index changes is Chang, et. al. (2014), who obtain an elasticity of -1.5,
+relying on estimates of index linked assets provided by Russell. We believe it is important to focus on index trackers
+rather than all benchmarked investors, because only index trackers appear to buy additions and sell deletions near the
+change date. We have investigated this issue and provide a fuller discussion in the Internet Appendix.
+
+                                                             22
+           In Table 6, our primary estimates of the multiplier M are based on the event return, computed
+
+throughout the paper as the abnormal return beginning a day before the announcement of an index change
+
+and ending the day after implementation. In doing so, it leaves out changes in the index effect that might be
+
+driven by higher predictability. For this reason, the bottom 6 rows of Table 6 also provide estimates of M
+
+based on a longer horizon return, computed as the cumulative abnormal return of each addition/deletion,
+
+beginning 20 days before the announcement and ending one day after implementation. Here, the results are
+
+similar, albeit slightly smaller, with M falling by a factor of roughly 7 for additions and deletions between the
+
+1990s and 2010s. In other words, even if we allow for increased predictability of index changes to play a role,
+
+we cannot escape the conclusion that the multiplier has changed.
+
+           2.4.2 Estimates using controls
+
+           Our estimates above suggest that M has fallen over time. We now show that we reach the same
+
+conclusion, even after controlling for the other drivers of returns that we have discussed throughout the
+
+paper. To do so, we present regressions of the form:
+
+
+ 𝑟 = 𝑏 𝑡𝑢𝑟𝑛 ,          + 𝑏 𝑠𝑖𝑧𝑒 ,     + 𝑏 𝑊𝑍 ,      + 𝑏 𝑐𝑜𝑣𝑒𝑟 ,      +∑       𝛾 1       ×𝐷          + 𝑒 (6)
+
+
+where 𝐷          is an estimate of the average net demand shock each decade. D denotes the average size of the
+
+demand shock for that decade, just as we had in Table 6, taking into account the blend of index migrations
+
+and non-migrations. In this specification, the slope coefficients 𝛾 , 𝛾 and 𝛾 can be interpreted as the
+
+multiplier M for that decade of additions or deletions, after controlling for the other drivers of differences in
+
+returns.
+
+           These results are presented in Table 7. We follow a parallel structure to Table 6 and present estimates
+
+based on both the cumulative return from the day before the announcement to the day after the
+
+implementation, as a well from 20 days before the announcement to the day after the implementation. The
+
+estimates in column 1 mirror those in Table 6, with a decline of the multiplier from 6.9 to 0.3 (the differences
+
+are due to a slightly smaller sample that we can match to the characteristic variables). Column 2 shows that
+
+
+                                                         23
+adding controls for characteristics shrinks the decline of the multiplier, but it is still significant, going from 3.5
+
+to -0.9.
+
+           In column 3, we instead swap the left-hand side variable to a longer-window return that starts 20
+
+days before the announcement, rather than a day before the announcement. Here, we see the level of the
+
+multiplier is higher, but it also decreased significantly from 9.3 to 1.3 between the 1990s and the 2010s. In
+
+column 4, we again add all our characteristics, and find that the decline of the multiplier M is still significant,
+
+going from 6.4 to 0.5. Columns 5-8 mirror the analysis from columns 1-4, except they use deletions instead
+
+of additions. Again, we find that the decline in the multiplier is robust to both controlling for characteristics
+
+and including a larger pre-event return, to account for increased predictability.14
+
+           2.4.3 Why did the market become more efficient at accommodating index changes?
+
+           Our analysis in 2.4.1 and 2.4.2 suggests that, even after controlling for all the potential drivers of the
+
+index effect (characteristics, migrations, and predictability), the market has become significantly more efficient
+
+in accommodating index changes. How and why did this happen? While this exercise is more speculative,
+
+below we explore four potential forces associated with these changes, including: (1) overall increases in
+
+market liquidity and reductions in trading costs in other settings (2) coordination of trading around index
+
+changes, and (3) accommodation of index changes by active managers (4) accommodation by firms issuing
+
+stock. We find evidence for all but the last.
+
+           Increases in overall market liquidity
+
+           The US stock market has become more liquid overall since the 1980s and 1990s, in the sense that it
+
+has gotten cheaper to trade without moving the price. We consider two ways of measuring trading costs.
+
+Amihud and Mendelson (1986) suggest the bid ask spread as a simple measure of trading costs. To quantify
+
+
+
+
+14 We have experimented with several versions of Table 7, including allowing for a separate estimate of M for migrations
+
+and non-migrations, as well as allowing the effect of the control variables to vary by decade. See the Internet Appendix
+for additional details.
+
+
+
+                                                           24
+this, we use the WRDS intraday indicators suite to obtain measures of the bid-ask spread based on high
+
+frequency data. This dataset uses the method in Holden and Jacobson (2014) to compute the percent
+
+effective spread. The percent effective spread is the percent distance away from the midpoint that the (value-
+
+weighted) average trade occurs at each day. Given that our study spans 1980-2020, we need to leverage both
+
+the second-based version of TAQ, which runs from 1993-2014, and the millisecond-based version of TAQ,
+
+which runs from 2003-present. We do not have a good measure of trading costs before 1993.
+
+        Figure 9 plots the value-weighted effective spread for all ordinary common shares traded on major
+
+exchanges. The blue line represents this quantity computed using the second-based TAQ data, while the red
+
+line represents the same quantity for the millisecond-based TAQ data. Value-weighted average effective
+
+spreads have experienced a large time-series decline, from 60bp to 6bp. The decline is similar when
+
+examining an equal-weighted average of the bottom 100 stocks by market capitalization in the S&P 500. Note
+
+that the timing of the increase in overall market liquidity (which has the most pronounced changes are from
+
+1994-1998 and 2002-2005) does not cleanly match the pattern of changes we observe in the index effect. In
+
+other words, while the changes in the index effect are occurring over a period of enhanced overall liquidity,
+
+this is not the whole story.
+
+        The bid-ask spread captures costs associated with small trades near the midpoint. But the type of
+
+trades executed on days of index changes likely don’t fit this description: the fraction of shares that need to be
+
+purchased by index funds are enormous, now making up over 7% of total shares outstanding. For this reason,
+
+we also examine implementation shortfall collected from Virtu Financial. The implementation shortfall is the
+
+difference between the arrival price and the execution price for a trade. Figure 10 shows that, over our
+
+sample, implementation shortfall fell significantly less than the average bid-ask spread.
+
+        Coordination and specialization of trading
+
+        Over the past 15 years, several Wall Street trading desks have increased personnel and computing
+
+resources devoted to index trading. Large players, including UBS, Goldman Sachs, and Bank of America have
+
+specialized sell-side teams. Passive fund managers also employ large teams to study and improve liquidity
+
+                                                       25
+around rebalancing. We have confirmed this in discussions with several large index investors, including
+
+Blackrock, which employs a team of over 60 people in index research, alone.
+
+        Trading around index changes has become increasingly concentrated and transparent. We interpret
+
+this using the logic of Admati and Pfleiderer (1988): to coordinate on this “sunspot”, index providers have
+
+moved to a system of disclosing ahead of time which stocks they are going to trade and when (Li, 2022). To
+
+quantify this, following Chinco and Sammon (2022), for each addition or deletion, we compute the total
+
+trading volume in a +/- 22 trading-day window around the event. Then, we compute the share of volume on
+
+each day and take an average across all firms each in a set of 10-year blocks. Figure 11 shows that for
+
+additions in the early 1990s, about 15% of trading around the index changes happened on the effective date
+
+itself, while now it is closer to 30% of trading. Panel B of Figure 11 shows a similar pattern for deletions.
+
+Such coordination may have facilitated improvements in liquidity.
+
+        Accommodation by other institutions
+
+        Liquidity around index changes has increased, but who provides it? Below we show that liquidity is
+
+provided, on average, by other institutions exiting their positions, rather than accommodation by other parties
+
+such as retail investors. In other words, while a large, dedicated group of mutual funds and ETFs must buy, on
+
+average, total institutional ownership changes very little around these events. To quantify this, we obtain data
+
+on institutional ownership from Thompson 13F. Specifically, we examine changes in 13F ownership from
+
+the quarter before to the quarter after the index change. These changes are tabulated in Table 8, which
+
+compares the changes in ownership by S&P 500 trackers to the total change in institutional ownership.
+
+Despite the rise in the change in tracker ownership, there has been (if anything) a decline in the change in 13F
+
+ownership. For example, the table shows that for the average addition in 2020, index trackers buy 7.53% of
+
+shares outstanding. However, institutional ownership falls by 0.75% of shares outstanding. This suggests that
+
+other institutions have stepped up to meet the buying and selling pressure from S&P 500 funds. The same
+
+pattern appears for deletions: in 2020, index trackers sell an average of 8.48% of shares outstanding upon
+
+deletion, but institutional ownership overall falls by only 1.07%.
+
+
+                                                       26
+        We also examine the net trading behavior of active and passive mutual funds and ETFs around S&P
+
+500 index additions and deletions. We identify passive funds in the S12 data using the methodology in Appel
+
+et. al. (2016) and define active funds as all remaining funds. Column 3 of Table 8 shows that, on average,
+
+passive funds buy a smaller percentage of additions’ shares outstanding than S&P 500 trackers. This is
+
+consistent with some additions being migrations, where MidCap-tracking passive funds sell shares to S&P
+
+500-tracking funds. Column 4 shows that active mutual funds are not the group providing liquidity, as their
+
+average net demand is roughly zero. This implies that non-S12 filing institutions (e.g., hedge funds, pension
+
+fund, endowments) are the primary liquidity providers around addition events.
+
+        Accommodation by corporate share issuance?
+
+        A last hypothesis is that index additions are partially accommodated by firms that issue shares into
+
+the rebalance. A few high-profile examples of this, such as CoStar upon its addition to the S&P 500 in 2018,
+
+where it concurrently issued $750 million of new equity, suggest the possibility of this phenomenon being
+
+important. We have investigated changes in split adjusted shares outstanding around all S&P 500 index
+
+additions and deletions beginning in 1980. The fraction of firms that have issued stock near S&P 500
+
+membership changes increased somewhat in the 2000s, but then declined in the 2010s. Large stock issuances
+
+around index changes are rare. Corporate issuance is not a major force driving the improvement in liquidity
+
+around index rebalances.
+
+
+
+
+3. Discussion and extension to other indices
+
+        Our findings suggest the following sequence of events. In the 1980s, index changes were
+
+unanticipated, but index funds were small, so addition and deletions effects were relatively modest. As index
+
+tracking grew larger throughout the 1990s, the mispricing deepened and turned into an opportunity. As a
+
+result, the market adjusted to take advantage of this opportunity, in part by better anticipating inclusions, and
+
+in part by creating arrangements where other institutions stood ready to sell to indexers upon inclusion. At
+
+the same time, the S&P 500 grew to rely more on index migrations, which helped to reduce overall price
+
+                                                       27
+impact, and benefitted from increasing assets tracking midcap indices. Together, these forces worked to
+
+eliminate the index addition and deletion anomalies on average, despite demand shocks that continued to
+
+grow in magnitude over the 2000s and 2010s.
+
+        Our interpretation raises the question: do we observe similar reductions in addition and deletion
+
+returns associated with other indices, such as the Russell 2000, or the Nasdaq 100? A complete analysis of this
+
+question would have to acknowledge the myriad differences between these indices, including how index
+
+changes are announced, how predictable they are, and estimates of how much capital has tracked these
+
+indices over time. Still, it is useful to understand whether the broad patterns we have described for the S&P
+
+500 (and as originally pointed out by Bennett, Stulz, and Wang 2020), are there in other settings.
+
+        Below we expand our event return analysis to several other families of indices, choosing to focus on
+
+indices that we can track changes for a 20-year or more period. We show that, like our results for the S&P
+
+500, such effects grew from the 1990s to the 2000s, and diminished thereafter for the Russell 1000 and 2000,
+
+as well as the S&P MidCap and SmallCap and Nasdaq 100, although there are some differences in magnitudes
+
+across the different indices.
+
+3.1 Russell indices
+
+        Each May, Russell ranks firms according to their float-adjusted market capitalization ahead of their
+
+annual index reconstitution, which typically occurs on the fourth Friday of June. Before 2007, the 1000
+
+largest firms would comprise the Russell 1000, while the next 2000 largest firms would make up the Russell
+
+2000. After 2007, Russell switched to a banding rule, where a firm needed to be more than 2.5% of the total
+
+Russell 3000E’s capitalization away from the 1000th ranked stock to switch indices (see e.g., Coles, Heath and
+
+Riggenberg (2022) for more details).
+
+        For the Russell 1000 and 2000, there are six types of index changes to consider: (1) firms that switch
+
+from the Russell 1000 to the Russell 2000 (2) firms that switch from the Russell 2000 to the Russell 1000 (3)
+
+additions to the Russell 2000 from outside the Russell 3000 universe and (4) additions to the Russell 1000
+
+from outside the Russell 3000 universe (5) deletions from the Russell 2000 to outside the Russell 3000
+
+                                                      28
+universe and (6) deletions from the Russell 1000 to outside the Russell 3000 universe. We focus on additions
+
+to the Russell 1000 and 2000 from outside the Russell 3000 universe, as these are most comparable to direct
+
+additions to the S&P 500. We do not consider deletions from the Russell 3000 to outside the Russell 3000
+
+universe, as these are often firms that are delisting and therefore do not pass our sample selection criteria.
+
+          We obtain data on Russell index membership from 1990 to 2020 directly from FTSE Russell. To
+
+quantify index addition effects, we apply the same methodology we used for S&P 500 index changes with the
+
+following minor change: rather than use the cumulative return from the day before the announcement date to
+
+the day after the effective date, following Madhavan (2003), we instead use the cumulative return from the
+
+day before the ranking date in May to the day after the implementation, typically in June. As with the S&P
+
+500, we exclude firms that were either listed, acquired, delisted for reasons other than an acquisition or was an
+
+acquirer (i.e., had an ACPERM in CRSP) within 100 days of the index change.
+
+          In Table 9 we show that, consistent with Madhvan (2003) and Petajisto (2011), there were large
+
+positive returns associated with direct inclusions to the Russell 1000 and 2000 indices in the 1990s and early
+
+2000s. Mirroring our results for the S&P 500, these effects grew from the 1990s to the 2000s. This increase
+
+may have been driven by an increase in the demand shock associated with index addition, as IWB and IWM,
+
+the largest Russell 1000 and 2000 ETFs, were launched in May 2000. In terms of magnitudes, for stocks
+
+added to the 2000, addition abnormal returns increase from an average of 2.2% in the 1990s, to almost 6% in
+
+the 2000s and thereafter decline to less than 3% in the 2010s. For stocks added to the 1000, the effect
+
+declined from 7.7% in the 2000s to 5.4% in the 2010s. While these inclusion effects seem large, they are
+
+comparable to direct additions to the S&P 500, which had average returns of 5.34% between 2010 and
+
+2020.15
+
+3.2 S&P SmallCap and MidCap
+
+
+
+15 One concern with these results is that because the Russell 2000 contains some very small firms, the addition results
+
+could be driven by micro-cap stocks. To address this, because all the firms follow the same rebalancing calendar, we
+form a value-weighted portfolio for each type of index change as of the ranking date. In unreported results, we find that
+the average returns associated with index inclusion are essentially unchanged using value weights, instead of equal
+weights.
+
+                                                            29
+        The broader S&P 1500 universe includes all firms in the S&P 500, the S&P MidCap 400 and the S&P
+
+SmallCap 600. These indices are not as widely tracked as the S&P 500, but still attract attention and have
+
+mutual funds and ETFs that track them. The same rules of profitability and liquidity for the S&P 500 also
+
+apply to their other indices, with the main difference being the size threshold for index inclusion. For the
+
+MidCap, there are six types of index changes: (1) additions from outside the S&P universe (2) deletions to
+
+outside the S&P universe (3) additions from the S&P 500 (4) deletions to the S&P 500 (5) additions from the
+
+SmallCap (6) deletions to the SmallCap. For the SmallCap, there are also 6 types of index changes: (1)
+
+additions from outside the S&P universe (2) deletions to outside the S&P universe (3) additions from the
+
+S&P 500 (4) deletions to the S&P 500 (5) additions from the MidCap (6) deletions to the MidCap. As with
+
+the Russell family of indices, we focus on direct additions to the MidCap and SmallCap from outside the S&P
+
+1500, as well as direct deletions to outside the S&P 1500 universe.
+
+        We obtain data on MidCap changes between 1995 and 2020 and SmallCap changes from 1997 to
+
+2020 from Siblis Research. We apply an almost identical methodology for computing index inclusion and
+
+deletion effects, with one minor change: Siblis does not provide announcement dates for the MidCap and
+
+SmallCap, so we use a window from 10 days before to one day after the index change, as changes are typically
+
+announced 5 business days in advance. As with the S&P 500, we drop firms that were either listed, acquired,
+
+delisted for reasons other than an acquisition or was an acquirer (i.e., had an ACPERM in CRSP) within 100
+
+days of the index change.
+
+        Table 9 shows that addition effects for the MidCap increased from the 1990s to the 2000s, and
+
+decreased thereafter, going from 5.4% in the 1990s, to 7.8% in the 2000s and 4.96% in the 2010s. Similarly,
+
+deletion effects grew and then shrunk from -4.1% in the 1990s, to -16.1% in the 2000s and -1.5% in the
+
+2010s. The effect of being added to the SmallCap hasn’t changed much over the past almost 30 years,
+
+consistently hovering around 6%, but the effect of being deleted from the SmallCap increased and then
+
+shrunk from -6.7% in the 1990s to -22.7% in the 2000s and finally -11.9% in the 2010s.
+
+
+
+
+                                                       30
+3.3 Nasdaq 100
+
+        The Nasdaq 100 comprises the 100 largest non-financial companies with a primary listing on the
+
+Nasdaq exchange (exceptions are made for firms that were in the top 100 the previous year, and ranked 101-
+
+125 in the current year). We obtain data on Nasdaq 100 index changes between 1995 and 2020 from Siblis
+
+Research. As with the S&P 500, we drop firms that were either listed, acquired, delisted for reasons other
+
+than an acquisition or was an acquirer (i.e., had an ACPERM in CRSP) within 100 days of the index change.
+
+Again, as with the MidCap and SmallCap, we do not have announcement dates for the Nasdaq 100, but these
+
+changes are typically announced 5 business days in advance, so we use a window of 10 days before the change
+
+to one day after when computing index inclusion and deletion effects.
+
+        Table 9 shows that there has been a steady decline in the effect of being added to the Nasdaq 100,
+
+going from 3.4% in the 1990s to 2.6% in the 2000s and 1.7% in the 2010s. The deletion effects are
+
+consistently minimal, hovering near zero for the past 30 years.
+
+3.4 Summary
+
+        Overall, the results for the Russell 1000 and 2000, S&P MidCap and SmallCap and Nasdaq 100 paint
+
+a picture consistent with our main results: index inclusion and deletion effects grew into the 2000s and shrunk
+
+thereafter. Given that each set of indices has different rules for addition and deletion, with some being
+
+discretionary and some being purely mechanical (and thus easier to predict), we interpret the broader decline
+
+of index effects as additional evidence for the enhancement of liquidity around index change events.
+
+4. Conclusion
+        According to efficient markets theory, if a class of investors were to buy or sell a stock for reasons
+
+unrelated to fundamentals, well-capitalized arbitrageurs should respond aggressively to provide liquidity,
+
+limiting the price impact. The well-known index effect, whereby a stock added to an index such as the S&P
+
+500 goes up in price, is often held up as an example of market inefficiency. The notion of a downward
+
+sloping demand curve is a key ingredient in most behavioral finance models of the stock market.
+
+
+
+                                                       31
+        Over the past decade, the well-known index effect for the S&P 500 has disappeared, with the average
+
+addition or deletion experiencing abnormal returns near zero. In this paper, we consider four explanations for
+
+why this happened. To sum up, our assessment is that the declining index effect is driven primarily by two
+
+factors: in the role of migrations from the S&P MidCap Index, as well as an overall increase in the market’s
+
+ability to provide liquidity to index changes. A third factor, increased predictability of index changes, also
+
+plays a small role. Our overall conclusion is that when demand shocks become regular and repeated,
+
+competitive markets adapt over time to minimize price impact, in the spirit of Lo’s (2004) adaptive markets
+
+hypothesis.
+
+        While our findings uncover and quantify the forces driving the decline of the index effect, they leave
+
+open another puzzle. Namely, S&P 500 index changes have been around since 1957, but it took until the
+
+2010s for the market to evolve to provide meaningful liquidity around index changes and neutralize the price
+
+impact. Why did it take so long? And why did it take much longer for the market to adapt than in the context
+
+of other anomalies related to informational efficiency? We expect subsequent work to explore these
+
+questions.
+
+
+
+
+                                                        32
+                                                 References
+Admati, Anat R., and Paul Pfleiderer, 1988, A Theory of Intraday Patterns: Volume and Price Variability, The
+        Review of Financial Studies 1, 3-40.
+Amihud, Yakov, and Haim Mendelson, 1986, Asset Pricing and the Bid-Ask Spread, Journal of Financial
+      Economics 17, 223-249.
+Appel, Ian R., Todd A. Gromley, and Donald B. Keim, 2016, Passive Investors, Not Passive Owners, Journal
+        of Financial Economics 121, 111-141.
+Arnott, Rob, Vitali Kalesnik, and Lillian Wu, 2021, Revisiting Tesla’s Addition to the S&P 500: What’s the
+        Cost, Before and After?, Research Affiliates web posting, accessed at:
+        https://www.researchaffiliates.com/ publications/ articles/ 832-revisiting-teslas-addition-to-the-
+        sp500#:~:text=Tesla's%20entry%20was
+        %20remarkable%20on,rank%2C%20in%20the%20index's%20history.
+Bagwell, Laurie Simon, 1992, Dutch auction repurchases: An analysis of shareholder heterogeneity, The Journal
+        of Finance 47, 71-105.
+Barberis, Nicholas, Andrei Shleifer, and Jeffrey Wurgler, 2005, Comovement, Journal of Financial Economics 75,
+        283-317.
+Ben-Rephael, Azi, Shmuel Kandel, and Avi Wohl, 2010, The Price Pressure of Aggregate Mutual Fund Flows,
+       Journal of Financial Quantitative Analysis 46, 585-603.
+Bennett, Benjamin, Rene Stulz, and Zexi Wang, 2020, Does Joining the S&P 500 Index Hurt Firms? Working
+        paper.
+Bond, Philip, and Diego Garcia, 2018, “The Equilibrium Consequences of Indexing,” Working paper.
+Burnham, Terrence, Harry Gakidis, and Jeffrey Wurgler, 2018, Investing in the Presence of Massive Flows:
+       The Case of MSCI Country Reclassifications, Financial Analysts Journal.
+Buss, Adrian, and Savitar Sundaresan, 2020, More Risk, More Information: How Passive Ownership Can
+        Improve Informational Efficiency, Working paper.
+Cai, J., 2007, What’s in the news? Information content of S&P 500 additions. Financial Management 36, 113–
+          124.
+Chacko, George, Jakub Jurek, and Erik Stafford, 2008, The Price of Immediacy, Journal of Finance 63, 1,253-
+       1,290.
+Chang, Yen-Cheng, Harrison Hong, and Inessa Liskovich, 2015, Regression Discontinuity and the Price
+       Effects of Stock Market Indexing, The Review of Financial Studies 28, 212-246.
+Chinco, Alex, and Marco Sammon, 2022, The Passive-Ownership Share Is Double What You Think It Is,
+        Working paper.
+Coles, Jeffrey L., Davidson Heath, and Matthew C. Ringgenberg, 2022, On index investing, Journal of Financial
+         Economics 145, 665-683.
+Doidge, Craig, G. Andrew Karolyi, and René M. Stulz, 2017, The US listing gap, Journal of Financial
+        Economics 123, 464-487.
+
+
+                                                      33
+Ernst, Thomas, 2022, Stock-specific price discovery from ETFs. Working paper, University of Maryland,
+        College Park.
+Gabaix, Xavier, and Ralph S. J. Koijen, 2022, In Search of the Origins of Financial Fluctuations: The Inelastic
+        Markets Hypothesis, Working paper.
+Garleanu, Nicolae, and Lasse Heje Pedersen, 2018, Efficiently Inefficient Markets for Assets and Asset
+       Management, The Journal of Finance 73, 1,663-1,712.
+Greenwood, Robin, 2005, Short- and Long-Term Demand Curves for Stocks: Theory and Evidence on the
+      Dynamics of Arbitrage, Journal of Financial Economics 75, 607-649.
+Harris, Lawrence and Eitan Gurel, 1986, Price and Volume Effects Associated with Changes in the S&P 500
+         List: New Evidence for the Existence of Price Pressures, The Journal of Finance 41, 815-829.
+Hartzmark, Samuel M. and David H. Solomon, 2022, Reconsidering Returns, The Review of Financial Studies 35,
+       343-393.
+Holden, Craig W., and Stacey E. Jacobsen, 2014, Liquidity Measurement Problems in Fast, Competitive
+       Markets: Expensive and Cheap Solutions, Journal of Finance 69, 1,747-1,785.
+Kacperczyk, Marcin, Savitar Sundaresan, and Tianyu Wang, 2018, Do Foreign Investors Improve Efficiency?
+       Working paper.
+Kandel, Shmuel, Oded Sarig, and Avi Wohl, 1999, The demand for stocks: An analysis of IPO auctions." The
+        Review of Financial Studies 12, 227-247.
+Kaul, Aditya, Vikas Mehrotra & Randall Morck. 2000. Demand Curves for Stocks Do Slope Down, Journal of
+        Finance 55, 893-912.
+Koijen, Ralph S. J., and Motohiro Yogo, 2019, A Demand System Approach to Asset Pricing, Journal of
+        Political Economy 127, 1,475–1,515.
+Kyle, Albert S., 1985, Continuous auctions and insider trading, Econometrica 53, 1315–1335.
+Lee, Jeongmin. 2020, Passive investing and price efficiency, Working paper.
+Li, Sida, 2021, Should Passive Investors Actively Manage Their Trades? Working paper.
+Lo, Andrew W., 2004, The Adaptive Markets Hypothesis, The Journal of Portfolio Management 30, 15-29.
+Loderer, Claudio, John W. Cooney, and Leonard D. Van Drunen, 1991, The price elasticity of demand for
+        common stock. The Journal of Finance 46, 621-651.
+Lou, Dong, Hongjun Yan, and Jinfan Zhang, 2013, Anticipated and Repeated Shocks in Liquid Markets, The
+       Review of Financial Studies 26, 1,891-1,912.
+Lynch, Anthony W., and Richard R. Mendenhall, 1997, New Evidence on Stock Price Effects Associated
+        with Changes in the S&P 500 Index, Journal of Business 70, 351-83.
+Madhavan, Ananth, 2003, The Russell Reconstitution Effect, Working paper.
+Madhavan, Ananth, Jason Ribando, and Nogie Udevbulu, 2022, Demystifying Index Rebalancing: An
+      Analysis of the Costs of Liquidity Provision. The Journal of Portfolio Management 48, 171-184.
+Malikov, George, 2023, Information, participation, and passive investing, Working paper.
+
+                                                      34
+Mauboussin, Michael J., Dan Callahan, and Darius Majd, 2017, The Incredible Shrinking Universe of Stocks,
+      Credit Suisse.
+Mitchell, Mark, Todd Pulvino, and Erik Stafford, 2005, Price Pressure Around Mergers, The Journal of Finance
+         59, 31-63.
+McLean, David, and Jeffrey Pontiff, 2016, Does Academic Publication Destroy Stock Return Predictability?,
+      Journal of Finance, 71, 5-31.
+Patel, Nimesh, and Ivo Welch, 2017, Extended Stock Returns in Response to S&P 500 Index Changes, The
+         Review of Asset Pricing Studies 7, 172–208.
+Petajisto, Antti, 2011, The index premium and its hidden cost for index funds, Journal of Empirical Finance 18,
+         271-288.
+Preston, Hamish, and Aye Soe, 2021, What Happened to the Index Effect? A Look at Three Decades of S&P
+        500® Adds and Drops, Research S&P Dow Jones Indices.
+Qin, Nan, and Vijay Singal, 2015, Indexing Stock Price Efficiency, Financial Management 44, 857-904.
+Scholes, Myron, 1972, The Market for Securities: Substitution versus Price Pressure and the Effects of
+         Information on Share Prices, The Journal of Business 45, 179-211.
+Shahrbabaki, Alireza Aghaee, 2022, Index effects: demand or information?, Working paper.
+Shleifer, Andrei, 1986, Do Demand Curves for Stocks Slope Down? The Journal of Finance 41, 579-590.
+S&P, Dow Jones Indices, 2017, S&P U.S. Indices Methodology, Technical report.
+Vijh, Anand M., and Jiawei Wang, 2022, Negative returns on addition to the S&P 500 index and positive
+        returns on deletion? New evidence on the attractiveness of S&P 500 versus S&P 400
+        indices, Financial management 51, 1127-1164.
+Warther, Vincent A., 1995, Aggregate Mutual Fund Flows and Security Returns, Journal of Financial Economics
+       39, 209-235.
+White, Halbert, 1980, A heteroskedasticity-consistent covariance matrix estimator and a direct test for
+        heteroskedasticity, Econometrica: Journal of the Econometric Society 48, 817-838.
+Wurgler, Jeffrey, 2011, On the economic consequences of index-linked investing, Working paper.
+Wurgler, Jeffrey, and Ekaterina Zhuravskaya, 2002, Does Arbitrage Flatten Demand Curves for Stocks?
+        Journal of Business 75, 583-608
+Yang, Fan, and Randall Morck, 2001, The Mysterious Growing Value of S&P Index Membership. Available at
+        SSRN 302013.
+
+
+
+
+                                                       35
+Figure 1. Net buying and selling by S&P 500 index trackers, by year.
+
+Net buying and selling are defined as the total change in split-adjusted shares held by index trackers between the quarter
+before and the quarter after the index change, divided by split-adjusted shares outstanding (multiplied by 100). Equal
+weighted average among events by year. Red line represents a LOWESS filter (bandwidth = 0.8).
+Figure 2. Average index effect by year.
+
+For each event, we compute the cumulative abnormal return over the period of interest. Blue dots represent the average
+for additions and deletions each year. The red line represents the 5-year moving average of this quantity, starting 5 years
+into our sample.
+
+Panel A. Total effect: returns from the day before the announcement to the day after the implementation.
+
+
+
+
+Panel B. Announcement effect: return from the day before to the day after the announcement.
+Panel C. Implementation effect: return from the day before to the day after the effective date.
+Figure 3. Net purchases and the index effect.
+
+Each point represents an individual addition or deletion event. Net purchases is defined as the total change in split-
+adjusted shares held by index trackers between the quarter before and the quarter after the index change, divided by
+split-adjusted shares outstanding (multiplied by 100). The vertical axis represents the total inclusion effect return i.e., the
+abnormal return from the day before the announcement to the day after the implementation.
+Figure 4. Migrations as a fraction of S&P 500 additions and deletions.
+
+Each year, we identify migration additions as firms which are simultaneously added to the S&P 500 and dropped from
+the S&P MidCap. We identify migration deletions as firms which are simultaneously dropped from the S&P 500 and
+added to the S&P MidCap. Then we compute the fraction of additions and deletions in our sample which are
+migrations each year. Green and blue lines represent LOWESS filters (bandwidth=0.8).
+Figure 5. Percent of S&P MidCap 400 owned by index trackers.
+
+Each year, we identify S&P MidCap 400 index funds based on names and correlations. To identify funds based on
+names we require that the fund name contain either variants of “S&P”, “SPDR” or “S and P” as well as variants of
+“400” or “MidCap”. To identify funds based on correlations, we first restrict to the universe of mid-cap focused equity
+funds (those with either CRSP objective code “EDCM” or a Lipper objective code that starts with MC) that do not
+include variants of “Vanguard” or “Russell” in the name. Among these funds, we classify them as S&P MidCap 400
+trackers if their returns have a correlation of at least 99.5% with the index itself for three years in a row. Finally, we add
+up the total assets of these funds, and divide them by the total market capitalization of the S&P MidCap 400 index.
+Figure 6. Comparing addition and deletion returns across index migrations and “direct additions” or “direct
+        deletions”
+
+For each event, we compute the abnormal return from the day before the announcement to the day after the
+implementation. Blue dots represent the average of this quantity each year. The red line represents a LOWESS filter
+(bandwidth=0.8).
+Figure 7. Cumulative abnormal pre-addition and pre-deletion market-adjusted returns.
+
+Average cumulative abnormal returns in event time, pooled for 1980-1989, 1990-1999, 2000-2009, and 2010-2020.
+Normalized to 0 14 trading days after the announcement.
+Figure 8. Rank of additions among stocks outside the S&P 500 index by year.
+
+Each month, we rank all ordinary common shares traded on major exchanges outside the S&P 500 by market
+capitalization. Then, each year, we plot the average rank, as well as the 25 th percentile and 75th percentile ranks of stocks
+which ended up being added the month before their index addition. Panel A shows raw ranks; Panel B shows percentile
+ranks i.e., rank divided by the total number of ordinary common shares traded on major exchanges not in the S&P 500.
+
+                                                       Panel A. Ranks
+
+
+
+
+                                                  Panel B. Percentile Ranks
+Figure 9. Value-weighted average effective bid-ask spreads.
+
+Percentage effective spread computed from TAQ data using the method in Holden and Jacobson (2014). Weights are
+proportional to each firm’s one-month lagged market capitalization. The blue dots represent estimates from the second-
+based TAQ data, while the red dots represent estimates from the millisecond-based TAQ data.
+
+
+
+                    .6
+
+
+
+
+           Effective Spread (%)
+
+
+
+           .2             .4
+
+
+
+
+                    0
+Figure 10. Implementation shortfall, midcap stocks
+
+Implementation shortfall is the difference, or slippage, between the arrival price and the execution price for a trade. The
+plot shows average implementation shortfall from 2009 through 2021, using data from ITG and Virtu Financial, for
+midcap stocks.
+Figure 11. Share of volume on days -22 to +22 around the effective index change.
+
+For each addition or deletion, we compute the total trading volume in a +/- 22 trading-day window around the event.
+Then, we compute the share of total volume on each day and take an average across all firms each in each 10-year block.
+
+Panel A. Additions
+
+
+
+
+                     -20    -15    -10    -5   0   5   10   15   20   -20    -15    -10    -5   0   5   10   15   20
+
+
+
+
+                     -2 0   -1 5   -1 0   -5   0   5   10   15   20   -2 0   -1 5   -1 0   -5   0   5   10   15   20
+
+
+
+
+Panel B. Deletions
+
+
+
+
+                     -20    -15    -10    -5   0   5   10   15   20   -20    -15    -10    -5   0   5   10   15   20
+
+
+
+
+                     -20    -15    -10    -5   0   5   10   15   20   -20    -15    -10    -5   0   5   10   15   20
+Table 1. Addition and deletion abnormal returns by year.
+
+Announcement returns (Ann.) are the abnormal returns from the day before to the day after the announcement. Effective returns (Eff.) are the abnormal returns from
+the day before to the day after the index change became effective. Total returns are the abnormal returns from the day before the announcement to the day after the
+index change became effective. The table reports means by year, as well as the median (Med.) for the total return. All returns are market-adjusted. Entries of “-”
+denote periods with no observations.
+
+                                             Additions                                                                Deletions
+    Year           N          Ann.          Eff.       Total (Mean)        Total        N           Ann.           Eff.       Total (Mean)      Total (Med.)
+    1980            5        5.90%         5.90%          5.90%           (Med.)
+                                                                          3.84%         0             -             -                -                -
+    1981           15        3.76%        3.76%           3.76%           3.53%         2          -1.25%        -1.25%          -1.25%           -1.25%
+    1982           22        3.03%        3.03%           3.03%           2.44%         4          -3.42%        -3.42%          -3.42%           -3.82%
+    1983            8        3.10%         3.10%          3.10%           2.51%         6          -2.75%        -2.75%          -2.75%           -2.71%
+    1984           28        1.75%        1.75%           1.75%           1.64%         3          -8.38%        -8.38%          -8.38%           -6.11%
+    1985           26        2.04%        2.04%           2.04%           1.70%         2         -30.39%       -30.39%         -30.39%          -30.39%
+    1986           23        4.28%        4.28%           4.28%           3.69%         3          8.73%         8.73%            8.73%            2.05%
+    1987           21        6.14%        6.14%           6.14%           6.98%         2          -3.91%        -3.91%          -3.91%           -3.91%
+    1988           20        3.71%        3.71%           3.71%           5.02%         5          -3.66%        -3.66%          -3.66%            0.11%
+    1989           28        2.79%        3.33%           3.18%           3.36%         12         -5.41%        -5.24%          -5.19%            0.30%
+    1990            9        1.96%         2.01%          4.64%           6.30%         4         -30.89%       -24.35%         -26.25%          -29.83%
+    1991            9        8.16%         5.12%          8.52%           7.30%         4         -50.74%       -31.50%         -36.87%          -38.19%
+    1992            6        4.10%         3.39%          6.85%           4.37%         5         -24.24%       -19.26%         -37.07%          -25.58%
+    1993            6        5.70%         5.28%          8.47%           9.35%         3          -0.79%        -4.76%          -8.90%           -3.54%
+    1994            7        3.39%         1.02%          3.98%           5.69%         6          -4.66%        0.27%           -8.12%           -8.47%
+    1995           14        2.97%        2.22%           5.67%           6.84%         10         -5.91%        -7.51%         -14.17%          -13.11%
+    1996           16        4.67%        2.90%           7.88%           5.10%         8          -6.32%        -2.65%          -9.51%           -7.94%
+    1997           15        5.74%        4.77%           9.13%           9.62%         3          -8.32%        -1.23%          -8.93%           -8.88%
+    1998           24        5.26%        4.92%           9.13%           7.85%         7          -9.92%        -0.68%          -8.07%           -6.91%
+    1999           31        5.02%        2.98%           6.25%           6.92%         6         -16.14%        -6.71%         -14.63%           -7.86%
+    2000           35        7.21%        3.00%           9.81%           5.42%         17        -13.83%        -5.12%         -16.71%          -15.16%
+    2001           22        3.78%        0.09%           5.49%           1.64%         6          -8.81%        -5.09%         -11.27%           -7.02%
+    2002           16        3.49%        2.02%           5.99%           3.27%         11         -9.08%        -3.99%         -11.50%           -7.35%
+    2003            7        2.54%        -0.16%          0.75%           1.61%         3         -23.94%        -2.52%         -24.18%          -21.28%
+    2004           12        2.73%        2.01%           4.76%           3.62%         6          -3.14%        -0.92%          -4.67%           -5.14%
+2005   12    3.64%    0.93%    3.65%   3.24%    2     -4.56%    -2.62%    -7.53%    -7.53%
+2006   22    4.40%    1.77%    5.89%   6.08%    6     -6.01%    -1.05%    -7.52%    -6.14%
+2007   31    2.25%    1.47%    2.65%   2.05%    4      2.41%    -0.10%     0.65%    0.21%
+2008   31    4.68%    1.41%    5.64%   6.20%    14   -21.25%   -13.90%   -24.46%   -16.40%
+2009   24    2.48%   -0.84%    1.50%   0.64%    16    -3.52%    -2.68%    -4.63%    -4.01%
+2010   15    2.03%   -1.28%   -0.65%   -0.20%   3      0.74%    4.34%     5.77%     -0.68%
+2011    8   0.17%    -1.00%   -1.87%   -0.76%   9      1.03%    0.25%     -1.78%    -1.24%
+2012    5   4.61%    -1.33%    3.11%   2.79%    5     -1.71%    -2.58%    -4.19%    -7.76%
+2013   11    2.45%    1.54%    3.01%   2.99%    10    -1.40%    2.95%      0.76%     0.15%
+2014    8   1.79%     0.07%    0.68%   0.08%    8      2.71%    -0.62%     2.71%    3.50%
+2015   19    2.08%    0.46%    2.56%   1.98%    6     -2.04%    -1.69%     0.46%     0.68%
+2016   21    0.24%   -1.06%   -0.53%   -1.02%   7      4.18%    1.67%     6.31%      2.84%
+2017   20    0.77%    0.13%    0.10%   -0.40%   12     1.40%    -0.93%    -0.27%     1.06%
+2018   21    0.26%    0.76%   -0.83%   -2.61%   7     -0.35%    -0.08%    -2.77%     1.29%
+2019   15   -0.70%    1.57%    0.47%   -1.18%   10    -6.87%     0.18%    -6.09%     0.11%
+2020   12    0.40%    2.31%    5.49%   0.64%    10     1.11%    -0.77%    -2.70%    -3.33%
+Table 2. Addition and deletion abnormal returns by decade.
+
+In each 10-year period, we run a regression of the individual total, announcement and effective-date abnormal returns on
+a constant term. Announcement returns are the abnormal returns from the day before to the day after the
+announcement. Effective returns are the abnormal returns from the day before to the day after the index change
+became effective. Total returns are the abnormal returns from the day before the announcement to the day after the
+index change became effective. The last column shows the difference between the 2010-2020 period and the 2000-2009
+period. Robust standard errors in parenthesis (White, 1980). ***, **, and * refer to significance at the 1, 5, and 10 percent
+levels.
+
+                                                                  Panel A: Additions
+
+                                                                                                                 (2010-2020) -
+                                All          1980-1989        1990-1999        2000-2009         2010-2020        (2000-2009)
+         Total              0.0411***        0.0342***        0.0725***        0.0514***          0.00804          -0.043***
+                              (0.003)          (0.003)          (0.008)          (0.007)           (0.005)           (0.009)
+    Announcement            0.0333***        0.0336***        0.0480***        0.0404***         0.0101***         -0.030***
+                              (0.002)          (0.003)          (0.005)          (0.004)           (0.004)           (0.005)
+       Effective            0.0211***        0.0344***        0.0352***        0.0133***           0.0026           -0.011**
+                              (0.002)          (0.003)          (0.005)          (0.004)           (0.002)           (0.005)
+     Observations               700              196              137              212               155              N/A
+                                                          Panel B: Deletions
+                                                                                                                 (2010-2020) -
+                               All           1980-1989        1990-1999        2000-2009         2010-2020        (2000-2009)
+         Total             -0.0820***        -0.0464**        -0.161***        -0.124***          -0.0062           0.118***
+                             (0.010)          (0.018)          (0.021)           (0.023)          (0.011)            (0.026)
+    Announcement           -0.0691***        -0.0471**        -0.139***        -0.102***          -0.0018           0.100***
+                             (0.010)           (0.018)          (0.026)          (0.021)          (0.009)           (0.023)
+       Effective           -0.0401***        -0.0465**        -0.0852***        -0.0499**         0.00127           0.051**
+                             (0.009)           (0.018)          (0.020)          (0.021)          (0.006)           (0.022)
+           N                   267               39               56                85               87              N/A
+Table 3. Abnormal returns, controlling for characteristics.
+
+We estimate the following multivariate regression separately for additions and deletions:
+
+
+          𝑇𝑜𝑡𝑎𝑙 𝑅𝑒𝑡𝑢𝑟𝑛 = 𝑏 𝑡𝑢𝑟𝑛 ,          + 𝑏 𝑠𝑖𝑧𝑒 ,        + 𝑏 𝑊𝑍 ,       + 𝑏 𝑐𝑜𝑣𝑒𝑟 ,      +     𝛾 1         +𝑒
+
+
+Where 𝑇𝑜𝑡𝑎𝑙 𝑅𝑒𝑡𝑢𝑟𝑛 is the abnormal return from the day before the announcement to the day after the
+implementation, measured in percent. 𝑡𝑢𝑟𝑛𝑜𝑣𝑒𝑟 ,          is the average turnover (defined as volume divided by shares
+outstanding) in stock i over the month before the index change, minus the value-weighted average turnover across all
+ordinary common shares traded on major exchanges in CRSP over the same period. 𝑠𝑖𝑧𝑒 ,              is the firm’s market
+capitalization on the last day before the announcement of the index change relative to the total market capitalization of
+the S&P 500 on the same day. 𝑊𝑍 ,         is Wurgler and Zhuravskaya (2002)’s measure of arbitrage risk: the variance of
+CAPM regression residuals over the year before the announcement of index addition or deletion. 𝐶𝑜𝑣𝑒𝑟 ,             is the
+number of analysts covering the stock during the last earnings announcement before the index change. 1               are
+dummy variables for 10-year periods. Robust standard errors in parenthesis (White, 1980). The rows labeled e.g., 2010s
+vs. 1980s are the differences in the coefficients between these two eras. F-statistics from a test on equality of these
+coefficients reported in parenthesis. ***, **, and * refer to significance at the 1, 5, and 10 percent levels.
+
+                                                Additions Total Return             Deletions Total Return
+                                                           (1)              (2)              (3)              (4)
+                      turnover (turn)                              -0.113                            -0.519
+                                                                   (0.49)                            (1.02)
+                           size                                  17.91***                            27.75*
+                                                                   (4.43)                           (16.21)
+                  Arbitrage Risk (WZ)                            3,906***                            -1940
+                                                                 (1178.00)                         (1552.00)
+                          Cover                                   -0.0301                            0.0909
+                                                                   (0.06)                            (0.17)
+                       1980-1989                3.654***           1.096            -2.184           -2.042
+                                                  (0.35)           (0.75)           (2.69)           (3.70)
+                       1990-1999                7.376***         3.802***         -15.12***        -14.56***
+                                                  (0.78)           (1.28)           (2.45)           (2.41)
+                       2000-2009                4.968***           1.081          -11.82***        -10.38***
+                                                  (0.70)           (1.00)           (2.24)           (2.43)
+                       2010-2020                  0.783            -1.716            -0.62           -0.262
+                                                  (0.55)           (1.05)           (1.12)           (2.35)
+
+                          N                        611              611              234              234
+                      R-squared                   0.261             0.35            0.278            0.308
+                    2010s vs. 1980s              -2.871           -2.813            1.564             1.78
+                                                 (19.41)          (15.26)           (0.29)           (0.21)
+                    2010s vs. 1990s              -6.593           -5.518             14.5             14.3
+                                                 (47.78)          (33.93)          (29.02)          (20.79)
+                    2010s vs. 2000s              -4.185           -2.797             11.2            10.12
+                                                 (22.01)          (13.80)          (19.94)          (13.41)
+Table 4. Difference in abnormal returns between direct additions and migrations
+
+Estimates from the following regression
+
+
+                       𝑇𝑜𝑡𝑎𝑙 𝑅𝑒𝑡𝑢𝑟𝑛 =             𝛾 1     +       𝜙 1              ×1         +𝑒
+
+
+Where 𝑇𝑜𝑡𝑎𝑙 𝑅𝑒𝑡𝑢𝑟𝑛 is the abnormal return from the day before the announcement to the day after the
+implementation, measured in percent. 1            are dummy variables for 10-year periods, while 1             are dummy
+variables indicating that event i was a migration. Robust standard errors in parenthesis (White, 1980). ***, **, and * refer
+to significance at the 1, 5, and 10 percent levels.
+
+                                          Additions Total Return                 Deletions Total Return
+                  1995-1999             7.706***           10.48***           -11.21***          -11.92***
+                                         (0.981)             (1.389)           (1.914)             (1.977)
+                  2000-2009             5.176***           8.560***           -11.51***          -13.41***
+                                         (0.689)             (1.053)           (2.200)             (2.711)
+                  2010-2020               0.829            5.337***             -0.62              -5.304
+                                         (0.545)             (1.090)           (1.120)             (5.628)
+               90s x Migration                              -4.117**                              11.76***
+                                                             (1.877)                               (3.211)
+              2000s x Migration                            -5.872***                              9.313***
+                                                             (1.352)                               (3.084)
+              2010s x Migration                            -7.157***                                5.362
+                                                             (1.155)                               (5.712)
+                      N                    462                 462               203                 203
+                  R-squared               0.238               0.320             0.247               0.275
+Table 5. Cumulative pre-announcement abnormal returns.
+
+Cumulative abnormal returns from t=n to t=-1 relative to the announcement, where n is either -100, -50, -20 or -10.
+Robust standard errors in parenthesis (White, 1980).
+
+
+
+                    Time relative to          1980-        1990-        2000-        2010-
+                    announcement              1989         1999         2009         2020
+                     -100          -1         0.069        0.096        0.141        0.185
+                                             (0.014)      (0.029)      (0.022)      (0.029)
+                      -50           -1        0.027        0.025        0.059        0.066
+                                             (0.009)      (0.013)      (0.013)      (0.011)
+                      -20           -1        0.008        0.015        0.020        0.023
+                                             (0.006)      (0.009)      (0.008)      (0.007)
+                      -10           -1        0.004        0.008        0.013        0.010
+                                             (0.004)      (0.007)      (0.006)      (0.004)
+  Additions
+                     -100           10        0.106        0.169        0.174        0.195
+                                             (0.015)      (0.034)      (0.021)      (0.031)
+                      -50           10        0.064        0.091        0.093        0.072
+                                             (0.010)      (0.017)      (0.014)      (0.012)
+                      -20           10        0.042        0.079        0.054        0.030
+                                             (0.007)      (0.014)      (0.010)      (0.009)
+                      -10           10        0.039        0.070        0.048        0.016
+                                             (0.006)      (0.012)      (0.009)      (0.007)
+                     -100           -1       -0.028       -0.157       -0.201       -0.223
+                                             (0.067)      (0.046)      (0.037)      (0.021)
+                      -50           -1       -0.015       -0.112       -0.185       -0.114
+                                             (0.059)      (0.036)      (0.031)      (0.019)
+                      -20           -1       -0.055       -0.056       -0.131       -0.030
+                                             (0.041)      (0.034)      (0.025)      (0.014)
+                      -10           -1       -0.026       -0.045       -0.107       -0.018
+                                             (0.035)      (0.029)      (0.022)      (0.011)
+  Deletions
+                     -100           10       -0.065       -0.258       -0.229       -0.222
+                                             (0.072)      (0.042)      (0.037)      (0.023)
+                      -50           10       -0.060       -0.211       -0.223       -0.114
+                                             (0.059)      (0.038)      (0.031)      (0.022)
+                      -20           10       -0.104       -0.159       -0.184       -0.030
+                                             (0.043)      (0.037)      (0.025)      (0.016)
+                      -10           10       -0.077       -0.150       -0.161       -0.017
+                                             (0.037)      (0.032)      (0.023)      (0.014)
+Table 6. Index effect decomposition.
+
+Estimates of multiplier M and elasticity -1/M based on
+
+                                                 𝑃𝑟𝚤𝑐𝑒 𝐼𝑚𝑝𝑎𝑐𝑡 = 𝑀 × (𝑤 ∙ 𝐷                     + (1 − 𝑤) ∙ 𝐷                   )
+In the first 6 rows, price impact is measured as the abnormal return from the day before the announcement to the day after the implementation. In the next 6 rows, price
+impact is measured as the abnormal return from 20 days before the announcement to the day after the implantation. D (migrations) is the net demand by index trackers
+(expressed as a percentage of shares outstanding) minus the percentage of the S&P 400 MidCap owned by tracking funds. D(non-migrations) is the net purchases by index
+trackers. M is estimated by dividing the average abnormal return by the weighted mean of D. ε is the elasticity, equal to minus one divided by M. We estimate this separately for
+additions and deletions and by era.
+
+                                                                     Price impact
+                                                                            =
+                                                                       Average                                D
+ Return                                                               abnormal                              (non          w=%           D (weighted                          ε=
+ Measure                Sample          Period           N events        return       D (migrations)     migrations)     migrations        mean)              M             -1/M
+                                       1995-1999           100            7.6%             1.07              1.20         66.00%            1.12            6.76            -0.15
+                       Additions       2000-2009           212            5.1%             0.70              2.48         57.55%            1.46            3.52            -0.28
+   1 day before
+                                       2010-2020           155            0.8%             0.23              5.54         62.58%            2.22            0.36            -2.76
+   ann to 1 day
+  after effective                      1995-1999            34          -11.4%            -0.94             -1.07          5.71%           -1.06            10.76           -0.09
+                       Deletions       2000-2009            85          -12.4%            -0.72             -2.50         19.10%           -2.16             5.73           -0.17
+                                       2010-2020            87           -0.6%            -0.21             -5.52         76.77%           -1.45            0.43            -2.33
+                                       1995-1999           100           10.0%             1.07              1.20         66.00%            1.12             8.98           -0.11
+                       Additions       2000-2009           212            6.5%             0.70              2.48         57.55%            1.46            4.45            -0.22
+  20 days before
+                                       2010-2020           155            3.0%             0.23              5.54         62.58%            2.22            1.34            -0.75
+   ann to 1 day
+  after effective                      1995-1999            34          -15.7%            -0.94             -1.07          5.71%           -1.06            14.73           -0.07
+                       Deletions       2000-2009            85          -19.9%            -0.72             -2.50         19.10%           -2.16             9.18           -0.11
+                                       2010-2020            87           -2.9%            -0.21             -5.52         76.77%           -1.45            2.03            -0.49
+Table 7. Effect of controls on elasticity estimates.
+
+We estimate the following multivariate regression separately for additions and deletions:
+
+
+                                        𝑟 = 𝑏 𝑡𝑢𝑟𝑛 ,       + 𝑏 𝑠𝑖𝑧𝑒 ,      + 𝑏 𝑊𝑍 ,         + 𝑏 𝑐𝑜𝑣𝑒𝑟 ,   +    𝛾 1      ×𝐷         +𝑒
+
+Where in Columns 1-2 and 5-6, 𝑟 is the abnormal return from the day before the announcement to the day after the implementation, measured in percent, while in Columns 3-
+4 and 7-8, 𝑟 is the abnormal return from 20 days before the announcement to the day after the implementation. 𝑡𝑢𝑟𝑛𝑜𝑣𝑒𝑟 ,              is the average turnover (defined as volume
+divided by shares outstanding) in stock i over the month before the index change, minus the value-weighted average turnover across all ordinary common shares traded on
+major exchanges in CRSP over the same period. 𝑠𝑖𝑧𝑒 ,       is the firm’s market capitalization on the last day before the announcement of the index change relative to the total
+market capitalization of the S&P 500 on the same day. 𝑊𝑍 ,       is Wurgler and Zhuravskaya (2002) measure of arbitrage risk: the variance of CAPM regression residuals over
+the year before the announcement of index addition or deletion. 𝐶𝑜𝑣𝑒𝑟 ,         is the number of analysts covering the stock in the last earnings announcement before the index
+change. 1       are dummy variables for 10-year periods. 𝐷         are variables equal to the average net demand shock (D (weighted mean) in Table 6) each period. Robust
+standard errors in parenthesis (White, 1980). ***, **, and * refer to significance at the 1, 5, and 10 percent levels.
+
+                                                                         Additions                                                          Deletions
+                                                Abnormal return from                Abnormal return from           Abnormal return from                Abnormal return from
+                                                   Day before ann.                   20 days before ann.              Day before ann.                   20 days before ann.
+                                                   to day after eff.                   to day after eff.              to day after eff.                   to day after eff.
+             turnover (turn)                                     -0.0408                              -0.562                         -0.578                              1.081
+                                                                 (0.517)                             (0.682)                        (1.040)                             (1.335)
+                   size                                         19.30***                            19.41***                         35.18                             70.04**
+                                                                 (4.232)                             (4.084)                       (24.130)                            (32.080)
+          Arbitrage Risk (WZ)                                   3,891***                            4,256**                         -1,156                            -6,059***
+                                                                  (1219)                              (1654)                        (1852)                              (1581)
+                  Cover                                          -0.0308                             -0.0895                        0.0623                              -0.128
+                                                                 (0.066)                             (0.090)                        (0.177)                             (0.219)
+   1995 - 1999 x Avg. demand shock            6.897***          3.536***         9.290***           6.402***     10.90***          10.61***         14.98***           10.42***
+                                               (0.878)           (1.351)           (1.367)           (1.784)      (1.867)           (2.145)           (3.122)           (3.114)
+    2000-2009 x Avg. demand shock             3.382***              0.64         4.158***             1.964*     5.499***          5.304***         9.363***           6.285***
+                                               (0.479)           (0.734)           (0.659)           (1.077)      (1.035)           (1.206)           (1.249)           (1.713)
+    2010-2020 x Avg. demand shock               0.342             -0.855         1.303***              0.546       0.429              0.236           2.027*             0.109
+                                               (0.247)           (0.521)           (0.375)           (0.729)      (0.775)           (1.678)           (1.181)           (2.405)
+                    N                            456                456              456                456         200                200              200               200
+                R-squared                       0.230              0.336            0.201              0.249       0.257              0.277            0.345             0.423
+Table 8. Net buying and selling by trackers and institutional investors.
+
+Net buying and selling by trackers are defined as in Figure 1. Net buying and selling by institutions (Insts.) are defined as
+the total change in split-adjusted shares held by 13F filing institutions between the quarter before and the quarter after
+the index change, divided by split-adjusted shares outstanding. Net buying by active and passive mutual funds is defined
+similarly. We compute the median of this quantity among additions and deletions each year. The final row represents an
+equal weighted average across the yearly medians. Entries of “-” denote periods with no observations.
+
+                                  Additions                                             Deletions
+   Year         Trackers       Passive     Active        Insts.      Trackers      Passive      Active         Insts.
+   1980          0.01%         0.01%        0.41%       -0.18%          -              -            -             -
+   1981          0.01%         0.01%       -0.03%        0.91%       -0.01%        -0.01%        0.54%        -0.08%
+   1982          0.01%         0.01%        0.35%        3.36%       -0.01%        -0.01%       0.18%         -3.07%
+   1983          0.02%         0.02%        0.11%        0.54%       -0.02%        -0.02%       -0.48%         0.47%
+   1984          0.02%         0.02%       -0.14%        2.43%       -0.01%        -0.01%       -0.09%         0.24%
+   1985          0.03%         0.03%       -0.25%        2.48%       -0.01%        -0.01%       -4.65%       -10.14%
+   1986          0.03%         0.03%        0.48%        3.51%       -0.02%        -0.02%       -2.52%       -21.12%
+   1987          0.05%         0.05%        0.14%        1.37%       -0.05%        -0.05%       3.75%         -4.12%
+   1988          0.06%         0.05%        0.42%        3.24%       -0.06%        -0.05%       -8.49%       -17.27%
+   1989          0.10%         0.07%        0.08%        2.22%       -0.07%        -0.06%       -2.35%       -18.13%
+   1990          0.15%         0.10%        1.17%        0.54%       -0.15%         0.00%       -5.07%       -11.76%
+   1991          0.23%         0.19%        0.26%        1.55%       -0.12%        -0.11%       -1.11%        -5.76%
+   1992          0.28%         0.23%        0.26%        2.21%       -0.16%        -0.14%       -0.09%        -4.22%
+   1993          0.46%         0.34%        0.66%        1.38%       -0.41%        -0.34%       -0.49%        -1.18%
+   1994          0.57%         0.41%       -0.55%        0.77%       -0.66%        -0.40%       -0.01%        -3.97%
+   1995          0.68%         0.52%        0.71%        2.61%       -0.66%        -0.41%       0.76%         -3.02%
+   1996          1.11%         0.95%       -0.66%        0.27%       -1.03%        -0.74%        1.40%        -1.17%
+   1997          1.35%         1.14%        0.83%        0.33%       -1.36%        -0.76%       0.28%          1.88%
+   1998          1.46%         1.34%        0.23%        0.87%       -1.24%        -1.02%       -4.32%        -0.57%
+   1999          1.58%         1.49%       -1.01%        0.29%       -1.45%        -1.34%       -9.50%       -10.71%
+   2000          1.61%         1.58%        2.06%        1.36%       -1.56%        -0.80%       -2.29%        -3.47%
+   2001          1.08%         1.05%       -0.79%        0.42%       -0.91%        -0.03%       -0.29%         1.81%
+   2002          1.35%         1.22%       -0.26%        0.12%       -1.19%        -1.23%       -0.14%        -2.00%
+   2003          2.15%         1.70%       -1.85%       -1.09%       -2.01%        -1.82%       -1.93%        3.69%
+   2004          2.42%         1.49%       -0.73%        0.93%       -2.34%        -1.23%        0.25%         0.52%
+   2005          2.70%         1.43%       -0.74%       -0.20%       -3.29%        -3.17%       0.83%         -2.01%
+   2006          2.63%         1.82%       -0.05%        0.36%       -3.07%        -2.08%       -1.41%        -3.77%
+   2007          2.80%         1.91%        0.38%        0.69%       -2.88%        -1.04%       2.62%         -1.94%
+   2008          3.84%         2.05%        1.06%        1.55%       -3.45%        -2.46%       -7.65%        -7.35%
+   2009          3.76%         1.75%        0.13%        0.70%       -4.11%        -3.21%       -1.85%        -4.16%
+   2010          3.84%         1.46%        0.50%        0.22%       -4.29%        -1.09%       0.90%          3.56%
+   2011          4.11%         0.79%        1.11%        0.30%       -4.51%        -0.92%       -0.93%        -0.25%
+   2012          4.28%         2.65%       -4.49%        0.73%       -0.03%         0.33%       2.19%         -0.07%
+   2013          4.67%         1.25%        0.09%        1.86%       -4.78%        -1.28%       0.71%          0.45%
+   2014          4.97%         1.31%        0.07%        2.49%       -5.14%        -1.41%       1.89%          2.64%
+   2015          5.34%         2.12%        0.19%        1.11%       -6.24%        -3.00%       -3.47%        -4.16%
+   2016          5.99%         1.16%        0.41%        0.59%       -6.50%        -1.75%       -0.87%        -2.97%
+   2017          6.35%         1.82%        1.78%        0.48%       -7.05%        -1.94%       -0.35%         0.32%
+   2018          7.43%         0.87%        0.65%        0.45%       -7.68%        -0.31%       -3.16%        -0.87%
+   2019          7.57%         1.14%       -0.58%        1.16%       -8.46%        -2.35%       -5.28%        -6.40%
+   2020          7.53%         2.55%        2.40%        0.75%       -8.48%        -2.29%       -5.23%        -1.07%
+  Average        3.04%         1.29%       0.10%         0.83%       -3.07%        -1.24%       -1.41%        -2.19%
+Table 9. Addition and deletion returns by year for other indices.
+
+Means by year for firms added or deleted from other indices. For direct additions to the Russell 2000 (R2 Add)
+and Russell 1000 (R1 Add), this is the cumulative return from the day before the ranking date in May to the
+day after the implementation, typically in June. For the MidCap, SmallCap and Nasdaq 100, this is the
+cumulative return from 10 days before to one day after the index change
+                   R2          R1        SP Mid       SP Mid         SP Sm      SP Sm     Nasdaq        Nasdaq
+               Addition    Addition      Addition     Deletion      Addition   Deletion   Addition      Deletion
+   1990         2.79%        5.23%
+   1991         0.49%       -1.45%
+   1992         -2.13%      -1.01%
+   1993         2.61%        0.86%
+   1994         -0.77%      -2.91%
+   1995         5.42%        0.28%         4.31%       -8.31%                              -1.98%         2.38%
+   1996         -2.05%      -2.88%        7.27%        -1.61%                              -3.40%        -2.99%
+   1997         6.30%        1.29%         3.55%       -1.74%       7.70%                   3.95%        -0.99%
+   1998         1.13%        8.77%         1.95%        0.40%       4.72%       -6.09%      5.15%        -1.55%
+   1999         8.03%       10.55%        9.76%        -8.98%       7.13%       -7.26%     13.32%        4.66%
+   2000        31.11%       37.21%        12.81%      -13.60%       10.17%     -27.06%     10.61%        -3.70%
+   2001         2.60%        0.38%        11.30%      -16.04%       7.72%      -15.82%      1.70%        -8.32%
+   2002        11.43%        7.63%        9.27%       -15.87%       7.05%      -40.10%      2.27%        -7.61%
+   2003         0.66%        6.95%         4.48%       -4.51%       4.19%      -11.40%      2.24%        -2.04%
+   2004         0.09%        6.64%         3.72%       -6.13%       6.83%      -15.51%      4.59%         2.29%
+   2005         5.81%      -10.55%         8.51%       -8.12%       4.10%      -29.59%     -0.64%        -4.61%
+   2006         -0.93%       6.50%         8.95%       -9.94%       5.63%      -23.57%      1.31%        -0.55%
+   2007         -1.88%       4.36%         2.26%      -10.96%       4.16%        1.30%      4.65%        -5.03%
+   2008         0.41%       10.82%        11.11%      -40.66%       8.29%      -37.92%     -1.32%         0.35%
+   2009        10.00%        6.55%        5.48%       -34.73%       8.53%      -27.43%      0.63%        -0.17%
+   2010         0.36%        5.91%         3.46%       -1.36%       4.53%      -10.82%     -3.05%         0.95%
+   2011         0.27%       -0.02%         5.79%       -2.11%       5.65%       -9.59%      0.65%        -0.64%
+   2012         2.61%                      7.18%        1.49%       3.08%       -8.11%      1.85%        -1.08%
+   2013         8.22%        3.24%        -0.37%       -3.53%       2.16%       -4.77%      2.48%         0.69%
+   2014         3.18%       -0.55%         2.99%       -4.90%       5.02%       -9.11%      0.62%        -0.71%
+   2015         -0.68%      -0.52%        5.32%        -0.82%       5.59%      -19.60%     -0.03%        -0.39%
+   2016         -1.67%       9.65%         4.08%       -5.28%       4.85%       -6.64%      0.40%         0.05%
+   2017         0.55%        1.16%         1.73%       -1.74%       6.21%      -20.00%     -2.29%         2.70%
+   2018         6.04%       11.09%        7.04%        -1.28%       7.67%      -11.30%      4.23%        -0.68%
+   2019         1.02%        3.58%         4.77%       19.63%       8.60%      -13.39%     -1.07%         0.79%
+   2020         8.85%       21.12%        10.95%      -16.13%       11.62%     -16.19%      9.76%        -1.08%
+   1990s         2.18%      1.87%         5.37%        -4.05%       6.52%       -6.68%      3.41%         0.30%
+   2000s         5.93%      7.65%         7.79%       -16.06%       6.67%      -22.71%      2.60%        -2.94%
+   2010s         2.84%      5.42%         4.95%        -1.47%       6.04%      -11.87%      1.66%        -0.03%
+Figure A1. Alternative method of identifying S&P 500 trackers.
+
+Each year, we identify S&P 500 index funds based on names and objective codes. To identify funds based on objective
+codes we use CRSP objective codes SP and SPSP. To identify funds based on names we use variants of “S&P 500”, “S
+and P 500” and “SP 500”. Finally, we add up the total assets of these funds, and divide them by the total market
+capitalization of the S&P 500 index.
+Table A1. Sample selection
+
+Each year, we report the total number of S&P 500 index additions and deletions that can be matched from Siblis to
+CRSP. We also report the number of firms in our final sample, which excludes those that are listed, acquired, delisted
+for reasons other than acquisition, or are acquirers within 100 days of the index change. Our filters also exclude firms
+which cannot be matched to the Thompson S12 data in either the quarter before or after the index change or have
+missing returns around the time of the index change announcement or implementation. Entries of “-” denote periods
+with no observations.
+
+                              Total       Deletions        %          Total       Additions        %
+                  Year       Deletions     Sample       Included     Additions     Sample       Included
+                  1980           -            -             -            11           5           45%
+                  1981           3            2           67%            21          15           71%
+                  1982          13            4           31%            27          22           81%
+                  1983          11            6           55%            11           8           73%
+                  1984          12            3           25%            30          28           93%
+                  1985          11            2           18%            28          26           93%
+                  1986          16            3           19%            28          23           82%
+                  1987          13            2           15%            25          21           84%
+                  1988          22            5           23%            25          20           80%
+                  1989          27           12           44%            29          28           97%
+                  1990          13            4           31%            12           9           75%
+                  1991          12            4           33%            12           9           75%
+                  1992           7            5           71%             7           6           86%
+                  1993          10            3           30%            11           6           55%
+                  1994          17            6           35%            17           7           41%
+                  1995          29           10           34%            29          14           48%
+                  1996          22            8           36%            22          16           73%
+                  1997          26            3           12%            26          15           58%
+                  1998          40            7           18%            40          24           60%
+                  1999          41            6           15%            40          31           78%
+                  2000          55           17           31%            55          35           64%
+                  2001          30            6           20%            30          22           73%
+                  2002          23           11           48%            23          16           70%
+                  2003           8            3           38%             9           7           78%
+                  2004          19            6           32%            19          12           63%
+                  2005          18            2           11%            18          12           67%
+                  2006          30            6           20%            30          22           73%
+                  2007          38            4           11%            38          31           82%
+                  2008          36           14           39%            37          31           84%
+                  2009          26           16           62%            26          24           92%
+                  2010          16            3           19%            16          15           94%
+                  2011          20            9           45%            20           8           40%
+                  2012          17            5           29%            16           5           31%
+                  2013          19           10           53%            19          11           58%
+                  2014          14            8           57%            16           8           50%
+                  2015          24            6           25%            27          19           70%
+                  2016          28            7           25%            28          21           75%
+                  2017          27           12           44%            26          20           77%
+                  2018          23            7           30%            24          21           88%
+                  2019          21           10           48%            21          15           71%
+                  2020          16           10           63%            16          12           75%
+                 Average        23            7           34%            24          16           68%
+Table A2. Sensitivity of abnormal returns to sample selection.
+
+Our sample excludes firms that are listed, acquired, delisted for reasons other than acquisition, or are acquirers within 100 days of the index change. We also exclude firms that cannot be
+matched to the Thompson S12 data in either the quarter before or after the index change or have missing returns around the time of the index change announcement or implementation.
+Announcement returns (Ann.) are the abnormal returns from the day before to the day after the announcement. Effective returns (Eff.) are the abnormal returns from the day before to
+the day after the index change became effective. Total returns are the abnormal returns from the day before the announcement to the day after the index change became effective.
+Returns are market-adjusted. Entries of “-” denote periods with no observations.
+                                                Additions                                                                                   Deletions
+                        Our Sample                                    Full Sample                                   Our Sample                                    Full Sample
+ Year       N         Ann.        Eff.       Total        N         Ann.         Eff.     Total         N          Ann.        Eff.     Total        N          Ann.         Eff.     Total
+ 1980       5         5.9%        5.9%       5.9%         11        4.3%        4.3%      4.3%           -           -          -          -          -           -           -          -
+ 1981       15        3.8%        3.8%       3.8%         21        3.3%        3.3%      3.3%          2         -1.3%      -1.3%      -1.3%        3         -3.5%       -3.5%      -3.5%
+ 1982       22        3.0%        3.0%       3.0%         27        2.6%        2.6%      2.6%          4         -3.4%      -3.4%      -3.4%        13        -2.1%       -2.1%      -2.1%
+ 1983       8         3.1%        3.1%       3.1%         11        3.1%        3.1%      3.1%          6         -2.8%      -2.8%      -2.8%        11        -2.1%       -2.1%      -2.1%
+ 1984       28        1.8%        1.8%       1.8%         30        1.7%        1.7%      1.7%          3         -8.4%      -8.4%      -8.4%        12        -2.7%       -2.7%      -2.7%
+ 1985       26        2.0%        2.0%       2.0%         28        1.9%        1.9%      1.9%          2        -30.4%     -30.4%     -30.4%        11        -5.8%       -5.8%      -5.8%
+ 1986       23        4.3%        4.3%       4.3%         28        4.0%        4.0%      4.0%          3         8.7%        8.7%       8.7%        16        1.5%         1.5%      1.5%
+ 1987       21        6.1%        6.1%       6.1%         25        5.7%        5.7%      5.7%          2         -3.9%      -3.9%      -3.9%        13        -1.3%       -1.3%      -1.3%
+ 1988       20        3.7%        3.7%       3.7%         25        3.8%        3.8%      3.8%          5         -3.7%      -3.7%      -3.7%        22        -1.9%       -1.9%      -1.9%
+ 1989       28        2.8%        3.3%       3.2%         29        2.8%        3.3%      3.1%          12        -5.4%      -5.2%      -5.2%        27        -2.3%       -2.2%      -2.5%
+ 1990       9         2.0%        2.0%       4.6%         12        1.6%        1.9%      3.4%          4        -30.9%     -24.4%     -26.3%        13        -8.0%       -6.5%      -6.6%
+ 1991       9         8.2%        5.1%       8.5%         12        6.7%        4.1%      6.7%          4        -50.7%     -31.5%     -36.9%        12       -16.5%      -11.9%     -12.1%
+ 1992       6         4.1%        3.4%       6.9%         7         4.1%        2.2%      5.2%          5        -24.2%     -19.3%     -37.1%        7        -16.3%      -12.9%     -25.6%
+ 1993       6         5.7%        5.3%       8.5%         11        4.1%        2.5%      4.8%          3         -0.8%      -4.8%      -8.9%        10         0.9%       -1.6%      -2.3%
+ 1994       7         3.4%        1.0%       4.0%         17        2.2%        0.9%      3.7%          6         -4.7%      0.3%       -8.1%        17        -1.4%       0.8%       -2.0%
+ 1995       14        3.0%        2.2%       5.7%         29        3.6%        2.3%      4.9%          10        -5.9%      -7.5%     -14.2%        29        -2.2%       -2.2%      -4.8%
+ 1996       16        4.7%        2.9%       7.9%         22        4.6%        2.2%      6.6%          8         -6.3%      -2.7%      -9.5%        22        -3.4%       -0.6%      -3.9%
+ 1997       15        5.7%        4.8%       9.1%         26        5.6%        4.2%      7.5%          3         -8.3%      -1.2%      -8.9%        26        -0.5%        0.0%      -0.7%
+ 1998       24        5.3%        4.9%       9.1%         40        4.8%        2.5%      6.5%          7         -9.9%      -0.7%      -8.1%        40        -1.2%       -1.0%      -1.1%
+ 1999       31        5.0%        3.0%       6.3%         40        4.9%        3.3%      7.4%          6        -16.1%      -6.7%     -14.6%        41        -1.3%       -1.1%      -1.0%
+ 2000       35        7.2%        3.0%       9.8%         55        5.7%        2.0%      8.8%          17       -13.8%      -5.1%     -16.7%        55        -3.8%       -2.0%      -4.8%
+ 2001       22        3.8%        0.1%       5.5%         30        3.5%        0.0%      4.4%          6         -8.8%      -5.1%     -11.3%        30        -7.0%       -2.4%      -6.0%
+ 2002       16        3.5%        2.0%       6.0%         23        3.4%        1.6%      5.0%          11        -9.1%      -4.0%     -11.5%        23        -9.7%       -5.8%     -10.8%
+ 2003       7         2.5%       -0.2%       0.8%         9         2.4%        0.6%      1.3%          3        -23.9%      -2.5%     -24.2%         8        -8.2%        0.3%      -7.6%
+ 2004       12        2.7%        2.0%       4.8%         19        1.6%        2.1%      4.6%          6         -3.1%      -0.9%      -4.7%        19        -0.2%       -0.5%      -0.3%
+ 2005       12        3.6%        0.9%       3.7%         18        3.3%        1.5%      3.9%          2         -4.6%      -2.6%      -7.5%        18        -8.4%       -8.7%     -11.1%
+ 2006       22        4.4%        1.8%       5.9%         30        3.9%        0.6%      3.8%          6         -6.0%      -1.1%      -7.5%        30        -1.9%       -2.2%      -3.3%
+ 2007       31        2.3%        1.5%       2.7%         38        2.0%        0.8%      2.0%          4         2.4%       -0.1%       0.7%        38        0.3%         0.6%       0.9%
+ 2008       31        4.7%        1.4%       5.6%         37        4.5%        1.1%      4.8%          14       -21.3%     -13.9%     -24.5%        36       -10.3%       -8.2%     -12.1%
+ 2009       24        2.5%       -0.8%        1.5%        26        2.2%       -1.0%      1.0%          16        -3.5%      -2.7%      -4.6%        26        -4.3%       -2.4%      -6.0%
+ 2010       15        2.0%       -1.3%       -0.7%        16        2.0%       -1.2%      -0.6%         3         0.7%       4.3%        5.8%        16        -0.5%        0.1%       0.0%
+2011   8    0.2%    -1.0%   -1.9%   20   0.5%    -0.9%   -0.2%   9    1.0%    0.3%    -1.8%   20   0.4%    0.6%    -0.4%
+2012   5    4.6%    -1.3%    3.1%   16   2.2%    -1.3%   0.7%    5    -1.7%   -2.6%   -4.2%   17   -0.9%   -1.4%   -1.7%
+2013   11   2.5%     1.5%   3.0%    19    2.0%    1.0%   1.9%    10   -1.4%    3.0%    0.8%   19   -0.3%   1.4%     0.5%
+2014   8    1.8%     0.1%   0.7%    16    2.4%   -0.4%   0.8%    8    2.7%    -0.6%    2.7%   14   1.9%    -0.2%    1.8%
+2015   19   2.1%     0.5%   2.6%    27    1.1%    0.2%   1.6%    6    -2.0%   -1.7%   0.5%    24   -1.5%    0.0%   -0.2%
+2016   21   0.2%    -1.1%   -0.5%   28   0.9%    -1.1%    0.1%   7    4.2%     1.7%    6.3%   28   2.0%    -0.5%    1.9%
+2017   20   0.8%     0.1%   0.1%    26    0.6%   -0.4%   -0.2%   12   1.4%    -0.9%   -0.3%   27    1.1%   -1.4%   -0.3%
+2018   21   0.3%     0.8%   -0.8%   24   0.1%     0.5%   -1.2%   7    -0.4%   -0.1%   -2.8%   23    0.2%    0.5%   -0.3%
+2019   15   -0.7%    1.6%    0.5%   21   -0.5%   1.4%     0.5%   10   -6.9%    0.2%   -6.1%   21   -3.7%   -0.3%   -3.8%
+2020   12   0.4%     2.3%   5.5%    16   -1.5%   -0.3%    2.0%   10   1.1%    -0.8%   -2.7%   16    0.8%   -0.4%   -1.9%
+

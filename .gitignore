@@ -3,6 +3,12 @@
 .claude/settings.local.json
 .texpadtmp/
 
+# Google Drive sync temporaries and editor lock files
+.tmp.driveupload/
+.tmp.drivedownload/
+.~lock.*
+~$*
+
 # LaTeX intermediate files
 *.aux
 *.bcf

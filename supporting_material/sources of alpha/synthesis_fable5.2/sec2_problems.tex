@@ -1,0 +1,403 @@
+% ===========================================================================
+\section{Overview of problem statements}
+\label{sec:problems}
+
+The sources pose six problems. Each is stated here in the common notation, with the
+assumptions under which the source poses it. Table~\ref{tab:problems} records
+which source treats which problem, and how.
+
+\subsection{The object: alpha}
+\label{sec:alpha-def}
+Three sources define alpha before using it. \Asix[eq.~(1)] defines the \emph{forecast net
+alpha} of investor $I$ over a holding period of $h$ periods as an expected total return less
+a benchmark return and a cost,
+\begin{equation}
+\widehat\alpha^{I}_t(h)=\E^{I}_t\!\left[\frac{P_{t+h}+D_{t,t+h}-P_t}{P_t}\right]-b_t(h)-c_t(h),
+\label{eq:a6alpha}
+\end{equation}
+where $D_{t,t+h}$ is cash received and accumulated to the exit date. \Asixtwo[``What counts
+as alpha''] takes the benchmark to be a factor model, so that alpha is the expected return in
+excess of the riskless rate and of the stock's factor exposures times the factor returns,
+less costs; it identifies a ``non-consensus return'' with what \citet{grinold1999active}
+call an exceptional expected return, the difference between two forecasts of return.
+\Ftwo[``One identity, three terms''] works in price changes
+over one period with a constant premium $\pi$ and no costs,
+\begin{equation}
+\alpha^A_t=\E^A_t[p_{t+1}]-p_t-\pi .
+\label{eq:f2alpha}
+\end{equation}
+\CH[\S2] instead starts from the realized side: alpha is the intercept $\alpha_p$ of a
+regression of a portfolio's excess return on factor returns, and skill is summarized by the
+information ratio $\IR=\alpha_p/\sigma(\varepsilon_p)$. \KS{} and \KP{} never define alpha;
+they work with the correlation between a pre-release score and an announcement-return
+target that the team calls AlphaZ and that the supplied material does not define.
+
+These are one object seen from two sides. Definitions
+\eqref{eq:a6alpha}--\eqref{eq:f2alpha} are \emph{ex ante}: a subjective expected excess
+return for one position. The regression intercept and the correlations are \emph{ex post}:
+averages over many positions. The bridge between them is the fundamental law of active
+management quoted by \CH[\S2] and \Ftwo[``Non-consensus and right''],
+\begin{equation}
+\IR\approx\TCo\cdot\IC\cdot\sqrt{\BR},
+\label{eq:flam}
+\end{equation}
+in which $\IC$ is the correlation between forecast and realized residual returns, $\BR$ the
+number of independent forecasts per year and $\TCo$ the correlation between the positions
+held and the positions the forecasts call for \citep{grinold1989fundamental,clarke2002portfolio}.
+We use the following convention.
+
+\begin{definition}[Alpha]
+\label{def:alpha}
+For an analyst $A$, a horizon of $h$ periods and a per-period premium $\pi$, the alpha of a
+share bought at $t$ is $\alpha^A_{t,h}=\E^A_t[p_{t+h}]-p_t-h\pi$, plus expected cash received
+and minus expected costs when these are present. We write $\alpha^A_t$ for $\alpha^A_{t,1}$.
+Dividing by $p_t$ gives the return form \eqref{eq:a6alpha}.
+\end{definition}
+
+Three qualifications are common to \Asix, \Asixtwo{} and \Ftwo{} and are assumed throughout.
+Alpha is an expectation, so it is defined relative to an information set. It is relative to
+a benchmark, and every measured abnormal return tests the benchmark jointly with the market
+\citep{fama1991efficient}. And a forecast of alpha is not evidence of skill, because an
+optimistic valuation produces forecast alpha on any stock \Asix[after eq.~(1)].
+
+\subsection{A common market}
+\label{sec:market}
+Two sources write down a market-clearing price, and they write down the same one (subject to the caveat on provenance of Section~\ref{sec:corpus}).
+\Asixtwo[``Who holds the shares''] gives a one-period version; \Ftwo[``One identity, three
+terms''] gives the multi-period version used here.
+
+\begin{assumption}[Market]
+\label{ass:market}
+(M1) One stock trades at dates $t=0,\dots,T$ and pays $v$ per share at $T$, so $p_T=v$; the
+interest rate is zero. (M2) Fundamental investors $i=1,\dots,I$ have one-period
+mean--variance demands $n_{i,t}=a_i(\E_{i,t}[p_{t+1}]-p_t)$ with constant risk capacities
+$a_i>0$. (M3) Other holders have a position $u_t$ that does not depend on the price. (M4)
+The market clears: $\sum_i n_{i,t}=\nbar-u_t$.
+\end{assumption}
+
+Nothing is assumed about how beliefs are formed. Each $\E_{i,t}$ is a conditional
+expectation under investor $i$'s own probability measure, so each investor obeys the LIE.
+Summing the demands in (M4) and solving for the price gives the pricing equation
+\Ftwo[eqs.\ for $p_t$ and $\Ebar_t$]
+\begin{equation}
+p_t=\Ebar_t[p_{t+1}]-\pi+\lambda u_t,\qquad
+\Ebar_t[X]=\sum_i w_i\,\E_{i,t}[X],\quad w_i=\lambda a_i,\quad
+\lambda=\Bigl(\sum_i a_i\Bigr)^{-1},\quad \pi=\lambda\nbar .
+\label{eq:pricing}
+\end{equation}
+The price is the average expectation of tomorrow's price, less a premium for holding the
+supply, plus the impact of demand that ignores value. The capacity weights are those of
+\Ftwo; in \Fone{} investors are identical, the average is equal-weighted and $\lambda$ is
+their common risk aversion times the variance of the price. The one-period equation of \Asixtwo,
+$GP=\sum_j a_j\mu_j/\sum_j a_j-S/\sum_j a_j$, is \eqref{eq:pricing} with gross interest rate
+$G=1$, $\mu_j=\E_{j,t}[p_{t+1}]$, and with its $S$, the shares fundamental investors must
+hold, equal to $\nbar-u_t$.
+
+Equation~\eqref{eq:pricing} already separates four meanings of ``consensus,'' three of them
+listed by \Asixtwo[``What the price already pays for'']: the mean published estimate
+$m^{\pub}$; what investors privately expect; the assumptions under which a valuation model
+reproduces the price; and, the one that prices, the capacity-weighted average $\Ebar_t$, in
+which an investor with ten times the capacity counts ten times \Ftwo.
+
+Iterating \eqref{eq:pricing} to the terminal date expresses the price through two objects
+that recur below.
+
+\begin{definition}[Iterated valuation and priced pressure]
+\label{def:iter}
+For $k=T-t$ let $\Ebar^{(k)}_t[v]=\Ebar_t\Ebar_{t+1}\cdots\Ebar_{T-1}[v]$, with
+$\Ebar^{(0)}_T[v]=v$. Let $\Psi_T=0$ and $\Psi_t=\lambda u_t+\Ebar_t[\Psi_{t+1}]$.
+\end{definition}
+
+\noindent By backward induction from $p_T=v$ \Ftwo[eq.\ for the iterated price]
+\begin{equation}
+p_t=\Ebar^{(T-t)}_t[v]-(T-t)\,\pi+\Psi_t .
+\label{eq:iterated}
+\end{equation}
+The symbol $\Psi_t$ and the name \emph{priced pressure} are ours; \Ftwo{} writes the sum
+out. The first term is not the consensus forecast of value. It is the consensus forecast of
+tomorrow's consensus forecast, and so on to $T$. The last term is the sum of the pressure in
+place and of all the pressure the market expects, each expectation again iterated. If every
+investor expects a position to decay geometrically, $\E_{i,t}[u_{t+j}]=\phi^{j}u_t$, and $T$
+is distant, then $\Psi_t=\Lambda u_t$ with $\Lambda=\lambda/(1-\phi)$
+\Ftwo[``Flows'']: a share of demand expected to stay moves the price by a multiple of
+$\lambda$.
+
+\subsection{Problem 1: decompose the gap and the expected return}
+\label{sec:p1}
+Three sources each offer a master equation.
+
+\Ftwo{} substitutes \eqref{eq:pricing} into \eqref{eq:f2alpha} twice and obtains
+\begin{equation}
+\alpha^A_t=\underbrace{\Dis^A_t\bigl[\Ebar_{t+1}[p_{t+2}]\bigr]}_{\text{beliefs}}
++\underbrace{\lambda\,\Dis^A_t[u_{t+1}]}_{\text{flows}}
+-\underbrace{\lambda u_t}_{\text{positioning}},
+\qquad \Dis^A_t[X]=\E^A_t[X]-\Ebar_t[X].
+\label{eq:f2identity}
+\end{equation}
+
+\CH[\S7] posits that the log price equals the average log valuation $\bar v$ plus a
+``beauty-contest wedge'' $\mathcal B$ plus flow pressure $\Phi/\zeta$, and subtracts the
+price from the investor's own valuation $v^{(k)}$ to get its ``master dislocation identity''
+\begin{equation}
+v^{(k)}-p=\bigl(v^{(k)}-\bar v\bigr)-\mathcal B-\Phi/\zeta .
+\label{eq:chidentity}
+\end{equation}
+
+\Asix[eq.~(5)] takes any model valuation $V_t$, defines the dollar gap $g_t=V_t-P_t$,
+and substitutes $P=V-g$ into \eqref{eq:a6alpha}:
+\begin{equation}
+\widehat\alpha^{I}_t(h)=\frac{\E^I_t[V_{t+h}-V_t+D_{t,t+h}]}{P_t}+\frac{g_t-\E^I_t[g_{t+h}]}{P_t}
+-b_t(h)-c_t(h).
+\label{eq:a6identity}
+\end{equation}
+
+Equation~\eqref{eq:f2identity} decomposes an expected \emph{change} and is derived from
+market clearing. Equation~\eqref{eq:chidentity} decomposes a \emph{level}; its wedges are
+named but not derived. Equation~\eqref{eq:a6identity} is an accounting bridge between the
+two that holds for any valuation anchor. The problem is to establish whether the three are
+consistent, which terms correspond, and whether the split is unique. A second part of the
+problem is raised by \Asix, \Asixtwo{} and \Ftwo{} in almost the same words, to which the same caveat applies: one price move
+can be described as cash-flow news, as a beauty-contest revision and as a flow, and adding
+the three descriptions counts it three times. All three also invoke Campbell's
+\citeyearpar{campbell1991variance} decomposition of an unexpected return into cash-flow
+news less discount-rate news, and each uses it differently.
+
+\subsection{Problem 2: knowledge}
+\label{sec:p2}
+When does a forecast that differs from the consensus have value? The essays agree on the
+verbal answer, the ``variant perception'' of Michael Steinhardt and the second-level
+thinking of Howard Marks: the forecast must be different and right. (\Ftwo{} cites
+\citet{steinhardt2001nobull} and \citet{marks2011most}; \Asix{} cites
+\citet{marks2022beg}, and \Asixtwo{} that memo and \citet{steinhardt1995variant}.) \Ftwo{}
+and \CH{} formalize it.
+
+\begin{assumption}[Information]
+\label{ass:info}
+(K1) Given the market's information at $t$, the payoff is normal with mean $m$ and precision
+$\tau_m$; write $N=v-m$ for the market's error, which is independent of everything the
+market knows. (K2) The analyst observes $m$ and a signal $s=v+\eps_a$, where $\eps_a$ is
+normal with precision $\tau_a$ and independent of $N$ and of the market's information.
+\end{assumption}
+
+\noindent The assumption is this survey's restatement, in posterior form, of the setting of
+\Ftwo[``Non-consensus and right''], which writes the consensus as a noisy signal $m=v+e$
+with $e$ independent of $v$. The two forms give the same formulas and coincide when the
+prior on $v$ is flat. The posterior form makes the market's error orthogonal to everything
+the market knows, which Section~\ref{sec:pricing} uses.
+
+\paragraph{How the two assumptions fit together \deduc.} Assumption~\ref{ass:market} allows any
+beliefs. Under it the average $\Ebar_t[v]$ is nobody's conditional expectation, and nothing
+makes $v-\Ebar_t[v]$ orthogonal to what is publicly known. Assumption~\ref{ass:info}
+describes a single Bayesian ``market,'' with expectation written $\E^{M}$. It is the special
+case of Assumption~\ref{ass:market} in which the fundamental investors share one prior and one information set, and the analyst is too small for her signal to reach the price. Then $\Ebar_t=\E^{M}_t$ obeys the LIE, the iterated expectation of
+Definition~\ref{def:iter} collapses to $\E^{M}_t[v]=m$, and the price is $m$ once the premium
+and the pressure are set aside ($\pi=0$, $\Psi_t=0$). Sections~\ref{sec:knowledge},
+\ref{sec:pricing} and \ref{sec:chain}, and Proposition~\ref{prop:recognition}, work in this
+special case. Heterogeneous beliefs return in Sections~\ref{sec:identity}
+and~\ref{sec:beauty}, and pressure in Sections~\ref{sec:pressure} and~\ref{sec:chain}.
+
+(K1) should be read as a definition of ``what the market knows'': it is what the price
+reflects. Public information that the consensus neglects then counts, for the purposes of
+the model, as part of the analyst's signal. Information that the consensus uses and
+misweights is a different case. Its error is then predictable from $m$ itself, (K1) fails,
+and Sections~\ref{sec:knowledge} and~\ref{sec:pricing} do not cover it; the evidence on
+long-term growth forecasts that move too much is of that kind. The distinction matters
+because \Ftwo{} explains the size of $\tau_m$ by errors that investors share
+(equation~\eqref{eq:diversity} below), and a consensus formed from shared errors need not
+be a rational expectation of anything.
+
+\Ftwo{}
+asks how large $\tau_a$ must be relative to $\tau_m$, what replaces (K2) when the analyst's error is
+correlated with the market's, and why $\tau_m$ is finite in a market of many investors.
+\CH[\S3] summarizes the same problem by a ``skill'' parameter: if $\DCH$ is the investor's
+discounted disagreement with the consensus about future cash flows, the truth differs from
+the consensus by $\lCH\,\DCH$ with $\lCH\in[-1,1]$, positive for insight
+and negative for misguided contrarianism. (The subscripts distinguish \CH's $\lambda$ and $\Delta$ from the price impact and from the residual of \KS.) \CH{} does not say what determines $\lCH$. \Asix{} and \Asixtwo{}
+treat the problem in words, with the equilibrium argument of \citet{grossman1980impossibility}
+as the reason an advantage can persist and the bound on its size.
+
+\subsection{Problem 3: pricing}
+\label{sec:p3}
+Which expectation is in the price, and how much of a forecast's accuracy is accuracy about
+something already priced? The essays raise the question (theme (ii) of
+Section~\ref{sec:topic}). \KS{} and \KP{} make it measurable, in the setting of an earnings
+release.
+
+A company reports a number $v$. In this subsection and in Section~\ref{sec:pricing}, $v$
+is that number and not the payoff of the stock; the stock's return is tied to it by a
+reaction coefficient introduced below. Before the release the published consensus is $m^{\pub}$,
+and the \emph{surprise} is $S=v-m^{\pub}$. A forecaster produces a pre-release forecast $F$
+of $S$. The stock's return over the announcement window is $Y$. The team behind the notes
+also passes vectors of realized and forecast KPIs through one fitted model $g$, obtaining an
+\emph{Oracle} score $O=g(\mathbf K,\cdot)$ from realized inputs and a live score
+$X=g(\widehat{\mathbf K},\cdot)$ from forecasts \KS[\S2.1]. Define the three correlations
+\[
+a=\corr(F,S),\qquad b=\corr(S,Y),\qquad r=\corr(F,Y),
+\]
+or the same with $(X,O)$ in place of $(F,S)$. The legs $a$ and $b$ are what a forecasting
+team and a modeling team each optimize. The quantity that earns money before the release is
+$r$.
+
+\begin{proposition}[{Transfer identity \src{} \KS[eq.~(1)]}]
+\label{prop:transfer}
+For any three variables with finite nonzero variances and $|a|,|b|<1$,
+\begin{equation}
+r=ab+\Delta,\qquad \Delta=\sqrt{(1-a^{2})(1-b^{2})}\;q ,
+\label{eq:transfer}
+\end{equation}
+where $q$ is the correlation between the residual of $F$ and the residual of $Y$ after each
+is linearly projected on $S$.
+\end{proposition}
+\begin{proof}
+Standardize the three variables to $f,s,y$. Write $f=as+e_f$ and $y=bs+e_y$, where the
+residuals are orthogonal to $s$ and have variances $1-a^{2}$ and $1-b^{2}$. Then
+$r=\E[(as+e_f)(bs+e_y)]=ab+\E[e_fe_y]$.
+\end{proof}
+
+\noindent The identity is the definition of a partial correlation, solved for the total
+correlation. It says that accuracy transfers to returns by multiplication exactly when
+$q=0$: when what the forecast knows beyond the surprise is unrelated to what moves the
+return beyond the surprise. The reported numbers are $a=0.435$, $b=0.440$, $r=0.016$
+against a product of $0.191$ \KS[\S4.1].
+
+Anderson's explanation, as reported in \KS[\S2.3], splits the surprise in two. The
+marginal investor's expectation of the release is not $m^{\pub}$ but some $m$, the
+``whisper.'' Then
+\begin{equation}
+S=W+N,\qquad W=m-m^{\pub},\quad N=v-m,\qquad Y=\psi N+\eps,\quad\psi>0,
+\label{eq:whisper}
+\end{equation}
+with $W$, $N$, $\eps$ centered and mutually uncorrelated. The return responds only to the
+innovation $N$. The share of surprise variance that is already priced is
+$\omega=\Var(W)/\Var(S)$. A forecast with loadings $F=\gamma_WW+\gamma_NN+\eta$, $\eta$
+uncorrelated with the rest, has \KP[eqs.~(1)--(2)]
+\begin{equation}
+\tau\equiv\frac{r}{ab}=\frac{\gamma_N}{\bar\gamma},\qquad
+\gamma_N=\frac{\Cov(F,Y)}{\Cov(S,Y)},\qquad
+\bar\gamma=\frac{\Cov(F,S)}{\Var(S)}=\gamma_W\,\omega+\gamma_N(1-\omega).
+\label{eq:tau}
+\end{equation}
+The \emph{transfer ratio} $\tau$ is the forecast's loading on the unpriced innovation
+relative to its loading on the surprise as a whole. \KP{} reads $\gamma_N$ as an
+instrumental-variables slope: the coefficient of $S$ in a regression of $F$ on $S$, estimated
+with the return as the instrument. The return isolates the part of the surprise that is
+news, provided it responds to the surprise through $N$ alone, a condition that econometrics
+calls the exclusion restriction and that \eqref{eq:whisper} assumes. \KP{} also likens the
+failure of accuracy to become return to the surrogate paradox of biostatistics, in which a
+treatment improves an intermediate marker and not the outcome the marker stands for
+\citep{vanderweele2013surrogate}. The problems are to explain why $\tau$ is small, to say
+what a forecast should be graded on instead of $a$, and to bound what any pre-release score
+can achieve. For the last, \KS[\S3.1] notes that for any score $X$ that is a function of
+pre-release information $\mathcal I_-$, the tower property gives
+$\Cov(X,Y)=\Cov(X,\E[Y\mid\mathcal I_-])$, so that $\corr(X,Y)^{2}\le
+\Var(\E[Y\mid\mathcal I_-])/\Var(Y)$.
+
+The essays pose a companion problem for the whole firm instead of one release. Reverse
+valuation writes the price as $P_t=V(\text{assumptions})$ and asks what assumptions about
+growth, margins, reinvestment and discount rates reproduce it \citep{rappaport2001expectations}; \Asix{} and \Asixtwo{} cite the revised edition \citep{mauboussin2021expectations}.
+\Asix[eq.~(2)], \Asixtwo{} and \Ftwo{} all stress that this is an inverse problem without a
+unique solution. One price cannot identify several assumptions; the output is a set of
+price-consistent scenarios.
+
+\subsection{Problem 4: recognition and realization}
+\label{sec:p4}
+Given an unpriced view, how much of it is paid within the holding period, and through what
+channel? Each essay introduces a free parameter at this point.
+
+\Asix[eq.~(6)] assumes, ``purely as a teaching assumption,'' that the expected gap decays
+exponentially, $\E^I_t[g_{t+h}]=e^{-\kAsix h}g_t$, and warns that the rate ``must be justified or
+estimated.'' \CH[\S3] assumes that the market recognizes a fraction $\kCH{h}\in(0,1]$ of
+the true gap over a horizon $h$ and concludes
+\begin{equation}
+\E^{\mathbb P}_t\bigl[\alpha^{\text{fund}}_{t\to t+h}\bigr]=\kCH{h}\cdot\lCH\cdot\DCH ,
+\label{eq:chproduct}
+\end{equation}
+with illustrative values $\kCH{0.5}\approx0.1$ and $\kCH{5}\approx0.9$ for horizons in years.
+\Ftwo[``The beauty contest''] derives the fraction for one public signal of precision
+$\tau_y$ as $\beta=\tau_y/(\tau_m+\tau_y)$. \Asixtwo[``The next buyer''] computes it in an
+example: a claim pays \$120 if a permit is granted and \$80 otherwise; at \$100 the market
+is at even odds; an analyst at 65\% values the claim at \$106; a preliminary finding that is
+right 75\% of the time arrives before she must sell; her expected sale price is \$101.50.
+Only \$1.50 of her \$6 is expected by the exit.
+
+Two complications are raised. The first is the beauty contest. An investor who sells before
+$T$ needs a forecast of the next price, hence of other investors' forecasts. \Asix[eq.~(4)]
+states the central fact, due to \citet{allen2006beauty}: the average-expectation operator
+does not obey the LIE,
+\begin{equation}
+\Ebar_t\bigl[\Ebar_{t+1}[v]\bigr]\neq\Ebar_t[v],
+\label{eq:lie-fails}
+\end{equation}
+although each investor's own expectations do. \Ftwo{} computes the iterated expectation in an
+example. \CH[\S4] uses in addition the static coordination game of \citet{morris2002social}, in
+which each investor chooses a valuation target $\vhat_i$. \CH{} writes her payoff as
+$-(1-\xi)(\vhat_i-v)^{2}-\xi(\vhat_i-\bar{\vhat})^{2}$, a simplification of Morris and Shin's
+with the same best response,
+$\vhat_i=(1-\xi)\E_i[v]+\xi\,\E_i[\bar{\vhat}]$: a weighted average of her forecast of the
+fundamental and her forecast of the average target $\bar{\vhat}$. \CH{} treats the average
+target as the price, motivates the weight by short horizons, and defines a wedge between
+that price and the average belief. How the static game relates to the dynamic market is
+part of the problem. The second complication is that most stocks have no terminal date.
+\Ftwo[``How the gap closes''] and \Asix{} ask how value reaches a holder when nobody changes
+their mind: through cash, a transaction, or not at all.
+
+\subsection{Problem 5: pressure}
+\label{sec:p5}
+How far does demand unrelated to value move the price, for how long, and when is the
+resulting return alpha? The objects are the position $u_t$ and its change, the flow
+$f_t=u_t-u_{t-1}$ \Ftwo; the impact coefficients $\lambda$ and $\Lambda$; and the empirical
+multiplier $M$, the percentage price change per percent of shares bought by price-insensitive
+investors, which \CH[\S6] writes as $1/\zeta$ in an equation that sets the percentage price
+change equal to news plus $f/\zeta$ and that it attributes to \citet{koijen2019demand} and
+\citet{gabaix2021search}. Positioning adds a conditional question: what do the
+current holders do in a bad state? \CH[\S5] quotes the fragility measure of
+\citet{greenwood2011stock},
+\begin{equation}
+G=\bh\transpose\bOmega\,\bh ,
+\label{eq:fragility}
+\end{equation}
+where $\bh$ is the vector of the fractions of the company held by each institution and
+$\bOmega$ the covariance matrix of the institutions' percentage flows. \Ftwo[``Positioning'']
+models forced selling directly: if constrained holders own $H$ shares and sell a fraction $c$
+of the position per unit of price decline, a shock $z$ becomes a total decline
+$\ell=z/(1-\Lambda cH)$. \CH[\S4] adds reflexivity, a feedback from price to value written
+$v=v_0+\chi(p-v_0)$, and warns against shorting a stock for which $\chi$ is large. The
+problem includes two disagreements taken up in Section~\ref{sec:disagree}: whether crowding
+has a return sign, and whether flow-driven moves reverse.
+
+\begin{table}[!tb]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{0.30\textwidth} *{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+Problem & \Asix & \Asixtwo & \Ftwo & \CH & \KS, \KP \\
+\midrule
+0. Definition of alpha & M & M & M & M & --- \\
+1. Decomposition of gap and return & M & W & M & M & --- \\
+2. Knowledge & W, E & W, E & M, E & M, E & --- \\
+3. Pricing: what is in the price & W & W, E & W, E & W & M, D, E \\
+4. Recognition and realization & M & M, E & M, E & M & W, E \\
+5. Pressure: positioning and flows & W, E & M, E & M, E & M, E & --- \\
+6. Implementation and evaluation & W & W & W, E & M, E & M, E \\
+\bottomrule
+\end{tabularx}
+\caption{Which source treats which problem. M: an equation or model; W: in words only;
+E: published evidence cited; D: original data. Dashes mean the problem is not addressed.}
+\label{tab:problems}
+\end{table}
+
+\subsection{Problem 6: implementation and evaluation}
+\label{sec:p6}
+Between an expected return and a realized one lie position limits, costs, capacity and the
+investor's ability to hold. \CH{} folds these into the transfer coefficient of
+\eqref{eq:flam} and into a capacity argument; \Asix{} and \Asixtwo{} deduct a cost term;
+\Ftwo{} and \Asix{} treat holding power through the limits of arbitrage
+\citep{shleifer1997limits}.
+
+The evaluation problem is to tell skill from luck and from benchmark exposure with few
+observations. \Asixtwo{} and \Ftwo{} propose scoring an analyst's probabilities and her
+predicted price reactions separately. \KS[\S4.4] and \KP[\S\S3--4] pose the problem for a
+forecasting system and at much greater length: what to optimize, what to compare against,
+how to validate out of time, and how to rule out a language model's memory of the test
+period. Underneath is an identification problem stated by \Ftwo{} as a remark and nowhere
+solved: the analyst observes the price, not its components, and a high price may mean a
+high consensus or heavy non-fundamental buying.

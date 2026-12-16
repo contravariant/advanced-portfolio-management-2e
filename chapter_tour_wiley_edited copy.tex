@@ -1,0 +1,382 @@
+
+\chapter{A Tour of Risk and Performance}\label{ch:risktour}
+\chaptermark{A Tour of Risk \& Performance}
+\chapternotice
+\begin{introboxenv} 
+\begin{itemize}
+\item\emph{What you'll learn}. A gentle introduction to factor models, starting with the simplest one. Part of a stock's return follows the market, and each stock has its own sensitivity. We use this model to estimate risk, attribute performance, and hedge.
+%
+\item\emph{Why you need it}. Because these ideas will reappear throughout the book, from quick heuristics to serious optimizations. (The optimizers will show up later. They are shy at first.)
+%
+\item\emph{When you'll need it}. Always. After a while it becomes second nature, and you will ruin perfectly good cocktail parties by saying ``tracking error'' with a straight face.
+\end{itemize}
+\end{introboxenv}
+\section{Introduction}
+On July 3, 1884, Dow Jones began publishing what we would now call an index: a simple price average of a handful of stocks.\footnote{It appeared in the \emph{Customer's Afternoon Letter}, later \emph{The Wall Street Journal}.} 
+Since then we have produced an impressive number of indices, partly because markets are complicated and partly because humans like summaries.
+
+An index does two useful things. First, it is a \emph{benchmark}\index{Benchmark}: if you own a stock, you look at the market and then ask whether you beat it (or at least lost with more dignity). Second, it is a \emph{summary}: it captures a large chunk of the co-movement of returns in a market or a sector. Factor models take these intuitions, make them precise, and then proceed to generalize them in every direction you can think of---and a few you probably shouldn't.
+
+The first generalization is to let different stocks have different relationships to the benchmark. A cyclical bank stock like Bank of America (ticker: BAC) tends to move with the market, while Coca-Cola (ticker: KO)---a large, stable consumer staple---is typically less sensitive. We regress both stocks' daily excess returns on the Axioma US market factor.\footnote{The benchmark is the \emph{Market Intercept} in the fundamental AXUS4-SH factor return files. Axioma estimates it from excess returns in its US equity estimation universe. We subtract the USD cash return between successive trading dates, computed from Axioma's cumulative risk-free series, from each stock's daily total return.}
+The slope of each line is the stock's \emph{beta}. With a beta of one, a one-percentage-point difference in the market factor's return corresponds to a one-percentage-point difference in the stock's fitted excess return.
+
+Figure~\ref{fig:BACregplot} covers January 2, 2018 through December 31, 2019.
+
+\begin{figure}[!htbp]
+  \includegraphics[width=\linewidth]{figures/BACreg.pdf}
+    \caption{Bank of America (BAC) and Coca-Cola (KO) daily excess returns against the Axioma US market factor, 2018--2019. The lines show ordinary least squares fits with an intercept, using 503 matched trading days per stock.}
+  \label{fig:BACregplot}
+\end{figure}
+
+For the moment, pretend we know the ``true'' beta (we will un-pretend later). Then a return decomposes neatly into a market piece and a stock-specific piece. This already helps with benchmarking. In a bull market it may look as if BAC is ``outperforming'' and KO is ``underperforming.'' After adjusting for beta, the story can flip: BAC may simply be a leveraged bet on the market, while KO may be quietly doing its job.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  input/.style={draw=black!45, rounded corners=3pt, align=center,
+    minimum width=4.5cm, minimum height=1.25cm},
+  market/.style={input, draw=blue!35!black, fill=blue!6},
+  stock/.style={draw=black!25, fill=black!2, rounded corners=3pt,
+    minimum width=6.6cm, inner ysep=9pt, align=center},
+  link/.style={line width=0.55pt, -{Latex[length=2mm]}},
+  market link/.style={link, draw=blue!35!black},
+  idio link/.style={link, draw=black!70}
+]
+\node[market] (market) at (0,0) {Shared market return\\$m$};
+\node[input] (bac-idio) at (-5.25,0) {Zero-mean residual\\$\epsilon_{\mathrm{BAC}}$};
+\node[input] (ko-idio) at (5.25,0) {Zero-mean residual\\$\epsilon_{\mathrm{KO}}$};
+\node[stock] (bac) at (-3.55,-2.55) {\textbf{Bank of America (BAC)}\\[4pt]
+  $r_{\mathrm{BAC}} = \alpha_{\mathrm{BAC}} +
+    \textcolor{blue!35!black}{\beta_{\mathrm{BAC}}m} + \epsilon_{\mathrm{BAC}}$};
+\node[stock] (ko) at (3.55,-2.55) {\textbf{Coca-Cola (KO)}\\[4pt]
+  $r_{\mathrm{KO}} = \alpha_{\mathrm{KO}} +
+    \textcolor{blue!35!black}{\beta_{\mathrm{KO}}m} + \epsilon_{\mathrm{KO}}$};
+\coordinate (split) at (0,-1.05);
+\draw[market link, -] (market.south) -- (split);
+\draw[market link] (split) -| ([xshift=17mm]bac.north);
+\draw[market link] (split) -| ([xshift=-17mm]ko.north);
+\draw[idio link] (bac-idio.south) -- (bac-idio.south |- bac.north);
+\draw[idio link] (ko-idio.south) -- (ko-idio.south |- ko.north);
+\end{tikzpicture}
+\caption{Both stocks share the market factor. Each stock's beta scales its market contribution. Its stock-specific return is the sum of its alpha and its residual.}
+\label{fig:single_factor_flowchart}
+\end{figure}
+
+A second benefit of this linear relationship is that it links all stocks through the same market return. For most stocks, beta is positive. For some, it is comfortably above two.
+
+Before we use beta, we need one more term, \emph{alpha}\index{Alpha}. In daily life, alpha pays your salary. Beta, on the other hand, can get you fired. This explains why some portfolio managers have an alpha tattoo, while essentially no one has a beta tattoo. Not even risk managers.
+
+\section{Alpha and Beta}
+Go back to the regression line for BAC. Throughout this example, the stock return is its daily total return less the return on USD cash over the same interval. The market return is the daily Axioma US market factor, which is already measured in excess of cash. Figure~\ref{fig:single_factor_flowchart} gives the same rule for each stock.\footnote{For stock $i$ on day $t$, write $r_{i,t}=R_{i,t}-r_{f,t}$ for its excess return and $m_t$ for the market factor. Our model is $r_{i,t}=\alpha_i+\beta_i m_t+\epsilon_{i,t}$. In the population linear regression with an intercept, $\mathrm{E}[\epsilon_{i,t}]=0$ and $\operatorname{Cov}(\epsilon_{i,t},m_t)=0$.}
+\begin{equation}\label{eq:alphabeta}
+   \emph{(stock excess return)} = \emph{(alpha)} + \emph{(beta)} \times \emph{(market return)} + \emph{(residual)}.
+\end{equation}
+The \emph{systematic}\index{Return!Systematic} or market contribution is beta times the market return. Subtract it from the stock's excess return and what remains is the \emph{stock-specific} or \emph{idiosyncratic return}\index{Return!Idiosyncratic|textbf}. Alpha is its mean. The \emph{residual} is the day's stock-specific return minus alpha, so the residual has mean zero. These terms refer to the benchmark we chose. An industry shock can appear in the stock-specific returns of several companies if the market is the only factor.
+
+Alpha\index{Alpha} is also the intercept. The fitted line gives the estimated alpha when the market return is zero. To interpret the population line as the stock's expected return at each market return, we assume that the residual averages to zero at each such return.\footnote{This assumption is $\mathrm{E}[\epsilon_{i,t}\mid m_t]=0$. It is stronger than zero covariance with the market.} On any one day, the realized stock return can still land well above or below the line.
+
+Equation~\eqref{eq:alphabeta} is a \emph{single-factor model}\index{Single-Factor Model}. The stock's expected excess return equals alpha plus beta times the expected market return. In a portfolio spread across many small positions with uncorrelated residuals of comparable volatility, the residual fluctuations tend to average out. The portfolio still earns its weighted alpha in expectation.
+
+There is broad agreement that forecasting market returns is hard. A macro investor may have an edge in doing so. A fundamental analyst usually has a different mandate.
+\begin{itemize}
+    \item The \emph{fundamental investor} forecasts alpha from a view of the company.
+    \item The \emph{quantitative risk manager} chooses the benchmark, estimates beta, and measures residual returns.
+    \item The \emph{macro investor} forms a view on the expected market return.
+\end{itemize}
+The portfolio manager decides how much capital to put behind those views.
+
+\section{Where Does Alpha Come From?}
+Table~\ref{tab:BACestimates} reports the 2018 estimates for BAC and KO. Both 95\% confidence intervals for alpha include zero. BAC's beta interval also includes one, so these data are consistent with BAC moving one for one with the market. KO's entire beta interval lies below one. Those data give us a clearer view of KO's below-market sensitivity than of either stock's alpha.\footnote{A hat denotes a fitted coefficient. The tables report the annualized estimate $252\widehat{\alpha}_i$ and the estimated slope $\widehat{\beta}_i$. The intervals in Table~\ref{tab:BACestimates} use the usual OLS standard errors and Student's $t$ critical values.}
+
+Table~\ref{tab:BACestimates2} repeats the regressions by calendar year from 2016 to 2020. BAC's estimated annual alpha goes from positive in 2019 to sharply negative in 2020. A single year's realized returns leave considerable uncertainty about the company's prospective alpha.
+
+This is why forward-looking alpha is the domain of the fundamental analyst: deep research, a view about mispricing, and a disciplined translation of that view into a forecast. \emph{The ability to combine alpha forecasts from many sources and to process large volumes of unstructured data remains a core advantage of fundamental investing, and it is not going away soon.}
+
+\begin{table}[!htbp]
+\centering
+\caption{Daily excess-return regressions on the Axioma US market factor in 2018 (251 trading days per stock). The intervals are 95\% OLS confidence intervals. Daily alpha and its interval are multiplied by 252.\label{tab:BACestimates}}
+\begin{tabular}{@{}llrr@{}}
+  \hline
+  Stock & Parameter & Estimate & 95\% Confidence Interval \\
+  \hline
+  BAC & Annualized alpha (\%) & -10.9 & [-43.3, 21.5] \\
+  BAC & Beta & 1.09 & [0.97, 1.21] \\
+  KO & Annualized alpha (\%) & 7.4 & [-18.0, 32.8] \\
+  KO & Beta & 0.46 & [0.36, 0.55] \\
+  \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Calendar-year regressions of daily excess returns on the Axioma US market factor. Alpha is the daily intercept multiplied by 252.\label{tab:BACestimates2}}
+\begin{tabular}{@{}lrrrr@{}}
+  \hline
+  & \multicolumn{2}{c}{Bank of America} & \multicolumn{2}{c}{Coca-Cola} \\
+  Year & Est. annual alpha (\%) & Est. beta & Est. annual alpha (\%) & Est. beta \\
+  \hline
+  2016 & 12.9 & 1.67 & -6.3 & 0.51 \\
+  2017 & -3.5 & 1.85 & 10.1 & 0.13 \\
+  2018 & -10.9 & 1.09 & 7.4 & 0.46 \\
+  2019 & 8.3 & 1.21 & 7.6 & 0.41 \\
+  2020 & -28.9 & 1.36 & -11.0 & 0.78 \\
+  \hline
+\end{tabular}
+\end{table}
+
+We list a few common ingredients in the alpha-generation process:
+\begin{itemize}
+    \item \emph{Valuation analysis}\index{Valuation Analysis}. A differentiated view starts with understanding the company’s business model and the accounting statements that describe it: cash-flow statements, balance sheets (statements of financial position), income statements, and statements of shareholders’ equity. It is complemented by macroeconomic inputs that affect production, demand, and pricing power. This is the domain of fundamental analysis \citep{koller2015} and it feeds both short-term forecasts (earnings, guidance, sell-side upgrades/downgrades) and long-horizon views (e.g., whether a business model is structurally improving or structurally doomed).
+    \item \emph{Alternative data}\index{Alternative Data}. Transactional data (credit-card swipes), mobility data, and environmental data (satellite imaging) can complement fundamentals by giving higher-frequency information about demand, supply, costs, and risks. A textbook account is \citep{denev2020}; for a broad catalog of sources, see \citep{kolanovic2017}.
+    \item \emph{Sentiment analysis}\index{Sentiment Analysis}. This is a subset of alternative data that proxies for expectations: the future that consumers, managers, and investors think they are walking into. Standard macro series include the Conference Board’s Consumer Confidence Index, the University of Michigan Survey of Consumers, and the Purchasing Managers’ Index. At the company level, unstructured text can be informative \citep{loughran2016}.
+    \item \emph{Corporate access}\index{Corporate Access}. Interactions between analysts and management often follow a quarterly rhythm. The information is public, but good analysts extract more signal by comparing language to prior quarters, triangulating across sources, and exploiting a deep memory of the company.
+    \item \emph{Liquidity}\index{Liquidity}. Index inclusions/exclusions, secondary offerings, and lock-up expirations can move demand abruptly. Fundamental investors rarely have an edge here, but ignoring these events is a reliable way to look surprised on PnL day.
+    \item \emph{Crowding}\index{Crowding}. It’s not only your thesis that matters; it’s your thesis relative to the consensus among informed investors---and among motivated amateurs acting in suspicious synchrony. Crowding is measurable to some extent; Section \ref{sec:crowding} is dedicated to it. Consensus measures help an analyst judge how original a view is and how painful the unwind might be if a popular stock falls out of favor.
+\end{itemize}
+
+Time-series regressions like these help us estimate exposures. For alpha, systematic investors often take a cross-sectional approach, combining small forecasts across many names.
+
+\section{Where Does Beta Come From?}
+A bank's loan book and a soft-drink company's sales respond differently to the business cycle. To relate each stock's returns to the market, measure their correlation and compare the stock's volatility with the market's. Beta combines these two measurements.\footnote{For nonzero stock and market volatility, $\beta_i=\operatorname{Cov}(r_{i,t},m_t)/\operatorname{Var}(m_t)=\rho_{i,m}\,\sigma_i/\sigma_m$. Here $\rho_{i,m}$ is the correlation of the stock's excess return with the market factor, and $\sigma_i$ and $\sigma_m$ are their standard deviations over the same horizon.}
+\[
+    \emph{(beta)} = \emph{(correlation of stock to market)}
+                    \times \frac{\emph{(stock volatility)}}{\emph{(market volatility)}}.
+\]
+For example, a stock twice as volatile as the market, with a correlation of one-half, has a beta of one. Its fitted return moves one for one with the market even though its daily returns scatter around the fitted line.
+
+In Figure~\ref{fig:BACregplot}, the fitted slopes for 2018--2019 are 1.13 for BAC and 0.44 for KO. How much of each stock's day-to-day variation does the line explain? Square the correlation with the market. The market accounts for about 51\% of BAC's daily return variance and 17\% of KO's over those two years.\footnote{With one regressor and an intercept, $R_i^2=\widehat{\rho}_{i,m}^{\,2}$. Table~\ref{tab:BACestimates} uses 2018 alone.}
+
+\section{Estimate Risk In Advance}
+Equation~\eqref{eq:alphabeta} splits the day's excess return into market and stock-specific contributions. How much could each contribute to a loss tomorrow?
+\subsection{What Is Risk?}\label{ssc:riskdefinition}
+% \begin{figure} 
+%  \includegraphics[width=\linewidth]{figures/willywonka_meme}
+%    \caption{You must have heard about ``risk as permanent loss of capital''. We look benevolently upon these folks, and regale them with a golden ticket to actual risk management.}
+%  \label{fig:lossofcapital_meme}
+%\end{figure}
+``To risk'' comes from the Italian verb \emph{risicare} \citep{bernstein1996}, as in the old proverb ``Chi non risica non rosica'': ``those who don't take risk don't eat'', which illustrates that you don't need to have a PhD to understand the trade-off between risk and return. When it comes to actually defining risk, opinions differ wildly. A deep value investor with little quantitative training may answer that risk is ``the possibility of a permanent loss of capital,'' which sounds great  until you try to determine what ``permanent loss of capital'' means. A company going bankrupt? Our investors withdrawing their capital from our fund? If our losses are large enough, our fund may be unable to meet its funding obligations. In this case, we would be forced to liquidate part of the portfolio or even to turn our entire portfolio over to our prime broker counterpart; another permanent loss of capital. And over what time horizon? In the long run we are all dead anyway. There is a nugget of truth in this definition, though. Risk is associated with the probability of losses large enough to disrupt our ability to invest. I will assume you agree that this is an acceptable working definition of risk. But how to quantify the probability of a large loss? First, we need a probability distribution of losses; second, we need to set a limit on the loss, and our tolerance that it occurs. The first task is much harder than the second.
+
+Liquidity and leverage also matter. The price at which you can exit a position depends on how quickly you have to sell it. A price move you could otherwise wait out may force a sale if your lender asks for more collateral. A model can understate both hazards if it assumes you can always sell at the last quoted price. There is also \emph{career risk}. A spell of poor returns can get you reassigned to a different floor.
+
+A bank or an insurer must model losses on its assets alongside the claims on its liabilities. Here we can start with a simpler instrument, a share of common stock. For the equity examples that follow, we assume that market and stock-specific returns have finite variances. We estimate their standard deviations over a period we believe is representative of the risk ahead. Estimates of higher moments, which depend heavily on a few extreme observations, are more sensitive to the choice of sample.\footnote{See \citet{cont2001} and \citet{gabaix2009} on the tails of asset returns.} The mean gives the center of the distribution. The standard deviation measures dispersion around that mean. In finance we call it \emph{volatility}\index{Volatility}. A 1\% daily volatility for Coca-Cola means that the standard deviation of its daily returns is 1\%.\footnote{Section~\ref{sec:riskfaq} explains the distinction between daily volatility and the average absolute daily return.}
+
+To turn a volatility estimate into a loss probability, we need a distribution. Under a normal model, a daily return falls at least one standard deviation below its mean about 16\% of the time, or about 40 trading days in a 252-day year. A return at least two standard deviations below the mean has a probability of about 2.3\%. Table~\ref{tab:normalprobabilities} gives the corresponding expected counts.
+
+\begin{table}[ht]
+\centering
+\caption{One-sided probabilities under the normal model. An event is a daily return at least the stated number of standard deviations below its mean. Expected counts use 252 trading days per year.\label{tab:normalprobabilities}}
+\begin{tabular}{@{}rrrr@{}}
+  \hline
+  & & \multicolumn{2}{c}{Expected events} \\
+  Std.\ deviations below mean & Probability (\%) & One year & Five years \\
+  \hline
+  1.0 & 15.866 & 39.98 & 199.91 \\
+  2.0 &  2.275 &  5.73 &  28.67 \\
+  2.5 &  0.621 &  1.56 &   7.82 \\
+  3.0 &  0.135 &  0.34 &   1.70 \\
+  \hline
+\end{tabular}
+\end{table} 
+
+% 
+%
+Daily equity returns can have heavier tails than the normal model. Two portfolios with the same mean and volatility can therefore have different probabilities of a severe loss. We use volatility to compare the scale of their fluctuations. Chapter~\ref{sec:leverage} considers what a large loss means for a leveraged portfolio.
+\subsection{Measuring Risk and Performance}\label{sec:measuringrisk}
+The first use of risk models is for risk management. The questions we are asking are:
+\begin{itemize}
+    \item What is the risk (i.e., the volatility) of my current portfolio?
+    \item Where does the risk come from?
+    \item How does the risk change as my portfolio changes?
+\end{itemize}
+Start with a \$10M holding in Bank of America. Table~\ref{tab:BACparameters} gives the 2019 estimates of BAC's beta, its daily residual volatility, and the market factor's daily volatility. We round these inputs for the worked examples.\footnote{The net market value\index{Net Market Value} (NMV\index{NMV|see {Net Market Value}}) is the signed dollar value of a holding. A short position has negative net market value.}
+%
+
+\begin{table}[!htbp]
+\centering
+\caption{Bank of America's risk inputs from the 2019 regression, with an example holding.\label{tab:BACparameters}}
+\begin{tabular}{@{}lr@{}}
+  \hline
+  Field & Value \\
+  \hline
+  Beta & 1.21 \\
+  Daily market volatility (\%) & 0.81 \\
+  Daily idiosyncratic volatility (\%) & 1.08 \\
+  Net market value & \$10M \\
+  \hline
+\end{tabular}
+\end{table}
+
+How much can the daily dollar PnL on our BAC position fluctuate? Alpha is constant, so all the variation comes from the market contribution and the residual. Least squares with an intercept makes the fitted residual uncorrelated with the market in the estimation sample. The variance of the stock's return is therefore the sum of the market and residual variances.\footnote{For finite variances, $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$. The covariance term vanishes when the two components are uncorrelated.}
+
+Figure~\ref{fig:variance_triangle} gives a picture of Pythagoras's theorem\index{Pythagoras's Theorem}. The two component volatilities are the legs of the right triangle. The volatility of their sum is the hypotenuse\index{Volatility!Of the Sum of Two Random Variables}. The area of each square is the corresponding variance.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  square/.style={draw=black!47, line width=1.35pt},
+  triangle/.style={draw=black, line width=1.35pt},
+  variance label/.style={font=\large, text=red!75!black, inner sep=0pt},
+  deviation label/.style={font=\large, text=black!64, inner sep=0pt}
+]
+\def\sdX{3.12}
+\def\sdY{6.60}
+\def\squareGap{0.10}
+\pgfmathsetmacro{\normalX}{\sdY/sqrt(\sdX^2+\sdY^2)}
+\pgfmathsetmacro{\normalY}{\sdX/sqrt(\sdX^2+\sdY^2)}
+\pgfmathsetmacro{\gapX}{\squareGap*\normalX}
+\pgfmathsetmacro{\gapY}{\squareGap*\normalY}
+\pgfmathsetmacro{\slopeAngle}{-atan2(\sdY,\sdX)}
+
+\draw[square] (-\squareGap,0) rectangle ({-\sdY-\squareGap},\sdY);
+\draw[square] (0,-\squareGap) rectangle (\sdX,{-\sdX-\squareGap});
+% The hypotenuse square extends outward by the perpendicular vector (sdY, sdX).
+\draw[square] (\gapX,{\sdY+\gapY})
+  -- ({\sdY+\gapX},{\sdY+\sdX+\gapY})
+  -- ({\sdX+\sdY+\gapX},{\sdX+\gapY})
+  -- ({\sdX+\gapX},\gapY) -- cycle;
+\draw[triangle] (0,0) -- (0,\sdY) -- (\sdX,0) -- cycle;
+
+\node[variance label] at ({-0.56*\sdY-\squareGap},{0.50*\sdY}) {variance($y$)};
+\node[variance label] at ({0.50*\sdX},{-0.51*\sdX-\squareGap}) {variance($x$)};
+\node[variance label] at ({(\sdX+\sdY)/2+0.18},{(\sdX+\sdY)/2-0.14}) {variance($x+y$)};
+
+\node[deviation label, rotate=90] at (-0.52,{0.50*\sdY}) {std dev ($y$)};
+\node[deviation label] at ({0.50*\sdX},-0.53) {std dev ($x$)};
+\node[deviation label, rotate=\slopeAngle]
+  at ({\sdX/2+0.54*\normalX},{\sdY/2+0.54*\normalY}) {std dev ($x+y$)};
+\end{tikzpicture}
+\caption{For two uncorrelated returns with finite variances, the squares on the two legs give the individual variances. Their areas add up to the square on the hypotenuse, the variance of the sum.}
+\label{fig:variance_triangle}
+\end{figure}
+
+Multiply the \$10M holding by BAC's beta of 1.21 to get its \emph{dollar beta}, \$12.10M. Multiplying that exposure by the market's daily volatility of 0.81\% gives \$98.0K of daily market volatility for the holding. The residual volatility of 1.08\% on the same holding gives \$108.0K. Square those two dollar amounts, add them, and take the square root. The position's daily dollar volatility is about \$145.8K.
+ 
+I hope  I bored you with this calculation, because \emph{it is boring}. But this is a back-of-the envelope calculation that helps for many tasks. For example: you can pull BAC and S\&P 500 returns from a web site or Bloomberg for the past year, estimate their volatilities, run a quick regression in Excel to estimate BAC's beta to the S\&P 500, and then use the same calculation above to back out the idiosyncratic volatility (do it!). Yes, there is a Bloomberg function for that (BETA $<$GO$>$), and yes, even Yahoo Finance reports the trailing 3-year beta. But suppose that you don't want a three-year beta. Or suppose that you don't want to include a certain date range in BAC returns; for example, the day of an idiosyncratic event that resulted in a one-off large return, and is not representative of the future volatility of the stock. There are many valid reasons for wanting to customize the estimation of vols and betas. Once you have understood the principle, you are the master of your own destiny, even if you pull the data from a commercial model.
+
+Now add \$5M of KO and \$10M in a market position, as in Table~\ref{tab:BAC_KOparameters}. We assume that the market position's excess return equals the Axioma market factor on every trading day. Its beta is one and its residual volatility is zero by construction.
+%
+
+\begin{table}[!htbp]
+\centering
+\caption{Risk inputs from the 2019 regressions and example portfolio holdings.\label{tab:BAC_KOparameters}}
+\begin{tabular}{@{}lrrr@{}}
+  \hline
+  Field & BAC & KO & Market position \\
+  \hline
+  Beta & 1.21 & 0.41 & 1 \\
+  Daily market volatility (\%) & & & 0.81 \\
+  Daily idiosyncratic volatility (\%) & 1.08 & 1.02 & 0 \\
+  Net market value (\$M) & 10 & 5 & 10 \\
+  \hline
+\end{tabular}
+\end{table}
+
+To find today's dollar PnL\index{PnL} in excess of cash, multiply each holding at the start of the day by the excess return it earns during the day, then add across holdings. A short enters with a negative dollar value. Applying Equation~\eqref{eq:alphabeta} to each holding splits that same PnL into a market contribution and a stock-specific contribution. This is \emph{performance attribution}\index{Performance Attribution}.\footnote{Let $h_{i,t-1}$ be the signed dollar holding carried into day $t$ and $B_{t-1}=\sum_i h_{i,t-1}\beta_i$ the portfolio's opening dollar beta. For positions held through the day, before trading costs and with returns in decimal units, $\mathrm{PnL}^{\mathrm{ex}}_t=\sum_i h_{i,t-1}r_{i,t}=B_{t-1}m_t+\sum_i h_{i,t-1}(\alpha_i+\epsilon_{i,t})$. The idealized market holding has zero alpha and zero residual.}
+\begin{equation}\label{eq:simpleperformanceattribution}
+\begin{aligned}
+  \text{(today's excess PnL)} ={}& \text{(opening dollar beta)} \times \text{(today's market return)}\\
+                                &+ \text{(today's stock-specific PnL)}.
+\end{aligned}
+\end{equation}
+Add the positions' dollar betas. BAC contributes \$12.10M of dollar beta, KO contributes \$2.05M, and the market holding contributes \$10M. That gives the portfolio a dollar beta of \$24.15M. To attribute PnL over several days, calculate the two contributions using each day's opening positions and add the dollar amounts through time. If you trade during a day, split the calculation at the trade.
+
+For \emph{risk}, use the absolute value of dollar beta. With negative dollar beta, a market gain makes a negative contribution to PnL. Multiplying \$24.15M by the market's daily volatility of 0.81\% gives about \$195.6K of daily market volatility.
+
+To quote a \emph{percentage beta}\index{Beta!Percentage}, divide dollar beta by the capital base used to measure the portfolio return. Here we use the \$25M net market value of the securities, giving a beta of 0.966. A fund reporting returns on net asset value (NAV) divides by its NAV. In a long--short fund, the securities' net market value can be zero even when investors have substantial capital in the fund.
+
+Suppose for the moment that BAC's and KO's residual returns are uncorrelated. The daily residual dollar volatilities are \$108K on BAC and \$51K on KO. Adding their squares and taking the square root gives \$119.4K of daily stock-specific volatility. Combine that with \$195.6K of market volatility in the same way and the total is \$229.2K.
+
+We can check that assumption against the two stocks. Their fitted residuals had a correlation of $-0.177$ in 2019. Using the unrounded regression inputs and their sample covariance gives \$111.2K of daily stock-specific volatility and \$224.8K of total volatility. The negative covariance reduced risk because both stocks were held long. Procedure~\ref{proc:volcomp} covers either case.\footnote{Let $h$ be the vector of signed dollar holdings, $B=\sum_i h_i\beta_i$ the dollar beta, and $\Sigma_\epsilon$ the covariance matrix of residual returns. When each residual is uncorrelated with the market, the market component of dollar volatility is $|B|\sigma_m$, the residual component is $\sqrt{h^\top\Sigma_\epsilon h}$, and the total is $\sqrt{B^2\sigma_m^2+h^\top\Sigma_\epsilon h}$.}
+
+\begin{procedureenv}{\label{proc:volcomp}Compute the daily dollar volatility of a portfolio}
+\begin{enumerate}
+    \item Multiply each signed holding by its beta. Add the results to obtain portfolio dollar beta.
+    \item Multiply the absolute value of portfolio dollar beta by daily market volatility.
+    \item Add the squared residual dollar volatilities of the positions. For each distinct pair, add twice the covariance of their residual dollar PnLs. The square root of the result is portfolio residual dollar volatility.
+    \item When each residual is uncorrelated with the market, add the squared market and residual dollar volatilities. Take the square root to obtain total daily dollar volatility.
+\end{enumerate}
+\end{procedureenv}
+
+Consider four long-only portfolios, each with \$100M invested in equal amounts. The portfolios hold one, ten, one hundred, and one thousand stocks, respectively. Each stock has a beta of one and a daily residual volatility of 1\%. Residuals are uncorrelated across stocks, and market volatility is also 1\% a day. The market component stays at \$1M in all four portfolios. The residual dollar volatility falls as the number of holdings grows, as Table~\ref{tab:portfoliocomparison} shows.\footnote{For $N$ equally weighted stocks in this example, residual dollar volatility is $\$1\mathrm{M}/\sqrt{N}$ and the residual share of total variance is $1/(N+1)$. Section~\ref{sec:riskfaq} discusses what happens when portfolio weights differ.}
+
+\begin{table}[ht]
+\centering
+\caption{Daily risk of \$100M invested equally across stocks with unit beta and mutually uncorrelated residuals. Market volatility and each stock's residual volatility are both 1\% per day.\label{tab:portfoliocomparison}}
+\begin{tabular}{@{}rrrr@{}}
+  \hline
+  Stocks & Residual vol.\ (\$) & Market vol.\ (\$) & Residual share of variance (\%) \\
+  \hline
+  1     & 1M    & 1M & 50.00 \\
+  10    & 316K  & 1M &  9.09 \\
+  100   & 100K  & 1M &  0.99 \\
+  1,000 & 31.6K & 1M &  0.10 \\
+  \hline
+\end{tabular}
+\end{table}
+
+Diversification helps explain why a broad market index can have little stock-specific risk. Our idealized market position has zero residual risk by construction.
+\section{First Steps in Risk Decomposition}\index{Risk!Decomposition}
+Where does your skill lie? In going long or short the market, or in choosing companies? From 1926 through 2018, US large-cap stocks earned a compound total return of about 6.9\% a year after inflation. The 90-stock predecessor of the S\&P~500 dates to 1926. The 500-stock index began in 1957.\footnote{Exhibit~6.9 of the \emph{2019 SBBI Yearbook} reports compound annual rates of 10.0\% for US large-cap total returns and 2.9\% for inflation. The implied real rate is $1.100/1.029-1\simeq6.9\%$. See the \href{https://fa.wellsfargoadvisors.com/accura-wa/mediahandler/media/311872/risk_and_volatility.pdf\#page=8}{Ibbotson SBBI historical summary} and the \href{https://www.spglobal.com/spdji/en/documents/additional-material/milestones-timeline.pdf}{S\&P Dow Jones Indices chronology}.} This historical return measures growth in purchasing power. To forecast the market contribution in our model, we need a view on the market's future return over cash.
+
+To measure \emph{tracking error}\index{Tracking Error}, subtract the benchmark return from the portfolio return each day and take the standard deviation of those differences. Take the idealized market position as our benchmark. It has a beta of one. The portfolio's beta is 0.966. Multiply the beta gap of 0.034 by daily market volatility of 0.81\%. The market component of tracking error is about 0.028\% per day. The other component comes from the stocks' residuals.\footnote{For portfolio excess return $r_{p,t}$ and benchmark $m_t$, $\mathrm{TE}=\operatorname{sd}(r_{p,t}-m_t)$. If the portfolio residual is uncorrelated with the factor, $\mathrm{TE}^2=(\beta_p-1)^2\sigma_m^2+\sigma_{\epsilon,p}^2$, where $\sigma_{\epsilon,p}$ is residual volatility in return units on the same capital base.}
+
+Using the rounded inputs in Table~\ref{tab:BAC_KOparameters} and the zero residual correlation assumed in the worked example, annualized stock-specific volatility is about \$1.90M, or 7.58\% of the \$25M portfolio. Tracking error against the market is 7.60\%. A beta of exactly one would make the two percentages coincide.\footnote{We annualize daily volatility by multiplying by $\sqrt{252}$, assuming equal daily variances and no serial covariance over the horizon. Section~\ref{sec:riskfaq} discusses this convention.}
+
+One less attractive feature of carrying beta in your portfolio is that it is harder and harder to justify to investors. The principals who entrusted their capital to you also see the alpha-beta decomposition; and they usually have very inexpensive ways to invest in the market, either by buying e-mini SP futures, or by buying a low-expense ratio ETF like SPY, or by investing in a passive fund like Vanguard's Total Stock Market Index Fund. This decomposition, which is useful to you to understand your return, is available to them as well, and the beta component is easy to replicate. Therefore, if you still want to keep a significant beta in your portfolio, you better have a good argument. We will revisit one such argument in Chapter \ref{ch:performance}, which is devoted to performance. For the time being, it suffices to point out two facts. The first one is that any argument in favor of conflating beta and alpha is weaker than the simple argument in favor of decomposing them. Secondly, that it is easy to \emph{remove} the market component from a portfolio. This is the subject of the next section.
+\section{Simple Hedging}\index{Hedging}  
+We revisit the example portfolio in Table~\ref{tab:BAC_KOparameters}. It carries market risk and about \$1.90M of annualized idiosyncratic risk from BAC and KO. Suppose we have conviction about the stocks' specific returns over the next quarter and little idea which way the market will go. Even if we liquidated our long market position, the stocks themselves would still expose us to a market drawdown.
+
+BAC and KO together have \$14.15M of dollar beta. Our existing \$10M long market position brings the total to \$24.15M. To remove that exposure, sell \$24.15M of the market position. The first \$10M closes the long and the remaining \$14.15M opens a short. Table~\ref{tab:BAC_KOparameters_hedged} shows the final holdings. At the betas in the table, the portfolio's market exposure\index{Volatility!Market} falls to zero. Its stocks still carry the same residual risk.
+
+In practice we could short\index{Shorting Stocks} an ETF or use index futures. The size and direction of the trade depend on the instrument's beta to the chosen factor. For a futures contract, measure the trade in dollars of underlying notional. A real hedge can bring residual risk of its own, and the trade needs updating as positions and betas change. A short sale can also incur a borrow rate\index{Shorting Stocks!Borrow Rate}, and the lender may recall the shares.
+
+\begin{table}[!htbp]
+\centering
+\caption{Risk inputs and positions after hedging the market factor.\label{tab:BAC_KOparameters_hedged}}
+\begin{tabular}{@{}lrrr@{}}
+  \hline
+  Field & BAC & KO & Market position \\
+  \hline
+  Beta & 1.21 & 0.41 & 1 \\
+  Daily market volatility (\%) & & & 0.81 \\
+  Daily idiosyncratic volatility (\%) & 1.08 & 1.02 & 0 \\
+  Net market value (\$M) & 10 & 5 & -14.15 \\
+  \hline
+\end{tabular}
+\end{table}
+
+Procedure~\ref{proc:simplehedge} gives the trade for any hedge instrument with a nonzero beta to the market factor.\footnote{If $B$ is current portfolio dollar beta, including any existing hedge, and $\beta_H\ne0$ is the hedge instrument's beta, the signed trade is $\Delta h_H=-B/\beta_H$. The final holding is $h_H^{\mathrm{old}}+\Delta h_H$, giving $B+\beta_H\Delta h_H=0$.}
+
+\begin{procedureenv}{\label{proc:simplehedge}Compute the market hedge trade}
+\begin{enumerate}
+    \item Add the signed dollar betas of all current positions, including any hedge already held.
+    \item Divide the portfolio dollar beta by the hedge instrument's beta and reverse the sign. Buy for a positive result and sell for a negative result.
+    \item Add that trade to the existing hedge holding to find the final position.
+\end{enumerate}
+\end{procedureenv}
+
+
+
+
+This is perhaps the simplest possible hedging scenario one may imagine, and yet it is applied daily to portfolios with Gross Market Values\footnote{The Gross Market Value (GMV)\index{Gross Market Value}\index{GMV|see {Gross Market Value}} of a stock is the absolute value of the Net Market Value. The GMV of a portfolio is the sum of the GMVs of the individual positions.} of hundreds of billions of dollars. These portfolios are usually long-short, but they still do carry beta exposures, which are computed and hedged several times a day using liquid instruments like equity futures. Chapter~\ref{ch:managingfactorrisk} extends this calculation to hedging several factor exposures.
+%\begin{figure}[ht] 
+%  \includegraphics[width=\linewidth]{figures/lotr_meme}
+%    \caption{Advice from Boromir. One ring to rule them all, one ring to find them, One ring to bring them all and in the darkness bind them. ``All'' here means all the mistakes you'd make without a risk model.}
+%  \label{fig:riskmodel_meme}
+%\end{figure}
+\section{Separation of Concerns}\index{Separation of Concerns}
+With the rounded inputs in our worked example, the unhedged portfolio carries \$195.6K of daily market volatility. On a day when the market factor is flat, the market contributes zero dollars to its PnL. On a day when the factor gains 1\%, the same opening positions earn \$241.5K from the market before any stock-specific gains or losses. Risk decomposition tells us how much a position's PnL can fluctuate. Performance attribution tells us what it earned on a particular day.
+
+This example illustrates a design principle, \emph{separation of concerns} \citep{dijkstra1982}. Disparate activities like building a car, writing the code for a video game or managing a portfolio have one thing in common: they are tasks that require solving many problems at once. If we had to address them all at once, we would likely build a Ford Pinto,\footnote{A car so well engineered that it managed to be ugly and burst into flames in a low-speed collision.} release Duke Nukem Forever\footnote{Famously announced in 1997, it was released in 2011. And it was still an awful game.} or be forced to shut down in record time. In order to control complexity, we need to identify smaller, simpler parts of the system; we need to separate them and solve the issues related to them; and finally we have to put them back together with little effort. Modularization. Encapsulation. Composition. Factor models allow us to separate factor and idiosyncratic returns. In the process, they help us separate unwanted risk and performance from intentional risk and performance. When we size our positions, we do so to capture the sources of returns that are specific to a firm. We have a clean way to address the unwanted risk, via hedging. Even better: in the following chapters you will learn about factors and their interpretation, so that the subsystem that constitutes ``unwanted risk'' can give you context about the investing environment. And this environment can be further decomposed in smaller components, such as country, industry and style risks, which we will cover in the following chapters.
+\section{Takeaway Messages} 
+\begin{takeawayenv} 
+  A single-factor model serves four purposes.
+    \begin{enumerate}
+        \item \emph{Risk measurement.} Estimate the portfolio's volatility. A distributional assumption, such as the normal model in Table~\ref{tab:normalprobabilities}, also lets us estimate the probability of exceeding a given loss.
+        \item \emph{Risk decomposition.} Determine how much of the portfolio's variance comes from the market and how much from stock-specific returns.
+        \item \emph{Performance attribution.} Use opening positions and realized returns to calculate the day's market and stock-specific dollar PnL. Add each contribution through time.
+        \item \emph{Hedging.} Trade enough of the hedge instrument to offset the portfolio's market exposure. An instrument that tracks the factor exactly preserves the stock-specific dollar PnL.
+    \end{enumerate}
+\end{takeawayenv}
+%
+%

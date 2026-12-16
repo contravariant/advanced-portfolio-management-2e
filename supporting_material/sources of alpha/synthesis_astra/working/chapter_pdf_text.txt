@@ -1,0 +1,537 @@
+                            A Theory of Investable Alpha
+
+
+
+    A correct view of a business is the beginning of an investment thesis. The investor must also pay
+a price, choose an exit, and finance the position until that exit. These choices determine whether
+the view can earn a return. An analyst can forecast earnings accurately and have no useful trade;
+another investor can earn a return without disagreeing about earnings at all, by accommodating a
+seller who cannot wait.
+   The essential object is an advantage in the payoff available at the entry price, over a horizon
+the investor can actually hold. The advantage may come from information, its interpretation, a
+capacity to bear other investors’ constraints, or an action that improves the business. To become
+alpha, it must survive competition, reach the investor through cash or a sale price, and exceed
+implementation costs and the chosen compensation for risk. This chapter develops that chain. The
+appendix states the assumptions and derives its formal results.
+
+
+1   An advantage begins at the price
+Alpha is an expected return relative to a specified benchmark, measured after the costs of imple-
+menting the position. The benchmark determines which question is being asked. A profitable bank
+investment may reflect a good interest-rate forecast, an exposure to credit risk, or an insight about
+that particular bank. A broad equity benchmark leaves these explanations mixed together. A
+suitable hedge asks the narrower stock-selection question. Even then, estimated alpha is a forecast
+to be evaluated, not evidence of skill merely because the valuation looks attractive.
+    The starting point is therefore the price paid for the claim. An excellent company can be a
+poor investment if its excellence is fully reflected in that price. A deteriorating company can be
+an attractive investment if the deterioration is less severe than the price allows. What matters is
+the difference between the payoff the investor expects and the payoff required to justify the entry
+price, with risk and costs treated consistently.
+    Reading that difference from a price requires a model. One quote cannot identify a unique
+combination of growth, margins, reinvestment, discount rates, and future financing. A reverse
+valuation makes a conditional statement: given the other assumptions, this price requires this
+operating path. Its value is to expose a claim that can be investigated. Its failure mode is to treat
+a convenient set of price-consistent assumptions as the beliefs of every shareholder.
+    The relevant disagreement can concern either the likelihood of an event or the payoff conditional
+on it. An investor may believe approval of a drug is more likely than the market assumes. Or she
+may agree on the probability of approval but expect a much larger addressable market after it.
+These are different claims, requiring different evidence. A good thesis names the disagreement
+precisely enough that later observations can distinguish a correct view from a fortunate outcome.
+   Competition creates the next requirement: explain why the advantage is available. Some in-
+formation is costly to obtain or interpret. Some investors cannot act on it because of mandates,
+
+                                                 1
+funding, or short-sale constraints. Others trade to meet needs unrelated to maximizing the expected
+return on this particular security. A seller facing withdrawals can rationally pay for immediacy; a
+buyer with patient capital may be paid to provide it. The transaction need not reveal a foolish
+counterparty.
+    Costly-information models provide one reason for incomplete price discovery: if prices revealed
+everything worth researching for free, investors would lose the incentive to acquire the informa-
+tion that makes prices informative (Grossman and Stiglitz, 1980). The implication is conditional.
+Research can earn compensation, but access to a dataset does not establish an advantage, and
+gross compensation may be absorbed by the cost of acquiring it. The investor must identify what
+competing capital has missed or cannot economically do.
+
+
+2   Accuracy and the market’s expectation
+Published consensus is a reference point, not a direct observation of the expectation embedded in
+price. Investors can anticipate an earnings beat before analysts revise their estimates. A forecast
+that predicts the beat may then be accurate about the business while contributing little information
+about the announcement return.
+    Consider a company for which the published earnings estimate is one dollar per share, investors
+privately expect a dollar and ten cents, and the company reports a dollar and eleven cents. A
+forecast of a dollar and ten cents has identified almost all of the error in published consensus. It
+has predicted almost none of the remaining news. The stock’s response also depends on what those
+earnings imply about future cash flows, on guidance, and on changes in required returns. The size
+of the beat alone does not settle the investment question.
+   This distinction has an empirical counterpart. In a sample concentrated in large firms, the pre-
+announcement difference between crowdsourced and analyst forecasts helped predict beats of the
+analyst consensus without significantly predicting announcement returns (Schafhäutle and Veen-
+man, 2024). That result does not imply that earnings research is useless. It identifies the possibility
+that a better business forecast merely recovers information the price already contains.
+    The investor’s learning and the market’s learning run on different clocks. An informational
+advantage at entry requires something useful that the price does not yet reflect. Public revelation
+after entry can help realize that advantage. If the same revelation occurs before the investor buys,
+it can instead remove the opportunity. Evaluating a forecast without its timestamp therefore misses
+part of its economic content.
+    The same distinction applies to an investment model. A model trained to explain returns using
+realized earnings, revenue, and guidance answers what happened when the outcomes became known.
+Substituting forecasts for those actuals creates a different prediction problem. Forecast errors may
+concentrate in the variables that matter most for price, and some apparent forecast accuracy may
+concern information already priced. Strong performance at each of two stages does not guarantee
+that the stages work together.
+   Test the forecast’s incremental value for returns available after it could have been acted on.
+Business accuracy and tradable predictability are separate achievements; neither should be inferred
+from the other. Appendix A.4 derives the exact cancellation that makes this distinction necessary.
+
+
+
+
+                                                  2
+3   The advantage needs a route to realization
+A terminal valuation and a near-term sale price are forecasts of different objects. An investor
+who holds through a contractual cash payment receives that payment. An investor who exits
+earlier receives what another investor will pay. The second investor needs a view of future buyers’
+information, constraints, and willingness to hold the claim.
+    This is the economic content of higher-order beliefs. A buyer cares about the business, but
+may also care about what a later buyer will believe. Public information can matter because it
+changes expectations and because investors know that others have seen it. Rational models with
+dispersed information and short horizons can therefore produce prices that adjust differently from
+average first-order valuations (Allen et al., 2006). Forecasting ultimate value does not automatically
+forecast the next sale price.
+    A small example separates the two. Suppose a company will distribute $120 per share in a
+year if a permit is approved and $80 if it is refused. Set interest, risk compensation, and costs to
+zero. At a price of $100, a 50% approval probability justifies the price. An investor assigning a
+65% probability values the claim at $106. Her expected advantage through the final payment is six
+dollars.
+    Now suppose she must sell in three months, after a preliminary finding that points to the correct
+outcome 75% of the time in either state. Buyers starting at 50% update to prices of $110 after a
+favorable finding and $90 after an unfavorable one. Under the investor’s view, a favorable finding
+occurs 57.5% of the time. Her expected sale price is $101.50. The event realizes only a quarter of
+her six-dollar valuation advantage, despite being correct three-quarters of the time.
+   The example makes realization a property of a specified event and exit. Here an informational
+catalyst pays by resolving uncertainty about the terminal cash flow. A scheduled announcement
+may leave most of the relevant disagreement unresolved, even when all investors update coherently.
+Outside this setting, an event can instead move prices by coordinating beliefs or changing investors’
+capacity to hold the claim. Appendix A.3 derives the exact fraction of a valuation disagreement
+transmitted to price in the binary model.
+   Cash delivery provides another route. Dividends, a liquidation, or a completed acquisition
+can reduce reliance on a future buyer’s opinion, but their timing and conditions still matter. A
+continuing shareholder does not receive a cash dividend merely because the company repurchases
+somebody else’s shares; the repurchase changes cash balances and the number of claims. Contrac-
+tual realization, operating value creation, and a change in market opinion must be accounted for
+without counting the same payoff twice.
+   An investor can sometimes change the payoff rather than merely predict it. An activist may
+improve capital allocation, or an informed capital provider may enable a valuable investment. The
+thesis then compares shareholder outcomes with and without the intervention, allowing for failure,
+expense, and the price paid for influence. The common requirement remains the same: specify
+what reaches the shareholder, by what route, and when. A valuation gap by itself answers none of
+those questions.
+
+
+4   The counterparty determines the path
+Prices are set by investors who can act, in the quantities they are willing to hold. An average opinion
+that ignores risk budgets can be economically misleading. A small investor’s strong conviction need
+
+
+                                                  3
+not offset a large holder’s need to sell. When prospective buyers lose funding or perceive more risk,
+the same sale can require a larger price concession.
+    This links beliefs to positioning and flows. Positioning records who holds the claims before an
+event. A flow is a change in those holdings. A subscription to a fund becomes a stock-market order
+only through the manager’s allocation decision. Every executed purchase has a seller, so a flow
+thesis must identify both the anticipated demand and the capacity of someone else to accommodate
+it.
+    Holdings alone are not a directional signal. A crowded stock can remain expensive, become
+more expensive, or fall sharply. To predict a return, the investor needs a trigger for trading, its
+likely size, the response of counterparties, and a view of what the entry price already anticipates.
+Predicting an announced purchase after the price has adjusted to it supplies no automatic edge.
+Buying into a continuing liquidation is different from supplying the final block of liquidity.
+     Price effects also depend on the state in which orders arrive. Forced selling often coincides with
+a reduction in buyers’ capacity. Multiplying average expected sales by average price impact then
+misses the adverse interaction. Crowding can turn a modest shock into a larger decline because
+falling prices trigger sales that cause further losses. This is a reason to evaluate the path of a trade,
+not a reason to assume that every popular investment has negative expected return.
+   The supply of claims can respond as well. Over a suﬀiciently long horizon, firms can issue shares,
+change repurchases, or alter compensation and financing. Evidence on quarterly passive trading
+shows why treating corporate supply as permanently fixed can be misleading (Sammon and Shim,
+2024). The appropriate response depends on the horizon and direction of the shock. An ability to
+supply shares during an inflow does not imply an equally strong willingness to retire them during
+an outflow.
+    These mechanisms qualify the original valuation thesis rather than adding independent sources
+of profit to it. A release can change beliefs, attract buying, and relax a financing constraint; the
+shareholder receives one resulting payoff. Appendix A.2 derives a small market-clearing model that
+connects risk capacity, holdings, and supply. Its purpose is to force the counterparty assumptions
+into the open. It does not make every predictable price concession alpha: some of the return may
+compensate the investor for bearing liquidity or other risks omitted by the benchmark.
+
+
+5    The investor must be able to hold the claim
+The economically relevant horizon is the one the investor can finance, not the one written in the
+research report. A thesis expected to resolve in a year is a different investment for an owner with
+stable funding and a manager who may face withdrawals after a bad quarter. Borrow recalls,
+collateral requirements, and internal risk limits can create the same mismatch.
+    The diﬀiculty is that an apparent opportunity can improve as the investor’s ability to exploit
+it deteriorates. A falling price may widen a valuation gap while losses reduce available capital.
+Performance-sensitive funding can make professional arbitrageurs liquidate when the discrepancy
+has become larger (Shleifer and Vishny, 1997). Knowing the terminal payoff does not remove this
+financing problem.
+     An instructive idealization assumes that a fixed gain is realized when a catalyst arrives and lost
+if forced liquidation occurs first. If the two arrival times are independent, lowering the liquidation
+rate increases the expected gain even though the forecast of the business is unchanged. In practice,
+independence is often the weak point. The news causing the drawdown can also delay the catalyst,
+
+
+                                                   4
+change the underlying value, or trigger the funding withdrawal. The investor must evaluate those
+outcomes jointly. Appendix A.5 gives both the simple calculation and the general payoff expression.
+    Durable funding is therefore complementary to research. It can make an otherwise inaccessible
+horizon investable. It does not repair a mistaken valuation or make a delayed payoff certain.
+Position size should reflect the path under which the thesis remains valid, the path under which it
+fails, and the loss that the mandate can tolerate before either becomes clear.
+   Execution completes the same argument. A forecast of the opening price gap after an announce-
+ment cannot be evaluated as though the investor could enter at the previous close after reading
+the release. Trading costs depend on size, urgency, and the liquidity available when the order is
+sent. A short also requires borrow on terms that remain acceptable. The object of evaluation is
+the return from a feasible entry to an attainable exit, with the hedge and carrying costs included.
+   This makes restraint part of the investment technology. The best response to a small apparent
+advantage may be no trade. A promising opportunity may deserve a smaller position because it
+shares its liquidation trigger with existing holdings. The forecast determines a potential gain; the
+funding, execution, and portfolio decisions determine how much of that gain is worth pursuing.
+
+
+6   Research must improve a decision
+The preceding steps define what research should optimize. Better knowledge is economically useful
+when it changes an available decision favorably. A more accurate earnings estimate that reproduces
+the portfolio’s existing information can have little incremental value. A modest forecast that
+distinguishes temporary selling from deteriorating fundamentals can have considerable value if
+it changes an entry, an exit, or a position size.
+    Under a simple quadratic position objective, the value of additional information depends on
+how much it changes the conditional expected return beyond what was already known. The formal
+result in Appendix A.6 makes redundancy explicit. It also shows why the relevant target is return
+information, not a generic improvement in business-forecast accuracy. With trading costs, small
+changes in expected return may remain inside a no-trade region. In a portfolio, information matters
+through the exposures it adds or removes and the risks those exposures share.
+   A research record should accordingly preserve the claim made at entry: the outcome expected,
+the difference from the price-consistent reference case, the route to realization, the stopping rule,
+and the costs of implementing it. Subsequent evidence can then locate the failure. Accurate
+outcomes with disappointing returns suggest that expectations or conditional price responses were
+misread. A correct event forecast with poor implemented results points toward timing, execution,
+funding, or size. A wrong business forecast calls for a revision of the economic model. None of
+these diagnoses can be recovered reliably from the final profit alone.
+   Evaluate revised rules against an investable baseline on observations that did not choose the rule.
+Score the payoff from feasible entry to exit, alongside the correctness of the underlying forecast.
+A favorable outcome cannot retrospectively supply information that was unavailable when the
+position was taken.
+   An edge belongs to an investor, a price, and a horizon. Competition, public learning, and
+portfolio changes can remove it without any deterioration in the analyst’s forecasting ability. The
+position must be reassessed as those terms change.
+
+
+
+
+                                                  5
+A     Formalization and derivations
+The models below isolate distinct parts of the investment problem. Accounting identities require
+no pricing theory; equilibrium and learning results require the assumptions stated with them. Ex-
+pectations refer to the investor’s specified probability model unless another measure is identified.
+
+A.1    Payoff accounting, benchmarks, and valuation gaps
+Fix an entry date t, an exit date H > t, and an information set It . Let Pt > 0 be the entry
+price, PH the exit price, and Dt,H the distributions on one share, valued at H. Assume dollar
+payoffs, returns, benchmark returns, and costs have finite relevant conditional expectations. The
+holding-period return and the analyst’s expected net alpha are
+                                        PH + Dt,H − Pt
+                                 Rt,H =                 ,                                        (A.1)
+                                               Pt
+                                  A
+                                 αt,H = EA [Rt,H − Bt,H − Ct,H | It ].                           (A.2)
+Here Bt,H is the chosen benchmark return and Ct,H is the strategy’s total implementation cost in
+return units. For example, Bt,H = rf,t,H + βtT Ft,H uses a risk-free return and excess-return factors,
+with exposures βt fixed using entry-date information. Costs must include the hedge when a hedge
+implements this benchmark. An actual short position has its own financing and borrowing costs;
+its net payoff need not be the negative of the long position’s net payoff.
+   To distinguish valuation from realization, introduce any integrable reference value process vt , vH
+and define the gap gs = vs − Ps . Simple addition and subtraction give
+                            PH + Dt,H − Pt = gt − gH + (vH + Dt,H − vt ).
+Consequently,
+                            g t − EA
+                                   t [gH ] + Et [vH + Dt,H − vt ]
+                                              A
+                    A
+                   αt,H =                                         − EA
+                                                                     t [Bt,H + Ct,H ],           (A.3)
+                                              Pt
+where EAt abbreviates conditioning on It , and vt is known at entry. The three dollar terms are the
+entry gap, the expected remaining gap, and expected value growth including distributions. The
+identity does not establish that vt is correct or that a gap will close.
+    In the special zero-carry model vt = EAt [vH + Dt,H ], expected gross dollar gain is gt − Et [gH ].
+                                                                                               A
+
+In a model with required returns, the value-growth term generally remains and must be compared
+with the benchmark. It cannot automatically be called alpha. A discounted valuation under a
+pricing measure also cannot silently be substituted for an expectation under the analyst’s physical
+probability model.
+
+A.2    Market clearing, risk capacity, and demand pressure
+Consider one period with zero interest and terminal cash payoff V per share. Investor j assigns it
+mean µj and variance σj2 > 0, and chooses an unrestricted number of shares xj to maximize
+                                                   γj 2 2
+                                  xj (µj − P ) −     x σ ,        γj > 0.
+                                                   2 j j
+The strictly concave objective has solution
+                                                                            X
+                     xj = aj (µj − P ),      aj = (γj σj2 )−1 ,      A=         aj > 0.
+                                                                            j
+
+
+                                                     6
+Let total share supply be S and the holdings of a separately identified group
+                                                                           P be u. Treat u, the
+beliefs, and the demand slopes as given in this local calculation. Clearing j xj = S − u implies
+                     P
+                         j aj µj − S + u
+                                                                       X aj
+               P =                         = µ̄ − λ(S − u),     µ̄ =           µj ,   λ = A−1 .   (A.4)
+                              A                                            A
+                                                                       j
+
+Thus the relevant average belief is weighted by risk capacity in this model. For an analyst with
+mean µA ,
+                                 µA − P = (µA − µ̄) + λ(S − u).                            (A.5)
+Both terms have units of price, or dollars per share. Divide by P > 0 to obtain a return. The
+second term compensates the remaining investors for absorbing supply under this objective; it is
+not automatically benchmark-adjusted alpha. Subtracting an unrelated risk benchmark need not
+remove exactly that term.
+   If supply responds locally as S(P ) = S0 +s(P −P ∗ ), s ≥ 0, clearing instead gives A(µ̄−P )+u =
+S0 + s(P − P ∗ ). Holding beliefs and slopes fixed, implicit differentiation yields
+
+                                                ∂P    1
+                                                   =     .                                        (A.6)
+                                                ∂u   A+s
+The variable u is a quantity of shares; a change in it is an order imbalance for this group, not an
+aggregate cash subscription. Responsive supply reduces its local price effect. Constraints, wealth
+changes, inference from orders, and endogenous beliefs can change this response.
+  State dependence matters even under a linear impact approximation. If a future share order
+QH causes price change λH QH , and the two variables have finite conditional second moments, then
+
+                              Et [λH QH ] = Et [λH ]Et [QH ] + Covt (λH , QH ).                   (A.7)
+
+Positive QH means buying. Selling concentrated in states with high impact can make the covariance
+negative: multiplying average selling by average impact then understates the expected price decline.
+    For an investor who exits before liquidation, replace the terminal payoff by the next exit price in
+the demand problem. That price depends in turn on other investors’ valuations. Iterated averages
+across heterogeneous investors need not satisfy the tower property of conditional expectations under
+one probability measure. This is the source of the higher-order-belief issue; it does not require
+replacing business value with an arbitrary sentiment term (Allen et al., 2006).
+
+A.3    Disagreement, conditional payoffs, and catalyst capture
+For a finite partition of event states, let the analyst assign probabilities ps and conditional exit
+payoffs As , and let a reference scenario assign qs , Bs . Both probability vectors sum to one. The
+conditional payoffs include any distributions and are stipulated on every state used. At a common
+entry price, their expected-return disagreement is
+                      P             P           P                  P
+                        s p s As −    s qs Bs     s (ps − qs )Bs +   s ps (As − Bs )
+                                              =                                      .         (A.8)
+                                 Pt                              Pt
+                                                      P
+The equality follows by adding and subtracting s ps Bs . It separates disagreement about event
+probabilities from disagreement about what each event will pay. It does not identify either dis-
+agreement from one observed price.
+
+
+                                                      7
+Proposition A.1 (Binary catalyst capture). Let V = L + Bθ, where B > 0 and θ ∈ {0, 1}. The
+reference market assigns probability q0 ∈ (0, 1) to θ = 1; the analyst assigns p ∈ [0, 1]. Both agree on
+the conditional distribution of a public signal Z given θ. Assume no discounting, risk compensation,
+interim distributions, or costs, and prices
+
+                     P0 = L + Bq0 ,       PH = L + BQ,          Q = Pq0 (θ = 1 | Z).
+
+The market’s update uses this signal alone; it does not infer additional analyst information from
+orders. Then
+                                                           Varq0 (Q)
+                    Ep [PH ] − P0 = χB(p − q0 ),     χ=                ∈ [0, 1].             (A.9)
+                                                          q0 (1 − q0 )
+
+Proof. Define hj = E[Q | θ = j]. The shared signal likelihood makes hj the same under both priors.
+Hence
+                               Ep [Q] − Eq0 [Q] = (p − q0 )(h1 − h0 ).
+Under the reference measure, the defining conditional expectation gives Eq0 [Q] = q0 and
+
+                                Eq0 [Qθ] = Eq0 [QEq0 [θ | Z]] = Eq0 [Q2 ].
+
+It follows that Covq0 (Q, θ) = Varq0 (Q). Direct conditioning on the binary state also gives
+
+                                  Covq0 (Q, θ) = q0 (1 − q0 )(h1 − h0 ).
+
+Combining these equations and multiplying by B proves the gain formula. Finally,
+
+                              q0 (1 − q0 ) = Varq0 (Q) + Eq0 [Varq0 (θ | Z)],
+
+so the coeﬀicient lies between zero and one.
+
+   The coeﬀicient is the fraction of reference state variance resolved by the signal’s posterior mean.
+With q0 = 1/2 and a binary signal correct with probability aZ ∈ [1/2, 1] in either state, the
+posteriors are aZ and 1 − aZ , equally likely under the reference prior. Therefore
+                                         (aZ − 1/2)2
+                                    χ=               = (2aZ − 1)2 .                              (A.10)
+                                             1/4
+For payoffs 80 and 120, P0 = 100, and p = .65, the terminal valuation edge is 6 dollars. At signal
+accuracy .75, only χ = .25 is captured: expected exit gain is 1.50, or 1.5% of the entry price, before
+costs. A 75-percent-accurate event does not realize 75 percent of the edge. A different updating
+rule, changing risk compensation, or disagreement over signal likelihood invalidates this capture
+formula.
+
+A.4    Forecasting the outcome versus forecasting news
+Let K be a realized business outcome, C published consensus, and M the market’s expectation
+just before release, all in the same units. Then
+
+                 S = K − C,        W = M − C,           N = K − M,           S = W + N.          (A.11)
+
+The decomposition is algebraic; treating M as the expectation embedded in price is an additional
+assumption. A forecast F of S can predict W without predicting the innovation N that moves the
+announcement price.
+
+                                                    8
+   More generally, let O = g(S, Z0 ) be a fixed score computed from realized inputs and prede-
+termined controls Z0 , and X = g(F, Z0 ) the same score fed forecasts. Vector inputs are allowed.
+Let Y be the specified return target. The following identity compares the resulting scalar scores,
+regardless of whether g is linear.
+
+Proposition A.2 (The residual term in forecast transfer). Suppose X, O, Y have finite positive
+variances under one common population and weighting convention. Put a = Corr(X, O), b =
+Corr(O, Y ), r = Corr(X, Y ), and assume |a|, |b| < 1. If q is the correlation of the residuals after
+separately projecting X and Y linearly on an intercept and O, then
+                                           p
+                                  r = ab + (1 − a2 )(1 − b2 ) q.                              (A.12)
+
+Proof. Standardize the variables to x, o, y and write u = x − ao, v = y − bo. Their covariances
+with o vanish, while Var(u) = 1 − a2 and Var(v) = 1 − b2 . Expanding E[(ao + u)(bo + v)] gives
+r = ab + Cov(u, v); expressing the remaining covariance as a correlation proves the identity.
+
+   If either residual variance is zero, the covariance remainder is zero but q is undefined. The
+product ab is correct only when the residual covariance vanishes. This is an orthogonality condition,
+not a general law of information transmission.
+   An exact cancellation is especially instructive. Let W, N, ε be centered, mutually independent,
+with positive finite variances, and set
+
+                        S = W + N,        F = W,       Y = ℓN + ε,    ℓ > 0.
+
+Then Cov(F, S) = Var(W ) > 0 and Cov(S, Y ) = ℓ Var(N ) > 0, but Cov(F, Y ) = 0. The population
+least-squares coeﬀicient of Y on S is
+
+                                             ℓ Var(N )
+                                    β=                     > 0.
+                                         Var(W ) + Var(N )
+
+For O = βS and X = βF , the two positive correlations therefore do not yield return prediction.
+Explicitly,
+                           β Cov(F, S) + Cov(F, Y − βS) = 0.                            (A.13)
+                           |    {z    } |        {z      }
+                                  β Var(W )        −β Var(W )
+
+Independence gives the stronger statement E[Y | F ] = 0: no function of this forecast alone predicts
+the reaction’s conditional mean. After the print, however, E[Y | S, F ] = ℓ(S − F ). The same
+forecast can explain the hurdle faced by the realized outcome. That is not evidence that a trade
+entered after execution becomes possible can capture the already-completed response.
+    If instead F = cW W + cN N + η, with η orthogonal to all three drivers, then Cov(F, S) =
+cW Var(W ) + cN Var(N ) while Cov(F, Y ) = ℓcN Var(N ). These are ex post covariance descriptions
+of a genuinely available forecast. They show why improving the priced-in component alone need
+not improve return prediction; they do not permit using realized N before its release.
+
+A.5    Surviving until realization
+Suppose an opportunity pays a fixed convergence gain d > 0 if a catalyst arrives before forced
+liquidation, and zero convergence gain otherwise. Let catalyst time Tc be exponential with intensity
+
+
+
+                                                 9
+ν > 0 and forced-exit time Tf be independent exponential with intensity h > 0. Discount at
+constant rate rd ≥ 0. The limit h = 0 means no forced exit. Independence gives
+                                               Z ∞
+                  E[e−rd Tc d 1{Tc < Tf }] = d      e−rd t P(Tf > t)νe−νt dt
+                                               Z0 ∞
+                                                                             ν
+                                           =d       νe−(ν+h+rd )t dt = d            . (A.14)
+                                                0                        ν + h + rd
+This is the value of the stipulated convergence payoff, not total trading profit: losses at a forced
+exit, trading costs, and changes in the thesis are absent by assumption. Lower funding hazard
+increases the fraction captured, even with the valuation and catalyst unchanged. The economic
+importance of capital withdrawals for arbitrage is developed by Shleifer and Vishny (1997); the
+exponential specification is an illustrative calculation.
+   With random realized gains Gc , Gf and no simultaneous exit, the appropriate object is instead
+                                                                       
+                       E e−rd Tc Gc 1{Tc < Tf } + e−rd Tf Gf 1{Tf < Tc } .                 (A.15)
+
+Convergence, losses, withdrawals, and market depth can be dependent. Multiplying an average
+valuation edge by an unconditional survival probability generally omits that joint dependence.
+
+A.6    Incremental information and the trading decision
+Let Y be the same benchmark-adjusted, pre-cost return under two nested information sets I0 ⊆ I1 ,
+with E[Y 2 ] < ∞. Under one common probability model, define mj = E[Y | Ij ]. Suppose an
+unrestricted scalar position w has conditional objective wmj − (k/2)w2 , with the same constant
+k > 0 in both cases.
+Proposition A.3 (Value of additional return information). The optimal position is wj = mj /k,
+the optimized conditional objective is Jj∗ = m2j /(2k), and
+
+                                                     E[(m1 − m0 )2 ]
+                                   E[J1∗ − J0∗ ] =                   .                       (A.16)
+                                                          2k
+Proof. Completing the square gives wmj − (k/2)w2 = m2j /(2k) − (k/2)(w − mj /k)2 . The tower
+property gives E[m1 | I0 ] = m0 and hence E[m0 (m1 −m0 )] = 0. Expanding m21 = (m0 +(m1 −m0 ))2
+and taking expectations proves the result.
+
+   Information has no value in this model if it leaves the conditional expected return unchanged,
+however much it improves a business-outcome forecast. The comparison holds the return oppor-
+tunity, penalty, and feasible actions fixed. Estimation error, data expenses, and operational costs
+must be evaluated separately; public dissemination that changes the entry price changes the oppor-
+tunity being compared.
+   With an initial position of zero and linear trading cost c|w|, c ≥ 0, the objective is wm −
+(k/2)w2 − c|w|. For w > 0, its derivative is m − kw − c; for w < 0, it is m − kw + c. Comparing
+with the optimum at zero gives
+                                 sign(m)(|m| − c)+                 (|m| − c)2+
+                          w∗ =                     ,        J∗ =               ,             (A.17)
+                                         k                             2k
+where (x)+ = max(x, 0) and sign(0) = 0. Thus forecasts inside the no-trade region can change
+without changing the decision. The optimized objective is convex in m, so extra information
+
+                                                     10
+cannot reduce its ex ante value when the model and opportunity stay fixed; strict improvement is
+not guaranteed.
+    For a square-integrable vector return Y, put µj = E[Y | Ij ]. With a constant symmetric
+positive-definite penalty matrix K, the corresponding objective is wT µj − 21 wT Kw. The same
+completion-of-squares and conditional-orthogonality argument gives incremental value 12 E[(µ1 −
+µ0 )T K −1 (µ1 − µ0 )]. It values new signals by their contribution to the portfolio, rather than by
+standalone forecasting accuracy.
+
+
+References
+Franklin Allen, Stephen Morris, and Hyun Song Shin. Beauty contests and iterated expec-
+  tations in asset markets. Review of Financial Studies, 19(3):719–752, 2006. doi: 10.
+  1093/rfs/hhj036. URL https://economics.mit.edu/sites/default/files/publications/
+  morris-beautycontestsanditeratedexpectations.pdf.
+
+Sanford J. Grossman and Joseph E. Stiglitz. On the impossibility of informationally eﬀicient
+  markets. American Economic Review, 70(3):393–408, 1980. URL https://www.jstor.org/
+  stable/1805228.
+
+Marco Sammon and John J. Shim. Who clears the market when passive investors trade? October 3
+ working-paper version. Subsequently published in Review of Financial Studies 39(10), 3330–3377
+ (2026), DOI 10.1093/rfs/hhag032., 2024. URL https://www.aeaweb.org/conference/2025/
+ program/paper/zta6Sty6.
+
+Sandra G. Schafhäutle and David Veenman. Crowdsourced forecasts and the market reac-
+  tion to earnings announcement news. The Accounting Review, 99(2):421–456, 2024. doi:
+  10.2308/TAR-2021-0055. URL https://pure.uva.nl/ws/files/228699463/Crowdsourced_
+  Forecasts_and_the_Market_Reaction.pdf.
+
+Andrei Shleifer and Robert W. Vishny. The limits of arbitrage. Journal of Finance, 52(1):35–55,
+ 1997. doi: 10.1111/j.1540-6261.1997.tb03807.x. URL https://web.stanford.edu/~piazzesi/
+ Reading/ShleiferVishny1997.pdf.
+
+
+
+
+                                                11
+

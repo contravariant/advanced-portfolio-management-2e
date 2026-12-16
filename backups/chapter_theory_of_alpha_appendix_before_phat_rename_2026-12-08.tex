@@ -1,0 +1,1233 @@
+\subsection{The Number Earnings Must Beat}
+\label{app:clearing}
+
+A restaurant chain is about to report same-store sales growth. The published
+forecast is 4\%, John expects 5\%, and the stock is priced for 6\%. Sales come
+in at 5\%, exactly as John expected. If stronger sales raise value and this is
+the only news, the stock falls, because buyers had paid for 6\%. John's
+forecast supports a short if he can also tell what other investors have
+priced. Where does the 6\% come from, and how could he know it before the
+release?
+
+This section derives that number from the bids of the investors who trade the
+stock and identifies the part of a forecast that earns a return.
+
+\paragraph{The clearing price before and after the report.}
+Let $K$ be the reported key performance indicator (KPI), measured here in
+percentage points, so $K=5$ means 5\% growth. Investor $i$'s pre-release
+forecast is $x_i$. She values everything else in the business at $a_i$ dollars
+per share, and each extra point of growth adds $\beta>0$ dollars per share to
+her valuation. The sensitivity $\beta$ is common to all investors. Her
+valuation is therefore $a_i+\beta x_i$ before the release and $a_i+\beta K$
+afterward.
+
+At either auction, let $d_i>0$ be the additional shares she will hold for each
+dollar by which her valuation exceeds the price. A larger $d_i$ means more
+capital is available to act on her view. Write $P_-$ for the price just before
+the release and $P_+$ for the price just after, and $\Ipre$ and $\Ipost$ for
+the information available at each. Her desired holdings are
+\begin{equation}
+ n_i^-=d_i(a_i+\beta x_i-P_-),\qquad
+ n_i^+=d_i(a_i+\beta K-P_+).
+ \label{eq:app-kpi-demand}
+\end{equation}
+A desk facing a risk charge of $n^2/(2d_i)$ dollars on a position of $n$
+shares buys until its marginal charge $n/d_i$ equals its expected gain per
+share. This gives the demand schedules above. Investors submit them
+simultaneously at each auction and can use earlier quotes when forming
+forecasts. Hold $a_i$, $d_i$ and the supply $S$ that these investors must hold
+fixed across the release. The firm reports the KPI exactly, while uncertainty
+about the rest of the business remains.
+
+Let $D=\sum_i d_i$, $w_i=d_i/D$, and $\bar a=\sum_i w_i a_i$. Both auctions
+must allocate the same $S$ shares. Summing the bids and solving for each
+clearing price, as in equation~\eqref{eq:app-map-price}, gives
+\begin{equation}
+ P_-=\bar a+\beta\bar x-\frac{S}{D},\qquad
+ P_+=\bar a+\beta K-\frac{S}{D},\qquad
+ \bar x=\sum_i w_i x_i ,
+ \label{eq:app-kpi-levels}
+\end{equation}
+and therefore
+\begin{equation}
+ P_+-P_-=\beta\,(K-\bar x).
+ \label{eq:app-kpi-price}
+\end{equation}
+The \emph{priced forecast} $\bar x$ is the KPI number that leaves the share
+price unchanged on release. It is the number earnings must beat. A desk that
+trades twice as many shares per dollar of disagreement gets twice the weight.
+Even after John observes $P_-$, he can be unsure of $\bar x$, because the same
+price can reflect a higher sales forecast and a lower valuation of the rest of
+the business. If he knows $\beta$ and $\bar a-S/D$, he can instead solve for
+$\bar x$ directly.
+
+If each desk attaches its own fixed positive dollar sensitivity $\beta_i$ to
+sales, the same derivation gives
+\begin{equation}
+ P_+-P_-=\bar\beta\,(K-\bar x_\beta),\qquad
+ \bar\beta=\sum_i w_i\beta_i,\qquad
+ \bar x_\beta=\frac{\sum_i d_i\beta_i x_i}{\sum_i d_i\beta_i}.
+ \label{eq:app-kpi-price-beta}
+\end{equation}
+A desk's forecast is then weighted by $d_i\beta_i$, the number of shares it
+trades for each point by which it revises its sales forecast. We use a common
+$\beta$ to isolate the effect of disagreement about the number, and return to
+different sensitivities when we count the shares traded.
+
+\paragraph{The priced forecast and the published consensus.}
+Let $C$ be the published sell-side consensus. Suppose the public information
+available when forecasts are formed gives a conditional mean $\mu_0$ and
+variance $v_0$ for $K$. If guidance has changed since some analysts last
+updated, $\mu_0$ can differ from $C$. Investor $i$ also observes
+$s_i=K+\epsilon_i$, a private reading with zero-mean error of variance
+$v_i>0$. For a Gaussian public prior and Gaussian error independent of the KPI
+and public information, her forecast is
+\begin{equation}
+ x_i=\mu_0+k_i(s_i-\mu_0),\qquad k_i=\frac{v_0}{v_0+v_i}.
+ \label{eq:app-kpi-forecast}
+\end{equation}
+Substituting these forecasts into the clearing price gives
+\begin{equation}
+ \bar x-C=(\mu_0-C)+\sum_i w_i k_i(s_i-\mu_0).
+ \label{eq:app-kpi-whisper}
+\end{equation}
+The first term is the part of an anticipated beat that anyone can see by
+updating stale estimates. The second comes from private readings, weighted by
+the capital behind them. The errors in those readings can be correlated across
+desks, as when five desks buy the same card feed and bid up the price on the
+same faulty reading. The identity $K-C=(\bar x-C)+(K-\bar x)$ always holds.
+Its two terms are the priced whisper and the unpriced innovation of
+equation~\eqref{eq:body-whisper}, written $W$ and $N$ in
+Section~\ref{app:variant}. They are uncorrelated if $\bar x$ is a calibrated
+conditional expectation given information that includes $C$. Market clearing
+does not guarantee that property, and the next paragraph shows that it
+generally fails.
+
+\paragraph{Underreaction of the priced forecast.}
+Each $x_i$ is calibrated given what desk $i$ knows. Their average is not,
+because no desk uses what the others saw. Write $\bar k=\sum_i w_ik_i$ and
+$e=\sum_i w_ik_i\epsilon_i$, with variance $v_e$. Then
+$\bar x-\mu_0=\bar k(K-\mu_0)+e$, and given public information
+\begin{equation}
+ \Cov(K-\bar x,\,\bar x-\mu_0)=\bar k(1-\bar k)v_0-v_e
+ =\sum_{i<j}w_iw_jk_ik_j\Var(\epsilon_i-\epsilon_j)\ \ge 0.
+ \label{eq:app-kpi-under}
+\end{equation}
+The second equality uses $k_iv_i=(1-k_i)v_0$ and holds however the errors are
+correlated. The covariance is zero only if all the capital reads one and the
+same signal. Otherwise the priced forecast \emph{underreacts}. Each desk
+shrinks its reading toward $\mu_0$ as if it were the only reading. Averaging
+cancels part of the errors and none of the shrinkage. With Gaussian variables,
+\begin{equation}
+ \E[K-\bar x\mid \bar x,\mu_0]=b\,(\bar x-\mu_0),\qquad
+ b=\frac{\bar k(1-\bar k)v_0-v_e}{\bar k^2v_0+v_e}\ \ge 0 .
+ \label{eq:app-kpi-slope}
+\end{equation}
+On average the report lies beyond the priced forecast, on the same side of the
+public mean. For $I$ equal desks with error variance $v$ and pairwise error
+correlation $r$, $b=v(1-r_I)/(v_0+v\,r_I)$ with $r_I=r+(1-r)/I$. Three desks
+with independent readings as precise as the public prior give $b=0.5$, so the
+expected report lies half again as far from $\mu_0$ as the priced forecast
+does. If the three buy the same card feed and $r=0.8$, $b$ falls to 0.07. A
+shared feed lowers $b$ but cannot make it negative, because the covariance in
+\eqref{eq:app-kpi-under} is nonnegative however the errors are correlated. A
+negative $b$ requires desks that weight their readings above $k_i$.
+
+\paragraph{John's trading rule.}
+Treat John as a small trader. Given his entry information, let $x_J$ be his
+forecast of $K$ and $h_J$ his forecast of $\bar x$. By
+\eqref{eq:app-kpi-price}, his expected gain on one long share is
+$\beta(x_J-h_J)$. Divide by the entry price for an expected return. In an
+event window with cash and factor returns hedged, this is his forecast of
+gross residual return. If the all-in round-trip cost is $c$ dollars per share
+on either side, he buys when $\beta(x_J-h_J)>c$, shorts when
+$\beta(h_J-x_J)>c$, and otherwise does not trade. The rule needs both
+forecasts. In the example of Section~\ref{sec:simple-model-of-catalyst},
+lowering the chance of a rally given strong sales from 80\% to 70\% turns an
+expected net gain of \$0.90 into a loss of \$0.15 while the sales forecast
+stays fixed.
+
+\paragraph{The forecast available from the price alone.}
+Part of the gap between the report and the priced forecast may be predictable
+by anyone. Let $\mathcal G$ be what every trader can see at entry: the public
+mean $\mu_0$, the published consensus, and the price at which John can trade.
+The forecast of the unpriced surprise that requires no research is
+\begin{equation}
+ f=\E[K-\bar x\mid\mathcal G].
+ \label{eq:app-kpi-public}
+\end{equation}
+It is the benchmark against which to measure John's own forecast.
+
+If the desks used all public information, $f$ would be zero. Suppose every
+$x_i$ is a conditional mean given information that contains $\mathcal G$, and
+capacities are public. Iterated expectations give
+$\E[\bar x\mid\mathcal G]=\sum_iw_i\,\E[x_i\mid\mathcal G]=\E[K\mid\mathcal G]$
+for any private signals. The surprise cannot then be forecast from public
+data.
+
+The desks described above do not meet this condition. Each forecasts from
+$\mu_0$ and its own reading, and none revises its forecast after seeing where
+the stock trades. The price nevertheless pools their readings, and by
+\eqref{eq:app-kpi-slope} it says more about $K$ than the desks have used. If
+the price reveals $\bar x$, then $f=b\,(\bar x-\mu_0)$. A trader with no view
+on sales expects the report to exceed the priced forecast when the stock is
+priced for more than the public mean, and to fall short when it is priced for
+less. If the price reveals $\bar x$ only up to noise unrelated to sales, for
+instance because the valuation of the rest of the business is uncertain, then
+$f=b\,(\E[\bar x\mid\mathcal G]-\mu_0)$.
+
+Capital that draws this inference uses up part of it. Suppose a share $\phi$
+of capacity belongs to desks with no private reading that learn from the price
+and bid on $\E[K\mid\mathcal G]$, and the price reveals $\bar x$. Let
+$\tilde x$ be the average forecast of the other desks, which alone would
+produce the slope $b$. The desks that learn from the price forecast
+$\tilde x+b(\tilde x-\mu_0)$. The priced forecast is then
+$\bar x=\mu_0+(1+\phi b)(\tilde x-\mu_0)$, and
+\begin{equation}
+ f=\frac{(1-\phi)\,b}{1+\phi b}\,(\bar x-\mu_0).
+ \label{eq:app-kpi-readers}
+\end{equation}
+These desks push the priced forecast farther from $\mu_0$, by the factor
+$1+\phi b$, and leave less to predict. As their share of capacity approaches
+one, $f$ vanishes. A nonzero $f$ therefore measures how much capital forecasts
+without consulting the price.
+
+\paragraph{The contribution of research.}
+Write $Y=K-\bar x$, and let $\mathcal J$ be the public information
+$\mathcal G$ plus John's research. Under the actual distribution, his forecast
+of the unpriced surprise has two parts,
+\begin{equation}
+ \E[Y\mid\mathcal J]=f+\delta,\qquad f=\E[Y\mid\mathcal G],\qquad
+ \delta=\E[Y\mid\mathcal J]-\E[Y\mid\mathcal G].
+ \label{eq:app-kpi-legs}
+\end{equation}
+The public part $f$ is the forecast from the price alone. The private part
+$\delta$ is what John's research adds. A signal that raises John's estimate of
+both $K$ and $\bar x$ by one point leaves $\delta$ unchanged. For a position
+of $Q(f+\delta)$ shares, with $Q>0$ fixed and $\beta$ constant, expected gross
+dollar profit satisfies
+\begin{equation}
+ \E[Q(f+\delta)(P_+-P_-)]=Q\beta\bigl(\E[f^2]+\E[\delta^2]\bigr).
+ \label{eq:app-kpi-edge}
+\end{equation}
+Indeed, $\E[\delta\mid\mathcal G]=0$ gives $\E[f\delta]=0$, and
+$\E[(f+\delta)Y]=\E[(f+\delta)\,\E(Y\mid\mathcal J)]=\E[(f+\delta)^2]$.
+Expected profit is therefore the sum of two parts, with no cross term. The
+first, $\E[f^2]$, is open to anyone who observes the price and has an estimate
+of $b$. If no desk learns from the price and the price reveals $\bar x$, it
+equals $b^2(\bar k^2v_0+v_e)$. The second, $\E[\delta^2]$, is the reduction in
+mean squared forecast error for $K-\bar x$ from adding John's information. It
+is the part to credit to his research. A position of $Q\delta$ shares earns
+$Q\beta\,\E[\delta^2]$ and leaves the public part to others. The full rule
+covers costs in expectation if $\beta\,\E[(f+\delta)^2]>c\,\E[|f+\delta|]$.
+With an estimated signal $\widehat y$, the corresponding test is
+$\beta\,\E[\widehat yY]>c\,\E[|\widehat y|]$.
+
+\paragraph{Desks that trade the reaction.}
+The desks so far bid on what they think the business is worth. John instead
+forecasts the reaction and closes after the release, as does capital that is
+active only around earnings. Call such a desk an \emph{event desk}. It expects
+to close at $P_+$, so under the same risk charge it bids
+$n_i^-=d_i(\E_i[P_+]-P_-)$ and is flat afterward. Let $\mathcal H$ be the set
+of desks that hold on valuation, with
+$D_{\mathcal H}=\sum_{i\in\mathcal H}d_i$ and
+$\bar a_{\mathcal H}=\sum_{i\in\mathcal H}d_ia_i/D_{\mathcal H}$. After the
+release only they hold the supply, so
+\begin{equation}
+ P_+=L+\beta K,\qquad L=\bar a_{\mathcal H}-\frac{S}{D_{\mathcal H}} .
+ \label{eq:app-kpi-level}
+\end{equation}
+The release reveals $K$. An event desk that knows $L$ and $\beta$ therefore
+needs no view on what other desks believe: $\E_i[P_+]=L+\beta x_i$. Sum the
+bids of all desks at the first auction, with $D$, $w_i$ and $\bar x$ defined
+over all of them as before. Then $P_-=L+\beta\bar x$, and
+\eqref{eq:app-kpi-price} holds with the same priced forecast. Event desks
+change the level of both prices, through $L$, and leave the priced forecast
+unchanged.
+
+At the clearing price an event desk holds $d_i\beta(x_i-\bar x)$ shares, long
+if its forecast exceeds the priced forecast and short otherwise, and it is
+flat after the release whatever the report. John follows this rule, as an
+event desk too small to move $\bar x$. If event desks misjudge $L$, the priced
+forecast rises by their weighted error
+$\sum_{i\notin\mathcal H}w_i(\widehat L_i-L)/\beta$.
+
+With desk-specific $\beta_i$, an event desk's own sensitivity does not enter
+its bid. It is paid on the holders' reaction,
+$\E_i[P_+]=L+\bar\beta_{\mathcal H}x_i$ with
+$\bar\beta_{\mathcal H}=\sum_{i\in\mathcal H}d_i\beta_i/D_{\mathcal H}$, and
+\begin{equation}
+ P_+-P_-=\bar\beta_{\mathcal H}(K-\bar x_*),\qquad
+ \bar x_*=\sum_{i\in\mathcal H}\frac{d_i\beta_i}{D\bar\beta_{\mathcal H}}\,x_i
+ +\sum_{i\notin\mathcal H}\frac{d_i}{D}\,x_i .
+ \label{eq:app-kpi-event-beta}
+\end{equation}
+The weights sum to one. A holder counts in proportion to its own sensitivity,
+and an event desk as if it had the holders' average, because it bids on what
+holders will pay for a point of sales. That amount depends on how long holders
+expect a surprise to last, and desks can still disagree about persistence when
+all of them know $K$. An event desk therefore needs a view of what holders
+will believe about the persistence of the surprise, even though it needs no
+view of what they believed about the number.
+
+\paragraph{Desks that are flat before the release.}
+Some desks may not carry a position through a release. Add an earlier auction
+at price $P_0$. A share $\lambda$ of the capacity there belongs to
+\emph{run-up desks}, which close their positions at $P_-$. The other desks bid
+at both auctions as above and set $\bar x$. A run-up desk is paid on
+$P_-=L+\beta\bar x$, so sales matter to it only through what other desks will
+believe. Let $h_i$ be its forecast of $\bar x$ and $\bar h$ the
+capacity-weighted mean of the $h_i$. Clearing the early auction gives
+\begin{equation}
+ P_0=L+\beta\bar x_0,\qquad \bar x_0=(1-\lambda)\bar x+\lambda\bar h,\qquad
+ P_--P_0=\beta\lambda(\bar x-\bar h).
+ \label{eq:app-kpi-runup}
+\end{equation}
+With the Gaussian forecasts above and errors independent across desks, a
+run-up desk with sales forecast $x_i$ expects
+$h_i=\mu_0+\bar k(x_i-\mu_0)$. It knows the others shrink their readings, so
+it expects the priced forecast to move only a fraction $\bar k$ as far from
+$\mu_0$ as its own forecast has. Averaging over the errors,
+\begin{equation}
+ \begin{aligned}
+ \E[\bar x_0-\mu_0\mid K]&=\bar k\bigl[1-\lambda(1-\bar k_R)\bigr](K-\mu_0),\\
+ \E[P_--P_0\mid K]&=\beta\lambda\bar k(1-\bar k_R)(K-\mu_0),
+ \end{aligned}
+ \label{eq:app-kpi-drift}
+\end{equation}
+where $\bar k_R$ is the mean gain of the run-up desks. This is the beauty
+contest of \citet{allen2006beauty}: a price set by forecasts of forecasts
+overweights public information. On average the early priced forecast, the
+final priced forecast and the report line up in that order away from $\mu_0$.
+The stock drifts toward the report, and a priced forecast read from an early
+price sits too close to $\mu_0$.
+
+\paragraph{A numerical example.}
+Three desks set the price of the restaurant stock. John is small enough to
+trade at their clearing price. Assume $\beta=\$2$ per percentage point of
+sales growth. The desks' forecasts and capacities before the release are shown
+below.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Desk & Forecast $x_i$ & Shares per \$1, $d_i$ & Weight $w_i$ & Trade on release\\
+\midrule
+A & 4\% & 1,000 & 25\% & $+4{,}000$ shares\\
+B & 6\% & 1,000 & 25\% & $0$\\
+C & 7\% & 2,000 & 50\% & $-4{,}000$ shares\\
+\bottomrule
+\end{tabular}
+\end{center}
+The priced forecast is $0.25(4)+0.25(6)+0.50(7)=6$. At a \$100 entry price, a
+report of 5\% moves the price by $\$2(5-6)=-\$2$, to \$98. If John expected
+5\% and estimated the priced forecast at 6\%, he shorts. With round-trip costs
+of \$0.20 per share, he realizes \$1.80 per share. Using the 4\% published
+consensus as the number to beat would have led him to buy on the same business
+forecast.
+
+A trader with no view on sales who forecasts from the price would have bought.
+Take the published 4\% as the public mean $\mu_0$, and suppose the desks share
+enough data that $b=0.07$. The stock is priced for two points more than
+$\mu_0$, so $f=0.14$ points, worth an expected \$0.29 per share. John's two
+forecasts give $x_J-h_J=-1=f+\delta$, so the part due to his research is
+$\delta=-1.14$ points. Of the \$2 he makes per share before costs, attribution
+credits \$2.29 to his research and charges \$0.29 to the public part, which
+was long.
+
+Desk A buys as the price falls. Sales beat its own forecast by one point, so
+its valuation rises \$2 while the stock price falls \$2. The gap between its
+valuation and the price widens by \$4, enough to buy 4,000 shares. Desk B cuts
+its valuation by \$2, the same as the price decline, and does not trade. Desk
+C sells 4,000 shares, and the trades sum to zero. In general, subtracting each
+desk's two demand schedules and using \eqref{eq:app-kpi-price} gives
+\begin{equation}
+ \Delta n_i=d_i\beta(\bar x-x_i),\qquad
+ \underbrace{\tfrac12\sum_i|\Delta n_i|}_{\text{shares changing hands}}
+ =\tfrac{\beta}{2}\sum_i d_i|x_i-\bar x|.
+ \label{eq:app-kpi-volume}
+\end{equation}
+The mean forecast sets the number to beat, and the dispersion around that mean
+determines how much stock investors trade among themselves. In this example,
+even a 6\% report would induce the same 4,000-share transfer at an unchanged
+price. Volume that does not depend on the report is a consequence of the
+common sensitivity and the fixed demand slopes. Desk C's trade is also the
+trade of an event desk with the same forecast and capacity, which is long
+$d_C\beta(x_C-\bar x)=4{,}000$ shares into the release and flat after it.
+
+\paragraph{Volume and the size of the surprise.}
+Announcement volume rises with the absolute size of the surprise
+\citep{bamber2011trading}. Differences in sensitivity among the holders
+produce this pattern. Subtract each holder's schedules and use
+$P_+-P_-=\bar\beta(K-\bar x_\beta)$:
+\begin{equation}
+ \Delta n_i
+ =\underbrace{d_i(\beta_i-\bar\beta)(K-\bar x_\beta)}_{\text{sensitivity}}
+ +\underbrace{d_i\beta_i(\bar x_\beta-x_i)}_{\text{disagreement}}.
+ \label{eq:app-kpi-volume2}
+\end{equation}
+Each term sums to zero across desks. The second is the trade in
+\eqref{eq:app-kpi-volume}. The first is zero when all desks share one $\beta$.
+When sensitivities differ, desks that value a point of sales above the average
+buy after a beat from desks that value it below. Shares changing hands,
+$\tfrac12\sum_i|\Delta n_i|$, are convex and piecewise linear in $K$. At a
+report equal to the priced forecast they are
+$\tfrac12\sum_id_i\beta_i|x_i-\bar x_\beta|$, trade without a price change
+\citep{kandel1995differential}. For large surprises they grow by
+$\tfrac12\sum_id_i|\beta_i-\bar\beta|$ shares per point.
+\citet{kim1991trading} derive a related term, the absolute price change times
+the dispersion of precision across investors. A desk less sure of the trend
+revises more on a given report, which is one source of differences in
+$\beta_i$.
+
+Suppose Desk B values a point of sales at \$3.50 and Desks A and C at \$1.50.
+Then $\bar\beta=\$2$ and $\bar x_\beta=6$ as before, so the price moves as in
+the first example and only the trades differ.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Report $K$ & Price move & Desk A & Desk B & Desk C & Shares changing hands\\
+\midrule
+4\% & $-\$4$ & $+4{,}000$ & $-3{,}000$ & $-1{,}000$ & 4,000\\
+5\% & $-\$2$ & $+3{,}500$ & $-1{,}500$ & $-2{,}000$ & 3,500\\
+6\% & $0$ & $+3{,}000$ & $0$ & $-3{,}000$ & 3,000\\
+7\% & $+\$2$ & $+2{,}500$ & $+1{,}500$ & $-4{,}000$ & 4,000\\
+8\% & $+\$4$ & $+2{,}000$ & $+3{,}000$ & $-5{,}000$ & 5,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Volume is lowest at the priced forecast and rises on both sides, by 1,000
+shares per point above it and 500 below. Far enough out both slopes reach
+$\tfrac12\sum_id_i|\beta_i-\bar\beta|=1{,}500$. Desk B, the most sensitive,
+sells misses and buys beats. An event desk adds nothing to the first term. It
+bids with the holders' average sensitivity and unwinds
+$d_i\bar\beta_{\mathcal H}(x_i-\bar x_*)$ shares whatever the report.
+
+\paragraph{Other news in the same report.}
+Suppose the 5\% report also reveals that fewer discounts were needed to
+attract customers. If the margin news lifts the desks' weighted valuation of
+the rest of the business by \$3 per share, the stock gains \$1 despite missing
+the 6\% priced forecast. More generally, allow the non-KPI valuations and the
+supply that active investors must absorb to change, while keeping $d_i$ and
+$\beta$ fixed. Then
+\begin{equation}
+ \Delta P=\beta(K-\bar x)+\sum_i w_i\Delta a_i-\frac{\Delta S}{D}.
+ \label{eq:app-kpi-other-news}
+\end{equation}
+John can forecast this second component too, by asking what a given sales
+report will tell buyers about margins or guidance and how much that will
+change what they are willing to pay.
+
+\paragraph{Conclusions.}
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+\item A stock responds to the report less the priced forecast, and the priced
+forecast is an average of forecasts weighted by the capital behind them. It
+describes the investors in the stock as much as the business. John's research
+on sales told him the report. It took a second estimate, of what the holders
+expected, to tell him to short.
+\item An average of forecasts stops short of what the forecasters jointly
+know. The gap between the report and the priced forecast is therefore partly
+predictable from the price. That part is open to anyone, and it shrinks as
+more capital learns from the price. Research is paid only for what it adds
+beyond it, the improvement in the forecast of the gap in
+\eqref{eq:app-kpi-edge}. A signal that moves the estimate of the report and of
+the priced forecast together earns nothing, however accurate it is about
+sales.
+\item After the release every desk knows the number, and desks can still
+disagree about what it is worth. A desk that holds through the release needs
+no view of what others believe about the number, and the number to beat is the
+same whether the capital in the stock is patient or not. Beliefs about beliefs
+enter before the release, for desks that must sell into the run-up, and after
+it, in the value holders attach to a point of surprise.
+\item The mean of the forecasts sets the price, and their dispersion sets the
+volume. Shares change hands even when the report equals the priced forecast,
+so an unchanged price is not a sign of agreement. Volume that grows with the
+size of the surprise shows that holders also disagree about what a point is
+worth.
+\end{enumerate}
+
+\subsection{Bayesian Shrinkage, Whisper Transfer, and Distillation}
+\label{app:variant}
+
+Suppose your sales estimate is above published consensus. The revision
+to your valuation depends on the accuracy of your research and how much
+of its error you share with the market. The return you can earn at the
+release also depends on how much of the sales beat buyers already expect.
+
+Let $\bar v=v+e$ be the active market's estimate of terminal value $v$, the
+average valuation of equation~\eqref{eq:app-map-price}, and
+$s=v+\epsilon$ the analyst's estimate. Use a flat prior on the real line for $v$ and
+assume centered, jointly Gaussian errors with standard deviations $\sigma_e$ and
+$\sigma_\epsilon$ and correlation $\varrho$. The observed disagreement is
+$d=s-\bar v$. The correction we would like to make to consensus is
+$v-\bar v=-e$. With $\Var(d)>0$, the Gaussian update weights the disagreement
+by its regression slope for that correction, giving
+\begin{equation}
+  \E^A[v\mid\bar v,s]=\bar v+w d,\qquad
+  w=\frac{\Cov(-e,d)}{\Var(d)}
+   =\frac{\sigma_e^2-\varrho\sigma_e\sigma_\epsilon}
+          {\sigma_e^2+\sigma_\epsilon^2-2\varrho\sigma_e\sigma_\epsilon}.
+  \label{eq:app-shrinkage}
+\end{equation}
+For independent errors, write $\tau_M=1/\sigma_e^2$ and
+$\tau_A=1/\sigma_\epsilon^2$ for the two precisions. Then
+$w=\tau_A/(\tau_M+\tau_A)$. If the analyst's error has twice the market's
+standard deviation, a \$5 difference justifies a \$1 revision. With the same
+error scales, shared sourcing that raises $\varrho$ to $1/2$ gives the
+analyst zero weight. Above that threshold the sign reverses, since a large
+positive $d$ then tends to accompany an excessively optimistic consensus.
+
+For independent errors the estimated correction $\hat d=wd$ satisfies
+$\E[\hat d(v-\bar v)]=w\sigma_e^2$ and $\Var(\hat d)=w\sigma_e^2$.
+The first quantity is proportional to expected gross profit for a position
+proportional to $\hat d$ that captures the full valuation correction.
+Across repetitions of the forecast errors its information coefficient is
+\begin{equation}
+  \IC=\Corr(\hat d,v-\bar v)=\sqrt{w}
+      =\sqrt{\frac{\tau_A}{\tau_M+\tau_A}} .
+  \label{eq:app-ic}
+\end{equation}
+
+The precision of the market forecast depends on whose estimates carry
+weight and how strongly their errors are correlated. Suppose each
+investor's error has variance $\sigma_0^2$, every pair has
+correlation $r\in[0,1]$, and investor $i$ has share $w_i$ of active risk
+capacity, with $\sum_i w_i=1$. Summing the individual variances and
+cross-covariances gives
+\begin{equation}
+ \frac{1}{\tau_M}=\sigma_0^2\{r+(1-r)H\},\qquad H=\sum_i w_i^2 .
+ \label{eq:app-herfindahl}
+\end{equation}
+An equal-weight consensus of $I$ investors has $H=1/I$. Broadening the group
+diversifies the individual errors down to a common error floor of
+$r\sigma_0^2$. Concentrating capital in a few hands raises $H$.
+
+For a research team with a fixed budget, broader coverage leaves less
+research time per stock. Suppose the team can buy $K$ units of precision
+per year, divided equally among $N$ independent stocks with the same market precision.
+Using the Fundamental Law approximation with full implementation gives
+\begin{equation}
+ \IR^2\ \approx\ \sum_{n=1}^N \IC_n^2
+    = N\,\frac{K/N}{\tau_M+K/N}
+    = \frac{K}{\tau_M+K/N}<\frac{K}{\tau_M}.
+ \label{eq:app-budget}
+\end{equation}
+More names give more bets and less information per bet. The expression
+approaches a ceiling even if the team can initiate coverage for free. If
+each name first consumes $K_0$ units of the budget, with $0<K_0<K$, useful
+precision per name is $(K/N-K_0)_+$. Only $N<K/K_0$ can produce a positive
+information coefficient, so the best coverage size is finite in this model.
+
+A forecast can predict a beat against published consensus even when
+buyers already expect it. Let $S$ be reported sales less the published estimate, $F$ the forecast
+of $S$ available before the release, and $Y$ the residual return over the
+announcement. Center all three variables. Write $S=W+N$, where $W$ is the
+part already reflected in price (the whisper) and $N$ the innovation for
+the market. A simple model is
+\[
+ Y=\eta N+\epsilon_Y,\qquad F=aW+bN+\epsilon_F .
+\]
+Here $\eta>0$ is the price response to news. The four components $W,N,
+\epsilon_Y,\epsilon_F$ are mutually uncorrelated, with positive variances
+for $W$ and $N$. The loading $b$ describes how well a forecast made
+\emph{before} the release anticipates the eventual innovation.
+
+For example, if $F=W$, $Y=N$, and $W$ and
+$N$ have equal variances, both $\Corr(F,S)$ and $\Corr(S,Y)$ equal
+$1/\sqrt{2}$. Yet $\Corr(F,Y)=0$. The forecaster identified exactly the
+part of the sales beat that buyers had already anticipated.
+
+For a general diagnostic, let $O$ be a historical score computed with the
+reported numbers and $X$ its counterpart computed with pre-release forecasts.
+Write $\rho_{AB}=\Corr(A,B)$ and $q$ for the correlation between the
+residuals of $X$ and $Y$ after each is linearly projected on $O$.
+For positive residual variances, expanding the covariance of the fitted
+parts and the residuals gives the exact identity
+\begin{equation}
+ \rho_{XY}=\rho_{XO}\rho_{OY}
+       +q\sqrt{(1-\rho_{XO}^2)(1-\rho_{OY}^2)} .
+ \label{eq:app-transfer}
+\end{equation}
+Multiplying the two observed correlations amounts to assuming $q=0$.
+A negative residual correlation can cancel a positive product completely.
+The required $q$ lies in $[-1,1]$ exactly when $\rho_{XO}^2+\rho_{OY}^2\le1$.
+
+For the sales model, put $X=F$, $O=S$ and let
+$\omega=\Var(W)/\Var(S)$ be the priced share of surprise variance. With
+nonzero denominators, the observed transfer ratio is
+\begin{equation}
+ \tau\equiv\frac{\rho_{FY}}{\rho_{FS}\rho_{SY}}
+   =\frac{b}{\bar b},\qquad
+ b=\frac{\Cov(F,Y)}{\Cov(S,Y)},\qquad
+ \bar b=\frac{\Cov(F,S)}{\Var(S)}=a\omega+b(1-\omega).
+ \label{eq:app-tau}
+\end{equation}
+The return isolates the loading on news because it covaries only with $N$
+among the two components of $S$. This is the instrumental-variables slope
+of $F$ on $S$ using $Y$ as the instrument. Common exposure to other
+announcement news would violate the exclusion assumption. A ratio close
+to zero means that little of the measured earnings-forecast slope carries
+over to unpriced news.
+
+\begin{proposition}[Pre-release price moves and trading costs]
+\label{prop:app-whisper}
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+\item Suppose the pre-release residual return is $D=\eta W+Z$, where
+$Z$ is centered order pressure with positive variance, uncorrelated with
+the four components above. If a fraction $\phi\in[0,1]$ of the pressure
+persists through the release, the event return is
+$Y=\eta N-(1-\phi)Z+\epsilon_Y$. For a pure-whisper forecast $F=W$,
+controlling for $D$ still leaves a negative residual association between
+$F$ and $Y$ after controlling for the reported surprise, whenever $\phi>0$.
+\item Suppose increasing the passive ownership share $p$ lowers the priced
+share $\omega(p)$ and raises the quadratic execution-cost coefficient
+$\Lambda(p)$, with $\omega'(p)<0$ and $\Lambda'(p)>0$. Hold $a>b>0$, $\eta$, $\Var(S)$ and the noise variances fixed.
+Both the transfer ratio and the gross return slope
+$\mu=\Cov(F,Y)/\sqrt{\Var(F)}$ rise with $p$. At a fixed trade scale $Q>0$,
+net profit rises locally if $\mu'(p)>\tfrac12 Q\Lambda'(p)$ and falls if
+the inequality reverses.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first claim let $f$ be the residual of $F$ on $D$, and $s,y$ the
+corresponding residuals of $S,Y$. Substituting $Z=D-\eta W$ gives
+$s=f+N$ and $y=\eta s-\phi\eta f+\epsilon_Y$. Project once more on $s$.
+The residual $f_*$ of $f$ on $s$ has variance
+$h=\Var(f)\Var(N)/[\Var(f)+\Var(N)]>0$. The residual of $y$ is therefore
+$-\phi\eta f_*+\epsilon_Y$, which gives
+\begin{equation}
+ \Cov(f_*,\,y-\operatorname{proj}_s y)=-\phi\eta h .
+ \label{eq:app-drift}
+\end{equation}
+The corresponding partial correlation is
+$-\phi\eta\sqrt h/\sqrt{\phi^2\eta^2h+\Var(\epsilon_Y)}$ when defined.
+Thus even fully persistent pressure ($\phi=1$) contaminates the pre-release
+price as a measure of what buyers already knew.
+
+For the second claim, as $\omega$ falls, $\bar b=b+(a-b)\omega$ falls. The
+numerator of $\mu$ is $\eta b(1-\omega)\Var(S)$ and rises, while its
+squared denominator is $[a^2\omega+b^2(1-\omega)]\Var(S)+\Var(\epsilon_F)$
+and falls. For a trade $x=QF/\sqrt{\Var(F)}$ the expected profit after
+costs is $\E[xY-\Lambda x^2/2]=Q\mu-\Lambda Q^2/2$. Differentiating gives
+the threshold. The same improvement in a forecast can pay for execution
+at a small size and fail to cover it at a large one.
+\end{proof}
+
+A desk placing an order before the release has only a forecast of sales.
+Applying a regression fitted on reported sales assigns every dollar of
+forecast beat the historical price response to a dollar of reported beat.
+An archive of pre-release forecasts lets the desk estimate the response
+to a forecast beat directly.
+
+\begin{proposition}[Forecast inputs and training with realized outcomes]
+\label{prop:app-lupi}
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+\item Let $\beta_{\rm PP}$ be the slope of $Y$ on reported $S$ (the perfect-prognosis regression), and
+$\beta_{\rm MOS}$ the slope of $Y$ on forecast $F$ (model output statistics).
+Write $\MSE(U)=\E[(Y-U)^2]$. For centered variables with finite, positive
+variances,
+\begin{equation}
+ \MSE(\beta_{\rm PP}F)-\MSE(\beta_{\rm MOS}F)
+   =(\beta_{\rm PP}-\beta_{\rm MOS})^2\Var(F).
+ \label{eq:app-mos}
+\end{equation}
+For a pure whisper $\beta_{\rm MOS}=0$. Adding $\beta_{\rm PP}F$ to a
+centered return forecast $G$ uncorrelated with $F$ multiplies its $\IC$ by
+$[1+\beta_{\rm PP}^2\Var(F)/\Var(G)]^{-1/2}$.
+
+\item Let $\mathcal I$ denote all information available at the trade,
+$K$ a vector of numbers to be released, and $\hat K=\E[K\mid\mathcal I]$.
+A realized-input return score $g(K)$ may also use controls known at the
+trade, suppressed here. Write $\E_-[\,\cdot\,]=\E[\,\cdot\mid\mathcal I]$.
+Adding and subtracting the mean score gives
+\begin{equation}
+ g(\hat K)-\E_-Y
+  =\bigl[g(\hat K)-\E_- g(K)\bigr]
+    +\bigl[\E_-g(K)-\E_-Y\bigr].
+ \label{eq:app-jensen}
+\end{equation}
+Averaging the score over the possible releases removes the first term,
+which comes from nonlinearity. The second persists whenever the score
+systematically misprices a beat given pre-release information.
+
+\item Historical releases can also supply a teacher score $O$. Train a
+predictor using only $\mathcal I$ as inputs and a weighted average of the
+two squared losses against $Y$ and $O$, with weight $\lambda\in[0,1)$ on
+the teacher. The unrestricted population forecast is
+$\E_-Y-\lambda\E_-(Y-O)$. A teacher that removes unpredictable return
+noise can give training targets with lower variance. Its conditional bias passes to the
+forecast in proportion to $\lambda$. In particular, a conditional-mean
+teacher $O=\E[Y\mid\Ipost]$ leaves the target intact by iterated expectations
+when $\mathcal I\subseteq\Ipost$. Its variance is smaller than $\Var(Y)$
+if some return noise remains after the release.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first result, expand the squared errors and use
+$\Cov(F,Y-\beta_{\rm MOS}F)=0$. In the pure-whisper example $F$ adds
+variance to $G$ and leaves $\Cov(G,Y)$ unchanged. For the second result,
+consider the second bracket. Suppose the desk knows $W$ and
+$\E_-N=\E_-\epsilon_Y=0$ in the baseline sales model. For
+$g(S)=\beta_{\rm PP}S$ the second bracket is $\beta_{\rm PP}W$.
+For the third result the conditional squared loss is minimized at the
+weighted conditional mean $(1-\lambda)\E_-Y+\lambda\E_-O$.
+In implementation, construct each historical teacher score with a model
+trained only on earlier, nonoverlapping event windows. Tune $\lambda$ on
+later held-out dates or estimate the residual correction $\E_-(Y-O)$
+from information available before the release.
+\end{proof}
+
+\subsection{Duration-Induced Beauty Contests, Catalysts, and Reflexivity}
+\label{app:beliefs}
+
+\citet{keynes1936general} compared professional investment to a newspaper
+competition in which readers choose the six prettiest faces from a hundred
+photographs, and the prize goes to the reader whose choice is nearest the
+average choice. A reader who wants the prize picks the faces she expects the
+others to pick, and the others do the same. A manager who sells before the
+business has paid out its cash is in the reader's position, because most of
+what she collects is the next buyer's bid. How much weight does the price
+then give to information that every investor has seen, against what each
+knows from her own research? And when is a manager whose forecast is better
+than the price paid for it? This section answers both questions for the
+Gordon stock of Section~\ref{app:gordon-bogle}.
+
+\paragraph{The share of the price recovered at sale.}
+An investor who buys a share and sells it $H$ periods later receives $H$
+dividends and the price the next buyer pays. Together they are her
+\emph{payoff}. In Section~\ref{app:gordon-bogle} news can change $g$ and
+$m$ between two dates. Here we assume that no news arrives, so that the market prices the
+stock with the same $g$ and $m$ at every date and earnings grow at $g$. The
+multiple at exit then equals the multiple at entry, $q_{t+H}=q_t=q$. Define
+\begin{equation}
+ \rho:=\frac{1+g}{1+m}=\frac{q}{q+\kappa},
+ \label{eq:app-rho}
+\end{equation}
+where the second equality follows from equation~\eqref{eq:gordon-multiple}.
+Earnings have grown at $g$ and the multiple has not changed, so the
+investor sells at
+\[
+ P_{t+H}=q_{t+H}\,e_{t+H}=q\,(1+g)^He_t=(1+g)^HP_t .
+\]
+The present value of the sale is $P_{t+H}/(1+m)^H=\rho^HP_t$, so today's
+price splits into
+\begin{equation}
+ P_t=\underbrace{\sum_{s=1}^{H}\frac{d_{t+s}}{(1+m)^s}}_{(1-\rho^H)\,P_t}
+    +\underbrace{\frac{P_{t+H}}{(1+m)^H}}_{\rho^H P_t}.
+ \label{eq:app-resale-share}
+\end{equation}
+The sale accounts for a fraction $\rho^H$ of the price and the dividends for
+the remaining $1-\rho^H$. For one period the fraction is $q/(q+\kappa)$,
+because per dollar of next period's earnings the investor receives $q$ from
+the sale and $\kappa$ in dividends. At a P/E of 20 and a payout of half of
+earnings, $\rho=20/20.5$, about $0.976$. The sale accounts for 97.6\% of the
+price if she holds for one year, 88\% for five years and 78\% for ten. The
+dividends reach half of the price only after about 28 years. An investor who
+sells sooner recovers more of the price she paid from the next buyer than
+from dividends.
+
+\paragraph{The Gordon duration.}
+The same split gives the effect of a revision. Number the periods so that
+period $j$ ends at date $t+j$, and suppose the required log return is one
+basis point higher in period $j$ alone. Only the cash flows paid at date
+$t+j$ or later are discounted at the higher rate. By
+equation~\eqref{eq:app-resale-share} with $H=j-1$, they account for a
+fraction $\rho^{j-1}$ of the price, so the price falls by $\rho^{j-1}$ basis
+points, to first order. A revision that lasts $H$ periods moves the price by
+the sum of these effects,
+\begin{equation}
+ \sum_{j=1}^{H}\rho^{j-1}=(1-\rho^H)\,D_G,\qquad
+ D_G:=\frac{1}{1-\rho}=\frac{1+m}{m-g},
+ \label{eq:app-gordon-duration}
+\end{equation}
+basis points. The \emph{Gordon duration} $D_G$ is the effect of a permanent
+revision, the limit as $H$ grows. A revision of log earnings growth has the
+same effect with the opposite sign, because higher growth in period $j$
+raises every dividend paid at date $t+j$ or later. For permanent revisions,
+\[
+ \frac{\partial\log q}{\partial\log(1+g)}=D_G,\qquad
+ \frac{\partial\log q}{\partial\log(1+m)}=-D_G .
+\]
+The duration is also the average date at which the stock pays its dividends,
+weighted by present value, because the dividend paid at date $t+s$ accounts
+for a fraction $(1-\rho)\rho^{s-1}$ of the price and
+$\sum_{s\geq 1}s\,(1-\rho)\rho^{s-1}=1/(1-\rho)$.
+
+In the example $D_G=41$. A required return one basis point higher lowers the
+price by one basis point if it lasts one year, by about 9 basis points if it
+lasts ten years, and by 41 if it is permanent. An earnings surprise that
+leaves later growth unchanged moves the price one for one, and a revision of
+the same size to permanent growth moves it 41 times as much.
+
+\paragraph{The bid of an investor who will sell.}
+The growth rate \emph{embedded} in a price is the constant rate at which the
+Gordon formula~\eqref{eq:gordon-multiple} returns that price. Growth rates
+are in logs from here on, so one more point of embedded growth is $D_G$ more
+points of log price.
+
+Let investor $i$ hold for $H$ periods and then sell, and write $\E_i$ for her
+expectation. Her forecast of growth applies to the $H$ periods in which she
+collects dividends, and by \eqref{eq:app-gordon-duration} a point of growth
+in those periods is worth $(1-\rho^H)D_G$ points of price. Growth after she
+sells reaches her only through the sale price. The sale is a fraction
+$\rho^H$ of her payoff, and a point of growth embedded in the sale price is
+worth $D_G$ points of that price. To first order, her valuation is therefore
+the Gordon price at the growth rate
+\begin{equation}
+ z_i=(1-\rho^H)\,\E_i[g]+\rho^H\,\E_i[z'],
+ \label{eq:app-embedded-growth}
+\end{equation}
+where $z'$ is the growth rate embedded in the price at which she sells, and
+$\rho$ and $D_G$ are evaluated at a growth rate near all the estimates. We
+call $z_i$ her \emph{bid}. It is the valuation $v_{i,t}$ of
+Section~\ref{app:map}, stated as a growth rate. With a one-year holding
+period in the example, her bid puts 2.4\% on her own forecast of the
+business and 97.6\% on her forecast of the next bid.
+
+\paragraph{The game.}
+Investors hold for $H$ periods and sell to a new cohort, which does the same.
+The growth rate $g$ is constant, and no investor knows it. All see a
+\emph{public estimate} $y=g+\epsilon_y$, such as management's guidance or
+the published consensus. Investor $i$ also has a \emph{private estimate}
+$s_i=g+\epsilon_i$ from her own research. The errors are independent
+Gaussians with mean zero and precisions $\tau_y$ and $\tau_x$, where a
+precision is an inverse variance, and investors know nothing else about $g$.
+All investors have the same capacity and the price carries no concession. By
+\eqref{eq:app-map-price} the price is then the average valuation, and to
+first order the growth rate $z$ embedded in it is the average bid. Each
+cohort has many investors, so their private errors average to zero. We make
+three further assumptions.
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+\item Every cohort holds for the same $H$ periods and has private estimates
+of the same precision.
+\item Investors bid on $y$ and $s_i$ alone, without also inferring $g$ from
+the price.
+\item The public estimate stays at $y$ from one cohort to the next unless a
+disclosure changes it. The earnings reported in between tell investors
+little about long-run growth.
+\end{enumerate}
+
+Write $\theta=\rho^H$. Equation~\eqref{eq:app-embedded-growth} is then
+investor $i$'s \emph{best response},
+$z_i=(1-\theta)\E_i[g]+\theta\E_i[z']$: the bid that is right for her given
+the bid she expects from the next cohort. An \emph{equilibrium} is a rule
+that gives each investor's bid as a function of $y$ and $s_i$ and is her best
+response when every other investor, in her cohort and in later ones, follows
+it. This is the \emph{beauty contest} game of \citet{morris2002social}, in
+which each player wants her action close to an unknown state and close to
+the average action of the others. In their game the weight on the others is a preference. Here it is
+the share of the price recovered at sale, which the P/E, the payout and the
+holding period determine. In Keynes's competition $\theta=1$.
+
+\paragraph{Common information.}
+Suppose first that investors have only the public estimate. Each forecasts
+growth at $y$ and knows that the others do. If the next cohort bids $z'$,
+this cohort bids $z=(1-\theta)y+\theta z'$, so $z-y=\theta(z'-y)$. The same
+holds between any two successive cohorts. The bid $n$ cohorts ahead
+therefore differs from $y$ by $(z-y)/\theta^{n}$, which grows without bound
+unless $z=y$. The price embeds the common forecast whatever the holding
+period. A short holding period changes who collects the dividends and leaves
+the price where it was. Resale affects the price only when investors know
+different things.
+
+\paragraph{Forecasts of forecasts.}
+Now give the investors their private estimates. Investor $i$'s forecast of
+growth is
+\[
+ \E_i[g]=y+k\,(s_i-y),\qquad k=\frac{\tau_x}{\tau_y+\tau_x},
+\]
+which is equation~\eqref{eq:app-kpi-forecast} with $y$ as the public mean.
+Write $\Ebar$ for the average of the investors' expectations. The private
+errors cancel in the average, so $\Ebar[g]=y+k(g-y)$, and the average
+forecast lies between the public estimate and the truth. Next let investor
+$i$ forecast that average. She does not know $g$ and puts her own forecast in
+its place, which gives $\E_i\bigl[\Ebar[g]\bigr]=y+k(\E_i[g]-y)=y+k^2(s_i-y)$.
+The average of these forecasts is $y+k^2(g-y)$. Each further round multiplies
+the weight on $g$ by $k$,
+\begin{equation}
+ \Ebar^{\,j}[g]=y+k^{\,j}\,(g-y),\qquad j=1,2,\dots,
+ \label{eq:app-iterated}
+\end{equation}
+where $\Ebar^{\,j}[g]$ is the average forecast of the average forecast, taken
+$j$ times. With equally precise estimates $k=1/2$, and the weights on the
+truth at the first three orders are $1/2$, $1/4$ and $1/8$. A private
+estimate tells an investor more about growth than about what other investors
+believe. Their beliefs rest on private estimates she has not seen, and her
+best guess of those is her own forecast, which already leans on $y$. The
+public estimate helps her forecast the next bid because the next buyers have
+seen the same number \citep{allen2006beauty}.
+
+\begin{proposition}[Public information and the resale horizon]
+\label{prop:app-ms-dcf}
+Let investors bid according to \eqref{eq:app-embedded-growth}, with weight
+$\theta\in[0,1)$ on the next cohort's bid, under the three assumptions above.
+Among rules that are linear in $y$ and $s_i$ and the same for every cohort,
+there is one equilibrium. The growth rate embedded in its price is
+\begin{equation}
+ z=w_{\rm pub}\,y+(1-w_{\rm pub})\,g,\qquad
+ w_{\rm pub}=\frac{\tau_y}{\tau_y+(1-\theta)\,\tau_x},
+ \label{eq:app-ms-dcf}
+\end{equation}
+and it is a weighted average of the forecasts of every order,
+\begin{equation}
+ z=(1-\theta)\sum_{j\geq 1}\theta^{\,j-1}\,\Ebar^{\,j}[g].
+ \label{eq:app-orders}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Averaging \eqref{eq:app-embedded-growth} over investors gives
+$z=(1-\theta)\Ebar[g]+\theta\Ebar[z']$. When every cohort uses the same rule
+$z'=z$, because $y$ and $g$ are unchanged and the private errors average to
+zero in each cohort. For a candidate $z=wy+(1-w)g$, investor $i$ forecasts
+$\E_i[z]=wy+(1-w)\E_i[g]$, so the coefficient on $g$ in $\Ebar[z]$ is
+$(1-w)k$. Equating coefficients on $g$ gives $1-w=(1-\theta)k+\theta(1-w)k$.
+Since $\theta k<1$ the solution is unique, $1-w=(1-\theta)k/(1-\theta k)$,
+and substituting $k$ gives \eqref{eq:app-ms-dcf}. For
+\eqref{eq:app-orders}, substitute the averaged equation into itself $n$
+times to obtain
+$z=(1-\theta)\sum_{j=1}^{n}\theta^{\,j-1}\Ebar^{\,j}[g]+\theta^n\Ebar^{\,n}[z]$.
+The last term vanishes as $n$ grows. By \eqref{eq:app-iterated} the
+coefficient of the series on $g$ is
+$(1-\theta)\sum_{j\geq1}\theta^{\,j-1}k^{\,j}=(1-\theta)k/(1-\theta k)$, as
+before.
+\end{proof}
+
+\paragraph{The weight on the public estimate.}
+Equation~\eqref{eq:app-orders} shows how the price is assembled. The weight
+$(1-\theta)\theta^{\,j-1}$ on the forecast of order $j$ is, by
+\eqref{eq:app-resale-share}, the fraction of the price that the $j$th cohort
+collects in dividends. The dividends of the first $H$ periods are valued at
+the investors' average forecast of growth. Those of the next $H$ periods are
+valued at their average forecast of the next cohort's average forecast, and
+so on through the later holders. The average order is
+$\sum_{j\geq1}j\,(1-\theta)\theta^{\,j-1}=1/(1-\rho^H)$, which is about
+$D_G/H$ when $H$ is short relative to $D_G$. This is the duration of the
+stock counted in holding periods. On average, a dollar of the price is paid
+out as a dividend to the holder that many places along the line. A stock of
+long duration
+held by investors who sell early is priced on forecasts of high order, and
+by \eqref{eq:app-iterated} those are close to the public estimate.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Holding period $H$, in years & 1 & 5 & 10 & 28 & no sale \\
+\midrule
+Share of the price recovered at sale, $\rho^H$ & 0.976 & 0.884 & 0.781 & 0.501 & 0 \\
+Average order of the forecasts, $1/(1-\rho^H)$ & 41.0 & 8.6 & 4.6 & 2.0 & 1 \\
+Weight of the price on the public estimate, $w_{\rm pub}$ & 0.976 & 0.896 & 0.820 & 0.667 & 0.500 \\
+\bottomrule
+\end{tabular}
+\caption{The beauty contest for a stock at a P/E of 20 that pays out half of
+its earnings ($\rho=0.976$, $D_G=41$), when the public and private estimates
+are equally precise. Each investor's own forecast of growth puts a weight of
+0.5 on the public estimate.}
+\label{tab:app-contest}
+\end{table}
+
+Table~\ref{tab:app-contest} gives the numbers for the stock of the example
+when the two estimates are equally precise. Each investor's forecast of
+growth puts half its weight on the public estimate. The price puts 97.6\% on
+it if investors hold for one year and 82\% if they hold for ten. A longer
+holding period lets more of the private research into the price. Suppose the
+public estimate of growth is 10 basis points too high. A price that embedded
+the average forecast would embed 5 basis points too much, and with $D_G=41$
+the stock would be about 2\% too expensive. With one-year holders the price
+embeds 9.8 basis points too much and the stock is about 4\% too expensive.
+In general the log multiple exceeds the one implied by the average forecast
+by $D_G\,[w_{\rm pub}-(1-k)]\,(y-g)$, to first order. The private errors
+average to zero, so the investors together know $g$, and the price is hardly
+more accurate than the public estimate.
+
+\paragraph{Learning from the price.}
+The second assumption is strong. In the model as written a single price would
+reveal $g$, since $z$, $y$ and $w_{\rm pub}$ determine it.
+\citet{allen2006beauty} treat the intermediate case. Their investors learn
+from the price as well, and random supply keeps the price from revealing
+everything. On average their price is still farther from the truth than the
+average forecast at every trading date but the last. When the supply is so
+noisy that the price reveals nothing, it becomes an average of forecasts of
+forecasts of the kind in \eqref{eq:app-iterated}, which is the case solved
+here. The sign of the effect does not depend on the second assumption, and
+its size does.
+
+\paragraph{The return to a correct forecast.}
+Take a manager whose research has told her $g$. A permanent owner who knew
+$g$ would pay the Gordon price at $g$, and the market price embeds $z$. In
+logs the gap between the two is $D_G(g-z)$. Suppose the public estimate is 10
+basis points too low. With one-year holders the gap is about 4\%. About 2
+points of it are the cash-flow part of equation~\eqref{eq:app-map-three},
+the manager's disagreement with the average forecast. The other 2 are the
+resale part, the amount by which investors bid below their own forecasts
+because they will sell to buyers who rely on the public estimate.
+
+The manager buys at a price that embeds $z_{\rm buy}$ and sells $H$ periods
+later at one that embeds $z_{\rm sell}$. By \eqref{eq:app-embedded-growth}
+her valuation embeds $(1-\rho^H)g+\rho^H\E^A[z_{\rm sell}]$, where $\E^A$ is
+her expectation. Her expected gain $G$ of equation~\eqref{eq:app-map-gain},
+as a fraction of the price $P$, is therefore, to first order,
+\begin{equation}
+ \frac{\E^A[G]}{P}
+ =D_G\Bigl[(1-\rho^H)\,(g-z_{\rm buy})
+   +\rho^H\,\bigl(\E^A[z_{\rm sell}]-z_{\rm buy}\bigr)\Bigr].
+ \label{eq:app-beliefs-alpha}
+\end{equation}
+This is equation~\eqref{eq:app-map-alpha} with no concession. The first term
+is \emph{carry}. Her dividends grow faster than the price assumed, and since
+$(1-\rho^H)D_G=1+\rho+\dots+\rho^{H-1}$ by \eqref{eq:app-gordon-duration},
+the carry is about $g-z_{\rm buy}$ per period. The second term is the present
+value of the change in the price between her purchase and her sale.
+
+When no disclosure is in prospect, $z_{\rm sell}=z_{\rm buy}=z$ and only the
+carry remains. The manager earns $g-z$ per period on a gap of $D_G(g-z)$,
+that is, the gap divided by the duration. On the stock that is 4\% too
+cheap she earns just under 10 basis points a year. The factor $1/D_G$ is
+$(m-g)/(1+m)$, close to the dividend yield, so this is
+equation~\eqref{eq:body-realization} of Chapter~\ref{ch:idioreturns} with a
+re-rating speed of zero. A correct forecast of growth earns little while the
+information behind it stays private.
+
+\paragraph{A scheduled disclosure.}
+Suppose that at a known date a new public estimate $y_c=g+\eta$ will appear,
+with an independent Gaussian error of precision $\tau_c$. An investor day at
+which management publishes long-term targets is an example, or the first
+accounts that report a new division separately. Practitioners call such a
+date a \emph{catalyst}. After the disclosure the public estimate is the
+precision-weighted mean of $y$ and $y_c$, its precision is
+$\tau_y+\tau_c$, and Proposition~\ref{prop:app-ms-dcf} applies with that
+precision. Number the cohorts backward from the disclosure. Cohort
+1 buys before the disclosure and sells after it, cohort 2 sells to cohort 1,
+and so on. Let $z_T$ be the growth rate embedded in the price cohort $T$
+pays, $z_0$ the rate embedded in the price at which cohort 1 sells, and $z$
+the rate of \eqref{eq:app-ms-dcf}, which holds when no disclosure is in
+prospect.
+
+The game is solved backward from the disclosure. By the proposition
+$g-z=w_{\rm pub}(g-y)$, and after the disclosure the same holds with the new
+public estimate and its precision. Given $g$ and $y$, the new public estimate
+is expected to lie a fraction $\tau_c/(\tau_y+\tau_c)$ of the way from $y$ to
+$g$. Combining the two,
+\[
+ \E[z_0\mid g,y]=z+\xi\,(g-z),\qquad
+ \xi=\frac{\tau_c}{\tau_y+(1-\theta)\tau_x+\tau_c}.
+\]
+On average the disclosure closes a fraction $\xi$ of the distance between
+the embedded growth rate and the truth. Now consider cohort 1. Investor $i$
+knows neither $g$ nor $z$ and expects to sell at
+$\E_i[z]+\xi\,\E_i[g-z]$. Her bid is
+$(1-\theta)\E_i[g]+\theta\E_i[z]+\theta\xi\,\E_i[g-z]$. The first two terms
+average to $z$, as in the proof of the proposition. For the third,
+$\Ebar[g-z]=w_{\rm pub}\Ebar[g-y]=k\,(g-z)$. The average investor expects the
+distance to be $k$ times what it is. Hence $z_1=z+\theta k\,\xi\,(g-z)$.
+Cohort 2 stands in the same relation to cohort 1, and repeating the step
+gives
+\begin{equation}
+ z_T=z+\xi\,(\theta k)^{T}\,(g-z),\qquad T=1,2,\dots
+ \label{eq:app-catalyst-path}
+\end{equation}
+The disclosure affects earlier prices with a weight that falls by the factor
+$\theta k$ for each holding period of distance. Each cohort gives weight
+$\theta$ to the price at which it will sell and expects the distance $g-z$ to
+be $k$ times its size. With $\theta=1$ and $\xi=1$ the weight on $g$ is
+$k^T$, the price of \citet{allen2006beauty} for an asset that pays once, at a
+known date, when the price reveals nothing.
+
+By \eqref{eq:app-catalyst-path} the expected change in the log price over
+cohort $T$'s holding period is
+\begin{equation}
+ D_G\,\E[z_{T-1}-z_T\mid g,y]
+ =\xi\,(1-\theta k)\,(\theta k)^{T-1}\,D_G\,(g-z).
+ \label{eq:app-catalyst-return}
+\end{equation}
+Take $k=1/2$, one-year holders and a disclosure that reveals $g$, so that
+$\xi=1$. The holding period that contains the disclosure closes 51\% of the
+gap $D_G(g-z)$, the one before it 25\%, and the two before that 12\% and
+6\%. On the stock that is 4\% too cheap the manager expects price changes of
+about 2\%, 1\%, 0.5\% and 0.25\% in those four years, and under 10 basis
+points a year of carry. The price moves toward $g$ before the disclosure
+although nothing new has been published. Each cohort bids closer to its
+private estimates than the one before, because the price at which it will
+sell gives them more weight. The same drift appears before an earnings
+release in equation~\eqref{eq:app-kpi-drift}. If investors hold for a quarter
+the fractions are almost the same, because $\theta$ is close to one in both
+cases, and they then describe quarters. The shorter the holding period of
+the investors in the stock, the closer to the date the price moves.
+
+The fraction $\xi$ depends on how much the disclosure adds to what is
+already public. An investor with no private estimate would move her forecast
+a fraction $\tau_c/(\tau_y+\tau_c)$ of the way to $y_c$. When investors sell
+early $(1-\theta)\tau_x$ is small, and $\xi$ is close to that fraction. With
+$\tau_y=\tau_x=1$, $\tau_c=2$ and one-year holders, $\xi=0.66$ against
+$0.67$. The price had given private estimates little weight, so it responds
+to the disclosure much as the public estimate does. A disclosure as precise
+as the existing public estimate closes about half of the gap. One that adds
+little to what is public closes little of it, however much the disclosed
+fact matters to the business.
+
+\paragraph{Odds and prices.}
+For an event with a few outcomes, such as a permit decision, the manager's
+expected return has two terms. For outcome $s$, let $\pi_s^M$ be the
+market's probability and $P_s^M$ the price it expects to follow. Use the
+superscript $A$ for the manager's forecasts. If $P_0=\sum_s\pi_s^MP_s^M$,
+adding and subtracting $\sum_s\pi_s^AP_s^M$ gives
+\begin{equation}
+ \frac{\E^A[P_1]-P_0}{P_0}
+ =\frac{1}{P_0}\left[
+ \underbrace{\sum_s(\pi_s^A-\pi_s^M)P_s^M}_{\text{different odds}}
+ +\underbrace{\sum_s\pi_s^A(P_s^A-P_s^M)}_{\text{different prices given the outcome}}
+ \right].
+ \label{eq:app-odds}
+\end{equation}
+Take the manager of Section~\ref{app:map}, whose research has uncovered a
+contract that will lift profits for five years and who must sell after next
+quarter's report. The market gives even odds that management will disclose
+the contract's margin on the call, and expects \$120 if it does and \$80 if
+it confirms only the revenue, so the stock trades at \$100. She puts the
+odds of disclosure at 60\%, and she expects buyers to pay \$125 once they
+see the margin. The first term is $0.1\times 120-0.1\times 80=\$4$ and the
+second is $0.6\times 5=\$3$, an expected return of 7\%. In the model of the
+scheduled disclosure the manager and the market agree on the price that
+follows each value of $y_c$, and the manager expects a different $y_c$, so
+her whole expected gain is in the first term. The second term is earned by
+a manager who knows better than the market how buyers will respond to a
+given disclosure, for instance how precise they will take it to be.
+Section~\ref{sec:simple-model-of-catalyst} works an example with two
+outcomes.
+
+\paragraph{Peer incentives and reflexivity.}
+Two other forces put weight on the average bid, and they enter the game
+where resale does. A manager who is paid for her return relative to her
+peers has a reason to bid as they do. Following \citet{morris2002social}, let
+her bid put weight $\omega\in[0,1)$ on the average bid she expects from her
+peers and $1-\omega$ on her valuation \eqref{eq:app-embedded-growth}.
+
+The share price can also change the business it finances, an effect known
+as \emph{reflexivity} \citep{bond2012real}. A company whose shares are
+expensive can raise capital
+on good terms and use it to retire debt or to invest. Let $g_0$ be the growth
+rate of the business when the price embeds exactly that rate, and suppose a
+price that embeds $z$ moves growth a fraction $\gamma_{\rm ref}\in[0,1)$ of
+the way toward $z$, so that $g=g_0+\gamma_{\rm ref}(z-g_0)$. The estimates
+$y$ and $s_i$ are now estimates of $g_0$, and
+$\E_i[g]=(1-\gamma_{\rm ref})\E_i[g_0]+\gamma_{\rm ref}\E_i[z]$. With both
+forces the bid is $(1-\theta)\E_i[g_0]+\theta\E_i[z]$, where
+\begin{equation}
+ 1-\theta=(1-\rho^H)\,(1-\omega)\,(1-\gamma_{\rm ref}),
+ \label{eq:app-theta}
+\end{equation}
+and Proposition~\ref{prop:app-ms-dcf} holds with this $\theta$ and $g_0$ in
+place of $g$. Peer incentives and reflexivity act on the price as a shorter
+holding period would. In dollars, a business worth $V_0$ when its price
+equals its value is worth $V(P)=V_0+\gamma_{\rm ref}(P-V_0)$ at the price
+$P$, and the gap is $P-V(P)=(1-\gamma_{\rm ref})(P-V_0)$. If a company
+originally worth \$100 trades at \$110 and can use the high price to add \$4
+of value per share, a short seller who expects convergence should value the
+remaining decline at \$6 per share before costs.
+
+Imitation in \emph{holdings} has a different implication. With identical
+risk costs, let $h_i$ be investor $i$'s holding above its baseline allocation
+and $\bar h$ its average. Adding a quadratic cost $\psi(h_i-\bar h)^2/2$
+adds $\psi(h_i-\bar h)$ to the investor's marginal cost. Those marginal
+terms sum to zero. The penalty can bring positions closer together while
+leaving the clearing price \eqref{eq:app-map-price} unchanged.
+
+\paragraph{Conclusions.}
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+\item If investors share their information, the price embeds their common
+forecast whatever the holding period. Resale changes the price only when
+investors know different things, because each must then forecast what the
+others will pay.
+\item With private information the price is an average of forecasts of
+forecasts, one order for each change of hands before the cash is paid. The
+average order is the duration counted in holding periods, about $D_G/H$. For
+a stock at 20 times earnings held one year at a time, the price puts 97.6\%
+of its weight on the public estimate when the investors' own forecasts put
+50\% on it. Most of what their research has found is missing from the price.
+\item A manager who knows the growth rate earns the gap divided by the
+duration in each period, about 10 basis points a year on a stock that is 4\%
+too cheap. She is paid the rest when her information becomes public.
+\item A disclosure at a known date closes a fraction $\xi$ of the gap on
+average, and $\xi$ is close to the weight the disclosure receives in the
+public estimate. Its effect on earlier prices falls by the factor $\theta k$
+per holding period, so the price drifts toward the manager's forecast before
+the date and most of her return comes in the last one or two holding periods.
+Before buying on a forecast she should ask what will be disclosed, when, and
+how much it adds to what buyers already know.
+\item Pay that depends on peers and a business that depends on its share
+price both raise the weight on the average bid, as a shorter holding period
+would, by equation~\eqref{eq:app-theta}.
+\end{enumerate}
+
+\subsection{The Price Impact of an Index Purchase}
+\label{app:flows}
+
+Suppose an index fund buys one percent of a company's float. The price
+increase needed to fill the order depends on how many shares the other
+holders will sell for each dollar the fund raises its bid.
+
+Call the other holders the \emph{informed} investors. They are the
+investors of Section~\ref{app:linear} who limit risk. They share a forecast
+$\hat P$ of the end-of-period share price plus any dividends, and at
+today's price $P$ their expected return is
+$r_{\mathrm{fund}}=(\hat P-P)/P$. By
+equation~\eqref{eq:app-linear-risk}, investor $i$ wants to hold
+$q_i^\star=(\hat P-P)/(\gamma_iP^2\sigma^2)$ shares, where $\gamma_i$ is
+her risk aversion and $\sigma^2$ the return variance. Suppose the index
+order leaves investors' forecasts of the dollar payoff per share unchanged.
+Then $P\sigma$, the standard deviation of that payoff, stays fixed as the
+bid changes. Summing across investors gives their demand in shares,
+\begin{equation}
+  Q_{\mathrm{informed}}=\sum_i q_i^\star=K(\hat P-P),
+  \label{eq:Q_informed}
+\end{equation}
+where aggregate market depth is
+\begin{equation}
+  K=\frac{1}{P^2\sigma^2}\sum_i\frac{1}{\gamma_i}.
+\end{equation}
+A one-dollar increase in price induces informed investors to sell $K$
+shares. At a given price, higher return volatility or greater risk aversion
+reduces the number of shares they will sell for the same price increase.
+Given their payoff estimate and a positive valuation gap, observed holdings imply
+\begin{equation}
+  K=\frac{Q_{\mathrm{informed}}}{\hat P-P}.
+\end{equation}
+Holdings alone cannot distinguish a large valuation gap from deep demand.
+
+Let $Q_{\mathrm{float}}$ be the fixed number of shares available and
+$Q_{\mathrm{index}}$ the shares held by the index fund. Informed investors
+must hold the rest. Substituting their demand gives the clearing price,
+\begin{equation}
+ K(\hat P-P)=Q_{\mathrm{float}}-Q_{\mathrm{index}},
+ \qquad P=\hat P-\frac{Q_{\mathrm{float}}-Q_{\mathrm{index}}}{K}.
+\end{equation}
+This is equation~\eqref{eq:app-map-price} for investors with the common
+valuation $\hat P$, capacity $D=K$ and supply
+$S=Q_{\mathrm{float}}-Q_{\mathrm{index}}$.
+Suppose the fund now buys $\Delta Q$ shares (a sale has $\Delta Q<0$).
+With the payoff distribution and risk aversions fixed, the price change
+that clears the order is $\Delta P=\Delta Q/K$.
+Using the price and the positive informed holdings just before the order,
+equation~\eqref{eq:Q_informed} gives the price return in terms of the
+fraction of total float bought,
+\begin{equation}
+ r_{\mathrm{flow}}:=\frac{\Delta P}{P}
+ =r_{\mathrm{fund}}\,
+   \frac{Q_{\mathrm{float}}}{Q_{\mathrm{informed}}}\,
+   \frac{\Delta Q}{Q_{\mathrm{float}}}.
+ \label{eq:app-float-impact}
+\end{equation}
+The equality is exact under linear share demand. Suppose the stock trades
+at \$100, the expected payoff is \$110, and informed investors hold half
+the float. An index purchase of 1\% of total float takes 2\% of their
+shares. The price rises by 2\% of the \$10 valuation gap, or \$0.20 per
+share, a 20-basis-point return.
+ 

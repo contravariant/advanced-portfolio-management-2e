@@ -1,0 +1,495 @@
+% ---------------------------------------------------------------------------
+\subsection{Pressure: positioning and flows}
+\label{sec:pressure}
+The third component of the gap is priced pressure $\Psi_t$. By
+Proposition~\ref{prop:anatomy}(d) its expected change is
+$\Dis^A_t[\Psi_{t+1}]-\lambda u_t$, which separates the two trades that \Asix, \Asixtwo{}
+and \Ftwo{} all distinguish. \emph{Anticipation} is the first term: own what will be bought,
+before the consensus expects it to be bought. \emph{Accommodation} is the second: take the
+other side of pressure already in place and collect $\lambda|u_t|$ a period. With
+persistence $\phi$ the collections sum to the whole dislocation $\Lambda|u_t|$
+\Ftwo[``Flows'']. By Corollary~\ref{cor:zerosum} the first is a belief and zero-sum, and
+the second is a premium.
+
+\paragraph{Size \src.} The multiplier $M$ converts quantities into prices; in the model it
+is $\Lambda$ expressed in percentage terms, the full effect of a flow given what the market
+believes about its persistence \Ftwo. The estimates of \citet{gabaix2021search} are about 1
+for an individual stock and about 5 for the aggregate market, the figure \CH{} writes as an
+elasticity $\zeta\approx0.2$. \Ftwo{} and \CH{} also report that the growth of passive
+investing has made the demand for individual stocks more inelastic
+\citep{haddad2025competitive}. Other estimates, and how far each was checked, are in
+Table~\ref{tab:published}.
+
+\paragraph{Fragility \src{} \CH[\S5], \Ftwo.} Positioning describes the distribution of
+flows to come. The fragility \eqref{eq:fragility} is the variance of the flow-induced
+demand for a stock, as a fraction of its shares, when each holder scales its position with
+its own flows. In the pricing equation it corresponds to the variance of the change in
+$u_t$, and multiplying by $M^{2}$ gives the non-fundamental variance of the return; the
+mapping is ours \deduc.
+\citeauthor{greenwood2011stock} find that it predicts volatility, as \Asix, \Asixtwo, \Ftwo{}
+and \CH{} all report. \citet{stein2009sophisticated}, cited by \Ftwo{} and \CH, explains why
+such positions build unseen: a strategy with a valuation anchor reveals its own crowding
+through the price, and one without an anchor does not. \Ftwo{} adds the mechanism by which
+the variance becomes a tail. If
+constrained holders own $H$ shares and sell a fraction $c$ of their position per unit of
+price decline, a shock $z$ produces a decline $\ell$ that solves $\ell=z+\Lambda cH\,\ell$:
+\begin{equation}
+\ell=\frac{z}{1-\Lambda cH},\qquad\Lambda cH<1 .
+\label{eq:amplification}
+\end{equation}
+The amplification depends on the product of illiquidity, the tightness of risk limits and
+the size of the crowd. It is one-sided, since good news forces nobody to buy a crowded
+long. And it is state-dependent: $\lambda$ is the inverse of fundamental investors' risk
+capacity, so losses raise $\Lambda$ as the selling starts, and margins rise with volatility
+\citep{brunnermeier2009market}. Equation~\eqref{eq:amplification} is a reduced form that
+steps outside Assumption~\ref{ass:market}: selling that responds to the price violates (M3),
+and capacity that shrinks with losses violates the constant $a_i$ of (M2). \Ftwo{} says as
+much. Membership of the non-fundamental group ``is not fixed,'' and a fundamental investor
+at her risk limit is a non-fundamental seller. The same caveat applies to the next result.
+
+\CH[\S4] discusses reflexivity under the beauty contest and fragility under positioning,
+and warns in its catalogue of traps against shorting a reflexive stock with squeeze risk.
+The two mechanisms compound, and the feedback rule of \CH{} is enough to say by how much.
+
+\begin{proposition}[{Reflexive amplification \deduc}]
+\label{prop:reflexive}
+Let fundamental value respond to the price as $v=v_0+\chi(p-v_0)$ with $0\le\chi<1$, and
+let $p=v+\Lambda u$.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{Static.}\quad $p-v_0=\Lambda u/(1-\chi)$,\quad
+$v-v_0=\chi\Lambda u/(1-\chi)$,\quad $p-v=\Lambda u$.
+\item[\textup{(b)}] \textup{With forced selling.}\quad If a shock lowers $v_0$ by $z$ and
+constrained holders sell $cH$ shares per unit of price decline, the total decline is
+\[
+\ell=\frac{z}{1-\Lambda cH/(1-\chi)},\qquad\text{finite if and only if}\quad\Lambda cH<1-\chi .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Substitute the first equation into the second and solve. (b) Differentiating,
+$dp=dv+\Lambda\,du$ and $dv=(1-\chi)\,dv_0+\chi\,dp$. With $dv_0=-z$, $dp=-\ell$ and
+$du=-cH\ell$ this gives $\ell(1-\chi-\Lambda cH)=(1-\chi)z$.
+\end{proof}
+
+Part (a) says that pressure on a reflexive stock is amplified by $1/(1-\chi)$ and that a
+fraction $\chi$ of the resulting move is real: it is a change in value, not a mispricing.
+The mispricing is still $\Lambda u$. What a short seller of a pressure-inflated stock
+earns when the pressure lifts depends on whether the feedback unwinds. If it does, she
+earns the whole move. If the firm has already converted the high price into value, by
+issuing stock or retiring debt, she earns only the fraction $1-\chi$. Part (b) says that
+reflexivity lowers the crowding at which a position becomes unstable by the factor
+$1-\chi$. With $\Lambda cH=0.4$ the amplification is $1.7$ for a self-funding business,
+$2.3$ at $\chi=0.3$, $9$ at $\chi=0.55$, and unbounded beyond $\chi=0.6$. The advice of
+\CH{} to ``measure the reflexivity parameter'' before betting against a wedge is, in these
+terms, advice to measure the loop gain $\Lambda cH/(1-\chi)$.
+
+\paragraph{What ownership predicts \deduc.} The sources appear to disagree. \Asix{} holds
+that ``crowding has no automatic return sign.'' \CH[\S5] calls positioning an ``asymmetry
+engine'' in which a crowded long gains 2\% on a beat and loses 25\% on a trimmed guide.
+\Ftwo{} says a crowded position has ``a somewhat higher mean and a much fatter left tail''
+and reads the evidence as ``a premium in normal times that is repaid in stress.'' The three
+can be reconciled, but not by saying that ownership leaves the mean alone. Ownership raises
+the variance of the change in priced pressure, through \eqref{eq:fragility}. Through
+\eqref{eq:amplification} it also lowers the mean, because the amplification is one-sided:
+with a symmetric shock $z$ and loop gain $\Lambda cH$, the expected price change is
+\[
+-\frac{\Lambda cH}{1-\Lambda cH}\cdot\frac{\E|z|}{2} ,
+\]
+which for a normal shock of standard deviation $\sigma_z$ is $-0.27\,\sigma_z$ at
+$\Lambda cH=0.4$. A crowded stock that is fairly priced for
+those who hold it must therefore carry a premium at entry, which is the ``higher mean'' of
+\Ftwo{} in normal times. Whether the premium observed is too small, adequate or too large is
+an empirical question on which the corpus cites two findings.
+\citet{brown2022crowded} sort portfolios on a crowdedness measure built from hedge-fund
+holdings and find a sizable difference in average returns whose variation is distinct from
+traditional risk factors, and larger drawdowns in distress for funds more exposed to
+crowded names \Ftwo. \citet{lou2022comomentum} find that momentum profits persist when a
+measure of crowding in momentum stocks is low and revert when it is high \Ftwo, \CH. Neither settles the sign
+for a given stock. What survives of the position of \Asix{} is the conditional statement: a
+directional call requires a forecast of the shock or of the flow, which is a belief term.
+And by Corollary~\ref{cor:zerosum} whether the premium counts as alpha depends on the
+benchmark.
+
+\paragraph{Cautions \src{} \Asix, \Asixtwo, \Ftwo.} Four qualifications limit the
+accommodation trade. Demand that carries no information need not be temporary: if the
+change in desired holdings persists, so does its price effect, and the reward is the carry
+and not a reversal \citep{gabaix2021search}. A forced seller is not an uninformed one:
+\citet{huang2023information} find that the sales a redeeming fund \emph{chooses} carry
+information about fundamentals. The evidence is weaker than it looks:
+\citet{wardlaw2020measuring} shows that a standard measure of outflow pressure is
+mechanically a function of the stock's own return. And a flow forecast decays once it is
+consensus, because the anticipation term is a disagreement. \citet{greenwood2025disappearing}
+document the near disappearance of the abnormal return to joining the S\&P~500
+(Table~\ref{tab:published}).
+
+\paragraph{Horizon \src{} \Ftwo[``How the sources combine''].} If news about fundamentals is
+permanent with variance $\sigma_v^{2}$ per period, and pressure is stationary with variance
+$\sigma_u^{2}$ and persistence $\phi$, independent of the news, then
+\begin{equation}
+\Var(r_{t,t+h})=h\,\sigma_v^{2}+2\Lambda^{2}\sigma_u^{2}\bigl(1-\phi^{h}\bigr).
+\label{eq:horizon}
+\end{equation}
+The first term grows without bound and the second is capped, so the share of return
+variance due to pressure falls roughly like $1/h$. We define the \emph{news share} $\nu_h$
+as the fraction of the variance of the $h$-period return that comes from revisions of the
+market's belief about the payoff, as opposed to changes in priced pressure. Under
+\eqref{eq:horizon} it is $h\sigma_v^{2}/\Var(r_{t,t+h})$, and it rises toward one with the
+horizon. The result depends on stationarity, a qualification that is ours. If part of the
+non-fundamental position is permanent, as the inelastic-markets view allows, that part adds
+a term proportional to $h$ and the pressure share has a positive floor at every horizon.
+The long run weighs out only the pressure that was temporary.
+
+% ---------------------------------------------------------------------------
+\subsection{Implementation: from expected return to realized value}
+\label{sec:implementation}
+\paragraph{Transfer coefficient \src{} \CH[\S2].} The fundamental law \eqref{eq:flam}
+multiplies skill by the correlation between the positions held and the positions the
+forecasts call for. \citet{clarke2002portfolio}, who introduced the coefficient, also give
+an ex post relation: the signals account for a fraction $\TCo^{2}$ of the variation in
+realized performance, and noise induced by the constraints for the rest. The transfer
+identity of Proposition~\ref{prop:transfer} writes that relation in the units of this
+survey. Apply it to the triple (position held, ideal position, realized return):
+\[
+\corr(\text{position},\text{return})=\TCo\cdot\IC+\sqrt{(1-\TCo^{2})(1-\IC^{2})}\;q_{\text{impl}} .
+\]
+The law is the case $q_{\text{impl}}=0$, in which the deviations forced by constraints are
+unrelated to the part of the return that the ideal position misses. Two studies of
+fundamental managers bear on that assumption. \citet{akepanidtaworn2023selling} find that
+institutional managers buy with skill and that their sales underperform a random selection
+of their own holdings \CH. \citet{vonbeschwitz2022fundamental} find that long-short equity
+funds open positions with skill and close them too early, more so after losses and when
+funding tightens \Ftwo. Both are consistent with a negative $q_{\text{impl}}$ \deduc, that is,
+with a shortfall of the position held from the ideal position that is largest where the
+return still to come is highest, provided the managers' own forecasts called for holding.
+Neither study observes those forecasts. Neither can therefore separate a negative
+$q_{\text{impl}}$ from the alternative that managers have no skill in choosing what to
+sell, which would be a low $\IC$ on exits, not a failure of transfer.
+
+\paragraph{Holding power and costs \src.} A view that is paid at horizon $h$ is marked every day
+before it. \citet{shleifer1997limits} show that delegated capital is withdrawn after
+losses, when the expected return is highest, and \Asix, \Asixtwo, \Ftwo{} and \CH{} all rest
+the case for patient capital on that paper. \Ftwo{} draws the conclusion that ``time
+arbitrage'' is nothing more than the ability to hold to the horizon at which the first
+link pays, and \Asix{} that such capital complements research without creating a forecast.
+Costs come off the total: trading, financing and stock borrow are certain and the alpha is a
+forecast. \KP[\S2] adds that costs rise in the places where transfer is highest: the
+pessimism spread of \citet{veenman2018investors} is 134 basis points a month in microcaps
+against trading costs that the authors cite as above 100.
+
+\paragraph{Capacity \deduc.} \CH{} contains two models of how an edge shrinks with size and
+does not connect them. Its dossier cites \citet{berk2004mutual}, in which value added is
+$Q(\alpha_0-\vartheta Q)$: alpha falls linearly in the amount invested, the optimum is
+$Q^{*}=\alpha_0/2\vartheta$, and the value of an idea is $\alpha_0^{2}/4\vartheta$. Its
+introduction cites the square-root law of market impact from Bouchaud's work
+\citep{bouchaud2022inelastic}, in which a metaorder of $Q$ shares, a large order executed in
+pieces, moves the price by $C\sigma\sqrt{Q/\vol}$ in percentage terms
+\citep[see also][]{toth2011anomalous}, and asserts without derivation that the
+law bridges the illiquidity of the order book and the inelasticity of aggregate demand.
+\Ftwo{} ties its linear multiplier $M\approx1$ to the decreasing returns that Berk and Green
+assume. The next result compares the two laws.
+
+\begin{proposition}[{A cube law for capacity \deduc}]
+\label{prop:cube}
+Let an idea have expected return $\alpha$ on a stock with price $P$, and let the cost of
+building a position of $Q$ shares be the integral of the square-root impact,
+$\tfrac23\,C\sigma P\,Q^{3/2}\vol^{-1/2}$, where $\vol$ is the volume traded over the interval. The profit-maximizing position and profit are
+\begin{equation}
+Q^{*}=\vol\Bigl(\frac{\alpha}{C\sigma}\Bigr)^{2},\qquad
+\Pi^{*}=\frac{\alpha PQ^{*}}{3}=\frac{P\vol\,\alpha^{3}}{3\,C^{2}\sigma^{2}} .
+\label{eq:cube}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Maximize $\alpha PQ-\tfrac23C\sigma PQ^{3/2}\vol^{-1/2}$. The first-order condition equates
+$\alpha$ to the marginal impact $C\sigma\sqrt{Q/\vol}$, and at the optimum the cost is
+two-thirds of the gross profit.
+\end{proof}
+
+Under linear decreasing returns the dollar value of an idea is quadratic in its alpha;
+under the square-root law it is cubic. Doubling the edge multiplies its value by eight, and
+an investor at capacity keeps a third of the gross. The difference matters for the choice
+between breadth and concentration. With a research budget split over $J$ names as in
+\eqref{eq:budget}, each view has standard deviation proportional to $J^{-1/2}$. In the
+risk-limited regime of the fundamental law, $\IR^{2}=\sum_n\kappa_n$ is nearly flat in $J$.
+Under linear impact, total value is proportional to $\sum_n\E[x_n^{2}]$ and is also flat.
+Under the square-root law it is proportional to $\sum_n\E|x_n|^{3}\propto J^{-1/2}$:
+spreading the same research over sixteen names instead of one divides the dollar value by
+about four. A large investor has a reason to concentrate that a small one lacks, in addition to
+the fixed cost of learning. The calculation is one-way and static. The volume $\vol$ is the
+volume available before the view is recognized, so slow recognition, the curse of
+Section~\ref{sec:recognition}, is also what gives a patient investor capacity.
+
+% ---------------------------------------------------------------------------
+\subsection{The chain, and when it multiplies}
+\label{sec:chain}
+The links can now be assembled. The next result gives the case in which they multiply.
+
+\begin{proposition}[{Chain law \deduc}]
+\label{prop:chain}
+Let Assumption~\ref{ass:info} hold and let the price at $t$ be $m$. Within the horizon a
+public signal of precision $\tau_y$ arrives, so that the market's mean moves by
+$\rec_h(N+\eta_y)$ with $\rec_h=\tau_y/(\tau_m+\tau_y)$ and $\Var(\eta_y)=1/\tau_y$, and
+priced pressure changes by $U_h=\Psi_{t+h}-\Psi_t$, with variance $\sigma_\Psi^{2}$. Suppose
+$N$, $\eps_a$, $\eta_y$ and $U_h$ are independent. For the horizon return
+$R_h=\rec_h(N+\eta_y)+U_h$ and the view $x=\kappa(s-m)$,
+\begin{equation}
+\IC_h^{2}\equiv\corr(x,R_h)^{2}=\kappa\cdot\rec_h\cdot\nu_h,\qquad
+\nu_h=\frac{\rec_h/\tau_m}{\rec_h/\tau_m+\sigma_\Psi^{2}},
+\label{eq:chain}
+\end{equation}
+where $\nu_h$ is the news share of Section~\ref{sec:pressure}, evaluated in this setting.
+Moreover $\corr(x,R_h)=\corr(x,N)\,\corr(N,R_h)$: in the transfer identity with $N$ as the
+intermediate variable, the residual term is zero.
+\end{proposition}
+\begin{proof}
+$\Cov(x,R_h)=\kappa\rec_h/\tau_m$ and $\Var(x)=\kappa/\tau_m$. Since
+$\rec_h(\tau_m^{-1}+\tau_y^{-1})=\tau_m^{-1}$, $\Var(R_h)=\rec_h/\tau_m+\sigma_\Psi^{2}$.
+Hence $\corr(x,R_h)^{2}=\kappa\rec_h\cdot(\rec_h/\tau_m)/\Var(R_h)$. Also
+$\corr(x,N)=\sqrt\kappa$ and $\corr(N,R_h)=(\rec_h/\tau_m)/\sqrt{\tau_m^{-1}\Var(R_h)}=
+\sqrt{\rec_h\nu_h}$.
+\end{proof}
+
+The squared information coefficient of a view over a horizon is the product of three
+variance shares: the analyst's share of what is known, the market's share of what it will
+learn in time, and the share of the horizon's return that is news. Each factor is the
+squared correlation of one link. Two factors that are not variance shares stand at the ends
+of the chain. Downstream, with the transfer coefficient of the previous subsection and the
+breadth of \eqref{eq:flam}, the information ratio of a book of independent views obeys,
+schematically,
+\begin{equation}
+\IR^{2}\approx\TCo^{2}\cdot\sum_n\kappa_n\,\rec_{h,n}\,\nu_{h,n},
+\label{eq:chainIR}
+\end{equation}
+where the sum runs over the views of a year. Upstream, an analyst who knows the market's
+expectation and grades herself against the published consensus measures $\kappa_n$ as
+$\tau\cdot a^{2}$, accuracy times the transfer ratio (Proposition~\ref{prop:forecasters}); one
+who cannot tell the priced from the unpriced measures a loading that overstates it.
+Figure~\ref{fig:chain} and Table~\ref{tab:chain} collect the links.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!70, rounded corners=2pt, align=center, font=\footnotesize,
+              minimum height=1.45cm, text width=2.0cm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, black!70, line width=0.5pt},
+  end/.style={-{Stealth[length=2mm]}, black!70, line width=0.5pt, dashed},
+  node distance=0.42cm]
+\node[box] (a) {Accuracy\\ against the\\ published\\ consensus, $a^{2}$};
+\node[box, right=1.0cm of a] (k) {Unpriced\\ knowledge\\[1pt] $\kappa$};
+\node[box, right=1.0cm of k] (r) {Recognized\\ within the\\ horizon\\[1pt] $\kappa\,\rec_h$};
+\node[box, right=1.0cm of r] (n) {In the\\ horizon return\\[1pt] $\IC_h^{2}=\kappa\,\rec_h\nu_h$};
+\node[box, right=1.0cm of n] (i) {In the book\\[1pt] $\IR^{2}$};
+\draw[end] (a) -- node[above, font=\footnotesize] {$\tau$} node[below, font=\scriptsize] {\S\ref{sec:pricing}} (k);
+\draw[arr] (k) -- node[above, font=\footnotesize] {$\rec_h$} node[below, font=\scriptsize] {\S\ref{sec:recognition}} (r);
+\draw[arr] (r) -- node[above, font=\footnotesize] {$\nu_h$} node[below, font=\scriptsize] {\S\ref{sec:pressure}} (n);
+\draw[end] (n) -- node[above, font=\footnotesize] {$\TCo^{2}$} node[below, font=\scriptsize] {\S\ref{sec:implementation}} (i);
+\end{tikzpicture}
+\caption{The chain of transfers. Solid arrows carry variance shares; their product is the
+squared information coefficient of one view when the noise of each transfer is independent
+of the analyst's information (Proposition~\ref{prop:chain}). Dashed arrows are the two end
+factors, which are not variance shares. The transfer ratio $\tau$ converts accuracy against
+the published consensus into $\kappa$ for a forecaster who knows the market's expectation
+(Proposition~\ref{prop:forecasters}); the squared transfer coefficient scales the sum over a
+year's views into the squared information ratio \eqref{eq:chainIR}.}
+\label{fig:chain}
+\end{figure}
+
+\begin{example}[What the chain costs]
+\label{ex:chaincost}
+An analyst owns $\kappa=2\%$ of what can be known about each of 30 independent names a
+year. Held until the payoffs are known, her views have $\IC=\sqrt{0.02}=0.14$ and her book
+an information ratio of $0.14\sqrt{30}=0.77$. Suppose her capital lets her hold only to a
+horizon at which a quarter of the market's uncertainty is resolved ($\rec_h=0.25$) and at
+which pressure is 40\% of the variance of returns ($\nu_h=0.6$). The coefficient falls to
+$\sqrt{0.02\times0.25\times0.6}=0.055$ and the ratio to $0.30$, before the transfer
+coefficient and costs. Three-fifths of the skill is lost between knowing and being paid,
+and none of it in the research. The numbers are illustrative.
+
+The KPI case reads the same way. For the stripped forecaster of
+Table~\ref{tab:forecasters} the horizon is the announcement window. The reported number is
+recognized in full at the release, so $\rec_h=1$, and the news share is the part of the
+return variance that is the reaction to the innovation,
+$\nu_h=\psi^{2}\sigma_N^{2}/\sigma_Y^{2}=0.213$. Then $\IC_h^{2}=0.2\times0.213=0.043$ and
+$\IC_h=0.207$, the last row of the table.
+\end{example}
+
+\begin{remark}[{Horizon and the two business models \deduc}]
+\label{rem:horizon}
+In \eqref{eq:chain} the recognition share rises with the horizon. The news share need not.
+Section~\ref{sec:pressure} evaluated it under \eqref{eq:horizon}, where fresh news arrives
+every period and its variance grows in proportion to $h$. For the single fixed fact of
+Proposition~\ref{prop:chain} the variance of news is bounded by $1/\tau_m$, while the
+variance of the change in pressure keeps growing toward its cap. So $\IC_h^{2}$ rises with
+the horizon while public news arrives faster than pressure variance accumulates, and it can
+peak at an intermediate horizon when recognition is fast and pressure persistent: soon
+after the catalyst, in an event trade. Under \eqref{eq:hyperbolic} and \eqref{eq:horizon}
+the news share rises from the start only if the half-life of recognition, $\tau_m/\iota$, exceeds about $2/|\ln\phi|$ periods ($2\phi/(1-\phi)$ when the horizon is counted in whole periods). What an investor should do with this depends on which input
+she is short of. If new independent views are available at every rebalancing date, as for
+a statistical arbitrageur, the number of bets a year is proportional to $1/h$ and the
+quantity to maximize is $\kappa\,\rec_h\nu_h/h$. Since $\rec_h/h$ falls with the horizon when $\rec_h$ is concave, the optimum is short.
+Under \eqref{eq:hyperbolic} it is no longer than the half-life of recognition: the shortest
+horizon when pressure is slight or still building, and close to the half-life when a
+saturated pressure dominates the return. If views are rationed by a
+research budget, as in \eqref{eq:budget}, the number of bets is fixed and she should hold
+to the horizon that maximizes $\rec_h\nu_h$, which is long when recognition is slow and is
+capped by what her capital can hold. The ``existential divide between quantitative and
+fundamental investing'' that \CH[\S2] reads off the fundamental law is, in these terms, a
+difference in which input is scarce. Table~\ref{tab:checks} gives numerical instances.
+\end{remark}
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{0.17\textwidth} L{0.17\textwidth} Y Y@{}}
+\toprule
+Link & Factor & The simple product understates the view when & It overstates the view when \\
+\midrule
+Measuring knowledge (upstream) & $\tau$, a ratio of loadings; $\kappa=\tau\cdot a^{2}$ if she knows $m$ & the priced part is identified and subtracted: $r>ab$ (Prop.~\ref{prop:forecasters}c) & the forecast loads on what is priced: $r<ab$, the whisper (Prop.~\ref{prop:forecasters}b); or priced and unpriced cannot be told apart, and $\tau\cdot a^{2}$ exceeds $\kappa$ (Prop.~\ref{prop:forecasters}a) \\
+Knowledge & $\kappa$, a variance share & --- & her error shares the market's and she is the less precise of the two: $\kappa_\rho<\kappa$ (Prop.~\ref{prop:kappa}d) \\
+Recognition & $\rec_h$, a variance share & her signal previews the next public signal: she forecasts the catalyst & holders must resell: recognition is back-loaded and a wedge can open (Sec.~\ref{sec:beauty}) \\
+Pressure & $\nu_h$, a variance share & she forecasts the flow, or supplies capital after a forced sale & her longs are the crowd's, so pressure turns against her in the states where she is wrong (Sec.~\ref{sec:pressure}) \\
+Implementation (downstream) & $\TCo$, a correlation that scales $\IR$ & --- & constraints bind where views are strongest; exits are early (Sec.~\ref{sec:implementation}) \\
+\bottomrule
+\end{tabularx}
+\caption{The three links whose shares multiply in Proposition~\ref{prop:chain}, and the two
+end factors. The last two columns list the ways each simple product fails. Each failure is a
+nonzero residual term $\Delta$ in the transfer identity \eqref{eq:transfer} written for that
+link.}
+\label{tab:chain}
+\end{table}
+
+\paragraph{The practitioner's list, re-read \deduc.} Proposition~\ref{prop:chain} assumes
+that the analyst's information is about the payoff alone. The sources of alpha other than a
+view of fundamentals are the ways that assumption fails in her favor. If her signal is
+correlated with the noise $\eta_y$ of the coming public signal, she is forecasting the
+print, the guide or the narrative: the next consensus, which is the beauty-contest source.
+If it is correlated with the change in priced pressure $U_h$, she is forecasting a flow, or
+knows who will be forced to
+trade, which is the flow and positioning source. In both cases $\corr(x,R_h)$ exceeds
+$\sqrt{\kappa\rec_h\nu_h}$ and the excess is the residual $\Delta$ of
+Proposition~\ref{prop:transfer}; a numerical instance is in Table~\ref{tab:checks}. The
+essays' question of whether these are separate sources has a precise answer. There is one
+diagonal source, knowledge of the payoff, and there are off-diagonal sources, knowledge of
+the transmission. The off-diagonal ones are worth most where the diagonal product is
+smallest: at short horizons, where $\rec_h$ and $\nu_h$ are low.
+
+The two classifications in the corpus are coordinates of this picture, not rivals. The
+taxonomy of \citet{mauboussin2019who} and \citet{mauboussin2026who}, used by \CH, \Asix{} and \Asixtwo,
+classifies by the counterparty's weakness: behavioral, analytical, informational, technical. \Ftwo{} classifies
+by the object forecast: fundamentals, expectations, flows. Informational and analytical
+edges raise $\kappa$. A behavioral edge exists where investors' errors are correlated, which
+lowers $\tau_m$ in \eqref{eq:diversity}. A technical edge is the pressure premium of
+Corollary~\ref{cor:zerosum}. The chain adds the link at which the advantage is held.
+
+\begin{remark}[{Information-theoretic reading; optional \deduc}]
+\label{rem:kelly}
+For jointly normal view and return, their mutual information is $-\half\ln(1-\IC^{2})\approx
+\half\IC^{2}$ nats. To first order in $\IC^{2}$ this is also the gain in expected log growth
+that an investor obtains by sizing a position on the view. The two coincide exactly in the
+betting model of \citet{kelly1956new}, and \citet{barron1988bound} show that mutual
+information is an upper bound on the gain in general. Summed over a year's independent bets the first-order gain is $\half\IR^{2}$. An
+information ratio of 1 therefore corresponds to about half a nat, or $0.72$ bits, a year of
+information about returns beyond what the price contains, and by \eqref{eq:chain} each view
+contributes about $\half\kappa\rec_h\nu_h$ nats. In these terms the chain law is a
+quantitative form of the data-processing inequality: along a chain in which the view affects
+the return only through $N$, information can only be lost at each link. The favorable
+failures of the product rule are not exceptions to the inequality. They occur when the
+chain is not Markov, because the analyst's signal carries information about a later link's
+noise.
+\end{remark}
+
+\paragraph{Outside the chain: changing the payoff \src{} \Ftwo, \Asix, \Asixtwo.} One source
+of alpha is not a forecast. An investor with votes or persuasion can raise $v$ itself.
+\Ftwo{} cites \citet{brav2008hedge}, in which activists achieved all or part of their aims in
+most campaigns and the announcement return did not reverse (Table~\ref{tab:published}), and
+\citet{brav2015real} on plant-level productivity, which \Asixtwo{} also cites. The economics
+differ from every link above. The gain is shared and the cost is not: a holder of 8\% who
+spends \$10 million must raise the company's value by \$125 million to break even. The
+profit is in the entry, since a follower pays for the improvement. And influence feeds
+realization, by raising the payout rate $\theta_c$ in \eqref{eq:realization}. Reflexivity
+(Proposition~\ref{prop:reflexive}) is the same channel operated by the price instead of by
+an owner.
+
+% ---------------------------------------------------------------------------
+\subsection{Where the sources disagree}
+\label{sec:disagree}
+Table~\ref{tab:disagree} lists the points on which the sources take incompatible positions,
+and three on which one source holds two positions side by side without connecting them.
+Each row gives the resolution offered here or a statement that none is available.
+Disagreements of fact are collected separately in Section~\ref{sec:audit}.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{0.15\textwidth} L{0.385\textwidth} L{0.405\textwidth}@{}}
+\caption{Points of disagreement, with the resolution offered here.}\label{tab:disagree}\\
+\toprule
+Issue & Positions & Resolution in this survey \\
+\midrule
+\endfirsthead
+\toprule
+Issue & Positions & Resolution in this survey \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Between sources}}\\*
+Is liquidity provision alpha? & \Ftwo: earned with no forecast. \CH: needs no forecasting
+edge. \Asix, \Asixtwo: part of it is compensation for risk. & Benchmark-dependent
+(Cor.~\ref{cor:zerosum}). It is a premium for the pool that absorbs the pressure and alpha
+only for a marginal investor exempt from the pool's constraint. \\
+\addlinespace
+Does crowding have a return sign? & \Asix: no. \CH: an asymmetry engine. \Ftwo: higher mean,
+fatter left tail; a premium in normal times repaid in stress. & No sign without a forecast
+of the shock or the flow. One-sided amplification lowers the mean unless the entry price
+carries a premium; whether it does, and whether the premium is alpha, is empirical and
+benchmark-dependent (Sec.~\ref{sec:pressure}). \\
+\addlinespace
+Do flow-driven moves reverse? & \CH: fire-sale stocks fall 8--10\% below value and revert
+fully in 12--24 months. \Asix, \Ftwo: the measure is contaminated; persistent demand has a
+persistent effect. & Reversal is not implied by the absence of information; it depends on
+$\phi$. The reversal evidence is weaker than \CH{} states. Unresolved empirically. \\
+\addlinespace
+Which consensus? & \CH: the average valuation, and sell-side numbers. \Ftwo: the
+capacity-weighted average. \Asixtwo: three meanings. \KS, \KP: the market's expectation,
+unobserved. & The pricing consensus is $\Ebar_t$. The published one differs from it by the
+whisper gap, whose importance $\tau$ measures (Sec.~\ref{sec:pricing}). \\
+\addlinespace
+How fast a gap closes & \Asix: exponential, rate to be estimated. \CH: a fraction
+$\kCH{h}$. \Ftwo, \Asixtwo: computed for one signal. & For one signal, under the conditions of Prop.~\ref{prop:recognition}, the share is the market's $R^{2}$. Its time profile is hyperbolic, exponential or back-loaded
+depending on what is being learned and who must resell. \\
+\addlinespace
+Is an IC of 0.02 a success? & \CH: enviable at a breadth of 10{,}000. \KS, \KP: 0.016 is a
+failed transfer. & Both. 0.016 is 8\% of the product benchmark and 1.5 standard errors from
+zero. Its value depends on the number of independent events, which the corpus does not
+give: an information ratio of $0.4$ at 500 a year and $1.6$ at 10{,}000, before costs
+(Sec.~\ref{sec:swordfish}). \\
+\addlinespace
+Is the reaction to news a constant? & \KS, \KP: $Y=\psi N+\eps$ with fixed $\psi$. \CH,
+\Ftwo: the reaction depends on who holds the stock. & By Prop.~\ref{prop:anatomy}(b) the
+announcement return also contains the changes in the wedge and in priced pressure, which
+sit in $\eps$. If they are correlated with the whisper gap the restriction behind
+$\gamma_N$ fails; \KP{} notes the case of over-anticipation. Unresolved; it argues for
+measuring $\tau$ by positioning as well as by attention. \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Left unconnected within a source}}\\*
+Law of price impact & \CH: a pricing equation linear in the flow; the square-root law for
+an order, said to bridge order-book illiquidity and aggregate inelasticity; the linear
+decreasing returns of Berk and Green. \Ftwo: linear, $M\approx1$, tied to Berk and Green. &
+Different objects: the equilibrium response to a lasting shift in demand, and the cost of
+executing an order. The bridge is proposed by \citet{bouchaud2022inelastic} and derived in
+neither source. Capacity is quadratic in alpha under one law and cubic under the other
+(Prop.~\ref{prop:cube}). \\
+\addlinespace
+Model of the beauty contest & \CH: the static game of Morris and Shin, with the dynamic
+chain of Allen, Morris and Shin cited beside it. \Asix, \Asixtwo, \Ftwo: the dynamic market
+only. & In the example without learning from prices the static weight is a geometric
+mixture of the dynamic ones, a result of Morris and Shin (Prop.~\ref{prop:geometric}). It
+can be read as a resale probability only for holders who ignore the price they trade at
+(Sec.~\ref{sec:beauty}). \\
+\addlinespace
+What drives firm-level returns? & \CH: cash-flow news dominates at the firm level; also,
+81\% of cross-sectional variance is ``latent demand,'' read as flows and sentiment. & Two
+bases for one variance. Latent demand is the part of demand not explained by a few
+observed characteristics. It contains belief changes about cash flows, so the 81\% is not
+a share due to flows (Sec.~\ref{sec:audit}). \\
+\end{longtable}
+}

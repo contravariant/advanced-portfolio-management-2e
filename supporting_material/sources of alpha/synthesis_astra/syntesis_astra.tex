@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xparse,environ,xcolor}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,microtype}
+\usepackage[round,authoryear]{natbib}
+\input{newcommands.tex}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newcommand{\sE}{\mathbb E}
+\newcommand{\sP}{\mathbb P}
+\DeclareMathOperator{\sVar}{Var}
+\DeclareMathOperator{\sCov}{Cov}
+\DeclareMathOperator{\sCorr}{Corr}
+\newcommand{\info}{\mathcal I}
+\newcommand{\market}{\mathcal G}
+\newcommand{\avE}{\overline{\mathbb E}}
+\newcommand{\trans}{^{\mathsf T}}
+\newtheorem{deduction}{Deduction}[section]
+\newtheorem{worked}[deduction]{Example}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\title{How Fundamental Information Becomes Investable Alpha}
+\author{}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fundamental investing connects forecasts of a business to a price paid today and a payoff received later. That connection depends on what the market already knows, what it will learn before the investor exits, and who must absorb the intervening trades. This survey integrates the seven substantive documents supplied with the project and extends them with selected primary research. A common framework separates valuation, higher-order beliefs, demand, payoff realization, and implementation. It explains why better earnings forecasts need not forecast earnings returns, why crowding is a state-dependent exposure rather than a directional signal, and why a forecast of flows requires a forecast of the supplying counterparty. Explicit deductions link the information revealed by a catalyst to the fraction of a valuation disagreement realized by exit, distinguish attainable prediction from realized-input benchmarks, and value additional research by its incremental trading objective. Published empirical evidence, unverified internal diagnostics, and new numerical illustrations are kept separate. The contribution is a set of integrative arguments and testable research designs; no new empirical trading alpha or priority of discovery is claimed.
+\end{abstract}
+\tableofcontents
+\input{sections/01_topic}
+\input{sections/02_problems}
+\input{sections/03_solutions}
+\input{sections/04_evidence}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

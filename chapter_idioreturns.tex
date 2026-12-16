@@ -1,0 +1,307 @@
+\chapter{Understand Idiosyncratic Returns}\label{ch:idioreturns}
+\chaptermark{Idiosyncratic Returns}
+\chapternotice
+\begin{introboxenv}
+\begin{itemize}
+    \item \emph{What will you learn here}. How firm valuation connects operating performance to stock returns; how practitioners choose a required return; how value, growth and quality relate to Gordon inputs; and how several valuation methods complement the Bogle return decomposition.
+    \item \emph{Why do you need it}. A factor model tells you what part of a return was common. It does not tell you why the remaining return occurred. For that, you must return to the firm.
+    \item \emph{When will you need this}. When a stock moves for reasons that do not fit neatly into market, industry or style-factor boxes---which is to say, rather often.
+\end{itemize}
+\end{introboxenv}
+
+\section{Introduction}
+
+A share is a claim on the future cash flows of a firm. This sounds obvious, which is one reason it is easy to forget. The market price of the claim depends on what investors expect the firm to distribute, how fast those distributions are expected to grow, and the return investors require for waiting and bearing risk. The realized stock return is the change in market price, plus any cash distributed while we wait. An analyst's valuation is not that market price in a lab coat: it is a model for interpreting the price, challenging it and deciding whether the implied expectations are plausible.
+
+Valuation therefore has two jobs. The first is familiar: it gives the investor an estimate of what a company may be worth. The second is more useful for understanding returns: it provides a language for explaining why the price changed. Did the firm generate more cash? Did its long-run prospects improve? Did investors demand a lower return for owning it? Or did everybody simply become willing to pay more for the same earnings? A price chart answers none of these questions. It merely arrives looking pleased with itself.
+
+This is especially important after the factor decomposition
+\begin{align*}
+ r_{i,t}=\bbeta_{i,t}\transpose\bff_t+\epsilon_{i,t}.
+\end{align*}
+The first term explains the stock through common factor returns. The residual $\epsilon_{i,t}$ is called the idiosyncratic return. It is not necessarily noise, and it is certainly not a certificate that ``something company-specific happened.'' It is whatever the selected factor model did not explain. Earnings news, a revision to the firm's growth prospects, a change in its required return, an omitted theme and plain randomness can all end up there.
+
+The discounted-cash-flow viewpoint gives the residual economic structure. It does not make the return predictable after the fact; nothing is easier than a discounted-cash-flow model constructed after the price has moved. It instead disciplines the questions asked before and after the move. What changed in the cash flows? What changed in the discount rate? Was the change temporary or persistent? How much of the observed return should such a revision plausibly produce?
+
+\begin{redbox}[The bridge]
+Factor attribution separates common from residual returns. Valuation attribution separates cash-flow news from changes in the price paid for those cash flows. Use both: the first tells you \emph{where} the return sits; the second helps explain \emph{why} it exists.
+\end{redbox}
+
+\section{The Gordon Model in One Line}\label{sec:gordon-intuition}
+\index{Gordon Model}
+
+The simplest useful discounted-cash-flow model is the Gordon--Shapiro model \citep{gordon1956}. Let $e_t$ be current earnings per share, $\kappa$ the fraction of earnings distributed to shareholders, $g$ the long-run growth rate, and $m$ the required return. If growth and the required return remain constant and $m>g$, the value is
+\begin{align}
+ P_t=\kappa e_t\frac{1+g}{m-g},
+ \qquad
+ q_t:=\frac{P_t}{e_t}=\kappa\frac{1+g}{m-g}.
+ \label{eq:gordon-book}
+\end{align}
+Here $q_t$ is the price--earnings multiple. We will not derive the formula in the main text; the full derivation and its extensions appear in the Appendix to this chapter. For now, read equation~\eqref{eq:gordon-book} from left to right.
+
+\begin{itemize}
+    \item \emph{Current earnings, $e_t$}. More earnings support more value, other things equal. This is the scale of the machine.
+    \item \emph{Payout, $\kappa$}. Cash paid to shareholders has value. A low payout is not bad if the retained cash can be reinvested profitably; the constant-payout model simply compresses that reinvestment decision into $g$.
+    \item \emph{Long-run growth, $g$}. Faster sustainable growth raises both future earnings and the multiple paid for current earnings. ``Sustainable'' is doing heroic work here. A five-year forecast is not a perpetual growth rate wearing a longer tie.
+    \item \emph{Required return, $m$}. A higher required return lowers today's value. In this equity model, $m$ is the cost of equity: the prospective return investors require before they will hold the stock. It is not the return later realized, the weighted average cost of capital, the current policy rate, or the output of a beta regression without an expected factor premium.
+    \item \emph{The spread, $m-g$}. This is the sensitive part. When the discount rate and growth rate are close, the cash flows behave like a very long-duration asset. Small revisions create large changes in the multiple.
+\end{itemize}
+
+\begin{redbox}[What does ``compensation for risk'' mean?]
+Write the required return as $m_i=r_f+\pi_i$. The risk-free rate $r_f$ compensates the investor for time and, when the cash flows are nominal, expected inflation. The risk premium $\pi_i$ is compensation for bearing \emph{priced} risk---exposure that tends to lose money in bad states, when investors particularly value an extra dollar. In the CAPM, priced risk is covariance with the market and $\pi_i=\beta_i\operatorname{ERP}$ \citep{sharpe1964}. A multifactor model permits several priced exposures.
+
+This distinction matters here. Ordinary firm-specific volatility does not mechanically raise $m$ for a diversified public-equity investor, because it can be diversified away. A product failure can still destroy value, but its probability and cash-flow consequences normally belong in scenarios or expected cash flows. Adding the same risk again as an arbitrary discount-rate premium counts it twice. When $m$ rises, today's price falls; the lower entry price is what creates the higher prospective return. Risk does not sprinkle extra return on top of an unchanged price.
+\end{redbox}
+
+\begin{redbox}[How practitioners set $m$]
+A common public-equity starting point is
+\begin{align*}
+ m_i=r_f+\beta_i\operatorname{ERP},
+\end{align*}
+or, in a multifactor implementation, $m_i=r_f+\sum_j\beta_{ij}\lambda_j$, where $\lambda_j$ is the expected premium for factor $j$ \citep{damodaran2012}. The tidy formula is the easy part. A defensible implementation usually does the following:
+\begin{enumerate}
+    \item Match the currency and the nominal or real convention of $r_f$ to the cash flows. Terminal cash flows call for a long-horizon or normalized rate, not an overnight policy rate chosen because it is easy to find.
+    \item Estimate the equity risk premium from a forward-looking implied premium or a disciplined long-run estimate. Historical averages are evidence, not revelation.
+    \item Stabilize beta. Practitioners often estimate a bottom-up business beta from comparable firms, remove their leverage, and relever it to the company's expected capital structure. A noisy single-stock regression is a diagnostic, not a small stone tablet.
+    \item Add country or other risk premia only when there is a priced exposure and a coherent measurement rule. A pile of discretionary premiums is not conservatism; it is an untraceable forecast.
+    \item Normalize $m$ in the terminal period, especially when leverage, cyclicality or country exposure is expected to change. Use a term structure of discount rates when one flat number plainly misrepresents the path.
+    \item Triangulate. Compare the model-based $m$ with the return implied by the current price, reasonable forecasts and a mature terminal state. Then value a range rather than worshipping a point estimate.
+\end{enumerate}
+For example, $r_f=3.5\%$, $\beta=1.1$ and $\operatorname{ERP}=5\%$ give $m=9\%$. A practitioner might show values at 8\%, 9\% and 10\%, then explain what evidence would move the rate across that range. Finally, match the rate to the claim: dividends and free cash flow to equity are discounted at the cost of equity $m$; free cash flow to the firm is discounted at WACC. Swapping the two is not prudence. It is a unit error wearing a tie \citep{koller2015}.
+\end{redbox}
+
+Consider a mature generic company earning \$5 per share, distributing 40\% of earnings, growing at 4\% and carrying a 9\% required return. Equation~\eqref{eq:gordon-book} gives
+\begin{align*}
+ q_t=0.40\frac{1.04}{0.09-0.04}=8.32,
+ \qquad P_t=\$41.60.
+\end{align*}
+If the required return rises to 10\%, with everything else unchanged, the multiple falls to 6.93 and the value to about \$34.67, a decline of roughly 17\%. If instead long-run growth rises from 4\% to 4.5\% while the required return stays at 9\%, the value rises to about \$46.44, or 12\%. Half a percentage point is not normally dramatic. Place it in the denominator of a perpetuity and it acquires theatrical ambitions.
+
+The same sensitivity is the model's greatest lesson and its greatest danger. If $g$ is set implausibly close to $m$, the value becomes enormous. If $g\geq m$, the perpetuity does not converge at all. When a valuation requires an impossible terminal growth rate to justify the current price, the model has not discovered a new law of finance. It has identified the assumption doing the smuggling.
+
+\section{The Bogle Decomposition}\label{sec:bogle-book}
+\index{Bogle Decomposition}
+
+The Gordon model describes a valuation level. Bogle's decomposition turns the same objects into a return narrative \citep{bogle1991}. The Bogle decomposition uses the observed market multiple $q_t=P_t/e_t$. Interpreting a change in that multiple as growth news, required-return news or enthusiasm is a valuation argument, not an accounting identity. Over one holding period, the approximate total return is
+\begin{yellowboxedequation}
+\begin{aligned}
+ r_{t+1}
+ &\approx
+ \underbrace{y_{t+1}}_{\text{cash-flow yield}}
+ +\underbrace{g^{\mathrm{real}}_{t+1}}_{\text{realized fundamental growth}}
+ +\underbrace{\frac{\Delta q_t}{q_t}}_{\text{multiples expansion}}.
+\end{aligned}
+\label{eq:bogle-book}
+\end{yellowboxedequation}
+The approximation omits a small interaction between earnings growth and the change in the multiple. For ordinary moves this is harmless; for extraordinary moves, use the exact identity in the Appendix. The third term is signed: negative ``multiples expansion'' is multiple compression.
+
+The three terms answer three different questions.
+
+\paragraph{Cash-flow yield: what were you paid while waiting?}
+This is the dividend or other distribution received during the period, divided by the initial price. It is the least glamorous component and the only one that arrives as cash. For a mature firm it can anchor long-run return. For a company that distributes nothing, it is zero; retained cash must justify itself through future growth rather than moral character.
+
+\paragraph{Fundamental growth: what did the business produce?}
+This is the realized growth in earnings or, in a richer model, the appropriate cash-flow measure. It is the operating component. Strong sales, better margins, a lower share count or an acquisition can raise per-share earnings. The important word is \emph{realized}: an excellent quarter may already have been expected, while mediocre growth can exceed an even more miserable forecast.
+
+\paragraph{Multiples expansion: what did investors decide to pay?}
+This is the percentage change in the price--earnings multiple. It is sometimes called the speculative component, which makes it sound disreputable. It is not necessarily irrational. The multiple should rise if investors revise long-run growth upward or the required return downward. It should fall when durable growth disappoints or risk is repriced.
+
+For small changes and with payout held fixed, the Gordon model gives the useful local sensitivity
+\begin{align}
+ \Delta\log q_t
+ \approx
+ \underbrace{\left(\frac{1}{1+g}+\frac{1}{m-g}\right)\Delta g}_{\text{long-run growth news}}
+ -\underbrace{\frac{\Delta m}{m-g}}_{\text{required-return news}}.
+ \label{eq:gordon-multiple-news-book}
+\end{align}
+Do not treat equation~\eqref{eq:gordon-multiple-news-book} as a derivation. Treat it as a sensitivity map. The $1/(1+g)$ term captures the effect of growth on next period's cash flow; $1/(m-g)$ captures the much larger effect that often comes through the perpetuity denominator. An upward revision to durable growth expands the multiple. An upward revision to the required return compresses it. Both denominator effects are magnified by $1/(m-g)$, the modified-duration-like sensitivity of the Gordon perpetuity. A low-yield growth stock is not a bond, but it can be surprisingly talented at behaving like a long-duration one.
+
+Figure~\ref{fig:bogle-tree} summarizes the logic.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  root/.style={draw,rounded corners,fill=blue!8,minimum width=3.6cm,minimum height=0.9cm,align=center},
+  branch/.style={draw,rounded corners,fill=yellow!10,text width=3.3cm,minimum height=1.05cm,align=center},
+  leaf/.style={draw,rounded corners,fill=green!9,text width=3.0cm,minimum height=0.95cm,align=center},
+  link/.style={-{Latex[length=2mm]},thick}
+]
+\node[root] (return) at (0,0) {Stock return};
+\node[branch] (yield) at (-4.4,-2.0) {Cash-flow yield\\paid while waiting};
+\node[branch] (growth) at (0,-2.0) {Realized growth\\produced by the firm};
+\node[branch] (multiple) at (4.4,-2.0) {Multiples expansion\\repricing by investors};
+\node[leaf] (growthnews) at (2.2,-4.2) {Long-run growth news\\$\Delta g>0$ raises value};
+\node[leaf] (ratenews) at (6.2,-4.2) {Required-return news\\$\Delta m>0$ lowers value};
+\draw[link] (return) -- (yield);
+\draw[link] (return) -- (growth);
+\draw[link] (return) -- (multiple);
+\draw[link] (multiple) -- (growthnews);
+\draw[link] (multiple) -- (ratenews);
+\end{tikzpicture}
+\caption{The Bogle decomposition: what was paid, what the firm produced, and what investors repriced.}
+\label{fig:bogle-tree}
+\end{figure}
+
+\paragraph{A numerical attribution.}
+Suppose a stock begins at a multiple of 20, pays a 2\% cash-flow yield, grows earnings by 5\%, and ends at a multiple of 22. Multiple expansion is 10\%, so equation~\eqref{eq:bogle-book} attributes approximately
+\begin{align*}
+ 2\%+5\%+10\%=17\%.
+\end{align*}
+The exact return is 17.5\%: the missing 0.5\% is the interaction between 5\% earnings growth and 10\% multiple expansion. This is a useful approximation because it explains the return without pretending that the components are statistically independent.
+
+The decomposition also explains why a good company can be a bad stock, and vice versa:
+\begin{table}[htbp]
+\centering
+\caption{Small Bogle scenarios. Returns are approximate.}
+\label{tab:bogle-scenarios}
+\begin{tabular}{lrrrr}
+\toprule
+Scenario & Yield & Growth & Multiple & Return \\
+\midrule
+Steady compounder & $2\%$ & $5\%$ & $0\%$ & $7\%$ \\
+Strong operations, sharp de-rating & $2\%$ & $8\%$ & $-12\%$ & $-2\%$ \\
+Weak operations, falling required return & $2\%$ & $1\%$ & $15\%$ & $18\%$ \\
+No growth, cash-cow valuation & $6\%$ & $0\%$ & $0\%$ & $6\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The second row is the familiar complaint: ``Earnings were excellent; why did the stock fall?'' Because investors reduced the price paid for those earnings by more than the earnings grew. The third row is its irritating cousin: a mediocre company produces an excellent stock return because discount rates fall or sentiment improves. Investing would be easier if firms and stocks agreed to behave as synonyms. They have declined.
+
+\section{From Factor Labels to Gordon Inputs}\label{sec:factors-to-gordon}
+
+Factor models and valuation models speak related dialects, not the same language. A factor exposure describes a return covariance or a portfolio characteristic. Gordon's $e$, $\kappa$, $g$ and $m$ are economic inputs to a firm valuation. The first can suggest hypotheses about the second, but there is no mechanical translation. Fama and French use the dividend-discount identity to connect value, profitability and investment to expected returns, while emphasizing that the empirical factors overlap \citep{fama2015}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Factor labels as clues to Gordon inputs, not substitutes for them.}
+\label{tab:factors-gordon}
+\begin{tabular}{p{0.13\textwidth}p{0.29\textwidth}p{0.46\textwidth}}
+\toprule
+Factor label & Gordon connection & What the label cannot tell you \\
+\midrule
+Value & High earnings, cash-flow, dividend or book yield usually means a low price relative to a fundamental anchor. & Whether the stock is cheap, or merely has a high $m$, weak expected $g$, fragile earnings, poor cash conversion or hidden liabilities. \\
+Growth & Expected operating growth can raise future $e$ and sustainable $g$; high-multiple growth stocks often have long valuation duration. & Whether recent sales growth will persist, produce cash, earn more than the cost of capital, or survive a rise in $m$. \\
+Quality & Profitability and cash conversion support $e$ and payout; durable reinvestment supports $g$; safety may reduce $m$. & Whether accounting profits are genuine, high ROE comes from leverage, or a fine business is already priced beyond perfection. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Value: cheap relative to what?}
+Value signals such as earnings-to-price, cash-flow-to-price and book-to-price are cousins of $1/q$. A high dividend or shareholder yield provides current carry. A high earnings-, cash-flow- or book-to-price ratio is instead a valuation signal: it may provide room for multiples expansion, but it can coexist with zero cash distribution. It can also be the market's entirely reasonable response to high risk, secular decline or dubious accounting. In Bogle language, a value return can come from actual shareholder yield, better-than-feared fundamental growth, or convergence of the multiple. A value trap offers apparent cheapness and then repossesses it through falling fundamentals.
+
+\paragraph{Growth: forecast horizon matters.}
+A commercial ``growth'' factor may use historical sales growth or analysts' one- or two-year forecasts. Gordon's $g$ is a sustainable long-run rate. They are not interchangeable. Near-term growth must eventually fade, and growth that requires large reinvestment is not free. A high-growth stock can therefore disappoint despite excellent reported growth if the growth was expected, cash conversion weakens, or a higher $m$ compresses its long-duration multiple.
+
+\paragraph{Quality: the whole mechanism, not one knob.}
+Quality factors often combine profitability, growth, safety and payout \citep{novymarx2013,asness2019}. Each touches a different part of valuation. Current profitability supports $e$; earnings stability improves confidence in the forecast; financial safety can reduce the required premium; and capital allocation determines whether retained earnings become valuable growth or an expensive hobby. Keep the claim explicit. At the equity level and with stable leverage, a useful steady-state discipline is
+\begin{align*}
+ g_{\mathrm{EPS}}
+ &\approx \text{retention rate}\times\text{return on incremental equity},\\
+ g_{\mathrm{operating}}
+ &\approx \text{reinvestment rate}\times\text{return on incremental invested capital}.
+\end{align*}
+The first belongs with equity cash flows and the cost of equity; the second belongs with enterprise cash flows and WACC. Issuance and repurchases can further separate per-share growth from company growth. Thus payout and growth are not independent knobs. Retaining more cash creates value only if incremental ROE exceeds the cost of equity, just as operating reinvestment creates value only if incremental ROIC exceeds WACC. Reported ROE inflated by leverage or a shrinking book value is not automatically quality.
+
+\begin{redbox}[The identification problem]
+The same high multiple can reflect high expected growth, low required return, durable quality, temporary enthusiasm, or a mixture of all four. Price alone cannot identify them. Likewise, a value, growth or quality exposure is not an investment conclusion. It is a prompt to ask which cash flows, reinvestment economics and priced risks justify the label.
+\end{redbox}
+
+\section{Fundamental Analysis Before Valuation}\label{sec:fundamental-analysis}
+
+The valuation formula is the last line of the analysis, not the first. Fundamental analysis supplies its inputs by turning a business into a set of testable operating and financial claims. A practical workflow is:
+\begin{enumerate}
+    \item \emph{Normalize the history.} Separate recurring operations from one-offs; reconcile earnings with cash; inspect working capital, capitalized costs, stock compensation, leases, acquisitions and changes in share count.
+    \item \emph{Model the business drivers.} Forecast units, prices, market share, margins, taxes, reinvestment and financing rather than extrapolating EPS as though it grew on trees.
+    \item \emph{Test the competitive advantage.} Growth creates value when the return on incremental capital exceeds its opportunity cost and when competitors cannot immediately take the economics away.
+    \item \emph{Separate forecast periods.} Use explicit near-term forecasts while the company is unusual, then fade growth, margins, reinvestment returns and risk toward a defensible mature state.
+    \item \emph{Value scenarios, not adjectives.} A base, upside and downside case should specify which operating facts differ and what would falsify each case. Changing only the discount rate is not a business scenario.
+    \item \emph{Check the path, not just the destination.} Estimate the balance-sheet and liquidity runway, covenant headroom and refinancing needs. Identify the evidence or catalyst that could change the market's view, the horizon on which it could arrive, and what would force the thesis to be abandoned first. A cheap terminal value is unhelpful if the firm cannot survive the journey.
+    \item \emph{Interrogate the market price.} Reverse the valuation to recover the growth, margin, reinvestment return or required return embedded in today's price. The disagreement between those expectations and yours is the investment thesis.
+\end{enumerate}
+
+For a small reverse-DCF example, suppose $P/e=q=10$, payout is 40\%, and $m=9\%$. The Gordon equation implies perpetual growth of about 4.8\%. If a defensible mature growth rate is only 3\%, the same model gives $q\approx6.9$. The useful conclusion is not that the spreadsheet has defeated the market. It is that the current price needs either faster durable growth, a lower required return, a different payout path, or cash flows the simple earnings model misses.
+
+\subsection{\texorpdfstring{\hspace{0.5em}}{}Alternative Approaches to Valuation}\label{sec:alternative-valuation}
+
+Gordon is a one-stage dividend-discount model. It is most informative for a mature company whose payout, growth and risk are already near a stable state. Most firms are messier, so fundamental investors triangulate across methods rather than search for a formula with diplomatic immunity \citep{damodaran2012,koller2015}.
+
+\begin{description}
+    \item[Multi-stage dividend model.] Forecast dividends explicitly during a transition period and use a stable terminal model afterward. It suits mature dividend payers, including some banks and utilities, when distributions track earning power. Its trap is treating management's chosen dividend as the company's full capacity to distribute cash.
+
+    \item[Free cash flow to equity (FCFE).] Discount cash available after operating needs, reinvestment and debt cash flows at the cost of equity $m$. It is useful when dividends differ from distribution capacity. It becomes awkward when leverage changes wildly or debt issuance is doing most of the work.
+
+    \item[Free cash flow to the firm (FCFF).] Discount after-tax operating cash flow available to debt and equity holders at WACC; then add non-operating assets and subtract debt and other senior claims. It is often the cleanest operating-business model when capital structure is reasonably stable. The classic error is to discount FCFF at the cost of equity or FCFE at WACC.
+
+    \item[Adjusted present value (APV).] Value operations as if entirely equity-financed, then add financing effects such as interest tax shields and subtract financing costs. APV is useful for leveraged transactions, restructurings and projects whose debt ratio changes substantially. Its burden is forecasting each financing side effect separately.
+
+    \item[Residual income or economic profit.] Start with book equity or invested capital and add the present value of profits earned above the corresponding capital charge \citep{ohlson1995}. This is useful for banks, insurers and firms with negative free cash flow but meaningful accounting capital. It is only as sound as the accounting: write-offs, hidden intangibles and dirty-surplus items can move value between the book anchor and the forecast.
+
+    \item[Relative valuation.] Compare P/E, price-to-book, EV/EBITDA, EV/sales or other multiples with carefully selected peers or transactions. Trading comparables reflect minority market prices; precedent transactions can contain control and expected-synergy premia, which should not be imported casually into a stand-alone value. The method is fast, market-aware and common in practice. It also reproduces the market's mistakes with impressive efficiency: a stock can look cheap beside an expensive peer group. Growth, margins, capital intensity and risk must be comparable before the multiple is.
+
+    \item[Sum of the parts (SOTP).] Value distinct businesses with the method and peers appropriate to each, then include central costs, taxes, net debt and other claims. It is useful for conglomerates and firms undergoing separation. The seductive error is assigning every segment its most flattering peer group while forgetting costs that live at headquarters.
+
+    \item[Asset, replacement or liquidation value.] Mark assets and liabilities toward realizable or replacement values. This can anchor property, resource, investment-holding and distressed companies. It is weaker when competitive advantages, human capital or other intangibles drive earning power, and liquidation costs have a habit of appearing precisely when estimates are most optimistic.
+
+    \item[Contingent-claim and real-option valuation.] Treat patents, exploration rights, staged projects, abandonment choices or distressed equity as options. This makes asymmetry and managerial flexibility explicit. The method is valuable when optionality dominates ordinary cash flow, but it is sensitive to volatility, exercise rules and whether the supposed option can actually be exercised.
+
+    \item[Reverse DCF.] Start from the traded price and solve for the operating expectations that make it fair. Reverse DCF is not a separate theory of value; it is an inversion of one. It reduces false precision and puts the investment debate where it belongs: not ``what is my target price?'', but ``what must the business deliver, and what does the market already believe?''
+\end{description}
+
+\begin{redbox}[Choose the claim before the rate]
+Every present-value model must keep three objects consistent: the cash flow, the claim being valued and the discount rate. Dividends and FCFE lead directly to equity value and use the cost of equity. FCFF leads to enterprise value and uses WACC. Residual income charges equity book value at the cost of equity; economic profit charges invested capital at WACC. Many elaborate valuation errors are simple mismatches among these three columns.
+\end{redbox}
+
+\section{What Is Idiosyncratic About the Return?}\label{sec:idio-economic-decomposition}
+
+The Bogle and factor decompositions answer different questions and can be laid on top of each other. For stock $i$,
+\begin{align*}
+ \underbrace{r_{i,t}}_{\text{total return}}
+ =\underbrace{\bbeta_{i,t}\transpose\bff_t}_{\text{common factor return}}
+ +\underbrace{\epsilon_{i,t}}_{\text{idiosyncratic return}},
+\end{align*}
+while the same total return can be understood economically through yield, fundamental growth and multiples expansion or compression. The overlap is not one-to-one.
+
+\begin{itemize}
+    \item A market-wide fall in required returns can appear as market or style-factor PnL. A stock-specific fall in the required return can appear in $\epsilon_{i,t}$.
+    \item An industry demand shock can enter the industry factor. A product launch affecting one firm will more likely enter its idiosyncratic return.
+    \item A thematic shock omitted from the risk model may appear as idiosyncratic PnL in several stocks at once. ``Residual'' does not mean ``independent.''
+    \item An earnings surprise may change current earnings, long-run growth expectations and the required return simultaneously. The Bogle terms are economic attributions, not orthogonal variance shares.
+\end{itemize}
+
+This gives a practical reading sequence for a large idiosyncratic return:
+\begin{enumerate}
+    \item Reconcile the total return with the factor attribution. Check that the residual is real rather than a position, currency or timing mismatch.
+    \item Identify the cash-flow news. What changed in realized earnings, distributions or the operating outlook?
+    \item Identify the multiple news. Did long-run growth expectations change? Did the required return change? Did both move?
+    \item Inspect related stocks. If several residuals move together, the model may be missing a cluster or theme.
+    \item Compare the observed return with a small valuation scenario. If the explanation requires implausible permanent changes, keep looking.
+\end{enumerate}
+
+For example, a stock falls 14\% after reporting earnings 3\% above expectations. Market, industry and style factors explain $-2\%$, leaving $-12\%$ idiosyncratic return. Calling this ``negative idio'' is correct and nearly useless. Suppose management also lowers sustainable growth from 5\% to 4.5\%, while the required return remains 9\%. With a Gordon spread near 4\%, a 50-basis-point permanent growth revision can plausibly produce a double-digit multiple contraction. The earnings beat describes the quarter; the growth revision describes the valuation. There is no contradiction.
+
+There is, however, uncertainty. Earnings are measured with accounting noise; terminal growth is a judgment; the required return is latent; and the Gordon perpetuity is intentionally crude. The purpose of the decomposition is not to manufacture false precision. It is to turn ``the stock moved idiosyncratically'' into a small set of claims that can be challenged.
+
+\begin{redbox}[What survives the argument]
+Idiosyncratic return is a model residual, not an economic explanation. Reconstruct it using cash-flow yield, realized fundamentals, long-run growth news and required-return news. Then ask whether the assumed revisions are economically plausible and whether supposedly idiosyncratic moves form a hidden cluster.
+\end{redbox}
+
+\clearpage
+\section{Takeaway Messages}
+\begin{takeawayenv}
+\begin{enumerate}
+    \item Realized return is price change plus distributions; intrinsic value is an analyst's contestable estimate, not an observed fact.
+    \item The required return $m$ is an ex-ante cost of equity. Compensation is for priced risk, not every item of diversifiable firm-specific volatility.
+    \item Gordon's crucial object is $m-g$: a small spread means a high multiple, long duration and great sensitivity to assumptions.
+    \item Bogle separates return into cash-flow yield, realized fundamental growth and multiples expansion. Negative expansion is compression.
+    \item Value, growth and quality factors provide clues about yield, growth durability, reinvestment and risk; none identifies a Gordon input by itself.
+    \item Growth creates value when reinvestment earns more than its opportunity cost. Payout and growth therefore cannot be chosen independently.
+    \item Use the valuation method that fits the claim and the business. Match dividends or FCFE with cost of equity, and FCFF with WACC.
+    \item Reverse the market price into implied expectations and test ranges and scenarios. Decimal places are not a substitute for an investment thesis.
+    \item Idiosyncratic return is whatever the factor model did not explain. It is not automatically independent, company-specific or predictable.
+\end{enumerate}
+\end{takeawayenv}
+
+\clearpage
+\section{Appendix}
+\input{chapter_idioreturns_appendix.tex}

@@ -1,0 +1,386 @@
+\section{Payoffs, clearing, and valuation}
+\label{app:pricing}
+
+\subsection{Definition and units}
+On a filtered probability space, let $P_t>0$ be the executable ex-distribution price and $D_{t,t+h}$ the cash distributions received over the holding period, valued at exit. For a benchmark return $B_{t,h}$ and an information-measurable trading rule, define the per-share benchmark-adjusted payoff and gross conditional alpha by
+\begin{equation}
+ Y_{t,h}=P_{t+h}+D_{t,t+h}-P_t(1+B_{t,h}),\qquad
+ a_{t,h}=\sE[Y_{t,h}\mid\mathcal I_t].
+ \label{eq:alpha-definition}
+\end{equation}
+Both are in dollars per share. Dividing by $P_t$ gives simple-return units. Expected implementation costs are then subtracted for the particular position and trading rule. A subjective forecast $\widehat a_{t,h}$ need not equal $a_{t,h}$. The latter uses the true law of the stated model; empirical estimation does not reveal it without error. Log returns used in a local valuation approximation below are a separate object.
+
+The notation distinguishes three quantities often denoted by similar letters: $\rho$ is a log-valuation resale coefficient, $r_h$ is a recognition share, and $\phi$ is pressure persistence. They have no general equality.
+
+\subsection{Clearing with finite risk capacity}
+For the following finite-terminal model, take zero interest, no intermediate distributions, and liquidation payoff $v$ at date $T$. Investor $i$ demands
+\[
+ n_{i,t}=a_i\bigl(\sE_{i,t}[P_{t+1}]-P_t\bigr),\qquad a_i>0.
+\]
+The coefficient $a_i$ has units shares per dollar of expected per-share payoff; a quadratic mean--variance problem gives $a_i=1/(\gamma_i\sigma_i^2)$. Constant $a_i$ is a reduced-form assumption even when news changes perceived variance. Let $S$ be the supply remaining after average inelastic holdings and $u_t$ the deviation of inelastic holdings from that average. Clearing $\sum_i n_{i,t}+u_t=S$ gives
+\begin{equation}
+ P_t=\avE_t[P_{t+1}]-\pi+\lambda u_t,\quad
+ \lambda=\frac1{\sum_i a_i},\quad
+ \pi=\lambda S,\quad
+ \avE_t[X]=\sum_i w_i\sE_{i,t}[X],\quad w_i=\lambda a_i.
+ \label{eq:clearing}
+\end{equation}
+Here $\lambda u_t$ and $\pi$ are dollars per share. The baseline benchmark is $h\pi$ dollars over $h$ periods, not a fitted multifactor benchmark. The corresponding illustrative return target is $Y_{t,h}=P_{t+h}-P_t-h\pi$.
+
+Subtracting the benchmark from investor $i$'s subjective one-period expected gain gives
+\begin{equation}
+ \widehat a^i_{t,1}=(\sE_{i,t}-\avE_t)[P_{t+1}]-\lambda u_t.
+ \label{eq:two-sources}
+\end{equation}
+Moreover,
+\[
+ n_{i,t}=w_i(S-u_t)+a_i(\sE_{i,t}-\avE_t)[P_{t+1}].
+\]
+The second terms sum to zero. Holding those offsetting positions for the same period produces zero aggregate realized gain in every state, before costs. This is a statement about positions. The weighted sum of subjective alphas is $-\lambda u_t$, a statement about forecasts under potentially different probability laws. Neither statement identifies true skill from disagreement alone.
+
+With a common information set $\mathcal M_t$ and law, write $m_t=\sE[v\mid\mathcal M_t]$. Suppose $u_{t+1}=\phi u_t+\zeta_{t+1}$, $0\leq\phi<1$, and the market's conditional flow forecast is $\sE[u_{t+1}\mid\mathcal M_t]=\phi u_t$. Backward induction from $P_T=v$ gives the exact finite-terminal solution
+\begin{equation}
+ P_t=m_t-(T-t)\pi+c_{T-t}u_t,\qquad
+ c_n=\lambda\sum_{j=0}^{n-1}\phi^j
+     =\lambda\frac{1-\phi^n}{1-\phi},\quad c_0=0.
+ \label{eq:finite-price}
+\end{equation}
+Indeed, $c_n=\lambda+\phi c_{n-1}$ and $\sE_t[m_{t+1}]=m_t$. For $n=T-t$ and $h\leq n$, the exact horizon payoff is
+\begin{equation}
+ Y_{t,h}=m_{t+h}-m_t-c_hu_t
+       +c_{n-h}\sum_{j=1}^{h}\phi^{h-j}\zeta_{t+j}.
+ \label{eq:finite-horizon}
+\end{equation}
+The cancellation follows from $c_n-\phi^h c_{n-h}=c_h$. At liquidation the last term vanishes. When \emph{both} $\phi^n$ and $\phi^{n-h}$ are negligible, $c_n$ and $c_{n-h}$ may be replaced by $\Lambda=\lambda/(1-\phi)$. This is the distant-terminal approximation used below. It must not be extended all the way to liquidation. If $\phi=1$, use $c_n=\lambda n$ instead: stationary pressure variance no longer exists, although the finite-terminal solution remains well defined.
+
+\subsection{The valid connection to discounted cash flows}
+Equation~\eqref{eq:clearing} iterated under heterogeneous beliefs contains compositions $\avE_t\avE_{t+1}\cdots$, which do not generally equal a first-order expectation. With cash distributions, the next payoff is $P_{t+1}+D_{t+1}$; with financing, the current cost is adjusted accordingly. A standard discounted valuation follows only after specifying discounting, beliefs, and a condition eliminating an unexplained terminal value. Thus a realized-return identity alone is not a complete DCF pricing theory.
+
+For an ongoing business, let earnings per share $e_t>0$, payout $d_t=ke_t$ with constant $k>0$, and log earnings multiple $z_t=\log(P_t/e_t)$. The exact realized gross-return identity is
+\[
+ \log\frac{P_{t+1}+d_{t+1}}{P_t}
+   =\Delta\log e_{t+1}+\log(e^{z_{t+1}}+k)-z_t.
+\]
+Following the log-linear valuation approach of \citet{campbell1988dividend}, here specialized to a constant earnings payout ratio, expand $f(z)=\log(e^z+k)$ at $\bar z$:
+\begin{equation}
+ z_t=c+\Delta\log e_{t+1}+\rho z_{t+1}-\ell_{t+1}
+       +\epsilon_{t+1}^{\rm lin},\qquad
+ \rho=\frac{e^{\bar z}}{e^{\bar z}+k},\quad c=f(\bar z)-\rho\bar z,
+ \label{eq:log-identity}
+\end{equation}
+where $\ell_{t+1}$ is the realized log gross return and
+$\epsilon_{t+1}^{\rm lin}=f(z_{t+1})-f(\bar z)-\rho(z_{t+1}-\bar z)$ is the exact Taylor remainder. Since $f''(z)>0$, the remainder is nonnegative, but need not be negligible for large valuation changes.
+
+Suppose, as a \emph{separate local demand specification}, that clearing implies
+$\avE_t[\ell_{t+1}]=b_t-\lambda_r u_t$, with common known $b_t$ and return-capacity coefficient $\lambda_r$. Dropping the remainder gives
+\begin{equation}
+ z_t=c+\avE_t[g_{t+1}]-b_t+\lambda_r u_t+\rho\avE_t[z_{t+1}],
+ \qquad g_{t+1}=\Delta\log e_{t+1}.
+ \label{eq:log-recursion}
+\end{equation}
+This is an equality within the local approximation, not an exact simple-return pricing equation. The units of $\lambda_r$ differ from those of $\lambda$ in \eqref{eq:clearing}.
+
+Let $\mathcal A_{t,j}=\avE_t\cdots\avE_{t+j-1}$ for $j\geq1$. If the discounted terminal term vanishes and the sums converge, iteration of \eqref{eq:log-recursion} yields
+\begin{align}
+ z_t&=z_t^{(1)}+\mathcal B_t+\mathcal F_t,\label{eq:three-slots}\\
+ z_t^{(1)}&=\frac{c}{1-\rho}+\sum_{j\geq0}\rho^j\avE_t[g_{t+j+1}-b_{t+j}],\nonumber\\
+ \mathcal B_t&=\sum_{j\geq0}\rho^j(\mathcal A_{t,j+1}-\avE_t)
+                     [g_{t+j+1}-b_{t+j}],\nonumber\\
+ \mathcal F_t&=\sum_{j\geq0}\rho^j\mathcal A_{t,j+1}[\lambda_r u_{t+j}].\nonumber
+\end{align}
+Current public quantities are unchanged by the current expectation operator. The first term is a first-order-belief valuation anchor; the second measures the effect of iterating beliefs; the third is the present value of clearing concessions. The terms need not be statistically independent, and this decomposition does not identify them from a price observation.
+
+Under constant $\lambda_r$ and common iterated flow forecasts
+$\mathcal A_{t,j+1}[u_{t+j}]=\phi^ju_t$, the flow term is
+\begin{equation}
+ \mathcal F_t=\frac{\lambda_r u_t}{1-\rho\phi},\qquad
+ \Delta b_{\rm equivalent}=-(1-\rho)\mathcal F_t.
+ \label{eq:duration-flow}
+\end{equation}
+The second expression is the constant log-required-return shift producing the same change in the local multiple. At $\phi=1$, permanent demand receives the duration multiplier $1/(1-\rho)$; this comparative static is not a stationary AR(1) variance calculation. No nonlinear Gordon convexity term can be added to \eqref{eq:three-slots} without deriving a consistent higher-order model.
+
+Finally, $\rho^h$ discounts an exit multiple in an $h$-step recursion. It is not automatically a Morris--Shin coordination weight. For example, with a continuum of private signals $x_i=g+\varepsilon_i$ averaging to $g$ and public signal $y$, a proposed noiseless price $P=A+By+Cg$, $C\ne0$, reveals $g$ once $P$ and $y$ are observed. A calculation that continues conditioning only on $(x_i,y)$ is not a rational-expectations price equilibrium. Noisy supply can prevent full revelation, but then price learning must be solved. \citet[Sections 2--3 and Appendix A]{allen2006beauty} supply such a model; their results do not imply a universal duration-to-coordination mapping.
+
+\section{Recognition and the four horizon components}
+\label{app:components}
+
+Work at an entry date in the distant-terminal regime of Appendix~\ref{app:pricing}. Across comparable opportunities, let $N=v-m_t$ be the market's payoff error, normal with variance $\sigma_N^2>0$ and independent of market information. Public news over $h$ periods is equivalent to $v+\eta_h$, with independent normal noise of variance $\sigma_\eta^2(h)$. Gaussian updating gives
+\begin{equation}
+ m_{t+h}-m_t=r_h(N+\eta_h),\qquad
+ r_h=\frac{\sigma_N^2}{\sigma_N^2+\sigma_\eta^2(h)}.
+ \label{eq:recognition}
+\end{equation}
+The posterior variance is $(1-r_h)\sigma_N^2$, so $r_h$ is the fraction of prior uncertainty resolved. If independent signal precision arrives at rate $\iota$, then $\sigma_\eta^2(h)=1/(\iota h)$ and $r_h=h/(h+H)$, where $H=1/(\iota\sigma_N^2)$. This curve describes additional information from a fixed starting date, not a stationary posterior variance over successive dates.
+
+Let $\Psi_t=\Lambda u_t$ have stationary variance $\sigma_\Psi^2$. Define
+$\delta_h=1-\phi^h$ and $\xi_h=\Psi_{t+h}-\phi^h\Psi_t$. Independent normal flow innovations, independent of $N$ and $\eta_h$, imply
+\begin{equation}
+ Y_{t,h}=r_hN+r_h\eta_h-\delta_h\Psi_t+\xi_h.
+ \label{eq:four}
+\end{equation}
+The variance of $\xi_h$ is $(1-\phi^{2h})\sigma_\Psi^2$. The four variances and their total are
+\begin{align}
+ v_1&=r_h^2\sigma_N^2,&v_2&=r_h(1-r_h)\sigma_N^2,\nonumber\\
+ v_3&=\delta_h^2\sigma_\Psi^2,&v_4&=\delta_h(2-\delta_h)\sigma_\Psi^2,\nonumber\\
+ V_Y&=r_h\sigma_N^2+2\delta_h\sigma_\Psi^2.&&\label{eq:four-variance}
+\end{align}
+Set $\nu_h=r_h\sigma_N^2/V_Y$. The corresponding variance shares are
+\begin{equation}
+ \nu_hr_h,\quad\nu_h(1-r_h),\quad
+ (1-\nu_h)\delta_h/2,\quad(1-\nu_h)(1-\delta_h/2).
+ \label{eq:shares}
+\end{equation}
+All independence claims in these expressions are maintained assumptions. With covariance, the denominator becomes the sum of variances plus twice the sum of pairwise covariances.
+
+For any nonconstant conditional mean $a=\sE[Y\mid\mathcal I]$, define its information coefficient as $\sIC=\sCorr(a,Y)$. The residual is orthogonal to every square-integrable $\mathcal I$-measurable variable. In particular,
+\begin{equation}
+ \sCorr(a,Y)^2=\frac{\sVar(a)}{\sVar(Y)}.
+ \label{eq:resolution}
+\end{equation}
+Suppose the information supplied about each component is separate, so that component forecasts are mutually uncorrelated, and let $k_j$ be the fraction of component $j$'s variance forecast. Then
+\begin{equation}
+ \sIC^2=\sum_{j=1}^4\frac{v_j}{V_Y}k_j.
+ \label{eq:component-ic}
+\end{equation}
+With pressure known, $k_3=1$; with only fundamental research, $k_2=k_4=0$, and $\sIC^2=\nu_hr_h k_1$ if pressure is excluded from the forecast's information. An arbitrary score's variance divided by $V_Y$ is not its squared IC. Calibration is needed to identify the score with the conditional mean.
+
+An especially important limit concerns the terminal date. As $h$ tends to infinity while remaining far from a still more distant terminal date, the baseline has truth share $\sigma_N^2/(\sigma_N^2+2\sigma_\Psi^2)$. At actual liquidation, exit pressure vanishes and \eqref{eq:finite-horizon}, not that limit, applies. A model with accumulating permanent fundamental innovations instead has fundamental variance growing with horizon; it is a different model.
+
+\section{The valuation gap and the value of separating its parts}
+\label{app:gap}
+
+\subsection{Reliability, coverage, and partial observation}
+Decompose the market error as $N=Q+U$. Let $Q$, $U$, analyst error $\varepsilon$, and pressure $\Psi$ be independent centered Gaussian variables, with
+\[
+ \sVar(Q)=q,\quad \sVar(\varepsilon)=b,\quad
+ \sVar(\Psi)=p,\quad q\leq\sigma_N^2,
+\]
+and $q+b>0$. An independent raw valuation $s$ satisfies $s-m=Q+\varepsilon$. A known market belief gives calibrated fundamental view
+\begin{equation}
+ x=\sE[N\mid s-m]=\beta(s-m),\quad
+ \beta=\frac{q}{q+b},\quad
+ k_1=\frac{\sVar(x)}{\sigma_N^2}
+     =\frac{q}{q+b}\frac{q}{\sigma_N^2}.
+ \label{eq:reliability}
+\end{equation}
+Thus information share equals reliability times coverage. Correlated errors require the appropriate covariance projection; neither coefficient need retain this interpretation.
+
+The benchmark-adjusted gap is $G=s-(T-t)\pi-P_t=Q+\varepsilon-\Psi$. Suppose the investor observes an estimate $\widehat\Psi$ with
+$\Psi=\widehat\Psi+e$, where $e$ is independent of $\widehat\Psi,Q,U,\varepsilon$ and has variance $p_e$. This is a posterior estimate with orthogonal error, not a measurement formed by adding independent noise to the truth. Assume that the investor's usable information about these latent components is exactly $(G,\widehat\Psi)$: price and valuation levels provide no further information beyond their difference. This explicit information restriction is essential.
+
+Define $Z=G+\widehat\Psi=Q+\varepsilon-e$. Projection gives
+\[
+ \sE[N\mid G,\widehat\Psi]=\frac{q}{q+b+p_e}Z,\qquad
+ \sE[\Psi\mid G,\widehat\Psi]=\widehat\Psi-\frac{p_e}{q+b+p_e}Z.
+\]
+If the investor cannot predict disclosure noise or future flow innovations,
+\begin{equation}
+ a_h=\frac{r_hq+\delta_hp_e}{q+b+p_e}(G+\widehat\Psi)
+        -\delta_h\widehat\Psi.
+ \label{eq:gap-alpha}
+\end{equation}
+The coefficient is a sum of fundamental and pressure variance shares times their realization shares. With no pressure information, $\widehat\Psi=0$ and $p_e=p$. With pressure observed, $p_e=0$ and $a_h=r_h\beta(G+\Psi)-\delta_h\Psi$.
+
+In the chapter's example, $s-(T-t)\pi=65$ and $P_t=55$, so $G=10$; the quoted valuation has already deducted remaining benchmark compensation. For $q=9$, $b=36$, $p=2.25$, $r_h=0.5$, and $\delta_h=0.75$,
+\[
+ a_h=\frac{4.5+1.6875}{47.25}\,10=1.309524.
+\]
+The expected gap components are $10q/(q+b+p)=1.904762$, $10b/(q+b+p)=7.619048$, and $10p/(q+b+p)=0.476190$. If pressure is known to be $-3$, the same gap implies $s-m=7$ and $a_h=0.5(0.2)(7)+0.75(3)=2.95$.
+
+\subsection{A deduction: when positioning information has value}
+\begin{proposition}[Incremental forecast value of observing pressure]
+In the model above, let $a_0=\sE[Y\mid G]$ and $a_1=\sE[Y\mid G,\Psi]$. Then
+\begin{equation}
+ \sVar(a_1)-\sVar(a_0)
+ =\frac{p\,[\delta_h(q+b)-r_hq]^2}{(q+b)(q+b+p)}
+ =\frac{p(q+b)}{q+b+p}(\delta_h-r_h\beta)^2.
+ \label{eq:composition-value}
+\end{equation}
+For $p>0$, observing pressure adds no forecast value precisely when $\delta_h=r_h\beta$.
+\end{proposition}
+\begin{proof}
+Known pressure separates independent raw research $G+\Psi=Q+\varepsilon$ from $\Psi$. Therefore
+\[
+ \sVar(a_1)=\frac{r_h^2q^2}{q+b}+\delta_h^2p,\qquad
+ \sVar(a_0)=\frac{(r_hq+\delta_hp)^2}{q+b+p}.
+\]
+Subtracting and collecting the numerator proves \eqref{eq:composition-value}. Equivalently, nested conditional expectations give
+$\sVar(a_1)-\sVar(a_0)=\sE[(a_1-a_0)^2]\geq0$. At equality,
+$a_1=r_h\beta(Q+\varepsilon)-\delta_h\Psi=\delta_h G$, so composition cannot improve that conditional mean.
+\end{proof}
+
+This is a deduction from the integrated baseline, not an empirical regularity. It compares observed pressure with a gap-only information set, holding prices and the opportunity fixed. In the numerical example, $\sVar(a_0)=0.810268$, $\sVar(a_1)=1.715625$, and the increase is $0.905357$ squared dollars. Under the fixed quadratic decision penalty in Appendix~\ref{app:portfolio}, its gross decision value is this increase divided by twice the penalty coefficient. Data costs, changing prices, and state-dependent risk can change the net value.
+
+If the benchmark is instead augmented by the conditional pressure premium $-\delta_h\Psi$, the target becomes $Y+\delta_h\Psi$. The known-pressure payoff component disappears, but pressure information can still help extract the fundamental component of the gap. Re-derive the projection for the new target; removing only the explicit last term of \eqref{eq:gap-alpha} would leave the wrong coefficient on the gap.
+
+\section{Forecast transfer and catalyst resolution}
+\label{app:forecast}
+
+\subsection{Why correlations do not simply multiply}
+Let $F$ be a forecast score, $O$ a realized-input score, and $Y$ the tradable return, all centered with positive finite variances. Write $f,o,y$ for standardized versions, $a=\sCorr(F,O)$ and $b=\sCorr(O,Y)$. Residualize $f=ao+u$ and $y=bo+v$. Since $u,v$ are orthogonal to $o$,
+\begin{equation}
+ \sCorr(F,Y)=ab+\sqrt{(1-a^2)(1-b^2)}\sCorr(u,v).
+ \label{eq:transfer}
+\end{equation}
+This is an exact projection identity, on the same sample and weighting scheme. When a residual variance vanishes, use its zero covariance contribution rather than its undefined correlation. The product rule requires zero residual covariance.
+
+For an explicit counterexample, let $S=W+N$ be a realized earnings surprise relative to published consensus. Suppose $W,N,\epsilon$ are independent centered variables with positive variances, $F=W$, and announcement return $Y=\psi N+\epsilon$, $\psi>0$. Then $\sCov(F,S)>0$ and $\sCov(S,Y)>0$, but $\sCov(F,Y)=0$ and $\sE[Y\mid F]=0$. The forecast knows only the component already reflected in the price.
+
+Under this structural return equation, and exclusion restrictions $\sCov(F,\epsilon)=\sCov(S,\epsilon)=0$, a covariance ratio satisfies
+\begin{equation}
+ L_F=\frac{\sCov(F,Y)}{\sCov(S,Y)}
+    =\frac{\sCov(F,N)}{\sVar(N)}.
+ \label{eq:loading}
+\end{equation}
+It is a loading, sensitive to the scale of $F$. If $x=\sE[N\mid\mathcal I]$, the investor knows $W$, $\sCov(x,W)=0$, and $F=x$ or $W+x$, then $L_F=\sVar(x)/\sVar(N)$ is an information share. Without those assumptions the equality fails. The ratio is also unstable when $\sCov(S,Y)$ is small; using $Y$ as an instrument does not independently establish the exclusions.
+
+For a linear live forecast, the optimal population slope is $\beta_F=\sCov(F,Y)/\sVar(F)$. A slope $\beta_S$ estimated on realized $S$ incurs additional mean squared error
+\[
+ \sE[(Y-\beta_SF)^2]-\sE[(Y-\beta_FF)^2]
+      =(\beta_S-\beta_F)^2\sVar(F).
+\]
+This loss can be zero. Thus plug-in substitution is not guaranteed to fail, but must be justified. For nonlinear $g$, with $\widehat K=\sE[K\mid\mathcal I]$ and live controls $C$, its error separates as
+\begin{align*}
+ g(\widehat K,C)-\sE[Y\mid\mathcal I]
+ &=g(\widehat K,C)-\sE[g(K,C)\mid\mathcal I]\\
+ &\quad+\sE[g(K,C)-Y\mid\mathcal I].
+\end{align*}
+Integrating over forecast uncertainty removes the first term. The second needs conditional sufficiency or a correctly modeled residual and can remain nonzero.
+
+\subsection{An exact binary catalyst calculation}
+Let payoff be $L+B\theta$, $\theta\in\{0,1\}$, $B>0$. The market assigns probability $q\in(0,1)$ and the analyst $p$. Both agree on the conditional distribution of public signal $Z$ given $\theta$. Assume zero risk premia and rates, entry price $P_0=L+Bq$, and exit price $P_Z=L+BQ$, with $Q=\sE_q[\theta\mid Z]$. Then
+\begin{equation}
+ \sE_p[P_Z]-P_0=\chi B(p-q),\qquad
+ \chi=\frac{\sVar_q(Q)}{q(1-q)}\in[0,1].
+ \label{eq:binary}
+\end{equation}
+To prove it, let $a_j=\sE[Q\mid\theta=j]$. The common likelihood makes $a_j$ the same under both priors. Since $qa_1+(1-q)a_0=q$,
+$\sE_p[Q]-q=(p-q)(a_1-a_0)$. Also
+$q(1-q)(a_1-a_0)=\sCov_q(Q,\theta)=\sVar_q(Q)$ by conditional expectation. The law of total variance supplies the bound.
+
+At $q=1/2$ with a symmetric binary signal correct with probability $c$, $Q$ takes values $c$ and $1-c$ and $\chi=(2c-1)^2$. Taking $L=80$, $B=40$, $p=0.65$, and $c=0.75$ gives prices 110 and 90, analyst probability 0.575 of the positive finding, and expected exit price 101.50. The coefficient is a quarter, not the signal's 75\% accuracy. A catalyst that changes business value or risk capacity needs a different payoff model.
+
+More generally, if states have reference probabilities $q_s$ and conditional exit prices $P_s^M$, while the investor uses $p_s,P_s^A$, and $P_0=\sum_s q_sP_s^M$, then
+\[
+ \sE_A[P_H]-P_0=\sum_s(p_s-q_s)P_s^M+\sum_s p_s(P_s^A-P_s^M).
+\]
+The first term is event-probability disagreement and the second reaction disagreement. This reference representation assumes the stated pricing relation; it does not assert that physical probabilities always price risky claims.
+
+\section{Forecasts, portfolios, and decision value}
+\label{app:portfolio}
+
+\subsection{Conditional geometry and implementation}
+Conditional on current information, a vector of benchmark-adjusted payoffs has true mean $\mu\ne0$ and positive-definite residual covariance $\Sigma$. For nonzero holdings $w$, define
+\[
+ \sIR(w)=\frac{w\sTrans\mu}{\sqrt{w\sTrans\Sigma w}},\qquad
+ w^*=\Sigma^{-1}\mu,\qquad
+ \sIR^*=\sqrt{\mu\sTrans\Sigma^{-1}\mu}.
+\]
+Let $\sCorr_\Sigma(w,z)=w\sTrans\Sigma z/\sqrt{(w\sTrans\Sigma w)(z\sTrans\Sigma z)}$. Then
+\begin{equation}
+ \sIR(w)=\sCorr_\Sigma(w,w^*)\sIR^*.
+ \label{eq:optimal-geometry}
+\end{equation}
+The proof is $w\sTrans\mu=w\sTrans\Sigma w^*$ followed by Cauchy--Schwarz. For a nonzero paper book $\widehat w$, write $w=\theta\widehat w+w_\perp$, with
+$\theta=w\sTrans\Sigma\widehat w/(\widehat w\sTrans\Sigma\widehat w)$ and $w_\perp\sTrans\Sigma\widehat w=0$. Thus
+\begin{equation}
+ \sIR(w)=\sTC\,\sIR(\widehat w)
+        +\sqrt{1-\sTC^2}\,\sIR(w_\perp),\qquad
+ \sTC=\sCorr_\Sigma(w,\widehat w).
+ \label{eq:overlay}
+\end{equation}
+When $w_\perp=0$ its contribution is defined as zero. The overlay has zero conditional expected return when the paper book is proportional to $w^*$, but not for an arbitrary estimated book. These are same-horizon, conditional identities before transaction costs. They are not automatically identities for annualized realized strategy ratios.
+
+\subsection{The independent-opportunity ceiling and its limits}
+Suppose each opportunity has zero unconditional mean, a Gaussian calibrated conditional mean $\mu_j$, and \emph{constant} conditional variance $V_j$. If residuals across opportunities are independent, then
+\begin{equation}
+ \sE[(\sIR^*)^2]=\sum_j\frac{\sE[\mu_j^2]}{V_j}
+    =\sum_j\frac{\sIC_j^2}{1-\sIC_j^2}.
+ \label{eq:ceiling}
+\end{equation}
+The second equality uses $V_j=(1-\sIC_j^2)\sVar(Y_j)$ and \eqref{eq:resolution}. For small IC, replacing each denominator by one gives the sum of squared ICs, connecting to the skill-and-breadth approximation of \citet{grinold1989fundamental}. \citet{clarke2002portfolio} extend that tradition to implementation constraints. Our transfer coefficient is a conditional covariance angle; identifying it with a cross-sectional coefficient requires matching the risk scaling and centering assumptions.
+
+The square root of \eqref{eq:ceiling} is a root-mean-square conditional optimum. It is not a realized conditional value or the unconditional strategy information ratio. When holdings and alphas vary over time, unconditional profit variance includes variation in conditional expected profit; serial dependence adds further complications. A random transfer coefficient cannot be pulled outside an expectation without assumptions.
+
+At full recognition with pressure absent, independent Gaussian signal precision $\tau_j$ against market precision $\tau_M$ gives
+$\sIC_j^2=\tau_j/(\tau_M+\tau_j)$. Under fixed total research precision $\sum_j\tau_j=K$,
+\begin{equation}
+ \sum_j\frac{\sIC_j^2}{1-\sIC_j^2}=\frac K{\tau_M}.
+ \label{eq:budget}
+\end{equation}
+The exact ceiling is invariant to allocation across identical names. Under equal allocation over $J$ names, the small-IC approximation is $\sum_j\sIC_j^2=K/(\tau_M+K/J)$, increasing toward the same limit. Apparent disagreement between these expressions comes from the approximation. Neither proves that the optimum is concentrated; setup costs and heterogeneous returns to research must be specified to address that question.
+
+\subsection{Information value with costs}
+For a scalar payoff with conditional mean $a$, consider a fixed quadratic decision penalty $k>0$ and proportional cost $c\geq0$:
+\begin{equation}
+ \max_w\left\{wa-\frac{k}{2}w^2-c|w|\right\},\quad
+ w^*=\frac{\operatorname{sign}(a)(|a|-c)_+}{k},\quad
+ J(a)=\frac{(|a|-c)_+^2}{2k}.
+ \label{eq:decision}
+\end{equation}
+Differentiating separately for positive and negative positions gives the solution; $w=0$ is optimal for $|a|\leq c$. The penalty can combine a fixed risk charge and a quadratic impact approximation. If $k$ changes with state or information, the following simplification must be rederived.
+
+For nested information sets $\mathcal I_0\subseteq\mathcal I_1$, let $a_j=\sE[Y\mid\mathcal I_j]$. At $c=0$, keeping the same prices and fixed penalty,
+\begin{equation}
+ \sE[J(a_1)-J(a_0)]
+   =\frac{\sE[(a_1-a_0)^2]}{2k}.
+ \label{eq:info-value}
+\end{equation}
+This follows because $\sE[a_1\mid\mathcal I_0]=a_0$, making $a_1-a_0$ orthogonal to $a_0$. For $c>0$, convexity of $J$ still gives nonnegative gross expected value of more information, but the square-increment expression no longer holds. Data acquisition costs must be deducted, and public information can change prices rather than merely enlarge a price-taking investor's information set.
+
+For a pure mean--variance objective with constant conditional variance $V$ and $k=\gamma V$, zero unconditional payoff mean, and no costs,
+$\sE[w^*Y]=\sIC^2/[\gamma(1-\sIC^2)]$ and the certainty-equivalent gain is half that quantity. Conditional heteroskedasticity replaces this expression by $\sE[a^2/(\gamma V(\mathcal I))]$; IC alone is insufficient.
+
+\section{Payouts, funding, and unstable pressure}
+\label{app:survival}
+
+\subsection{A payout-and-re-rating model}
+Let intrinsic ex-dividend value be $V_t=V_0e^{gt}$, cash dividend rate $yV_t$, and benchmark required rate $g+y$, where $y>0$. Let the proportional discount close deterministically:
+\[
+ P_t=(1-d_t)V_t,\qquad d_t=d_0e^{-\kappa t},\quad
+ 0<d_0<1,\quad\kappa\geq0,\quad U_t=\frac{d_t}{1-d_t}.
+\]
+The capital-gain rate is $g+\kappa U_t$, the dividend yield on price is $y(1+U_t)$, and instantaneous gross excess return is
+\begin{equation}
+ a_t^{\rm rate}=(y+\kappa)U_t.
+ \label{eq:payout}
+\end{equation}
+This deterministic decomposition takes value growth, payout policy, discount dynamics, and the benchmark as assumptions. It does not establish risk-adjusted alpha from a valuation estimate.
+
+Repurchases require a per-share calculation. If firm equity value is $nV$ before spending $bP$ to retire $b$ shares, continuing per-share value becomes
+\begin{equation}
+ V'=\frac{nV-bP}{n-b},\qquad V'-V=\frac{b(V-P)}{n-b}.
+ \label{eq:repurchase}
+\end{equation}
+The continuing investor receives no dividend. Under a cash budget $ynV\,dt$ repurchased at the discounted price, and a pre-payout business value-growth rate $g+y$, subtraction of the cash and reduction of shares yield continuing per-share growth $g+y(1+U_t)$ to first order. With the same imposed discount dynamics this delivers the same instantaneous excess rate as \eqref{eq:payout}. The equivalence relies on execution at the assumed price, equal cash budgets, no taxes or financing effects, and the same underlying business policy. It is not an unconditional equivalence of payout methods.
+
+\subsection{Independent funding termination}
+Suppose the dividend-model position is liquidated at independent $\tau\sim\operatorname{Exp}(\nu)$, $\nu>0$, with proportional exit loss $\ell P_\tau$, $0\leq\ell<1$. Define discounted lifetime excess payoff per initial dollar by
+\[
+ \Pi=\sE\left[\int_0^\tau e^{-(g+y)t}\frac{yV_t}{P_0}\,dt
+       +e^{-(g+y)\tau}\frac{(1-\ell)P_\tau}{P_0}\right]-1.
+\]
+For each fixed $\tau$, the gross expression before slippage telescopes to
+$U_0[1-e^{-(y+\kappa)\tau}]$. Since $\sE[e^{-a\tau}]=\nu/(\nu+a)$,
+\begin{equation}
+ \Pi=\frac{y+\kappa}{y+\kappa+\nu}U_0
+ -\ell\frac{\nu}{\nu+y}
+       \left(1+\frac{\kappa U_0}{y+\kappa+\nu}\right).
+ \label{eq:survival}
+\end{equation}
+For $d_0=0.2$, $U_0=0.25$, $y=0.04$, $\kappa=0$, $\ell=0.05$, the payoff is 0.08333 at $\nu=0.05$ and $-0.02778$ at $\nu=0.5$. These are discounted lifetime payoffs, not annualized alphas. The no-termination value is the $\nu\downarrow0$ limit, $U_0$, under the stated $y>0$ assumption.
+
+Funding in practice can depend on the same bad states that increase mispricing \citep{shleifer1997limits}. Then the independent exponential formula is inappropriate; evaluate the joint distribution of payouts, prices, survival, and liquidation costs. A constant hazard is an illustration of horizon truncation, not a substitute for modeling drawdown stops.
+
+\subsection{Local crowding feedback}
+Let $x$ be a local price deviation, $z$ an external demand shock, $A>0$ active depth, $s_+,s_-\geq0$ corporate supply-response slopes, and $f\geq0$ forced-sale sensitivity. A local clearing rule gives
+\begin{equation}
+ x=\begin{cases}
+ z/(A+s_+),&z\geq0,\\
+ z/(A+s_--f),&z<0,
+ \end{cases}\qquad A+s_--f>0.
+ \label{eq:crowding}
+\end{equation}
+For $x<0$, forced sales are $f(-x)$ and net external demand is $z+fx$, so $(A+s_-)x=z+fx$. This proves the downside expression. Downside impact exceeds upside impact when $s_+>s_--f$. The slopes are assumptions; a corporate share-accommodation ratio does not identify them. As the denominator approaches zero, local amplification rises. At or below zero the assumed stable local response has failed. Cash-flow changes, nonlinear constraints, and endogenous capital must then be modeled explicitly.
+
+Crowding and reflexivity therefore modify the joint return process and the feasible decision set. They do not supply additional independent alpha terms to be added to the same earnings event. The coherent object remains the conditional payoff of the position, evaluated under a pricing model and a survival policy that can coexist.

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources of Alpha in Fundamental Investing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --page:#0b0b0b;
+    --surface:#191919;
+    --ink:#efefef;
+    --ink2:#9c9c9c;
+    --grid:#303030;
+    --axis:#474747;
+    --ring:rgba(255,255,255,0.10);
+    --beliefs:#338ced;   /* series 1 */
+    --positioning:#e76624; /* series 2 */
+    --flows:#00a888;     /* series 3 */
+    --influence:#d28e05; /* series 4 */
+    --serif:"Fraunces", Georgia, serif;
+    --mathf:"Source Serif 4", Georgia, serif;
+    --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);overflow:hidden}
+
+  /* ---------- deck scaffold ---------- */
+  .deck{display:flex;overflow-x:auto;overflow-y:hidden;height:100vh;height:100dvh;
+        scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+  .deck::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;
+         height:100%;display:flex;flex-direction:column;justify-content:center;
+         padding:clamp(20px,5vh,56px) clamp(22px,7vw,110px);position:relative;overflow:hidden}
+  .inner{max-width:1060px;width:100%;margin:0 auto}
+
+  .kicker{font-family:var(--sans);font-size:clamp(11px,1.3vmin,13px);letter-spacing:.22em;
+          text-transform:uppercase;color:var(--ink2);margin-bottom:1.2em}
+  .kicker b{color:var(--ink);font-weight:600}
+  h1{font-family:var(--serif);font-weight:390;font-size:clamp(34px,7.2vmin,74px);line-height:1.04;letter-spacing:-0.015em}
+  h2{font-family:var(--serif);font-weight:420;font-size:clamp(25px,4.6vmin,46px);line-height:1.1;letter-spacing:-0.01em;margin-bottom:.55em}
+  h2 .accent{font-style:italic}
+  p.lede{font-size:clamp(15px,2vmin,19px);line-height:1.55;color:var(--ink);max-width:62ch}
+  p.note,li.note{font-size:clamp(13px,1.7vmin,16px);line-height:1.55;color:var(--ink2)}
+  .cite{font-size:clamp(11px,1.4vmin,13px);color:var(--ink2);margin-top:2.2vh}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,56px);align-items:center}
+  @media (max-width:760px){.cols{grid-template-columns:1fr;gap:14px}}
+
+  /* fragments */
+  .frag{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .on .frag{opacity:1;transform:none}
+  .on .frag.d1{transition-delay:.15s}.on .frag.d2{transition-delay:.45s}
+  .on .frag.d3{transition-delay:.75s}.on .frag.d4{transition-delay:1.05s}
+  .on .frag.d5{transition-delay:1.35s}.on .frag.d6{transition-delay:1.65s}
+  .on .frag.d7{transition-delay:1.95s}.on .frag.d8{transition-delay:2.25s}
+
+  /* math */
+  .math{font-family:var(--mathf);font-size:clamp(19px,3.3vmin,33px);line-height:1.3;white-space:nowrap}
+  .math i{font-style:italic;font-weight:400}
+  .math sub,.math sup{font-size:.62em}
+  .eqrow{display:flex;align-items:baseline;flex-wrap:wrap;gap:.12em}
+  .term{position:relative;padding:.05em .14em;border-radius:6px;transition:background .5s}
+  .term .lab{position:absolute;left:50%;transform:translateX(-50%);top:110%;
+             font-family:var(--sans);font-size:clamp(10px,1.4vmin,13px);letter-spacing:.14em;
+             text-transform:uppercase;white-space:nowrap}
+  .tb{color:var(--beliefs)} .tf{color:var(--flows)} .tp{color:var(--positioning)} .ti{color:var(--influence)}
+  .chip{display:inline-block;padding:.18em .6em;border:1px solid var(--ring);border-radius:999px;
+        font-size:clamp(11px,1.5vmin,14px);color:var(--ink2);margin:.15em .3em .15em 0}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.8vw,22px);margin-top:3vh}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--ring);border-radius:14px;
+        padding:clamp(14px,2.4vmin,24px)}
+  .card h3{font-family:var(--serif);font-weight:460;font-size:clamp(16px,2.3vmin,21px);margin-bottom:.45em}
+  .card p{font-size:clamp(12px,1.65vmin,15px);line-height:1.5;color:var(--ink2)}
+  .card .who{display:block;margin-top:.8em;font-size:clamp(11px,1.4vmin,12px);letter-spacing:.08em;
+             text-transform:uppercase;color:var(--ink2)}
+
+  /* stat tiles */
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.8vw,22px)}
+  @media (max-width:760px){.tiles{grid-template-columns:1fr}}
+  .tile{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:clamp(16px,2.6vmin,26px)}
+  .tile .v{font-size:clamp(30px,5.2vmin,52px);font-weight:650;letter-spacing:-.02em}
+  .tile .l{font-size:clamp(12px,1.6vmin,14px);color:var(--ink2);margin-top:.4em;line-height:1.45}
+
+  /* charts */
+  .viz-root{background:var(--surface);border:1px solid var(--ring);border-radius:14px;
+            padding:clamp(12px,2vmin,20px)}
+  .viz-root .vt{font-size:clamp(12px,1.6vmin,14px);color:var(--ink);font-weight:600;margin-bottom:2px}
+  .viz-root .vs{font-size:clamp(11px,1.4vmin,12.5px);color:var(--ink2);margin-bottom:8px}
+  svg text{font-family:var(--sans)}
+  .bar{transition:width 1s cubic-bezier(.2,.7,.2,1), height 1s cubic-bezier(.2,.7,.2,1), y 1s cubic-bezier(.2,.7,.2,1)}
+
+  /* controls */
+  .ctl{display:flex;align-items:center;gap:10px;margin:.5em 0;font-size:clamp(12px,1.6vmin,14px);color:var(--ink2)}
+  .ctl label{min-width:11em}
+  .ctl output{min-width:4.5em;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+  input[type=range]{flex:1;accent-color:var(--beliefs);min-width:0}
+  .btn{background:var(--surface);border:1px solid var(--ring);color:var(--ink);border-radius:999px;
+       padding:.45em 1em;font-size:clamp(12px,1.6vmin,14px);cursor:pointer}
+  .btn:hover{border-color:var(--ink2)}
+  .btn[aria-pressed="true"]{border-color:var(--beliefs);color:var(--beliefs)}
+
+  .hero{font-size:clamp(40px,8vmin,88px);font-weight:650;letter-spacing:-.025em;line-height:1}
+  .hero small{font-size:.38em;font-weight:500;color:var(--ink2);letter-spacing:0}
+
+  /* nav chrome */
+  .nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;
+       padding:10px clamp(16px,3vw,32px);z-index:50;
+       background:linear-gradient(transparent, rgba(11,11,11,.85))}
+  .dots{display:flex;gap:7px;flex:1;justify-content:center}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--axis);border:0;cursor:pointer;padding:0}
+  .dot[aria-current="true"]{background:var(--ink);transform:scale(1.25)}
+  .navbtn{background:none;border:1px solid var(--ring);color:var(--ink2);border-radius:999px;
+          width:38px;height:38px;font-size:17px;cursor:pointer;line-height:1}
+  .navbtn:hover{color:var(--ink);border-color:var(--ink2)}
+  .count{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+  .progress{position:fixed;top:0;left:0;height:2px;background:var(--beliefs);width:0;z-index:60;transition:width .3s}
+  .hint{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);color:var(--ink2);
+        font-size:12px;letter-spacing:.08em;z-index:40;opacity:.9;transition:opacity .5s}
+  .hint.gone{opacity:0}
+
+  ol.qs{margin-left:1.2em;display:grid;gap:.55em;font-size:clamp(13.5px,1.95vmin,17.5px);line-height:1.4}
+  ol.qs li::marker{color:var(--ink2)}
+
+  table.src{width:100%;border-collapse:collapse;font-size:clamp(11px,1.5vmin,14px)}
+  table.src th{color:var(--ink2);font-weight:500;text-align:left;padding:.45em .7em;border-bottom:1px solid var(--axis)}
+  table.src td{padding:.5em .7em;border-bottom:1px solid var(--grid);vertical-align:top;line-height:1.35}
+  table.src td:first-child{font-weight:600;white-space:nowrap}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none!important;animation:none!important}
+    .frag{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<main class="deck" id="deck" aria-label="Presentation slides">
+
+<!-- 1 ▸ TITLE -->
+<section class="slide" id="s1">
+  <svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <path id="pricepath" fill="none" stroke="var(--axis)" stroke-width="1.5" />
+    <path id="valuepath" fill="none" stroke="var(--grid)" stroke-width="1.5" stroke-dasharray="2 7"/>
+  </svg>
+  <div class="inner" style="position:relative">
+    <div class="kicker frag">A book about fundamental investing · Chapter 1</div>
+    <h1 class="frag d1">Sources of Alpha in<br>Fundamental Investing</h1>
+    <p class="lede frag d3" style="margin-top:3vh">Non-consensus return · the beauty contest · positioning · flows —<br>and why they are four readings of one pricing identity.</p>
+    <div class="frag d5" style="margin-top:4vh">
+      <span class="chip" style="color:var(--beliefs);border-color:var(--beliefs)">beliefs</span>
+      <span class="chip" style="color:var(--flows);border-color:var(--flows)">flows</span>
+      <span class="chip" style="color:var(--positioning);border-color:var(--positioning)">positioning</span>
+      <span class="chip" style="color:var(--influence);border-color:var(--influence)">influence</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ▸ COUNTERPARTY -->
+<section class="slide" id="s2">
+  <div class="inner">
+    <div class="kicker frag">1 · The constraint</div>
+    <h2 class="frag">Every dollar of alpha is <span class="accent">taken from someone</span></h2>
+    <div class="cards">
+      <div class="card frag d2">
+        <h3>The arithmetic</h3>
+        <p>The market portfolio is the sum of all holdings. Before costs the average active dollar earns the market; after costs, less. Passive investors must still trade at issuance, buybacks and index changes — that is the opening.</p>
+        <span class="who">Sharpe 1991 · Pedersen 2018</span>
+      </div>
+      <div class="card frag d4">
+        <h3>The wage</h3>
+        <p>If prices told all, no one would pay for research — so they can’t. Markets stay exactly inefficient enough to pay the marginal analyst for her work. Alpha is compensation for a specific activity.</p>
+        <span class="who">Grossman &amp; Stiglitz 1980 · Berk &amp; Green 2004</span>
+      </div>
+      <div class="card frag d6">
+        <h3>The question</h3>
+        <p>An investor who expects an excess return should be able to say who is on the other side of the trade — and why that party is willing, or forced, to lose.</p>
+        <span class="who">Mauboussin 2019; Mauboussin &amp; Callahan 2026</span>
+      </div>
+    </div>
+    <p class="cite frag d7">Alpha here: expected return beyond factor compensation, net of trading, financing and borrow — defined relative to an information set.</p>
+  </div>
+</section>
+
+<!-- 3 ▸ IDENTITY -->
+<section class="slide" id="s3">
+  <div class="inner">
+    <div class="kicker frag">2 · One identity, three terms</div>
+    <h2 class="frag">What a price <span class="accent">is</span></h2>
+    <div class="math frag d2 eqrow" style="margin:4vh 0 1vh">
+      <span><i>p</i><sub>t</sub>&nbsp;=&nbsp;</span>
+      <span class="term"><i>Ē</i><sub>t</sub>[<i>p</i><sub>t+1</sub>]<span class="lab">consensus, capacity-weighted</span></span>
+      <span>&nbsp;−&nbsp;</span>
+      <span class="term"><i>π</i><span class="lab">risk premium</span></span>
+      <span>&nbsp;+&nbsp;</span>
+      <span class="term"><i>λu</i><sub>t</sub><span class="lab">demand pressure</span></span>
+    </div>
+    <p class="note frag d4" style="margin-top:5vh;max-width:60ch">Apply it twice and one analyst’s expected excess return splits exactly:</p>
+    <div class="math frag d5 eqrow" style="margin:2vh 0 1vh">
+      <span><i>α</i><sup>A</sup>&nbsp;=&nbsp;</span>
+      <span class="term tb" id="t-beliefs"><i>D</i><sup>A</sup>[<i>Ē</i><sub>t+1</sub>[<i>p</i><sub>t+2</sub>]]<span class="lab tb">beliefs</span></span>
+      <span>&nbsp;+&nbsp;</span>
+      <span class="term tf" id="t-flows"><i>λD</i><sup>A</sup>[<i>u</i><sub>t+1</sub>]<span class="lab tf">flows</span></span>
+      <span>&nbsp;−&nbsp;</span>
+      <span class="term tp" id="t-pos"><i>λu</i><sub>t</sub><span class="lab tp">positioning</span></span>
+    </div>
+    <p class="note frag d7" style="margin-top:5.5vh;max-width:62ch"><i>D</i><sup>A</sup>[·] is disagreement with the capacity-weighted consensus. Alpha is disagreement minus pressure: it holds however beliefs are formed. The price alone cannot say which term you are being paid — that is why expectations and positioning are read together.</p>
+    <p class="cite frag d8">Mean-variance demand, market clearing; time-varying premium maps to Campbell’s (1991) cash-flow vs discount-rate news.</p>
+  </div>
+</section>
+
+<!-- 4 ▸ KAPPA -->
+<section class="slide" id="s4">
+  <div class="inner cols">
+    <div>
+      <div class="kicker frag">3 · Non-consensus and right</div>
+      <h2 class="frag">Your edge is a <span class="accent">share of precision</span></h2>
+      <div class="math frag d2" style="font-size:clamp(17px,2.6vmin,26px);margin:2vh 0">
+        <i>E</i><sup>A</sup>[<i>v</i>] = <i>m</i> + <i>κ</i>(<i>s</i>−<i>m</i>),&ensp;
+        <i>κ</i> = <i>τ</i><sub>a</sub>/(<i>τ</i><sub>m</sub>+<i>τ</i><sub>a</sub>)
+      </div>
+      <p class="note frag d3">Trade κ times your raw disagreement — the rest is overconfidence. The IC is √κ, so an IR of 1 on 100 independent bets needs κ ≈ 1%: own one percent of what can be known.</p>
+      <p class="note frag d4" style="margin-top:1em">And independence is the real constraint: research built from the same sell-side models and data as everyone else’s has correlated errors, and κ<sub>ρ</sub> → 0 as your error approaches the market’s.</p>
+      <p class="cite frag d5">Grinold 1989 · Steinhardt’s “variant perception” · So 2013: the consensus that matters is the one in the price.</p>
+    </div>
+    <div class="viz-root frag d2">
+      <div class="vt">The tradeable fraction of a view</div>
+      <div class="vs">Raw disagreement s−m, and the part worth trading, κ(s−m)</div>
+      <svg viewBox="0 0 460 150" style="width:100%;height:auto" role="img" aria-label="Bar showing the tradeable fraction of raw disagreement">
+        <text x="0" y="26" fill="var(--ink2)" font-size="12">raw view</text>
+        <rect x="90" y="14" width="350" height="16" rx="4" fill="var(--axis)"/>
+        <text x="0" y="66" fill="var(--ink2)" font-size="12">× κ</text>
+        <rect id="kbar" class="bar" x="90" y="54" width="4" height="16" rx="4" fill="var(--beliefs)"/>
+        <text id="kbarlab" x="100" y="66" fill="var(--ink)" font-size="12" font-weight="600">1%</text>
+        <line x1="90" y1="96" x2="440" y2="96" stroke="var(--axis)"/>
+        <text x="90" y="128" fill="var(--ink2)" font-size="12">IC = √κ = <tspan id="icout" fill="var(--ink)" font-weight="600">0.10</tspan></text>
+        <text x="270" y="128" fill="var(--ink2)" font-size="12">IR ≈ IC·√100 = <tspan id="irout" fill="var(--ink)" font-weight="600">1.00</tspan></text>
+      </svg>
+      <div class="ctl"><label for="kap">your share κ</label>
+        <input id="kap" type="range" min="0.1" max="20" step="0.1" value="1" aria-label="kappa percent">
+        <output id="kapout">1.0%</output></div>
+      <div class="vs" style="margin:4px 0 0">50 names on the same budget barely beat 1: IR² ≤ K/τ<sub>m</sub>. Depth beats breadth.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ▸ EVIDENCE: EXPECTATIONS ERR -->
+<section class="slide" id="s5">
+  <div class="inner">
+    <div class="kicker frag">3 · Where κ comes from</div>
+    <h2 class="frag">Consensus errors are <span class="accent">systematic</span></h2>
+    <div class="cols" style="align-items:stretch;margin-top:1vh">
+      <div class="viz-root frag d2">
+        <div class="vt">Long-term growth moves too much</div>
+        <div class="vs">Next-12-month return by analysts’ LTG forecast decile, 1981–2015</div>
+        <svg viewBox="0 0 460 190" style="width:100%;height:auto" role="img" aria-label="Bar chart: pessimistic decile returned about 15 percent, optimistic about 3 percent">
+          <line x1="40" y1="150" x2="440" y2="150" stroke="var(--axis)"/>
+          <rect class="bar grow" data-h="120" x="90"  y="150" width="110" height="0" rx="4" fill="var(--beliefs)"/>
+          <rect class="bar grow" data-h="24"  x="270" y="150" width="110" height="0" rx="4" fill="var(--beliefs)"/>
+          <text x="145" y="168" fill="var(--ink2)" font-size="12" text-anchor="middle">most pessimistic</text>
+          <text x="325" y="168" fill="var(--ink2)" font-size="12" text-anchor="middle">most optimistic</text>
+          <text x="145" y="22" fill="var(--ink)" font-size="14" font-weight="650" text-anchor="middle">≈15%</text>
+          <text x="325" y="118" fill="var(--ink)" font-size="14" font-weight="650" text-anchor="middle">≈3%</text>
+        </svg>
+        <div class="vs" style="margin-top:6px">Optimism is extrapolation; it is revised down, and its earnings days disappoint. <span style="color:var(--ink)">Bordalo–Gennaioli–La Porta–Shleifer 2019</span></div>
+      </div>
+      <div class="viz-root frag d4">
+        <div class="vt">Corrections arrive with news</div>
+        <div class="vs">Anomaly returns, 97 published anomalies: ordinary days vs earnings days</div>
+        <svg viewBox="0 0 460 190" style="width:100%;height:auto" role="img" aria-label="Bar chart: anomaly returns six times higher on earnings days">
+          <line x1="40" y1="150" x2="440" y2="150" stroke="var(--axis)"/>
+          <rect class="bar grow" data-h="20"  x="90"  y="150" width="110" height="0" rx="4" fill="var(--beliefs)"/>
+          <rect class="bar grow" data-h="120" x="270" y="150" width="110" height="0" rx="4" fill="var(--beliefs)"/>
+          <text x="145" y="168" fill="var(--ink2)" font-size="12" text-anchor="middle">other days</text>
+          <text x="325" y="168" fill="var(--ink2)" font-size="12" text-anchor="middle">earnings days</text>
+          <text x="145" y="122" fill="var(--ink)" font-size="14" font-weight="650" text-anchor="middle">1×</text>
+          <text x="325" y="22" fill="var(--ink)" font-size="14" font-weight="650" text-anchor="middle">6×</text>
+        </svg>
+        <div class="vs" style="margin-top:6px">A view about fundamentals is paid when fundamentals are reported. <span style="color:var(--ink)">Engelberg–McLean–Pontiff 2018</span></div>
+      </div>
+    </div>
+    <p class="cite frag d6">Also: near-term numbers move too little (PEAD; sticky forecasts, Bouchaud et al. 2019) · implications travel slowly along supply chains (Cohen–Frazzini 2008) · consensus error is floored by the <i>correlation</i> of investors’ errors — shared narratives, shared data (Asness 2024).</p>
+  </div>
+</section>
+
+<!-- 6 ▸ BEAUTY CONTEST -->
+<section class="slide" id="s6">
+  <div class="inner cols">
+    <div>
+      <div class="kicker frag">4 · The beauty contest</div>
+      <h2 class="frag">Prices load on what <span class="accent">everybody knows</span></h2>
+      <p class="note frag d2">With short horizons the price is an iterated average expectation — and averaging discards private information each round:</p>
+      <div class="math frag d3" style="font-size:clamp(17px,2.6vmin,26px);margin:2vh 0">
+        <i>Ē</i><sup> k</sup>[<i>v</i>] = (1−<i>μ</i><sup>k</sup>)·<i>y</i> + <i>μ</i><sup>k</sup>·<i>v</i>
+      </div>
+      <p class="note frag d4">Keynes’s newspaper contest, made rational: anticipating what average opinion expects average opinion to be. Until resolution, the price can sit further from value than <em>every</em> investor’s own estimate.</p>
+      <p class="note frag d5" style="margin-top:1em">So the analyst who knows <i>v</i> exactly is paid on a schedule: with μ = ½ and four rounds left she earns 1/16, then 1/8, 1/4, 1/2 of the gap. <b style="color:var(--ink)">Half the gap closes in the last round.</b> A catalyst converts a view about value into a view about the next consensus.</p>
+      <p class="cite frag d6">Allen–Morris–Shin 2006 · Keynes 1936, ch. 12 · depth of reasoning: Nagel 1995 — the winner is one step ahead, not at the fixed point.</p>
+    </div>
+    <div class="viz-root frag d3">
+      <div class="vt">Weight on truth vs the public signal&ensp;(μ = ½)</div>
+      <div class="vs" id="bc-cap">rounds to resolution: k = 4</div>
+      <svg viewBox="0 0 460 210" style="width:100%;height:auto" role="img" aria-label="Animated split of price weight between public signal and truth as resolution approaches">
+        <rect x="20" y="30" width="420" height="26" rx="5" fill="var(--axis)"/>
+        <rect id="bc-truth" class="bar" x="20" y="30" width="26" height="26" rx="5" fill="var(--beliefs)"/>
+        <text x="20" y="76" fill="var(--ink2)" font-size="12">public signal <i>y</i></text>
+        <text id="bc-tlab" x="440" y="76" fill="var(--beliefs)" font-size="12" font-weight="650" text-anchor="end">truth v: 6%</text>
+        <line x1="20" y1="100" x2="440" y2="100" stroke="var(--grid)"/>
+        <text x="20" y="122" fill="var(--ink2)" font-size="12">what being right pays, per round:</text>
+        <g id="bc-stairs"></g>
+      </svg>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+        <button class="btn" id="bc-replay">↻ replay</button>
+        <span class="vs" style="margin:0">prices drift toward truth as k → 0</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ▸ CATALYST -->
+<section class="slide" id="s7">
+  <div class="inner cols">
+    <div>
+      <div class="kicker frag">4 · Catalysts, priced</div>
+      <h2 class="frag">An event pays the share of uncertainty <span class="accent">it resolves</span></h2>
+      <div class="math frag d2" style="font-size:clamp(17px,2.6vmin,26px);margin:2vh 0">
+        <i>E</i><sup>A</sup>[<i>p</i><sub>t+1</sub>] − <i>p</i><sub>t</sub> = <i>β</i>·<i>d</i>,&ensp;
+        <i>β</i> = <i>τ</i><sub>y</sub>/(<i>τ</i><sub>0</sub>+<i>τ</i><sub>y</sub>)
+      </div>
+      <p class="note frag d3">A $6 view on a $100 stock: a clean earnings print pays $3 now; a noisy data point pays 60¢. Most scheduled events resolve little.</p>
+      <p class="note frag d4" style="margin-top:1em">And the view itself splits into two skills, scored separately:<br>
+      <span style="color:var(--ink)">different odds</span> on the outcomes, and <span style="color:var(--ink)">a different reaction</span> given each outcome. The reaction is the harder forecast — higher-order beliefs push investors into positions that conflict with their own view of value.</p>
+      <p class="cite frag d5">Schmidt-Engelbertz &amp; Vasudevan 2025 · record both forecasts before the event, so each can be scored.</p>
+    </div>
+    <div class="viz-root frag d2">
+      <div class="vt">How much of a $6.00 view one event pays</div>
+      <div class="vs">market uncertainty σ = $10; β is the share of variance the signal resolves</div>
+      <svg viewBox="0 0 460 180" style="width:100%;height:auto" role="img" aria-label="Clean earnings print pays three dollars, noisy alternative data pays sixty cents">
+        <line x1="150" y1="20" x2="150" y2="150" stroke="var(--axis)"/>
+        <text x="140" y="44" fill="var(--ink2)" font-size="12" text-anchor="end">earnings print</text>
+        <text x="140" y="60" fill="var(--ink2)" font-size="11" text-anchor="end">noise $10 → β=.50</text>
+        <rect class="bar groww" data-w="280" x="150" y="32" height="18" width="0" rx="4" fill="var(--beliefs)"/>
+        <text x="438" y="46" id="cat1" fill="var(--ink)" font-size="13" font-weight="650" text-anchor="end" opacity="0">$3.00</text>
+        <text x="140" y="104" fill="var(--ink2)" font-size="12" text-anchor="end">noisy data point</text>
+        <text x="140" y="120" fill="var(--ink2)" font-size="11" text-anchor="end">noise $30 → β=.10</text>
+        <rect class="bar groww" data-w="56" x="150" y="92" height="18" width="0" rx="4" fill="var(--beliefs)"/>
+        <text x="214" y="106" id="cat2" fill="var(--ink)" font-size="13" font-weight="650" opacity="0">$0.60</text>
+        <text x="150" y="168" fill="var(--ink2)" font-size="11">the remaining $3.00 / $5.40 waits for later rounds — or decays if others learn first</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ▸ POSITIONING -->
+<section class="slide" id="s8">
+  <div class="inner cols">
+    <div>
+      <div class="kicker frag">5 · Positioning</div>
+      <h2 class="frag">Crowds change the <span class="accent">shape</span> of returns</h2>
+      <div class="math frag d2" style="font-size:clamp(17px,2.6vmin,26px);margin:2vh 0">
+        Δ = <i>z</i> / (1 − <i>Λch</i>)
+      </div>
+      <p class="note frag d3">A shock <i>z</i> is amplified by illiquidity Λ × tightness of risk limits <i>c</i> × size of the crowd <i>h</i>. One-sided: nothing forces buying into a crowded long, so the premium in calm times is repaid in the left tail. Depth itself shrinks in stress — λ is the inverse of risk capacity.</p>
+      <p class="note frag d4" style="margin-top:1em">Crowding is not a sell signal; it is a conditional statement about the distribution. Use it to net (be variant vs the <i>holders</i>), to size (vol understates the tail), and to supply capital after the unwind.</p>
+      <p class="cite frag d5">Stein 2009 · Brown–Howard–Lundblad 2022: unexplained spread, worse drawdowns in industry distress · Aug 2007 quant unwind (Khandani–Lo) · ten largest multistrategy firms: ≈$2.2T gross on $360B capital (PivotalPath, 2025).</p>
+    </div>
+    <div class="viz-root frag d2">
+      <div class="vt">Amplification of a 1% shock</div>
+      <div class="vs">total decline = 1 / (1 − Λch)</div>
+      <svg viewBox="0 0 460 210" style="width:100%;height:auto" role="img" aria-label="Curve of shock amplification as crowding times leverage approaches one">
+        <line x1="50" y1="180" x2="440" y2="180" stroke="var(--axis)"/>
+        <line x1="50" y1="180" x2="50" y2="20" stroke="var(--axis)"/>
+        <path id="ampcurve" fill="none" stroke="var(--positioning)" stroke-width="2"/>
+        <circle id="ampdot" r="6" fill="var(--positioning)" stroke="var(--surface)" stroke-width="2"/>
+        <text x="50" y="200" fill="var(--ink2)" font-size="11">0</text>
+        <text x="430" y="200" fill="var(--ink2)" font-size="11" text-anchor="end">Λch → 1</text>
+        <text x="20" y="28" fill="var(--ink2)" font-size="11">×8</text>
+        <text x="20" y="183" fill="var(--ink2)" font-size="11">×1</text>
+      </svg>
+      <div class="ctl"><label for="amp">crowding × leverage, Λch</label>
+        <input id="amp" type="range" min="0" max="0.875" step="0.005" value="0.4" aria-label="Lambda c h">
+        <output id="ampout">×1.7</output></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 ▸ FLOWS -->
+<section class="slide" id="s9">
+  <div class="inner">
+    <div class="kicker frag">6 · Flows</div>
+    <h2 class="frag">Demand moves prices — until the forecast <span class="accent">becomes consensus</span></h2>
+    <div class="cols" style="align-items:stretch;margin-top:1vh">
+      <div class="viz-root frag d2">
+        <div class="vt">The multiplier M: % price move per 1% of shares bought</div>
+        <div class="vs">price-insensitive demand; theory said ≈0</div>
+        <svg viewBox="0 0 460 180" style="width:100%;height:auto" role="img" aria-label="Single stock multiplier about one, aggregate market about five">
+          <line x1="150" y1="20" x2="150" y2="145" stroke="var(--axis)"/>
+          <text x="140" y="48" fill="var(--ink2)" font-size="12" text-anchor="end">one stock</text>
+          <rect class="bar groww" data-w="56" x="150" y="34" height="20" width="0" rx="4" fill="var(--flows)"/>
+          <text x="216" y="49" fill="var(--ink)" font-size="13" font-weight="650">≈1</text>
+          <text x="140" y="104" fill="var(--ink2)" font-size="12" text-anchor="end">whole market</text>
+          <rect class="bar groww" data-w="280" x="150" y="90" height="20" width="0" rx="4" fill="var(--flows)"/>
+          <text x="438" y="105" fill="var(--ink)" font-size="13" font-weight="650" text-anchor="end">≈5</text>
+          <text x="150" y="168" fill="var(--ink2)" font-size="11">stocks substitute for each other; the market has no substitute · Gabaix–Koijen 2021</text>
+        </svg>
+      </div>
+      <div class="viz-root frag d4">
+        <div class="vt">The index effect, arbitraged away</div>
+        <div class="vs">abnormal return on S&amp;P 500 addition</div>
+        <svg viewBox="0 0 460 180" style="width:100%;height:auto" role="img" aria-label="Index addition effect fell from 7.4 percent in the 1990s to under 1 percent in the 2010s">
+          <line x1="60" y1="145" x2="440" y2="145" stroke="var(--axis)"/>
+          <rect class="bar grow" data-h="110" x="110" y="145" width="110" height="0" rx="4" fill="var(--flows)"/>
+          <rect class="bar grow" data-h="12"  x="290" y="145" width="110" height="0" rx="4" fill="var(--flows)"/>
+          <text x="165" y="163" fill="var(--ink2)" font-size="12" text-anchor="middle">1990s</text>
+          <text x="345" y="163" fill="var(--ink2)" font-size="12" text-anchor="middle">2010s</text>
+          <text x="165" y="26" fill="var(--ink)" font-size="14" font-weight="650" text-anchor="middle">7.4%</text>
+          <text x="345" y="122" fill="var(--ink)" font-size="14" font-weight="650" text-anchor="middle">&lt;1%</text>
+          <text x="60" y="30" fill="var(--ink2)" font-size="11"></text>
+        </svg>
+        <div class="vs" style="margin-top:6px">While indexed assets grew. A public, scheduled, repeated flow attracts the capital that absorbs it. <span style="color:var(--ink)">Greenwood &amp; Sammon 2025</span></div>
+      </div>
+    </div>
+    <p class="cite frag d6">Anticipate the flow (fire sales are front-runnable: Coval–Stafford 2007; a year of continuation, then reversal: Lou 2012) or accommodate it — but a persistent shift never reverts, a forced seller can be informed (Huang–Ringgenberg–Zhang 2023), and your own trades are flows: M ≈ 1 is what caps the capital one idea absorbs.</p>
+  </div>
+</section>
+
+<!-- 10 ▸ REALIZATION -->
+<section class="slide" id="s10">
+  <div class="inner cols">
+    <div>
+      <div class="kicker frag">7 · How the gap closes</div>
+      <h2 class="frag">Cheapness is not an edge.<br><span class="accent">Realization</span> is.</h2>
+      <div class="math frag d2" style="font-size:clamp(18px,2.9vmin,29px);margin:2vh 0">
+        <i>α</i> = (<i>q</i> + <i>θ</i>) · <i>δ</i>/(1−<i>δ</i>)
+      </div>
+      <p class="note frag d3">Upside to fair value, times the sum of two rates: cash paid out (<i>q</i>) and re-rating (<i>θ</i>). Cash is convergence that needs no one’s agreement — Treynor’s case for patience. But a company that retains everything and is never re-rated pays the patient holder nothing, however cheap.</p>
+      <p class="note frag d4" style="margin-top:1em">θ is not a property of the stock: it is the output of catalysts, flows and positioning. Even contractual convergence can fail — in 30% of parent/subsidiary discounts the link was severed before the gap closed.</p>
+      <p class="cite frag d5">Treynor 1976 · Mitchell–Pulvino–Stafford 2002 · governance decides whether cash ever reaches minorities.</p>
+    </div>
+    <div class="viz-root frag d2">
+      <div class="vt">Alpha from a discount, per year</div>
+      <div class="vs">drag the mechanism, watch the edge</div>
+      <div class="hero" style="margin:10px 0 2px"><span id="realout">1.0%</span><small> / year</small></div>
+      <div class="vs" id="realcap">20% discount · 4% payout · no re-rating</div>
+      <div class="ctl"><label for="rdel">discount δ</label><input id="rdel" type="range" min="0" max="40" step="1" value="20"><output id="rdelo">20%</output></div>
+      <div class="ctl"><label for="rq">payout rate q</label><input id="rq" type="range" min="0" max="8" step="0.5" value="4"><output id="rqo">4.0%</output></div>
+      <div class="ctl"><label for="rth">re-rating rate θ</label><input id="rth" type="range" min="0" max="100" step="5" value="0"><output id="rtho">0.00</output></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn" data-preset="patience">value trap</button>
+        <button class="btn" data-preset="catalyst">17-month half-life</button>
+        <button class="btn" data-preset="activism">+ forced payout</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ▸ INFLUENCE -->
+<section class="slide" id="s11">
+  <div class="inner">
+    <div class="kicker frag">8 · The fourth source</div>
+    <h2 class="frag">Changing the payoff <span class="accent">itself</span></h2>
+    <p class="lede frag d2" style="margin-bottom:3vh">Not a forecast: enough votes, or enough persuasion, raises <i>v</i> — replace the board, stop the deal, force the payout.</p>
+    <div class="tiles">
+      <div class="tile frag d3"><div class="v" style="color:var(--influence)">⅔</div>
+        <div class="l">of activist campaigns achieve all or part of their aims; ≈7% abnormal return at announcement, no reversal within the year, payouts rise. <span style="color:var(--ink)">Brav–Jiang–Partnoy–Thomas 2008</span></div></div>
+      <div class="tile frag d4"><div class="v" style="color:var(--influence)">$125M</div>
+        <div class="l">value an 8% holder spending $10M must create to break even — the gain is shared, the cost is not. The profit is in the entry: followers pay for the improvement.</div></div>
+      <div class="tile frag d5"><div class="v" style="color:var(--influence)">q ↑</div>
+        <div class="l">influence feeds realization: a credible owner raises the payout rate and the odds of a transaction — often the only way a persistent discount closes. Plant productivity improves after intervention. <span style="color:var(--ink)">Brav–Jiang–Kim 2015</span></div></div>
+    </div>
+    <p class="cite frag d6">Most investors hold the weak form: voting, arguing in private, siding with an activist.</p>
+  </div>
+</section>
+
+<!-- 12 ▸ HORIZON -->
+<section class="slide" id="s12">
+  <div class="inner cols">
+    <div>
+      <div class="kicker frag">9 · Horizon decides the game</div>
+      <h2 class="frag">Votes in the short run, <span class="accent">weighs</span> in the long run</h2>
+      <div class="math frag d2" style="font-size:clamp(16px,2.4vmin,24px);margin:2vh 0">
+        Var(<i>r</i><sub>n</sub>) = <i>n σ</i><sub>v</sub><sup>2</sup> + 2<i>Λ</i><sup>2</sup><i>σ</i><sub>u</sub><sup>2</sup>(1−<i>φ</i><sup> n</sup>)
+      </div>
+      <p class="note frag d3">Fundamental news compounds without bound; pressure is capped. The flow-and-positioning share of variance falls like 1/n — most of a week, little of three years. A short-horizon book needs a view on expectations and flows; a long-horizon book can ignore them in expectation, <b style="color:var(--ink)">but not along the path</b>.</p>
+      <p class="note frag d4" style="margin-top:1em">Pressure widens before it reverts, and capital leaves after losses. At the trade level, hedge funds enter with skill and exit early — giving up about a third of the potential profit, more after losses. Holding power is a precondition for the first source.</p>
+      <p class="cite frag d5">De Long et al. 1990 · Shleifer–Vishny 1997 · von Beschwitz–Lunghi–Schmidt 2022 · patient high-active-share managers outperform: Cremers–Pareek 2016.</p>
+    </div>
+    <div class="viz-root frag d2">
+      <div class="vt">Who owns the variance</div>
+      <div class="vs">share of return variance by holding period (φ=0.9, Λσ<sub>u</sub>=3σ<sub>v</sub>)</div>
+      <svg viewBox="0 0 460 210" style="width:100%;height:auto" role="img" aria-label="Animated area chart: flow share of variance falls with holding period, fundamentals share rises">
+        <g id="hz-area"></g>
+        <line x1="40" y1="170" x2="440" y2="170" stroke="var(--axis)"/>
+        <text x="40" y="190" fill="var(--ink2)" font-size="11">1 week</text>
+        <text x="440" y="190" fill="var(--ink2)" font-size="11" text-anchor="end">3 years</text>
+        <text x="52" y="40" font-size="12" fill="var(--positioning)" font-weight="600">flows + positioning</text>
+        <text x="300" y="150" font-size="12" fill="var(--beliefs)" font-weight="600">fundamentals</text>
+      </svg>
+      <div style="display:flex;gap:14px;margin-top:6px" class="vs">
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--positioning);margin-right:5px"></span>transient pressure</span>
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--beliefs);margin-right:5px"></span>permanent news</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 ▸ SKILL -->
+<section class="slide" id="s13">
+  <div class="inner">
+    <div class="kicker frag">10 · What the evidence says</div>
+    <h2 class="frag">Skill exists — <span class="accent">concentrated and cut short</span></h2>
+    <div class="tiles" style="margin-top:2vh">
+      <div class="tile frag d2"><div class="v">2.8–4.5<small style="font-size:.45em;color:var(--ink2)">%/yr</small></div>
+        <div class="l">outperformance of managers’ <i>best ideas</i> over the market and their own other holdings — which show none. Breadth is for business reasons. <span style="color:var(--ink)">Antón–Cohen–Polk 2021</span></div></div>
+      <div class="tile frag d3"><div class="v">$3.2M<small style="font-size:.45em;color:var(--ink2)">/yr</small></div>
+        <div class="l">average value a fund extracts from markets; differences persist a decade, and show up in size, not net alpha. Investors keep little — capital chases skill until scale absorbs it. <span style="color:var(--ink)">Berk–van Binsbergen 2015</span></div></div>
+      <div class="tile frag d4"><div class="v">≈⅓</div>
+        <div class="l">of potential profit surrendered by closing skilled entries too early — more after losses, and when funding tightens. The constraint binds exactly where the payoff waits. <span style="color:var(--ink)">von Beschwitz et al. 2022</span></div></div>
+    </div>
+    <p class="note frag d5" style="margin-top:3vh;max-width:70ch">In aggregate, costs win (Fama–French 2010) — consistent with κ positive for a few names per analyst, corrections arriving at information events, and holding periods shorter than the horizon at which the fundamental term pays. <b style="color:var(--ink)">Alpha is specific:</b> each unit traceable to a term in the identity, and to a counterparty.</p>
+  </div>
+</section>
+
+<!-- 14 ▸ EIGHT QUESTIONS -->
+<section class="slide" id="s14">
+  <div class="inner">
+    <div class="kicker frag">Before every position</div>
+    <h2 class="frag">Eight questions</h2>
+    <ol class="qs" style="margin-top:2vh">
+      <li class="frag d1">What does the price imply, and where does my forecast differ?</li>
+      <li class="frag d2">How much of what can be known do I know — and is my error independent of the market’s?</li>
+      <li class="frag d3">What will change the consensus, when, and how much uncertainty does that event resolve?</li>
+      <li class="frag d4">Who holds the stock, and what would force them to trade?</li>
+      <li class="frag d5">Which flows are coming that the consensus has not priced?</li>
+      <li class="frag d6">If nobody changes their mind, how am I paid?</li>
+      <li class="frag d7">Can I hold the position, after costs, over the horizon at which my term dominates?</li>
+      <li class="frag d8">Did I record the odds and the expected reaction before the event, so each can be scored?</li>
+    </ol>
+    <p class="cite frag d8" style="margin-top:3vh">From “Sources of Alpha in Fundamental Investing” — full chapter with models, derivations and 71 references.</p>
+  </div>
+</section>
+
+</main>
+
+<div class="hint" id="hint">→ arrow keys, swipe, or click the dots</div>
+<nav class="nav" aria-label="Slide navigation">
+  <button class="navbtn" id="prev" aria-label="Previous slide">←</button>
+  <div class="dots" id="dots" role="tablist"></div>
+  <button class="navbtn" id="next" aria-label="Next slide">→</button>
+  <div class="count" id="count">1 / 14</div>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var dots = document.getElementById('dots');
+  var count = document.getElementById('count');
+  var progress = document.getElementById('progress');
+  var hint = document.getElementById('hint');
+  var N = slides.length, cur = 0;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach(function(s,i){
+    var d = document.createElement('button');
+    d.className='dot'; d.setAttribute('role','tab');
+    d.setAttribute('aria-label','Slide '+(i+1));
+    d.addEventListener('click', function(){ go(i); });
+    dots.appendChild(d);
+  });
+  var dotEls = Array.prototype.slice.call(dots.children);
+
+  function go(i){
+    i = Math.max(0, Math.min(N-1, i));
+    slides[i].scrollIntoView({behavior: reduced ? 'auto':'smooth', inline:'start'});
+    hint.classList.add('gone');
+  }
+  document.getElementById('prev').addEventListener('click', function(){ go(cur-1); });
+  document.getElementById('next').addEventListener('click', function(){ go(cur+1); });
+  window.addEventListener('keydown', function(e){
+    if (e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); go(cur+1); }
+    if (e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(cur-1); }
+    if (e.key==='Home'){ e.preventDefault(); go(0); }
+    if (e.key==='End'){ e.preventDefault(); go(N-1); }
+  });
+
+  function setCur(i){
+    cur=i;
+    dotEls.forEach(function(d,j){ d.setAttribute('aria-current', j===i ? 'true':'false'); });
+    count.textContent=(i+1)+' / '+N;
+    progress.style.width=((i+1)/N*100)+'%';
+  }
+  setCur(0);
+
+  // reveal + per-slide animations
+  var seen = {};
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var idx = slides.indexOf(en.target);
+      if (en.isIntersecting && en.intersectionRatio > 0.55){
+        en.target.classList.add('on');
+        setCur(idx);
+        runAnims(en.target);
+      } else if (!en.isIntersecting && en.intersectionRatio === 0){
+        en.target.classList.remove('on');   // re-animate on return
+      }
+    });
+  }, {root:deck, threshold:[0,0.55]});
+  slides.forEach(function(s){ io.observe(s); });
+
+  // generic grow bars
+  function runAnims(slide){
+    slide.querySelectorAll('.grow').forEach(function(r,i){
+      var h=+r.getAttribute('data-h');
+      if(!r.getAttribute('data-base')) r.setAttribute('data-base', r.getAttribute('y'));
+      var base=+r.getAttribute('data-base');
+      r.setAttribute('height',0); r.setAttribute('y',base);
+      setTimeout(function(){
+        r.setAttribute('height',h); r.setAttribute('y',base-h);
+      }, 350+260*i);
+    });
+    slide.querySelectorAll('.groww').forEach(function(r,i){
+      var w=+r.getAttribute('data-w');
+      r.setAttribute('width',0);
+      setTimeout(function(){ r.setAttribute('width',w); }, 350+260*i);
+    });
+    ['cat1','cat2'].forEach(function(id,i){
+      var t=document.getElementById(id);
+      if(t && slide.contains(t)){ t.setAttribute('opacity',0);
+        setTimeout(function(){ t.setAttribute('opacity',1); }, 1300+300*i); }
+    });
+    if (slide.id==='s6') playBeauty();
+    if (slide.id==='s12') drawHorizon(true);
+    if (slide.id==='s1') drawTitle();
+  }
+
+  /* ---------- slide 1: drifting price vs value ---------- */
+  function drawTitle(){
+    var p=document.getElementById('pricepath'), q=document.getElementById('valuepath');
+    if(!p) return;
+    var pts=[], vts=[], y=430, v=430;
+    var seed=42; function rnd(){ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296-0.5; }
+    for(var x=0;x<=1200;x+=12){
+      v += 0.35; y += rnd()*26 + (v-y)*0.03;
+      pts.push(x+','+y.toFixed(1)); vts.push(x+','+v.toFixed(1));
+    }
+    p.setAttribute('d','M'+pts.join(' L'));
+    q.setAttribute('d','M'+vts.join(' L'));
+    var len=p.getTotalLength();
+    p.style.strokeDasharray=len; p.style.strokeDashoffset=len;
+    p.getBoundingClientRect();
+    p.style.transition = reduced?'none':'stroke-dashoffset 3.2s ease';
+    p.style.strokeDashoffset=0;
+  }
+
+  /* ---------- slide 4: kappa ---------- */
+  var kap=document.getElementById('kap');
+  function updKap(){
+    var k=+kap.value/100;
+    document.getElementById('kapout').textContent=(+kap.value).toFixed(1)+'%';
+    var w=Math.max(4,350*k);
+    document.getElementById('kbar').setAttribute('width',w);
+    var lab=document.getElementById('kbarlab');
+    lab.setAttribute('x',90+w+10); lab.textContent=(+kap.value).toFixed(1)+'%';
+    document.getElementById('icout').textContent=Math.sqrt(k).toFixed(2);
+    document.getElementById('irout').textContent=(Math.sqrt(k)*10).toFixed(2);
+  }
+  kap.addEventListener('input',updKap); updKap();
+
+  /* ---------- slide 6: beauty contest ---------- */
+  var bcTimer=null;
+  function playBeauty(){
+    if(bcTimer) clearInterval(bcTimer);
+    var ks=[4,3,2,1,0], i=0;
+    var stairs=document.getElementById('bc-stairs');
+    stairs.innerHTML='';
+    var pays=[['1/16',0.0625],['1/8',0.125],['1/4',0.25],['1/2',0.5]];
+    function step(){
+      var k=ks[i];
+      var mu=Math.pow(0.5,k);
+      document.getElementById('bc-truth').setAttribute('width',Math.max(6,420*mu));
+      document.getElementById('bc-cap').textContent='rounds to resolution: k = '+k;
+      document.getElementById('bc-tlab').textContent='truth v: '+(mu*100).toFixed(0)+'%';
+      if(i>0){
+        var j=i-1, x=20+j*108, h=14+86*pays[j][1]*2;
+        var g=document.createElementNS('http://www.w3.org/2000/svg','g');
+        g.innerHTML='<rect class="bar" x="'+x+'" y="'+(192-h)+'" width="86" height="'+h+'" rx="4" fill="var(--beliefs)"></rect>'+
+          '<text x="'+(x+43)+'" y="'+(188-h-6)+'" fill="var(--ink)" font-size="12" font-weight="650" text-anchor="middle">'+pays[j][0]+'</text>';
+        stairs.appendChild(g);
+      }
+      i++;
+      if(i>=ks.length){ clearInterval(bcTimer); bcTimer=null; }
+    }
+    step();
+    bcTimer=setInterval(step, reduced?10:1100);
+  }
+  document.getElementById('bc-replay').addEventListener('click',playBeauty);
+
+  /* ---------- slide 8: amplification ---------- */
+  var amp=document.getElementById('amp');
+  function ampY(m){ return 180 - (m-1)/7*160; }      // m in [1,8]
+  (function(){
+    var d='';
+    for(var x=0;x<=0.875;x+=0.005){
+      var m=1/(1-x), X=50+x/0.875*390, Y=ampY(m);
+      d+=(d?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);
+    }
+    document.getElementById('ampcurve').setAttribute('d',d);
+  })();
+  function updAmp(){
+    var x=+amp.value, m=1/(1-x);
+    document.getElementById('ampout').textContent='×'+m.toFixed(1);
+    var dot=document.getElementById('ampdot');
+    dot.setAttribute('cx',50+x/0.875*390); dot.setAttribute('cy',ampY(m));
+  }
+  amp.addEventListener('input',updAmp); updAmp();
+
+  /* ---------- slide 10: realization ---------- */
+  var rdel=document.getElementById('rdel'), rq=document.getElementById('rq'), rth=document.getElementById('rth');
+  function updReal(){
+    var d=+rdel.value/100, q=+rq.value/100, th=+rth.value/100;
+    var a=(q+th)*d/(1-d);
+    document.getElementById('rdelo').textContent=rdel.value+'%';
+    document.getElementById('rqo').textContent=(+rq.value).toFixed(1)+'%';
+    document.getElementById('rtho').textContent=th.toFixed(2);
+    document.getElementById('realout').textContent=(a*100).toFixed(1)+'%';
+    var half = th>0 ? (Math.LN2/th*12).toFixed(0)+'-month half-life' : 'no re-rating';
+    document.getElementById('realcap').textContent=rdel.value+'% discount · '+(+rq.value).toFixed(1)+'% payout · '+half;
+  }
+  [rdel,rq,rth].forEach(function(el){ el.addEventListener('input',updReal); });
+  document.querySelectorAll('[data-preset]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var p=b.getAttribute('data-preset');
+      if(p==='patience'){ rdel.value=20; rq.value=4; rth.value=0; }
+      if(p==='catalyst'){ rdel.value=20; rq.value=4; rth.value=50; }
+      if(p==='activism'){ rdel.value=30; rq.value=8; rth.value=25; }
+      updReal();
+    });
+  });
+  updReal();
+
+  /* ---------- slide 12: horizon area ---------- */
+  function drawHorizon(animate){
+    var g=document.getElementById('hz-area'); g.innerHTML='';
+    var phi=0.9, k=9;  // (Λσu/σv)² = 9
+    var top='', bot='', W=400, H=140, X0=40, Y0=170;
+    var nmax=156; // weeks in 3y
+    var pts=[];
+    for(var n=1;n<=nmax;n+=1){
+      var fl=2*k*(1-Math.pow(phi,n)), fu=n;
+      pts.push([X0+(n-1)/(nmax-1)*W, fl/(fl+fu)]);
+    }
+    var dTop='M'+X0+','+Y0;
+    pts.forEach(function(p){ dTop+='L'+p[0].toFixed(1)+','+(Y0-H*p[1]).toFixed(1); });
+    dTop+='L'+(X0+W)+','+Y0+'Z';
+    var flow=document.createElementNS('http://www.w3.org/2000/svg','path');
+    flow.setAttribute('d',dTop); flow.setAttribute('fill','var(--positioning)'); flow.setAttribute('opacity','0.85');
+    var base=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    base.setAttribute('x',X0); base.setAttribute('y',Y0-H); base.setAttribute('width',W); base.setAttribute('height',H);
+    base.setAttribute('fill','var(--beliefs)'); base.setAttribute('opacity','0.55'); base.setAttribute('rx',4);
+    g.appendChild(base); g.appendChild(flow);
+    if(animate && !reduced){
+      flow.style.transform='scaleX(0)'; flow.style.transformOrigin='40px 0';
+      flow.getBoundingClientRect();
+      flow.style.transition='transform 1.6s ease'; flow.style.transform='scaleX(1)';
+    }
+  }
+  drawHorizon(false);
+
+  setTimeout(function(){ hint.classList.add('gone'); }, 6000);
+})();
+</script>
+</body>
+</html>

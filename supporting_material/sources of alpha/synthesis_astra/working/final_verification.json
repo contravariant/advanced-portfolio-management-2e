@@ -1,0 +1,18 @@
+{
+  "root": "syntesis_astra.tex",
+  "pdf": "syntesis_astra.pdf",
+  "pages": 26,
+  "main_sections": [
+    "Topic description",
+    "Overview of problem statements",
+    "Proposed solutions",
+    "Simulations or empirical analysis"
+  ],
+  "unresolved_references": false,
+  "overfull_boxes": 0,
+  "visual_review": "All 26 final pages inspected; dense equations, numerical table and figures checked at full page size.",
+  "scholarly_review": "Independent review and focused re-review: ready for teaching; all five findings resolved.",
+  "original_files": "All original substantive/dependency checksums match initial inventory.",
+  "pdf_sha256": "01c0b63c0ce543149948cbcf8c1255ffd35824bf314ab536993337afc372f2ac",
+  "build_pdf_identical": true
+}

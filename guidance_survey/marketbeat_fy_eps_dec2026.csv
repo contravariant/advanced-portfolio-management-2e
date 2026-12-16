@@ -1,0 +1,37 @@
+ticker,period,date,eps_low,eps_high,months_left,note
+BIRK,FY2027,2026-12-10,2.34,2.51,early,fiscal year ends Sep
+GPC,FY2026,2026-12-10,7.50,7.75,late,calendar year
+ADBE,FY2027,2026-12-09,28.00,28.20,early,fiscal year ends Nov
+OXM,FY2026,2026-12-09,0.80,1.00,late,fiscal year ends Jan
+CPB,FY2027,2026-12-09,1.65,1.80,early,fiscal year ends Jul
+SNPS,FY2027,2026-12-08,19.04,19.12,early,fiscal year ends Oct
+AVAV,FY2027,2026-12-08,3.50,3.82,late,fiscal year ends Apr
+LULU,FY2026,2026-12-08,9.56,9.78,late,fiscal year ends Jan
+ASO,FY2026,2026-12-08,6.50,6.90,late,fiscal year ends Jan
+WLY,FY2027,2026-12-08,4.60,5.05,late,fiscal year ends Apr
+OLLI,FY2026,2026-12-08,4.63,4.67,late,fiscal year ends Jan
+GIII,FY2027,2026-12-08,2.05,2.15,late,fiscal year ends Jan
+UNFI,FY2027,2026-12-08,3.00,3.50,early,fiscal year ends Jul
+LGND,FY2026,2026-12-08,9.60,9.75,late,calendar year
+LGND,FY2027,2026-12-08,11.50,12.50,early,calendar year
+JNJ,FY2027,2026-12-08,10.90,11.10,early,calendar year
+THO,FY2027,2026-12-08,2.00,3.00,early,fiscal year ends Jul
+DBI,FY2026,2026-12-08,0.47,0.52,late,fiscal year ends Jan
+BRC,FY2027,2026-12-08,6.25,6.75,early,fiscal year ends Jul
+EW,FY2027,2026-12-04,3.35,3.45,early,calendar year
+EW,FY2026,2026-12-04,2.97,3.05,late,calendar year
+FFIV,FY2027,2026-12-04,17.25,17.55,early,fiscal year ends Sep
+IOT,FY2027,2026-12-03,0.82,0.83,late,fiscal year ends Jan
+VEEV,FY2027,2026-12-03,9.28,9.28,late,fiscal year ends Jan
+ULTA,FY2026,2026-12-03,29.05,29.25,late,fiscal year ends Jan
+PD,FY2027,2026-12-03,1.42,1.44,late,fiscal year ends Jan
+S,FY2027,2026-12-03,0.34,0.34,late,fiscal year ends Jan
+SAIC,FY2027,2026-12-03,11.50,11.50,late,fiscal year ends Jan
+PVH,FY2026,2026-12-03,11.95,12.10,late,fiscal year ends Jan
+CAL,FY2026,2026-12-03,1.40,1.50,late,fiscal year ends Jan
+DG,FY2026,2026-12-03,7.90,8.00,late,fiscal year ends Jan
+GCO,FY2027,2026-12-03,2.00,2.40,late,fiscal year ends Jan
+KR,FY2026,2026-12-03,5.20,5.35,late,fiscal year ends Jan
+DOO,FY2027,2026-12-03,3.04,3.04,late,fiscal year ends Jan
+HRL,FY2027,2026-12-03,1.32,1.42,early,fiscal year ends Oct
+ZETA,FY2027,2026-12-02,1.37,1.37,early,calendar year

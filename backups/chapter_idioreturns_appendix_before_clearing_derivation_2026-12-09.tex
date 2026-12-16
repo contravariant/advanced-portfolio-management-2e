@@ -1,0 +1,647 @@
+Discounted-cash-flow valuation derives the price of an asset from the cash
+flows it generates, the rate at which those cash flows are expected to grow,
+and the rate at which investors discount them. The Gordon--Shapiro model
+\citep{gordon1956} takes the growth rate and the discount rate to be constant
+and obtains the price in closed form.
+
+\subsection{Gordon Model}
+\label{app:gordon-bogle}
+Let
+\begin{itemize}
+	\item[$P_t$]:  ex-distribution price of the asset at date $t$;
+	\item[$e_t$]:  earnings per share and $d_t:=\kappa e_t$ the cash flow
+	      distributed to shareholders, for a constant payout ratio $\kappa>0$;
+	\item[$g$]:  constant one-period earnings growth rate;
+	\item[$m$]:  constant one-period required return, or discount rate;
+	\item[$r_t^f$]: the one-period risk-free rate known at date $t$;
+	\item[$R_{t+1}$]:=$(P_{t+1}+d_{t+1})/P_t$, the gross return
+	\item[$r_{t+1}$]:=$R_{t+1}-1$, the corresponding simple return
+	\item[$\Delta z_t$]:=$z_{t+1}-z_t$, the one-period change in any dated quantity $z_t$.
+\end{itemize}
+
+The constant payout ratio is a simplification. An empirical DCF model would
+model payout explicitly or replace earnings with the appropriate free cash
+flow. Here the assumption isolates the relation among growth, discounting, and
+the price--earnings multiple.
+
+Suppose $e_t>0$ and earnings grow forever at rate $g>-1$,
+\begin{align}
+	e_{t+s}=e_t(1+g)^s, \qquad s\geq 1,
+\end{align}
+and suppose that every future cash flow is discounted at the constant required
+return $m>-1$.  Provided $m>g$, the ratio $(1+g)/(1+m)$ lies between zero and
+one, and the following geometric series converges:
+\begin{align}
+	P_t
+	&= \sum_{s=1}^\infty \frac{d_{t+s}}{(1+m)^s}\\
+	&= \kappa e_t\sum_{s=1}^\infty
+	   \left(\frac{1+g}{1+m}\right)^s\\
+	&= \kappa e_t\frac{(1+g)/(1+m)}
+	                  {1-(1+g)/(1+m)}\\
+	&= \kappa e_t\frac{1+g}{m-g}.
+\end{align}
+Consequently, the Gordon formula written as an earnings multiple is
+\begin{align}
+	q_t:=\frac{P_t}{e_t}=\kappa\frac{1+g}{m-g}.
+	\label{eq:gordon-multiple}
+\end{align}
+Faster expected growth raises the multiple and a higher required return lowers
+it. The multiple is most sensitive to either rate when the discount--growth
+spread $m-g$ is small. When $m$ and $g$ are small in absolute terms,
+$1+g\approx 1$, and the multiple is approximately
+\begin{align}
+	q_t\approx\frac{\kappa}{m-g}.
+\end{align}
+Because the payout ratio is constant, it drops out of changes in $\log q_t$.
+It nevertheless remains economically relevant through the cash-flow yield, so
+we retain $\kappa$ below.
+
+The discount rate $m$ is the return that investors require for holding the
+asset, often called the cost of equity. It contains both compensation for the
+time value of money and a premium for bearing risk:
+\begin{align}
+	m=r^f+\text{required risk premium}
+\end{align}
+For a long-lived stream of earnings, $m$ is the cost of equity the
+business can sustain over the long run. A temporary increase in short-term
+interest rates need not change that assumption.
+
+\subsection{Bogle's Decomposition}
+The identity $P_t=q_t e_t$ turns the valuation formula into a return
+decomposition.  Let $g^{\mathrm{real}}_{t+1}:=e_{t+1}/e_t-1$ be the realized
+growth in earnings per share.  Because $P_{t+1}$ is the ex-distribution price,
+the investor receives both the ending price and the distribution
+$d_{t+1}=\kappa e_{t+1}$.  The gross return is
+\begin{align}
+	R_{t+1}
+	=\frac{P_{t+1}+d_{t+1}}{P_t}
+	=\left(1+g^{\mathrm{real}}_{t+1}\right)
+	 \frac{q_{t+1}+\kappa}{q_t}
+	\label{eq:gordon-bogle-gross-return}
+\end{align}
+For positive prices and earnings, write $\tilde q_t=\log q_t$ for the log
+multiple and $g_{t+1}=\log(e_{t+1}/e_t)=\log(1+g^{\mathrm{real}}_{t+1})$
+for log earnings growth. Taking logs gives the total log return
+\begin{equation}
+  \begin{aligned}
+    \ell_{t+1}:=\log R_{t+1}
+      &=g_{t+1}+\log(q_{t+1}+\kappa)-\tilde q_t\\
+      &=g_{t+1}+\Delta\tilde q_t+\log(1+\kappa/q_{t+1}).
+  \end{aligned}
+  \label{eq:gordon-bogle-log-return}
+\end{equation}
+The last term is the dividend's contribution to the log return.
+
+Following \citet{bogle1991}, substitute $q_{t+1}=q_t+\Delta q_t$ in
+equation~\eqref{eq:gordon-bogle-gross-return} and let
+$y_{t+1}:=d_{t+1}/P_t=\kappa(1+g^{\mathrm{real}}_{t+1})/q_t$ be the realized
+cash-flow yield.  The simple return is the sum of three terms,
+\begin{align}
+	r_{t+1}
+	=\underbrace{y_{t+1}}_{\text{cash-flow yield}}
+	+\underbrace{g^{\mathrm{real}}_{t+1}}_{\text{realized earnings growth}}
+	+\underbrace{\left(1+g^{\mathrm{real}}_{t+1}\right)
+	  \frac{\Delta q_t}{q_t}}_{\text{change in the multiple}}
+	\label{eq:bogle-decomposition}
+\end{align}
+The identity is exact.  Bogle's decomposition is its first-order version,
+with the factor $1+g^{\mathrm{real}}_{t+1}$ in the last term set to one.  The
+omitted product $g^{\mathrm{real}}_{t+1}\,\Delta q_t/q_t$ is second order when
+earnings growth and the relative change in the multiple are small.
+Subtracting $r_t^f$ gives the return in excess of cash. Subtracting the
+realized factor contributions as well gives the stock-specific return. Its
+conditional expectation at entry is alpha.
+
+Gordon's formula writes each term as a function of the required return $m$
+and the growth rate $g$.  Let the market price the stock with $(m,g)$ at date
+$t$ and with $(m',g')$ at date $t+1$.  By
+equation~\eqref{eq:gordon-multiple},
+\begin{equation}
+  \begin{aligned}
+    y_{t+1}&=(m-g)\,\frac{1+g^{\mathrm{real}}_{t+1}}{1+g}\\[2pt]
+    \frac{q_{t+1}}{q_t}
+      &=\frac{1+g'}{1+g}\cdot\frac{m-g}{m'-g'}
+  \end{aligned}
+  \label{eq:gordon-bogle-terms}
+\end{equation}
+The payout ratio $\kappa$ cancels from both, because a higher payout raises
+the price and the distribution in the same proportion.  Without news, $m$ and
+$g$ do not change and earnings grow at $g$.  The yield is $m-g$, growth is
+$g$, the multiple does not move, and $r_{t+1}=(m-g)+g+0=m$.  The required
+return is the total return.
+
+News enters in two ways:
+\begin{enumerate}
+\item 	An earnings surprise moves $g^{\mathrm{real}}_{t+1}$
+away from $g$ and passes into the return about one for one. 
+\item A revision of $m$
+or $g$ moves the multiple, which is inversely proportional to the forward
+dividend yield $m-g$. The multiple responds to the revision of $m-g$ relative
+to its level, so a revision to long-run growth is worth roughly $1/(m-g)$
+times an earnings surprise of the same size.
+\end{enumerate}
+ The three terms combine into the exact identity
+\begin{align}
+	1+r_{t+1}
+	=
+	\underbrace{\frac{1+g^{\mathrm{real}}_{t+1}}{1+g}}_{\text{earnings surprise}}\cdot
+	 \underbrace{\frac{m-g}{m'-g'}}_{\text{change in forward yield}}\cdot\underbrace{(1+m')}_{\text{new required return}}
+	\label{eq:gordon-bogle-news-return}
+\end{align} 
+
+
+Table~\ref{tab:gordon-excess-return} applies the decomposition to a firm that
+pays out 40\% of earnings. With expected annual growth of 5\% and a required
+return of 7\%, equation~\eqref{eq:gordon-multiple} gives a P/E of 21 and a
+forward dividend yield of 2\%. If cash earns 3\%, the baseline excess return
+is $2\%+5\%-3\%=4\%$. Each news example changes one assumption at a time.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}
+  >{\raggedright\arraybackslash}p{0.25\linewidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Source} & \textbf{Where it enters} & \textbf{Effect for this stock} \\
+\midrule
+Expected dividend & Cash-flow yield &
+The expected dividend pays 2\% of the purchase price. \\
+\addlinespace
+Expected earnings growth & Growth above the cash rate &
+At a constant P/E, 5\% EPS growth adds 2 percentage points above the 3\% cash rate. \\
+\addlinespace
+Current earnings surprise & Realized EPS and the dividend &
+If EPS grows 6\% instead of 5\% and the P/E holds, the return rises by about
+1.02 percentage points. The extra earnings also raise the dividend. \\
+\addlinespace
+Long-run growth revision & Change in the P/E &
+Raising permanent growth from 5\% to 5.25\% lifts the P/E from 21 to 24.1,
+even with today's EPS unchanged. \\
+\addlinespace
+Required-return revision & Change in the P/E &
+Raising the long-run cost of equity from 7\% to 7.25\% lowers the P/E
+from 21 to 18.7. \\
+\addlinespace
+Change in uncertainty & Change in the P/E &
+If a patent renewal becomes uncertain, value the renewal and expiry cases
+separately. The P/E depends on their probabilities and the value in each case. \\
+\bottomrule
+\end{tabularx}
+\caption{Sources of a stock's return in excess of cash under the Gordon--Bogle decomposition.}
+\label{tab:gordon-excess-return}
+\end{table}
+
+\clearpage
+\subsection{Linear Models of Investing}
+\label{app:linear}
+
+The sections that follow describe every investor in the same way. She has a
+\emph{valuation} $\hat P$, the amount in today's dollars that she expects to
+collect on a share, and at the price $P$ she holds
+\begin{equation}
+ n=d\,(\hat P-P)
+ \label{eq:app-linear-demand}
+\end{equation}
+shares. The constant $d>0$ is her \emph{capacity}, the number of shares she
+adds for each dollar by which her valuation exceeds the price. The rule that
+gives her holding at each price is her \emph{demand schedule}, and this one
+is linear in the price. A manager who holds 1,000 shares when her valuation
+is one dollar above the price holds 2,000 when it is two dollars above, and
+is short 1,000 when it is one dollar below.
+
+Linear schedules are used for three reasons. First, for small deviations, linear responses are good approximations to any nonlinear demand schedule. Second, linear demands follow from simple and intuitive models of investor behavior. We will cover them later in the section. Lastly, because they add up. Take investors with
+valuations $\hat P_i$ and capacities $d_i$. Together they hold
+\begin{equation}
+ \sum_i d_i\,(\tilde P_i-P)=D\,(\bar P-P),\qquad
+ D=\sum_i d_i,\qquad \bar P=\sum_i\frac{d_i}{D} \tilde P_i .
+ \label{eq:app-linear-sum}
+\end{equation}
+The group has the schedule of a single investor whose capacity is the sum of
+the capacities and whose valuation is their average, weighted by capacity.
+Neither $D$ nor the weights depend on the price. Three results in the
+sections that follow rest on this.
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+\item The price at which the group holds a given number of shares is the
+average valuation less a discount proportional to that number. A manager's
+expected gain is her disagreement with the average plus the discount
+(Section~\ref{app:map}).
+\item A report that revises valuations moves the price by the revision of
+their average. The forecast that a report must beat is therefore a mean of
+the investors' forecasts, weighted by capacity
+(Section~\ref{app:clearing}). The same average sets the price when
+investors forecast each other's bids (Section~\ref{app:beliefs}).
+\item An order for $\Delta Q$ shares from an investor who does not respond to
+the price moves it by $\Delta Q/D$, whatever the valuations and the level of
+the price (Section~\ref{app:flows}).
+\end{enumerate}
+If the schedules were not linear, the weights would change with the price,
+and each statement would hold only approximately and for small changes.
+
+Now we derive the schedule \eqref{eq:app-linear-demand} from two models. In the first the investor limits the risk of her
+position. In the second she is indifferent to risk, and her position is
+limited by the effect of her own order on the price.
+
+\paragraph{An investor who limits risk.}
+Consider one holding period with a zero cash rate. Let $\hat P$ be the
+investor's forecast of the end-of-period share price plus any dividends. At
+today's price $P>0$, her expected return is
+$r_{\mathrm{fund}}=(\hat P-P)/P$ and her return variance is $\sigma^2>0$.
+A position of $w$ dollars therefore has expected profit $w r_{\mathrm{fund}}$
+and profit variance $w^2\sigma^2$. Investor $i$, with absolute risk
+aversion $\gamma_i>0$, solves
+\begin{equation}
+  \max_w\;\left\{w\,r_{\mathrm{fund}}
+             -\frac{\gamma_i}{2}\,w^2\sigma^2\right\}.
+  \label{eq:app-linear-objective}
+\end{equation}
+The first-order condition gives the optimal dollar position $w_i^\star$
+and hence the number of shares $q_i^\star$ the investor wants to hold,
+\begin{equation}
+  w_i^\star=\frac{r_{\mathrm{fund}}}{\gamma_i\sigma^2},
+  \qquad q_i^\star=\frac{w_i^\star}{P}
+                   =\frac{\hat P-P}{\gamma_i P^2\sigma^2}.
+  \label{eq:app-linear-risk}
+\end{equation}
+If $P<\hat P$, the investor holds a long position. Suppose a change in the
+price leaves her forecast of the dollar payoff per share unchanged. Then
+$P\sigma$, the standard deviation of that payoff, stays fixed as the price
+changes, and her holding is the linear
+schedule~\eqref{eq:app-linear-demand} with
+\begin{equation}
+  v_i=\hat P,\qquad d_i=\frac{1}{\gamma_i\,(P\sigma)^2}.
+  \label{eq:app-linear-risk-capacity}
+\end{equation}
+Higher volatility or greater risk aversion lowers her capacity. The objective
+charges the investor $\gamma_i/2$ dollars for each unit of profit variance.
+The derivation uses nothing else about her preferences, and nothing about
+the distribution of the payoff beyond its mean and variance.
+
+Take a stock at \$100 whose payoff has a standard deviation of \$30, and an
+investor with $\gamma_i=10^{-6}$ per dollar, who is charged \$500,000 for a
+position with a standard deviation of \$1 million. Her capacity is
+$1/(10^{-6}\times 900)$, about 1,100 shares per dollar. If she expects the
+share to pay \$101, she holds about 1,100 shares, a position of about
+\$110,000.
+
+\paragraph{An investor who moves the price.}
+The second model has no risk term. Investor $i$ is indifferent to risk and
+values the share at $v_i$. Her position is limited because her own order
+moves the price. Suppose the share would trade at $P_0$ without her order,
+and each share she buys raises the price by $\lambda >0$ dollars. An order
+for $n$ shares is then filled, on every share, at
+\begin{equation}
+ P=P_0+\lambda_i n ,
+ \label{eq:app-linear-impact}
+\end{equation}
+and her expected profit is $n\,(\hat P_i-P)=n\,(\hat P_i-P_0-\lambda_i  n)$. One more
+share earns her $\hat P_i-P$ and adds $\lambda_i$ to the price of the $n$ shares
+she is already buying. She buys until the two are equal,
+$\hat P_i-P=\lambda_i  n$, so that
+\begin{equation}
+ n=\frac{\hat P_i-P}{\lambda_i},\qquad d_i=\frac{1}{\lambda_i}.
+ \label{eq:app-linear-impact-demand}
+\end{equation}
+This is the schedule~\eqref{eq:app-linear-demand} again. Her capacity is the
+number of shares that moves the price by one dollar. In terms of $P_0$, her
+order is $n=(\hat P_i-P_0)/(2\lambda_i)$ and the price is $P=(P_0+ \hat P)/2$, so she
+stops when her order has moved the price half of the way to her valuation.
+
+Suppose 1,000 shares move the price by one dollar, so that
+$\lambda_i=0.001$, and she values at \$102 a share that would trade at \$100
+without her. She buys 1,000 shares at \$101 and expects a profit of \$1,000.
+An order for 1,500 shares would be filled at \$101.50 and would earn \$750.
+
+The model assumes that the price moves in proportion to the order. There are
+three grounds for the assumption.
+
+The first is that the investors who fill her order would choose such a rule.
+In the model of \citet{kyle1985}, the order is filled by dealers, who also
+receive orders for $u$ shares from investors who trade for reasons unrelated
+to the value of the share. The dealers see only the total $n+u$. They compete
+and are indifferent to risk, so they fill the total at the value they expect
+the share to have, given its size. They believe that she knows the value. A
+large total is more likely when her valuation is high, and they raise the
+price with it. Suppose that before trading the dealers regard her valuation
+as normal with mean $P_0$ and standard deviation $\sigma_v$, and that $u$ is
+normal with mean zero and standard deviation $\sigma_u$. If her order is
+linear in her valuation, the dealers' expectation is linear in the total
+order, $P=P_0+\lambda_i(n+u)$. She cannot predict $u$, so she expects to pay
+$P_0+\lambda_i n$, which is \eqref{eq:app-linear-impact}, and her best order
+$( \hat P -P_0)/(2\lambda_i)$ is linear in her valuation. Each rule is the best
+reply to the other when
+\begin{equation}
+ \lambda=\frac{\sigma_v}{2\sigma_u},\qquad d=\frac{2\sigma_u}{\sigma_v}.
+ \label{eq:app-linear-kyle}
+\end{equation}
+Capacity is large when the other investors trade many shares, because her
+order is then a small part of the total and the dealers learn little from
+it. It is small when the dealers are very uncertain of the value.
+
+The second is that any other rule could be exploited.
+\citet{huberman2004} show that if the lasting effect of an order on the price
+is not proportional to its size, some sequence of purchases and sales that
+ends with no position has an expected profit. If large orders moved the price
+less per share than small ones, for example, a trader could buy in many
+small orders and sell in one large order at a price above her average cost.
+A rule for the lasting effect that leaves no such profit is linear.
+
+The third is evidence. \citet{almgren2005} estimate the lasting effect and
+the temporary cost of fast execution separately on about 30,000 institutional
+orders. The temporary cost is concave in the rate of trading. For the
+lasting effect they cannot reject proportionality to the size of the order.
+%
+%%% Not needed
+%\paragraph{Conclusions.}
+%\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+%\item Both models give the linear schedule~\eqref{eq:app-linear-demand}, and
+%the sections that follow need only the schedule. A price is then an average
+%of valuations weighted by capacity, less a discount, and an order moves the
+%price in proportion to its size.
+%\item The models differ in the meaning of the gap $v-P$ that a holder leaves
+%open. In the first it is her pay for bearing risk. In the second it remains
+%because one more share would raise the cost of her whole order by more than
+%the share would earn.
+%\item They also differ in what changes capacity. In the first, capacity is
+%$1/[\gamma_i(P\sigma)^2]$, and it falls when volatility rises or the
+%investor's risk limit is cut. In the second it is $1/\lambda_i$, and
+%it falls when other investors trade less or the dealers become less certain
+%of the value.
+%\item In both models a position and the gap behind it reveal the capacity,
+%$d=n/(v-P)$. Section~\ref{app:flows} uses this to compute, from the holdings
+%of the informed investors, how far an index order moves the price.
+%\end{enumerate}
+
+\subsection{The Clearing Price and Alpha}
+\label{app:map}
+
+The Gordon model values a stock for investors who agree on $g$ and $m$ and
+never sell. Bogle's decomposition then split returns into
+cash-flow yield, earnings growth or change in the multiple. However, neither
+explains why one manager should expect a return that other investors do not
+expect, or who would pay for it. \emph{An explanation needs investors who disagree, who
+can carry only so much of the stock, and who sell before the business has
+paid out its cash}. This section puts the three into one equation for the
+price and one for the expected return.
+Sections~\ref{app:clearing} to~\ref{app:flows} each study one term of those
+equations, and Table~\ref{tab:app-map} lists which.
+
+\paragraph{Valuations and the clearing price.}
+Consider one stock and the investors whose holdings respond to its price, the
+\emph{active} investors. Investor $i$'s \emph{valuation} $\hat P_{i,t}$ is the
+present value, at the required return $m$ of Section~\ref{app:gordon-bogle},
+of what she expects to collect on a share bought at date $t$: the
+distributions paid while she holds it and the price at which she sells. An
+investor who never sells and expects growth $g_i$ has the Gordon valuation
+$\kappa e_t(1+g_i)/(m-g_i)$. An investor who sells after one period has
+$\hat P_{i,t}=\E_{i,t}[\kappa e_{t+1}+P_{t+1}]/(1+m)$, where $\E_{i,t}$ is her
+expectation at date $t$. At date $t+1$ she collects the dividend
+$\kappa e_{t+1}$ and the sale price, which by the definition of the multiple
+in equation~\eqref{eq:gordon-multiple} is $P_{t+1}=q_{t+1}e_{t+1}$. The sale
+price is therefore the fraction
+\[
+ \frac{P_{t+1}}{P_{t+1}+\kappa e_{t+1}}=\frac{q_{t+1}}{q_{t+1}+\kappa}
+\]
+of what she collects. At a P/E of 20 and a payout of half of earnings the
+fraction is $20/20.5$, or 97.6\%, so her valuation is mostly a forecast of
+what the next buyer will pay. Section~\ref{app:beliefs} extends the
+calculation to longer holding periods.
+
+Her holding follows the linear schedule~\eqref{eq:app-linear-demand} of
+Section~\ref{app:linear},
+\begin{equation}
+ n_{i,t}=d_i\,(\hat P_{i,t}-P_t).
+ \label{eq:app-map-demand}
+\end{equation}
+Her capacity $d_i$ is larger if she has more capital or less aversion to
+risk, or if her orders move the price less. Let $S_t$ be the number of
+shares the active investors must hold between them, the shares outstanding less those held by index funds and
+other investors who do not respond to the price. If $m$ already compensates
+the risk of the active investors' usual holdings, the
+schedule~\eqref{eq:app-map-demand} gives each investor's holding in excess
+of her usual one, and $S_t$ is the number of shares the active investors
+must hold less the number they usually hold. The shares outstanding are
+fixed, so when index funds hold more shares than usual the active investors
+must hold fewer than usual, and $S_t$ is negative. The price clears the
+market when the holdings add up to $S_t$. With
+$D=\sum_id_i$ and $w_i=d_i/D$,
+\begin{equation}
+ P_t=\bar P_t-\frac{S_t}{D},\qquad \bar P_t=\sum_iw_i\hat P_{i,t}.
+ \label{eq:app-map-price}
+\end{equation}
+This is equation~\eqref{eq:body-clearing} of Chapter~\ref{ch:idioreturns}.
+The \emph{average valuation} $\bar P_t$ weights each investor by her
+capacity. The \emph{concession} $S_t/D$ is the discount at which the active
+investors will hold the shares left to them. A discount is needed because,
+by the schedule~\eqref{eq:app-map-demand}, an investor holds more shares
+only at a lower price, $d_i$ more for each dollar. The difference
+$\hat P_{i,t}-P_t$ is the profit she expects on each share, and it pays her
+for carrying the position. Together the active investors hold $D$ more
+shares for each dollar by which the price falls, so they hold $S_t$ shares
+at a price $S_t/D$ dollars below the average valuation. A larger supply
+requires a larger concession, and a larger capacity a smaller one. A large
+block of shares sells below the market price because it adds to the shares
+the active investors must hold, and a stock that joins an index rises
+because the index funds' purchases leave them fewer
+(Section~\ref{app:flows}). When $S_t$ is negative the
+price is above the average valuation and the concession is a premium,
+because by the schedule~\eqref{eq:app-map-demand} an investor holds fewer
+shares than usual only at a price above her valuation.
+\citet{koijen2019demand}
+estimate demand schedules of this kind from institutional holdings.
+
+\begin{examplenev}{The clearing price for three desks}
+Three desks value a share at \$99, \$101 and \$102, and their capacities are
+1,000, 1,000 and 2,000 shares per dollar. The average valuation is
+$0.25(99)+0.25(101)+0.50(102)=\$101$. If the three must hold 4,000 shares
+between them, the concession is $4{,}000/4{,}000=\$1$ and the price is \$100.
+Had an index fund held 2,000 of those shares, the three would hold 2,000
+between them, the concession would be \$0.50 and the price \$100.50, with
+the same three valuations.
+\end{examplenev}
+
+\paragraph{The return and alpha.}
+A manager $A$ buys at date $t$ and sells at $t+H$. Her \emph{gain} per share
+is the present value of the distributions she collects and of the sale
+price, less the price she paid,
+\begin{equation}
+ G_{t,H}=\sum_{s=1}^{H}\frac{\kappa e_{t+s}}{(1+m)^s}
+        +\frac{P_{t+H}}{(1+m)^H}-P_t .
+ \label{eq:app-map-gain}
+\end{equation}
+A share that returns exactly $m$ per period has a gain of zero, so
+$G_{t,H}/P_t$ is the holding-period return in excess of the required return,
+in date-$t$ dollars. When $m$ is the return on cash plus the compensation for
+the stock's factor exposures, $G_{t,H}/P_t$ is the stock-specific return, and
+its expectation given what the manager knows at $t$ is her alpha. Every
+section below computes this quantity. Sections~\ref{app:clearing}
+and~\ref{app:variant} compute it over an earnings announcement, where
+discounting can be ignored and the gain is the price change.
+Sections~\ref{app:beliefs} and~\ref{app:flows} compute it over one or more
+holding periods.
+
+Write $\E^A_t$ for the manager's expectation. Her valuation $\hat P_{A,t}$ is her
+expectation of the first two terms of \eqref{eq:app-map-gain}, so by
+\eqref{eq:app-map-price}
+\begin{equation}
+ \E^A_t[G_{t,H}]=\hat P_{A,t}-P_t
+ =\underbrace{\hat P_{A,t}-\bar P_t}_{\text{disagreement}}
+  +\underbrace{\frac{S_t}{D}}_{\text{concession}}.
+ \label{eq:app-map-alpha}
+\end{equation}
+Dividing by $P_t$ gives her alpha. It has two sources. She values the share
+at more than the average active investor does, or the active investors as a
+group are holding shares at a discount.
+
+\paragraph{The investors who pay.}
+Substituting \eqref{eq:app-map-price} into \eqref{eq:app-map-demand} splits
+each holding in the same way,
+\begin{equation}
+ n_{i,t}=w_iS_t+d_i\,(\hat P_{i,t}-\bar P_t),\qquad
+ \sum_id_i\,(\hat P_{i,t}-\bar P_t)=0 .
+ \label{eq:app-map-positions}
+\end{equation}
+Each active investor holds her share of the supply and a second position
+proportional to her disagreement with the average valuation. The second
+positions sum to zero share for share, so the gains on them cancel across the
+active investors whatever the stock does next. A manager who earns a return
+because her forecast was better than the average takes it from the other
+active investors, in proportion to their capacity and to their distance on
+the other side of the average. This is the arithmetic of
+\citet{sharpe1991arithmetic} for one stock. The concession has a different
+payer. Every active investor earns it on her share of the supply, and the
+investors whose trading created the supply pay it
+\citep{pedersen2018sharpening}.
+
+In the example the desks hold $-1{,}000$, $1{,}000$ and $4{,}000$ shares.
+Their shares of the supply are 1,000, 1,000 and 2,000, and their second
+positions are $-2{,}000$, $0$ and $2{,}000$. Suppose the share proves to be
+worth \$103. The first desk loses \$6,000 on its second position and the
+third gains \$6,000. The three together gain \$12,000 on the 4,000 shares of
+supply, or \$3 a share, and the investor who sold those shares at \$100 gave
+it up. One dollar of the three is the concession. The other two are news
+that the average valuation of \$101 did not contain.
+
+\paragraph{The valuation gap and the part of it that is alpha.}
+Managers often compare the price with what they think the share is worth to
+an owner who never sells. Let $V_{i,t}$ be investor $i$'s estimate of that
+worth, the present value at $m$ of all the distributions she expects. The
+manager expects to revise her own estimate only on news, so
+$V_{A,t}$ is the present value of the distributions she expects up to $t+H$
+plus $\E^A_t[V_{A,t+H}]/(1+m)^H$. Taking her expectation of
+\eqref{eq:app-map-gain} and replacing the distributions by this expression
+gives
+\begin{equation}
+ \E^A_t[G_{t,H}]=\bigl(V_{A,t}-P_t\bigr)
+   -\frac{\E^A_t\bigl[V_{A,t+H}-P_{t+H}\bigr]}{(1+m)^H}.
+ \label{eq:app-map-gap}
+\end{equation}
+Her expected gain is the gap between value and price today, less the present
+value of the gap she expects to remain when she sells. A share she values at
+\$110 and buys at \$100 has a gap of \$10. If she expects the price to stand
+\$7 below her value at her exit, in today's dollars, her expected gain is
+\$3 and her alpha is 3\%. The whole gap is the alpha only of a manager who
+holds until the business has paid out its cash.
+
+By \eqref{eq:app-map-price} the gap has three parts,
+\begin{equation}
+ V_{A,t}-P_t=\underbrace{V_{A,t}-\bar V_t}_{\text{cash-flow forecast}}
+ +\underbrace{\bar V_t-\bar P_t}_{\text{resale}}
+ +\underbrace{\frac{S_t}{D}}_{\text{concession}},
+ \qquad \bar V_t=\sum_iw_iV_{i,t}.
+ \label{eq:app-map-three}
+\end{equation}
+The first is the amount by which the manager expects more cash from the
+business than the average active investor does. The second is the difference
+between what the average investor thinks the share is worth to a permanent
+owner and what she bids, given that she will sell. It is zero if every
+investor expects to sell at her own estimate of worth. The third is the
+concession. Each part closes for its own reason.
+
+\begin{table}[!htb]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}
+  >{\raggedright\arraybackslash}p{0.27\linewidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Part of the gap} & \textbf{What the manager forecasts} &
+\textbf{Section and result} \\
+\midrule
+Cash-flow forecast, $V_{A,t}-\bar V_t$ &
+The report, and the forecast of it that is already in the price &
+\ref{app:clearing}: the price moves by the value of a point times the report
+less the capacity-weighted mean forecast, equation~\eqref{eq:app-kpi-price}. \\
+\addlinespace
+ & The accuracy of her estimate and the error it shares with the market &
+\ref{app:variant}: the weight on her own estimate,
+equation~\eqref{eq:app-shrinkage}, and the share of a forecast that concerns
+unpriced news, equation~\eqref{eq:app-tau}. \\
+\addlinespace
+Resale, $\bar V_t-\bar P_t$ &
+What buyers will believe when she sells &
+\ref{app:beliefs}: the weight of public information in the price,
+equation~\eqref{eq:app-ms-dcf}, and the effect of a scheduled disclosure,
+equation~\eqref{eq:app-catalyst-path}. \\
+\addlinespace
+Concession, $S_t/D$ &
+The orders of investors who do not respond to the price &
+\ref{app:flows}: the return on an index order, from its size and the
+holdings of the active investors, equation~\eqref{eq:app-float-impact}. \\
+\bottomrule
+\end{tabularx}
+\caption{The three parts of the gap between a manager's valuation and the
+price, equation~\eqref{eq:app-map-three}, and the sections that treat them.}
+\label{tab:app-map}
+\end{table}
+
+The cash-flow part closes when a report brings the other investors'
+forecasts to the manager's, and Section~\ref{app:clearing} computes the price
+change on that report. Section~\ref{app:variant} gives the weight her own
+estimate deserves against the average valuation and tests whether her
+forecasts concern the part of a report that is still unpriced.
+
+The resale part closes when the manager's information becomes public.
+Suppose her research uncovers a contract that will lift profits for five
+years, and she must sell after next quarter's report. If the report confirms
+only the contract's revenue, the buyers at her exit will know little more
+about its margin than they know today, and they will pay accordingly.
+Section~\ref{app:beliefs} shows that a price set by investors who will sell
+puts more weight on public information than the investors' own forecasts do,
+and computes the effect of a disclosure that makes private information
+public.
+
+The concession closes when the shares find other holders. Suppose an index
+fund must sell. With valuations unchanged, the price falls until the active
+investors hold the extra shares, and it falls farther the smaller their
+capacity. Demand is called \emph{inelastic} when the number of shares
+investors want to hold changes little in percentage terms for a given
+percentage change in price. For the aggregate equity market,
+\citet{gabaix2021search} estimate that a dollar of inflow raises total value
+by about five dollars. A tracker that finishes selling on Friday still holds
+no shares on Monday if the stock has left the index, so the end of the
+selling does not by itself remove the concession. Section~\ref{app:flows}
+derives the price change for an index order in one stock.
+
+A gap can also close through distributions, with no change in any investor's
+valuation. Section~\ref{sec:realization} of Chapter~\ref{ch:idioreturns}
+treats that case, and Section~\ref{app:beliefs} gives the rate for the Gordon
+stock.
+
+\paragraph{The realized return.}
+Applying \eqref{eq:app-map-price} at the two dates gives the price change,
+\begin{equation}
+ P_{t+H}-P_t=\bigl(\bar P_{t+H}-\bar P_t\bigr)-\frac{S_{t+H}-S_t}{D}.
+ \label{eq:app-map-change}
+\end{equation}
+The price moves when the average valuation is revised or the supply changes.
+With the supply fixed across a report, this is
+equation~\eqref{eq:app-kpi-price}. With valuations fixed and an index order,
+it is the price impact of Section~\ref{app:flows}.
+Equation~\eqref{eq:app-kpi-other-news} has both terms. In Bogle's
+decomposition~\eqref{eq:bogle-decomposition}, a report enters through
+realized earnings growth and, if investors read it as lasting, through the
+multiple. A change in what the next buyers will believe, or in the
+concession, moves only the multiple.

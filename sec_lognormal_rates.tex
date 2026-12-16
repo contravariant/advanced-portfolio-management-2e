@@ -1,0 +1,345 @@
+\subsection{\texorpdfstring{$\star$}{*} A Different Model: Persistent Means with Lognormal Rate Fluctuations}
+\label{sec:stochastic-rates-alternative}
+The preceding model treats the uncertain long-run rates $g$ and $m$ as latent
+constants.  A simple extension separates this persistent uncertainty from
+period-by-period variation.  Draw the latent centers
+$(\mu_g,\mu_m)$ once and hold them fixed over all future horizons.  Conditional
+on those centers, draw new growth and discount-rate shocks each period.  The
+fixed parameters $\tau_g$ and $\tau_m$ control the magnitudes of the transitory
+shocks.  Here the undated $\mu_g$ and $\mu_m$ are path-specific latent rates;
+their date-$t$ posterior estimates are introduced below.  Conditional
+independence restores a geometric present-value series.
+
+\subsubsection{A mean-preserving lognormal specification}
+Write the future gross growth and gross discount rates as
+\begin{align}
+	G_{t+s}
+	&:=1+g_{t+s}
+	=(1+\mu_g)
+	  \exp\left(-\frac{\tau_g^2}{2}
+	  +\tau_g\eta^g_{t+s}\right),\notag\\
+	M_{t+s}
+	&:=1+m_{t+s}
+	=(1+\mu_m)
+	  \exp\left(-\frac{\tau_m^2}{2}
+	  +\tau_m\eta^m_{t+s}\right),
+	\qquad s\geq1,
+	\label{eq:hierarchical-lognormal-rates}
+\end{align}
+where $\mu_g,\mu_m>-1$, $\tau_g,\tau_m\geq0$, and
+\begin{align}
+	\eta^g_{t+s},\eta^m_{t+s}
+	\overset{\mathrm{iid}}{\sim}N(0,1).
+\end{align}
+The innovations are mutually independent across rates and dates and are
+independent of the persistent centers.  The $-\tau_j^2/2$ terms make the
+specification mean-preserving:
+\begin{align}
+	E\left[G_{t+s}\mid\mu_g,\mu_m\right]
+	&=1+\mu_g,&
+	E\left[M_{t+s}\mid\mu_g,\mu_m\right]
+	&=1+\mu_m.
+\end{align}
+Thus $\mu_g$ and $\mu_m$ retain their interpretation as conditional arithmetic
+mean rates.  The simple rates can be negative, but their gross counterparts
+are always positive.
+
+\noindent\emph{Parameterization note.}
+If $1+\mu_j$ is instead intended to be the
+conditional median, omit the compensator $-\tau_j^2/2$.  Then replace the
+wedge $\omega_\tau$ below by
+$\omega_\tau^{\mathrm{med}}=(\tau_g^2+\tau_m^2)/2$.  The distinction is
+second order in the log volatilities.
+
+\subsubsection{The conditional multiple is again a Gordon fraction}
+Conditional on the persistent centers, define the expected one-period
+growth-to-discount ratio
+\begin{align}
+	A(\mu_g,\mu_m)
+	&:=E\left[
+	\frac{G_{t+s}}{M_{t+s}}
+	\,\middle|\,\mu_g,\mu_m
+	\right]\notag\\
+	&=\frac{1+\mu_g}{1+\mu_m}
+	  \exp\left(\omega_\tau\right),
+	&
+	\omega_\tau
+	&:=\tau_m^2.
+	\label{eq:lognormal-ratio}
+\end{align}
+The term $\omega_\tau$ is the lognormal discounting wedge.  Because the shock
+pairs are independent across dates,
+\begin{align}
+	E\left[
+	\prod_{j=1}^{s}\frac{G_{t+j}}{M_{t+j}}
+	\,\middle|\,\mu_g,\mu_m
+	\right]
+	=A(\mu_g,\mu_m)^s.
+\end{align}
+The state-specific earnings multiple is therefore
+\begin{align}
+	q(\mu_g,\mu_m)
+	&=\kappa\sum_{s=1}^{\infty}A(\mu_g,\mu_m)^s\notag\\
+	&=\kappa\frac{A(\mu_g,\mu_m)}
+	                  {1-A(\mu_g,\mu_m)}.
+	\label{eq:lognormal-conditional-multiple}
+\end{align}
+This formula is exact under equation~\eqref{eq:hierarchical-lognormal-rates};
+no small-volatility approximation has yet been used.
+
+It is convenient to work with the log centers
+\begin{align}
+	\theta_g&:=\log(1+\mu_g),&
+	\theta_m&:=\log(1+\mu_m)
+\end{align}
+and the effective log discount--growth gap
+\begin{align}
+	\delta
+	:=\theta_m-\theta_g-\omega_\tau.
+	\label{eq:lognormal-effective-gap}
+\end{align}
+Then $A=e^{-\delta}$ and
+\begin{yellowboxedequation}
+	q(\mu_g,\mu_m)
+	=\frac{\kappa}{e^\delta-1},
+	\qquad
+	q(\mu_g,\mu_m)<\infty
+	\ \Longleftrightarrow\
+	\delta>0.
+	\label{eq:lognormal-gordon-multiple}
+\end{yellowboxedequation}
+The ordinary Gordon formula is recovered when
+$\tau_g=\tau_m=0$.  Transitory lognormal risk does not destroy the closed form;
+it only replaces the deterministic log gap
+$\theta_m-\theta_g$ by the effective gap $\delta$.
+
+This valuation uses $M_{t+s}^{-1}$ as a positive, reduced-form one-period
+discount factor.  It does not by itself imply that $\mu_m$ is the asset's
+conditional expected return.  Giving $m_{t+s}$ both interpretations requires a
+stochastic-discount-factor model that enforces the corresponding return
+restriction.
+
+\paragraph{The small-volatility regime.}
+Suppose $\mu_m>\mu_g$ and define the zero-volatility multiple by
+\begin{align}
+	q^{(0)}
+	:=\kappa\frac{1+\mu_g}{\mu_m-\mu_g}.
+\end{align}
+If
+$\tau_\star:=\max\{\tau_g,\tau_m\}$ is small and the rates remain away from the
+convergence boundary, then $\omega_\tau=O(\tau_\star^2)$ and
+\begin{yellowboxedequation}
+	q(\mu_g,\mu_m)
+	=q^{(0)}
+	\left[
+	1+\frac{1+\mu_m}{\mu_m-\mu_g}\omega_\tau
+	\right]
+	+O(\tau_\star^4).
+	\label{eq:lognormal-small-tau}
+\end{yellowboxedequation}
+Thus the first volatility correction is second order.  When the effective log
+gap is small, equation~\eqref{eq:lognormal-gordon-multiple} also gives
+\begin{align}
+	q(\mu_g,\mu_m)
+	\approx
+	\frac{\kappa}
+	{\log\left((1+\mu_m)/(1+\mu_g)\right)-\omega_\tau}.
+	\label{eq:lognormal-low-rate}
+\end{align}
+If quadratic terms in the rates are negligible as well, the denominator can
+be simplified further to $\mu_m-\mu_g-\omega_\tau$.  Either form is useful only
+when the effective gap is positive and not close to zero.
+
+Discount-rate volatility raises the multiple through the convexity of the inverse
+discount factor.  Mean-preserving growth volatility $\tau_g$ affects realized
+earnings risk but not valuation.  With contemporaneous innovation correlation
+$\varrho$, the only change is
+$\omega_\tau=\tau_m^2-\varrho\tau_g\tau_m$.  Near the convergence boundary the
+coefficient $(1+\mu_m)/(\mu_m-\mu_g)$ is large, so even small volatilities can
+have a material valuation effect and the local expansion can fail.
+
+\subsubsection{Persistent center uncertainty and multiple news}
+The latent centers are random at date $t$ but fixed along each future path.
+Let the time-$t$ posterior distribution of $(\theta_g,\theta_m)$ represent
+investors' uncertainty about them.  Here $E_t$ has the same
+valuation-weighted interpretation as in the preceding stochastic-rate model.
+Averaging the state-specific multiple gives
+the exact hierarchical valuation rule
+\begin{yellowboxedequation}
+	q_t
+	=\kappa E_t\left[f(\delta)\right],
+	\qquad
+	f(\delta):=\frac{1}{e^\delta-1}.
+	\label{eq:lognormal-posterior-multiple}
+\end{yellowboxedequation}
+The expectation remains outside the Gordon fraction because the same latent
+centers apply at every horizon.  Redrawing the centers independently each
+period would be a different model.
+
+For a finite fundamental value, the posterior must put probability one on
+$\delta>0$ and the expectation in
+equation~\eqref{eq:lognormal-posterior-multiple} must be finite.  A convenient
+sufficient restriction is $\delta\geq\delta_{\min}>0$ almost surely.
+An unrestricted Gaussian posterior for $\theta_m-\theta_g$ is therefore not
+admissible: it assigns positive probability to a nonpositive effective gap.
+This is the same boundary problem as in the original random-parameter model,
+now expressed in a single scalar.
+
+When the posterior is concentrated away from zero, define
+\begin{align}
+	\bar\delta_t&:=E_t[\delta],&
+	v_{\delta,t}&:=\operatorname{Var}_t(\delta).
+\end{align}
+Because $\omega_\tau$ is fixed,
+\begin{align}
+	\bar\delta_t
+	&=E_t[\theta_m]-E_t[\theta_g]-\omega_\tau,\notag\\
+	v_{\delta,t}
+	&=\operatorname{Var}_t(\theta_m)
+	  +\operatorname{Var}_t(\theta_g)
+	  -2\operatorname{Cov}_t(\theta_g,\theta_m).
+	\label{eq:lognormal-gap-moments}
+\end{align}
+A second-order Taylor expansion gives
+\begin{yellowboxedequation}
+	q_t
+	\approx
+	\kappa\left[
+	\frac{1}{e^{\bar\delta_t}-1}
+	+\frac{1}{2}
+	\frac{e^{\bar\delta_t}
+	      \left(e^{\bar\delta_t}+1\right)}
+	     {\left(e^{\bar\delta_t}-1\right)^3}
+	v_{\delta,t}
+	\right].
+	\label{eq:lognormal-posterior-delta}
+\end{yellowboxedequation}
+The posterior-variance term is positive because the Gordon multiple is convex
+in the effective gap.  For a small positive $\bar\delta_t$, the dominant terms
+are
+\begin{align}
+	q_t
+	\approx\kappa\left(
+	\frac{1}{\bar\delta_t}
+	+\frac{v_{\delta,t}}{\bar\delta_t^3}
+	\right),
+\end{align}
+provided $\sqrt{v_{\delta,t}}\ll\bar\delta_t$.  This formula separates the two
+uncertainties cleanly: the fixed transitory volatilities shift
+$\bar\delta_t$ through $\omega_\tau$, while posterior uncertainty about the
+persistent centers contributes through $v_{\delta,t}$.  Controlling the
+Taylor remainder also requires bounded standardized higher moments, or an
+explicit posterior-support restriction away from zero.
+
+\paragraph{Learning and multiple news.}
+For known centers and fixed $\kappa$,
+equation~\eqref{eq:lognormal-gordon-multiple} has the exact
+first differential
+\begin{align}
+	d\log q
+	&=\mathcal D(\delta)
+	  \left(d\theta_g-d\theta_m+d\omega_\tau\right),&
+	\mathcal D(\delta)
+	&:=\frac{1}{1-e^{-\delta}}.
+	\label{eq:lognormal-state-differential}
+\end{align}
+The loading $\mathcal D(\delta)$ is a log-gap version of Gordon duration and
+satisfies $\mathcal D(\delta)\approx1/\delta$ for a small positive gap.  Because
+$\tau_g$ and $\tau_m$ are fixed in the present model,
+$d\omega_\tau=0$ in time-series return attribution.  The transitory
+volatilities affect the level and duration of the multiple, but they are not
+themselves news.
+
+Let
+\begin{align}
+	\bar\theta_{g,t}&:=E_t[\theta_g],&
+	\bar\theta_{m,t}&:=E_t[\theta_m],
+\end{align}
+and define
+\begin{align}
+	\mathcal D_t
+	&:=\mathcal D(\bar\delta_t),&
+	\mathcal J_t
+	&:=\frac{1}{2}
+	\frac{e^{\bar\delta_t}
+	      \left(e^{\bar\delta_t}+1\right)}
+	     {\left(e^{\bar\delta_t}-1\right)^2}.
+\end{align}
+These are the leading delta-method loadings.  Applying the same local approximation to
+equation~\eqref{eq:lognormal-posterior-delta} yields
+\begin{yellowboxedequation}
+	\Delta\log q_t
+	\approx
+	\mathcal D_t
+	\left(
+	\Delta\bar\theta_{g,t}
+	-\Delta\bar\theta_{m,t}
+	\right)
+	+\mathcal J_t\Delta v_{\delta,t}.
+	\label{eq:lognormal-multiple-news}
+\end{yellowboxedequation}
+Terms of order
+$v_{\delta,t}\Delta\bar\delta_t$ and products of belief revisions are omitted;
+the exact duration of the posterior-averaged multiple is generally not
+$\mathcal D(E_t[\delta])$.
+An upward revision to the persistent growth center expands the multiple; an
+upward revision to the persistent discount-rate center compresses it.  A rise
+in posterior uncertainty raises the multiple through convexity.  Under a
+correctly specified fixed-parameter learning model, posterior variance declines
+in expectation as information accumulates.
+
+\subsubsection{Return attribution}
+No new return identity is required.  With
+$\ell_{t+1}:=\log R_{t+1}$,
+\begin{align}
+	\ell_{t+1}
+	&=\log G_{t+1}
+	  +\Delta\log q_t
+	  +\log\left(1+\frac{\kappa}{q_{t+1}}\right).
+\end{align}
+Define
+\begin{align}
+	c_t&:=\log\left(1+\frac{\kappa}{q_t}\right),&
+	\rho_t&:=\frac{q_t}{q_t+\kappa},
+\end{align}
+and the direct log-earnings news
+\begin{align}
+	u^g_{t+1}
+	&:=\log G_{t+1}-E_t[\log G_{t+1}]\notag\\
+	&=(\theta_g-\bar\theta_{g,t})
+	  +\tau_g\eta^g_{t+1}.
+	\label{eq:lognormal-earnings-news}
+\end{align}
+A first-order expansion of the payout term, followed by substitution of
+equation~\eqref{eq:lognormal-multiple-news}, gives the compact attribution
+\begin{yellowboxedequation}
+\begin{aligned}
+	\ell_{t+1}\approx{}&
+	\underbrace{
+	\bar\theta_{g,t}-\frac{\tau_g^2}{2}+c_t
+	}_{\text{growth and payout carry}}
+	+\underbrace{u^g_{t+1}}_{\text{direct earnings news}}\\
+	&+\underbrace{
+	\rho_t\mathcal D_t\Delta\bar\theta_{g,t}
+	}_{\text{persistent-growth revision}}
+	-\underbrace{
+	\rho_t\mathcal D_t\Delta\bar\theta_{m,t}
+	}_{\text{persistent discount-rate revision}}\\
+	&+\underbrace{
+	\rho_t\mathcal J_t\Delta v_{\delta,t}
+	}_{\text{posterior-uncertainty revision}}.
+\end{aligned}
+	\label{eq:lognormal-return-decomposition}
+\end{yellowboxedequation}
+This display is local.  It omits the quadratic payout-expansion remainder,
+the mixed term $v_{\delta,t}\Delta\bar\delta_t$, and products of belief
+revisions.
+The terms need not be orthogonal.  In particular, the same observation that
+produces $u^g_{t+1}$ can update the posterior center and variance.  If the
+centers are known, then
+$u^g_{t+1}=\tau_g\eta^g_{t+1}$ and all posterior-revision terms vanish.  A
+transitory discount-rate shock has no direct cash-flow payoff; it affects the
+ending multiple only to the extent that observing it changes beliefs about the
+persistent discount-rate center.  In short, the random centers govern long-run
+valuation and learning, whereas the fixed log volatilities govern recurring
+short-run dispersion.

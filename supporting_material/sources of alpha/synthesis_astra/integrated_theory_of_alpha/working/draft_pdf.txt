@@ -1,0 +1,890 @@
+                              A Theory of Realizable Alpha
+
+
+                                                  Abstract
+          Alpha is the expected benchmark-adjusted payoff of an executable decision. A valuation gap
+      becomes alpha only to the extent that the gap reflects an advantage, that a mechanism delivers
+      the advantage within the holding period, and that implementation preserves its value. Market
+      clearing explains how beliefs and limited risk-bearing capacity enter prices. A Gaussian special-
+      ization then separates horizon returns into recognition of unpriced fundamentals, noise in public
+      news, decay of existing price pressure, and new pressure. These are independent components
+      only under stated assumptions. The framework connects valuation, forecast quality, catalysts,
+      positioning, portfolio construction, and funding survival. It also yields a useful deduction: in-
+      formation that separates fundamental disagreement from price pressure is most valuable when
+      the two imply different expected rates of return. The chapter develops the economic argument
+      in words; the appendix provides definitions, proofs, boundary cases, and reproducible numerical
+      checks. The illustrations validate arithmetic, not the model’s empirical applicability.
+
+
+1    Topic description
+An analyst values a share at $65 when it trades at $55. The ten-dollar difference is a question, not
+an expected profit. The analyst may have found something the market has missed. She may have
+mistaken a funding concession for pessimism about the business. She may simply be wrong. Even
+a correct disagreement may remain unresolved until after she must sell.
+    A theory of alpha must therefore connect three objects: the price that can be traded, the payoff
+that can be forecast, and the position that can actually be held. Its organizing principle is simple:
+an advantage earns through a mechanism of realization, over a feasible horizon. Research improves
+the estimate of the advantage; a catalyst or cash distribution helps deliver it; portfolio construction
+and durable capital determine how much reaches the investor.
+    This principle accommodates two economic sources of return. An investor can know something
+that prices do not adequately reflect. She can also supply risk-bearing capacity when other holders
+need to trade. The distinction matters because an informational advantage erodes when others
+learn, whereas a capacity premium changes when capital enters or leaves. Both may appear as
+alpha against a conventional benchmark. A benchmark that explicitly compensates the same
+liquidity risk can classify the second as a premium instead.
+    The account proceeds from price formation to payoff realization and then to investment deci-
+sions. Section 2 defines the questions. Section 3 develops the connected theory. Section 4 separates
+illustrative calculations from evidence and describes measurements that could challenge the model.
+All formalizations are in the appendix. The prerequisites are conditional expectation, linear pro-
+jection, Gaussian updating, and elementary portfolio theory; the chapter explains their economic
+uses.
+    The scope is deliberately limited to fundamental investing with finite holding periods. The
+pricing framework allows heterogeneous beliefs, but the explicit formulas for gap closure use a
+common-belief Gaussian specialization. Its four return components are a useful baseline, not a
+universal partition into independent economic causes.
+
+                                                     1
+2     Overview of problem statements
+2.1   What is the target?
+Alpha is an expected payoff relative to a specified benchmark, conditional on information available
+before execution, after relevant costs. The benchmark, the decision clock, and the holding horizon
+are part of the definition. A forecast of a quarterly earnings number is not a forecast of a stock’s
+return. A return predicted at the opening auction is not necessarily available to a trade placed
+after that auction. A correct expected return can also be unprofitable at a size that incurs excessive
+impact.
+    An investor’s stated alpha must be distinguished from the true conditional expectation in a
+model. The latter is a theoretical object; the former is an estimate to be tested on subsequent
+outcomes. Calibration tests whether forecasts have the right scale. Predictive resolution asks how
+much variation in returns they explain. Net investment value asks whether using them improves a
+feasible decision. These are related tests, with different denominators and assumptions.
+
+2.2   What does the price reveal?
+There are three different reference points: a published consensus forecast, the beliefs of the investors
+who set prices, and the clearing price itself. Published forecasts can lag market expectations. The
+clearing price additionally reflects required returns and the demand that must be absorbed. A
+single price cannot identify all the beliefs, risk premia, and flow pressures that produced it.
+    Discounted-cash-flow valuation and market clearing address different parts of this problem.
+Cash-flow accounting tells us what a holder receives through distributions and resale. A valuation
+model supplies beliefs and discounting assumptions. Market clearing determines the price at which
+investors collectively hold the outstanding shares. A low price can therefore reflect pessimistic
+cash-flow beliefs, a high required return, or both. Calling every discrepancy a fundamental mistake
+skips the central identification problem.
+
+2.3   How does an advantage become a payoff?
+The relevant horizon is the time until sale, not automatically the life of the company. A view
+about terminal value earns before liquidation only through cash receipts or a change in the price at
+which someone will buy. A public announcement may reveal part of the truth while adding noise
+about the eventual payoff. A temporary seller may disappear, allowing price pressure to reverse.
+A permanent change in demand may instead change future expected returns without a near-term
+reversal.
+   Finally, the investor needs a rule for turning predictions into positions. The same expected
+payoff can warrant different sizes when risk, correlation, trading costs, or funding conditions differ.
+The performance of the research portfolio and the performance of the portfolio actually held must
+therefore be evaluated separately and then reconciled.
+
+
+3     Proposed solutions
+3.1   Market clearing connects beliefs to required returns
+Suppose investors demand more of a share when its expected payoff rises relative to its price, but
+each has finite capacity to bear risk. Adding their demands gives a price based on a capacity-
+weighted average expectation, reduced by the compensation needed to absorb supply and raised by
+
+
+                                                   2
+additional price-insensitive demand. This is an equilibrium statement under a specified demand
+rule, not an accounting identity.
+    The result separates an investor’s expected excess return into disagreement with the capacity-
+weighted expectation and a common compensation for absorbing pressure. Disagreement positions
+cancel across the modeled active investors, so profits on those offsetting positions sum to zero state
+by state. Their subjective expected profits need not sum to zero under a common probability law,
+because the investors can disagree about that law. Nor does this calculation establish the net gains
+of every investor, issuer, and intermediary in a changing market.
+    Iterating the pricing condition forward connects today’s price to future cash payments, future
+supply concessions, and expectations of future expectations. With a common information set and a
+common probability law, conditional expectations obey the tower property and collapse to ordinary
+expectations of future payoffs. With dispersed information, the average of investors’ expectations
+generally does not. Resale prices can then depend on higher-order beliefs: what today’s buyer
+thinks tomorrow’s buyers will think. This is the substantive connection to beauty contests (Allen
+et al., 2006).
+    Duration makes distant resale values and persistent changes in required returns more important.
+It does not, by itself, determine a coordination coeﬀicient or the weight placed on public news. Those
+weights also depend on signal precision, learning from prices, trading horizons, and the supply
+process. Appendix A shows the valid recursion and explains why a static opinion-coordination
+formula cannot be substituted for a rational-expectations market equilibrium.
+
+3.2   A tractable model separates what can change before exit
+To measure realization explicitly, consider a small investor facing a market with a common Gaussian
+belief about a future payoff. Public news updates that belief; independent price pressure follows
+a mean-reverting process. The market sees the pressure. The small investor may have additional
+fundamental information and may observe pressure imperfectly. Her trades do not materially
+change prices or reveal her information.
+    At a date suﬀiciently far from liquidation, the price equals the market’s expected payoff, less the
+remaining benchmark compensation, plus pressure. The benchmark-adjusted return over a holding
+period then has four components:
+
+   1. Recognition of unpriced fundamentals. Public news corrects part of the market’s current
+      payoff error.
+
+   2. Noise in that news. The same disclosure moves beliefs because it is an imperfect signal of the
+      eventual payoff.
+
+   3. Decay of existing pressure. A temporary demand imbalance partly reverses.
+
+   4. New pressure. Demand shocks arriving after entry move the exit price.
+
+    The four components are independent in this model because the primitive errors and demand
+shocks are assumed independent. Independence is not a consequence of naming them differently.
+If a favorable announcement attracts inflows or a loss triggers margin selling, their covariances
+matter. Likewise, noisy public news is not a complete model of a beauty contest: the common-
+belief specialization deliberately removes disagreement among the price-setting investors.
+    Two speeds govern the baseline. The recognition share measures how much uncertainty the
+horizon’s news resolves. The pressure-decay share measures how much of the current demand im-
+balance reverses. Longer holding periods can increase both, but the mix of return variance need not
+
+                                                  3
+improve monotonically for a particular strategy. A one-time uncertain payoff has bounded uncer-
+tainty; a business receiving new permanent shocks has a different long-horizon variance structure.
+The two should not share a universal horizon rule.
+
+3.3   A valuation gap must be calibrated and timed
+The raw gap between an independent valuation and the benchmark-adjusted price contains three
+things: unpriced fundamentals found by the analyst, her own error, and price pressure with the
+sign reversed. Only the first and third have expected closure in the baseline. Gaussian projection
+assigns each an expected share of the observed gap, using its contribution to gap variance. The
+fundamental share is multiplied by the recognition share; the pressure share by the decay share.
+The analyst’s error receives no expected payoff.
+    Consider the $10 gap. Suppose the analyst’s research has found a component with variance
+nine, her error has variance thirty-six, and pressure has variance 2.25, all in squared dollars per
+share. The expected gap consists of $1.90 of fundamental information, $7.62 of analyst error, and
+$0.48 of selling pressure. If half the fundamental information is recognized and three-quarters of
+the pressure reverses during the year, expected gross excess payoff is $1.31, or about 2.4% of a $55
+entry price. Eighteen percent valuation upside is compatible with much less one-year alpha.
+    Now suppose reliable holdings data establish that three dollars of the same gap are selling
+pressure. Seven dollars remain as raw fundamental disagreement. With one-fifth research reliability,
+only $1.40 of those seven dollars is expected to be true, and half is recognized during the year.
+Adding $2.25 of pressure reversal gives expected payoff of $2.95. If the investigation instead finds
+no pressure, expected payoff falls to one dollar. Better information improves decisions on average;
+it need not increase the alpha assigned to every stock.
+    A further deduction makes this point precise. Separating pressure from fundamental disagree-
+ment is valuable when they imply different expected payoffs per dollar of raw gap. If they happen
+to imply the same payoff, the aggregate gap already contains everything needed for the baseline
+return forecast. Extra knowledge of its composition then adds no forecast value. Appendix C
+proves an exact expression for this incremental value. It provides a criterion for buying positioning
+data: the benefit depends on uncertainty about composition and differences in realization, rather
+than on the volume of data alone.
+
+3.4   Accuracy must concern information that is still unpriced
+A model can accurately predict a reported earnings surprise and still forecast no announcement
+return. The surprise relative to a published consensus contains both a predictable difference between
+that consensus and the market’s expectation and an innovation relative to the market. An accurate
+forecast of the first component contributes no announcement news in the baseline.
+    This explains why forecast accuracy, the return relevance of realized earnings, and the return
+relevance of forecast earnings cannot generally be multiplied into an information coeﬀicient. Resid-
+ual covariance can cancel the apparent transfer completely. Appendix D gives the identity and an
+exact counterexample. A covariance ratio can diagnose exposure to unpriced news under restric-
+tive assumptions, but is not a general measure of information share or a causal instrument without
+exclusion restrictions.
+    The practical consequence is to train and evaluate on inputs that can be served at the decision
+time. A return model fitted on realized fundamentals need not retain its calibration when fed
+forecasts. Integrating a nonlinear model over forecast uncertainty addresses one source of error,
+
+
+
+                                                 4
+but does not repair an omitted market expectation. Direct, chronological evaluation of the live
+score against the return it is meant to trade remains necessary.
+
+3.5   Catalysts, distributions, and demand determine realization
+A catalyst has value when it reveals the part of the payoff on which the investor has an advantage.
+Predicting an event and predicting its price response are separate tasks. A permit that ultimately
+makes a claim worth $120 rather than $80 can create a six-dollar valuation advantage for an investor
+whose approval probability is 65% when the market uses 50%. Yet a preliminary finding that is
+correct 75% of the time delivers only $1.50 of that advantage if the investor must sell immediately
+after it. The rest remains in the claim. This is Bayesian arithmetic under common likelihoods, not
+an empirical capture rate.
+    Cash distributions provide another route: a continuing discount raises cash yield relative to the
+price paid. Repurchases work through a change in shares outstanding and continuing per-share
+value; they are not cash received by a nonselling shareholder. A simple continuous-time model
+combines payout yield and discount closure into an instantaneous excess return. Its finite-horizon
+value must still account for funding termination and exit costs (Appendix F).
+    Price pressure needs the same discipline. Transient pressure offers a potential reversal; per-
+manent demand shifts can leave a persistent price effect and lower subsequent required returns.
+Neither observation establishes a general opportunity to fade passive inflows. Demand responses
+and corporate supply matter, and empirical quantity accommodation is not automatically a causal
+price elasticity.
+    Crowding affects this path by linking investors’ beliefs, holdings, and forced trades. When a fall
+in price causes more selling, effective demand becomes less elastic on the downside. A local clearing
+model shows amplification until a stability condition fails. Beyond that boundary, the local formula
+ceases to describe an equilibrium; it does not predict a literal infinite crash. If financing prices also
+affect the business’s investment or solvency, intrinsic value itself changes. The four independent
+return components must then be replaced by a joint model of news, flows, and cash flows.
+
+3.6   Portfolio decisions determine the value of the forecast
+For a correctly calibrated conditional mean, squared information coeﬀicient is the share of return
+variance explained by the forecast. In the independent-component model, it is the sum of each
+component’s variance share multiplied by the fraction of that component the investor can forecast.
+A research-only strategy therefore depends on three elements: how much unpriced fundamental
+uncertainty it knows, how much the horizon resolves, and how much of total return variance comes
+from news. The component forecasts must be uncorrelated for the simple sum to apply.
+    Moving from a forecast to a portfolio requires covariance geometry. The best unconstrained
+mean–variance direction uses the true conditional mean and covariance. The information ratio of
+any other book equals its correlation with that direction times the attainable conditional ratio.
+This is an exact geometric identity. The best book is unobserved in practice, so correlation with a
+research or paper portfolio is a different quantity. An implementation overlay can add or subtract
+expected return; it is not generally captured by a single attenuation factor.
+    Breadth helps when it adds independent opportunities of suﬀicient quality. It is not a free
+multiplier for a fixed research budget. In a simple precision-budget example, the exact expected
+squared attainable ratio at resolution is invariant to how the budget is spread over identical inde-
+pendent names. Fixed costs, heterogeneous opportunities, covariance, and capacity can change the
+
+
+
+                                                   5
+allocation. A generic preference for either concentration or diversification does not follow from the
+budget alone.
+    Finally, forecast quality has value only through a feasible action. Under a fixed quadratic
+risk-and-impact penalty, better information is worth the increase in the squared conditional mean,
+scaled by the penalty. Proportional trading costs create a no-trade region. Funding restrictions can
+truncate the horizon precisely when the price becomes most attractive. These mechanisms connect
+research, sizing, execution, and capital structure within one decision problem rather than treating
+them as independent multipliers.
+
+
+4     Simulations or empirical analysis
+4.1     What the calculations establish
+The numerical examples are synthetic. The companion script evaluates their formulas and indepen-
+dently checks Gaussian projections, the finite-terminal clearing recursion, and portfolio identities
+by linear algebra. It does not estimate market parameters, reproduce a trading strategy, or run a
+new market simulation. Earlier simulation results are not presented as newly reproduced evidence.
+    At the one-year illustrative horizon, the market’s payoff uncertainty has a ten-dollar standard
+deviation, recognition is one-half, pressure has a $1.50 standard deviation, and its six-month half-life
+implies three-quarters decay. Total return variance is 53.375 squared dollars per share. Fundamen-
+tal recognition and announcement noise each account for 46.84%, pressure decay for 2.37%, and
+new pressure for 3.95%. With the research errors used above, the gap alone explains 1.52% of
+return variance; observing pressure as well raises the explained share to 3.21%. These numbers
+illustrate the cost of confusing sources with different realization speeds, not expected performance
+in a particular market.
+
+Check                                    Result                           Interpretation
+Ten-dollar raw gap                       $1.31 expected gross excess      Reliability and realization both
+                                         payoff                           reduce the raw upside.
+Pressure known to be minus $3            $2.95 expected gross excess      Composition changes the
+                                         payoff                           forecast for this observation.
+Pressure observed across opportunities   Explained variance rises by      Extra information helps on
+                                         0.9054 squared dollars           average; the increase can be
+                                                                          zero when realization
+                                                                          coeﬀicients coincide.
+Binary preliminary catalyst              $1.50 of a $6.00 terminal edge   Accurate event probabilities
+                                                                          need suﬀicient resolution before
+                                                                          exit.
+Forced-exit example                      8.33% versus minus 2.78%         Identical zero-re-rating theses
+                                         discounted lifetime payoff       differ with a 20-year versus
+                                                                          two-year mean funding life.
+
+Table 1: Illustrative calculations, before costs except the stated forced-exit example. The last
+row uses a 20% valuation discount, 4% fair-value payout yield, and 5% exit slippage; it is not an
+annualized return.
+
+
+
+
+                                                    6
+4.2   What the evidence supports
+Schafhäutle and Veenman (2024) study 48,586 firm-quarters with crowdsourced earnings forecasts
+from 2012–2020. Their pre-announcement crowd-minus-analyst forecast difference predicts whether
+earnings meet or beat the analyst consensus, but has no significant incremental relation with
+announcement returns in the reported specification (Table 3). Realized crowd-based surprises do
+help explain returns (Table 2). These are different predictors. The sample favors large firms;
+coverage is not randomized, and the regressions cluster uncertainty by firm and calendar-year-
+quarter. The findings are consistent with some predictable differences from published consensus
+already being priced, but do not identify the entire latent market expectation or establish zero
+predictability for every forecast.
+    Haddad et al. (2025) estimate investors’ demand responses using holdings data from 2001–2020.
+Their model counterfactual implies that active responses offset about two-thirds of the effect of rising
+passive investment; the historical shift toward passive holdings reduces stock-level demand elasticity
+by about 11% in that counterfactual. This supports endogenous, finite risk-bearing capacity. It is
+not a universal impact multiplier, an estimate of the pressure half-life, or evidence that the same
+effect persists unchanged at every horizon.
+    Two other central connections are theoretical. Allen et al. (2006) show how heterogeneous infor-
+mation, short-horizon trading, and noisy supply can make prices depend on higher-order expecta-
+tions, even when investors learn from prices. Shleifer and Vishny (1997) explain how performance-
+sensitive funding can prevent arbitrageurs from maintaining positions when mispricing widens.
+Neither paper estimates the recognition or funding parameters in the examples above. Together,
+these sources support the mechanisms while leaving the integrated quantitative model to be tested.
+
+4.3   What would distinguish the theory from a useful story?
+The first requirement is a record of dated forecasts, executable prices, actual holdings, costs, and
+subsequent outcomes. A raw valuation-gap regression measures a mixture of research reliability
+and pressure reversal. It cannot identify either mechanism without additional information. Hold-
+ings or externally driven demand changes can help isolate pressure, but an impact estimate built
+mechanically from the same stock return is not independent evidence.
+    Second, estimate realization by horizon using the same entry-time forecasts. Under the model,
+a slope at an intermediate horizon relative to the slope at resolution identifies recognition only
+when the view is measured against market belief and pressure is separately controlled. A catalyst
+specific to the researched component need not resolve the market’s other uncertainty at the same
+speed. Return autocovariances can help identify transient pressure under stationarity and news
+orthogonality; those restrictions must be tested, not inferred from a negative autocorrelation alone.
+    Third, test the incremental value of separating a gap into fundamentals and pressure. Compare
+chronological net decisions using the gap alone with decisions adding independently constructed
+pressure estimates. The model predicts larger benefits where the two components have more dif-
+ferent payoff coeﬀicients. This is a falsifiable implication of the synthesis, conditional on the
+maintained identification assumptions.
+    Finally, reconcile research and implementation using the returns of both the paper book and
+the held book. Estimate whether the overlay carries additional expected return, whether costs
+change its value, and whether funding exits concentrate in adverse states. A theory of alpha is
+useful when it identifies which decision improves, what observation would overturn the forecast,
+and which constraint prevents the investor from being paid.
+
+
+
+                                                   7
+A     Payoffs, clearing, and valuation
+A.1    Definition and units
+On a filtered probability space, let Pt > 0 be the executable ex-distribution price and Dt,t+h the
+cash distributions received over the holding period, valued at exit. For a benchmark return Bt,h
+and an information-measurable trading rule, define the per-share benchmark-adjusted payoff and
+gross conditional alpha by
+                    Yt,h = Pt+h + Dt,t+h − Pt (1 + Bt,h ),          at,h = E[Yt,h | It ].          (A.1)
+Both are in dollars per share. Dividing by Pt gives simple-return units. Expected implementation
+costs are then subtracted for the particular position and trading rule. A subjective forecast a   bt,h
+need not equal at,h . The latter uses the true law of the stated model; empirical estimation does not
+reveal it without error. Log returns used in a local valuation approximation below are a separate
+object.
+    The notation distinguishes three quantities often denoted by similar letters: ρ is a log-valuation
+resale coeﬀicient, rh is a recognition share, and ϕ is pressure persistence. They have no general
+equality.
+
+A.2    Clearing with finite risk capacity
+For the following finite-terminal model, take zero interest, no intermediate distributions, and liqui-
+dation payoff v at date T . Investor i demands
+                                                           
+                                ni,t = ai Ei,t [Pt+1 ] − Pt ,  ai > 0.
+The coeﬀicient ai has units shares per dollar of expected per-share payoff; a quadratic mean–
+variance problem gives ai = 1/(γi σi2 ). Constant ai is a reduced-form assumption even when news
+changes perceived variance. Let S be the supply remaining after  Paverage inelastic holdings and ut
+the deviation of inelastic holdings from that average. Clearing i ni,t + ut = S gives
+                                        1                        X
+    Pt = Et [Pt+1 ] − π + λut , λ = P , π = λS, Et [X] =             wi Ei,t [X], wi = λai .  (A.2)
+                                        i ai                              i
+
+Here λut and π are dollars per share. The baseline benchmark is hπ dollars over h periods, not a
+fitted multifactor benchmark. The corresponding illustrative return target is Yt,h = Pt+h − Pt − hπ.
+    Subtracting the benchmark from investor i’s subjective one-period expected gain gives
+                                    bit,1 = (Ei,t − Et )[Pt+1 ] − λut .
+                                    a                                                              (A.3)
+Moreover,
+                               ni,t = wi (S − ut ) + ai (Ei,t − Et )[Pt+1 ].
+The second terms sum to zero. Holding those offsetting positions for the same period produces
+zero aggregate realized gain in every state, before costs. This is a statement about positions. The
+weighted sum of subjective alphas is −λut , a statement about forecasts under potentially different
+probability laws. Neither statement identifies true skill from disagreement alone.
+    With a common information set Mt and law, write mt = E[v | Mt ]. Suppose ut+1 = ϕut + ζt+1 ,
+0 ≤ ϕ < 1, and the market’s conditional flow forecast is E[ut+1 | Mt ] = ϕut . Backward induction
+from PT = v gives the exact finite-terminal solution
+                                                              X
+                                                              n−1
+                                                                              1 − ϕn
+               Pt = mt − (T − t)π + cT −t ut ,       cn = λ         ϕj = λ           ,   c0 = 0.   (A.4)
+                                                                               1−ϕ
+                                                              j=0
+
+
+                                                    8
+Indeed, cn = λ + ϕcn−1 and Et [mt+1 ] = mt . For n = T − t and h ≤ n, the exact horizon payoff is
+
+                                                                       X
+                                                                       h
+                            Yt,h = mt+h − mt − ch ut + cn−h                  ϕh−j ζt+j .                       (A.5)
+                                                                       j=1
+
+The cancellation follows from cn − ϕh cn−h = ch . At liquidation the last term vanishes. When both
+ϕn and ϕn−h are negligible, cn and cn−h may be replaced by Λ = λ/(1 − ϕ). This is the distant-
+terminal approximation used below. It must not be extended all the way to liquidation. If ϕ = 1,
+use cn = λn instead: stationary pressure variance no longer exists, although the finite-terminal
+solution remains well defined.
+
+A.3    The valid connection to discounted cash flows
+Equation (A.2) iterated under heterogeneous beliefs contains compositions Et Et+1 · · · , which do not
+generally equal a first-order expectation. With cash distributions, the next payoff is Pt+1 + Dt+1 ;
+with financing, the current cost is adjusted accordingly. A standard discounted valuation follows
+only after specifying discounting, beliefs, and a condition eliminating an unexplained terminal value.
+Thus a realized-return identity alone is not a complete DCF pricing theory.
+   For an ongoing business, let earnings per share et > 0, payout dt = ket with constant k > 0,
+and log earnings multiple zt = log(Pt /et ). The exact realized gross-return identity is
+                               Pt+1 + dt+1
+                         log               = ∆ log et+1 + log(ezt+1 + k) − zt .
+                                   Pt
+Expanding f (z) = log(ez + k) at z̄ gives
+
+                                                                                ez̄
+            zt = c + ∆ log et+1 + ρzt+1 − ℓt+1 + ϵlin
+                                                  t+1 ,                ρ=            ,     c = f (z̄) − ρz̄,   (A.6)
+                                                                             ez̄ + k
+
+                                                 t+1 = f (zt+1 ) − f (z̄) − ρ(zt+1 − z̄) is the exact
+where ℓt+1 is the realized log gross return and ϵlin
+Taylor remainder. Since f ′′ (z) > 0, the remainder is nonnegative, but need not be negligible for
+large valuation changes.
+    Suppose, as a separate local demand specification, that clearing implies Et [ℓt+1 ] = bt − λr ut ,
+with common known bt and return-capacity coeﬀicient λr . Dropping the remainder gives
+
+                  zt = c + Et [gt+1 ] − bt + λr ut + ρEt [zt+1 ],            gt+1 = ∆ log et+1 .               (A.7)
+
+This is an equality within the local approximation, not an exact simple-return pricing equation.
+The units of λr differ from those of λ in (A.2).
+   Let At,j = Et · · · Et+j−1 for j ≥ 1. If the discounted terminal term vanishes and the sums
+converge, iteration of (A.7) yields
+                                         (1)
+                                 zt = z t+ Bt + Ft ,                                                           (A.8)
+                                 (1)   c      X
+                                zt =        +     ρj Et [gt+j+1 − bt+j ],
+                                      1−ρ
+                                              j≥0
+                                      X
+                                 Bt =    ρj (At,j+1 − Et )[gt+j+1 − bt+j ],
+                                        j≥0
+                                        X
+                                 Ft =          ρj At,j+1 [λr ut+j ].
+                                        j≥0
+
+
+
+                                                          9
+Current public quantities are unchanged by the current expectation operator. The first term is a
+first-order-belief valuation anchor; the second measures the effect of iterating beliefs; the third is
+the present value of clearing concessions. The terms need not be statistically independent, and this
+decomposition does not identify them from a price observation.
+     Under constant λr and common iterated flow forecasts At,j+1 [ut+j ] = ϕj ut , the flow term is
+
+                                          λr u t
+                                  Ft =           ,      ∆bequivalent = −(1 − ρ)Ft .                   (A.9)
+                                         1 − ρϕ
+The second expression is the constant log-required-return shift producing the same change in the
+local multiple. At ϕ = 1, permanent demand receives the duration multiplier 1/(1 − ρ); this
+comparative static is not a stationary AR(1) variance calculation. No nonlinear Gordon convexity
+term can be added to (A.8) without deriving a consistent higher-order model.
+    Finally, ρh discounts an exit multiple in an h-step recursion. It is not automatically a Morris–
+Shin coordination weight. For example, with a continuum of private signals xi = g + εi averaging to
+g and public signal y, a proposed noiseless price P = A+By +Cg, C ̸= 0, reveals g once P and y are
+observed. A calculation that continues conditioning only on (xi , y) is not a rational-expectations
+price equilibrium. Noisy supply can prevent full revelation, but then price learning must be solved.
+Allen et al. (2006, Sections 2–3 and Appendix A) supply such a model; their results do not imply
+a universal duration-to-coordination mapping.
+
+
+B     Recognition and the four horizon components
+Work at an entry date in the distant-terminal regime of Appendix A. Across comparable opportu-
+nities, let N = v − mt be the market’s payoff error, normal with variance σN 2 > 0 and independent
+
+of market information. Public news over h periods is equivalent to v + ηh , with independent normal
+noise of variance ση2 (h). Gaussian updating gives
+                                                                                  2
+                                                                                 σN
+                             mt+h − mt = rh (N + ηh ),                 rh =    2 + σ 2 (h) .          (B.1)
+                                                                              σN    η
+
+The posterior variance is (1−rh )σN2 , so r is the fraction of prior uncertainty resolved. If independent
+                                           h
+signal precision arrives at rate ι, then ση2 (h) = 1/(ιh) and rh = h/(h + H), where H = 1/(ισN          2 ).
+
+This curve describes additional information from a fixed starting date, not a stationary posterior
+variance over successive dates.
+                                                    2 . Define δ = 1 − ϕh and ξ = Ψ
+                                                                                               t+h − ϕ Ψt .
+    Let Ψt = Λut have stationary variance σΨ                                                          h
+                                                                  h                   h
+Independent normal flow innovations, independent of N and ηh , imply
+
+                                         Yt,h = rh N + rh ηh − δh Ψt + ξh .                           (B.2)
+
+The variance of ξh is (1 − ϕ2h )σΨ
+                                 2 . The four variances and their total are
+
+
+                      v1 = rh2 σN
+                                2
+                                  ,                                       v2 = rh (1 − rh )σN
+                                                                                            2
+                                                                                              ,
+                      v3 = δh2 σΨ
+                                2
+                                  ,                                       v4 = δh (2 − δh )σΨ
+                                                                                            2
+                                                                                              ,
+                                2        2
+                     V Y = rh σ N + 2δh σΨ .                                                          (B.3)
+             2 /V . The corresponding variance shares are
+Set νh = rh σN   Y
+
+                       ν h rh ,    νh (1 − rh ),     (1 − νh )δh /2,     (1 − νh )(1 − δh /2).        (B.4)
+
+                                                           10
+All independence claims in these expressions are maintained assumptions. With covariance, the
+denominator becomes the sum of variances plus twice the sum of pairwise covariances.
+    For any nonconstant conditional mean a = E[Y | I], the residual is orthogonal to every square-
+integrable I-measurable variable. In particular,
+
+                                                          Var(a)
+                                       Corr(a, Y )2 =             .                               (B.5)
+                                                          Var(Y )
+
+Suppose the information supplied about each component is separate, so that component forecasts
+are mutually uncorrelated, and let kj be the fraction of component j’s variance forecast. Then
+
+                                                   X
+                                                   4
+                                                     vj
+                                           IC2 =              kj .                                (B.6)
+                                                         VY
+                                                   j=1
+
+
+With pressure known, k3 = 1; with only fundamental research, k2 = k4 = 0, and IC2 = νh rh k1 if
+pressure is excluded from the forecast’s information. An arbitrary score’s variance divided by VY
+is not its squared IC. Calibration is needed to identify the score with the conditional mean.
+    An especially important limit concerns the terminal date. As h tends to infinity while remaining
+                                                                           2 /(σ 2 + 2σ 2 ). At actual
+far from a still more distant terminal date, the baseline has truth share σN    N      Ψ
+liquidation, exit pressure vanishes and (A.5), not that limit, applies. A model with accumulating
+permanent fundamental innovations instead has fundamental variance growing with horizon; it is
+a different model.
+
+
+C     The valuation gap and the value of separating its parts
+C.1    Reliability, coverage, and partial observation
+Decompose the market error as N = Q + U . Let Q, U , analyst error ε, and pressure Ψ be
+independent centered Gaussian variables, with
+
+                        Var(Q) = q,     Var(ε) = b,      Var(Ψ) = p,         q ≤ σN
+                                                                                  2
+                                                                                    ,
+
+and q + b > 0. An independent raw valuation s satisfies s − m = Q + ε. A known market belief
+gives calibrated fundamental view
+
+                                                          q                 Var(x)     q q
+              x = E[N | s − m] = β(s − m),        β=         ,       k1 =      2   =        2 .   (C.1)
+                                                         q+b                 σN      q + b σN
+
+Thus information share equals reliability times coverage. Correlated errors require the appropriate
+covariance projection; neither coeﬀicient need retain this interpretation.
+    The benchmark-adjusted gap is G = s−(T −t)π −Pt = Q+ε−Ψ. Suppose the investor observes
+an estimate Ψ b with Ψ = Ψ b + e, where e is independent of Ψ, b Q, U, ε and has variance pe . This
+is a posterior estimate with orthogonal error, not a measurement formed by adding independent
+noise to the truth. Assume that the investor’s usable information about these latent components
+               b price and valuation levels provide no further information beyond their difference.
+is exactly (G, Ψ):
+This explicit information restriction is essential.
+    Define Z = G + Ψ b = Q + ε − e. Projection gives
+                                      q                                            pe
+                  E[N | G, b
+                           Ψ] =              Z,       E[Ψ | G, b    b−
+                                                               Ψ] = Ψ                     Z.
+                                  q + b + pe                                   q + b + pe
+
+                                                   11
+If the investor cannot predict disclosure noise or future flow innovations,
+                                           rh q + δ h pe      b − δh Ψ.
+                                                                     b
+                                  ah =                   (G + Ψ)                                 (C.2)
+                                           q + b + pe
+The coeﬀicient is a sum of fundamental and pressure variance shares times their realization shares.
+With no pressure information, Ψ   b = 0 and pe = p. With pressure observed, pe = 0 and ah =
+rh β(G + Ψ) − δh Ψ.
+    For q = 9, b = 36, p = 2.25, rh = 0.5, δh = 0.75, and G = 10,
+                                          4.5 + 1.6875
+                                  ah =                 10 = 1.309524.
+                                              47.25
+The expected gap components are 10q/(q + b + p) = 1.904762, 10b/(q + b + p) = 7.619048, and
+10p/(q + b + p) = 0.476190. If pressure is known to be −3, the same gap implies s − m = 7 and
+ah = 0.5(0.2)(7) + 0.75(3) = 2.95.
+
+C.2    A deduction: when positioning information has value
+Proposition C.1 (Incremental forecast value of observing pressure). In the model above, let a0 =
+E[Y | G] and a1 = E[Y | G, Ψ]. Then
+
+                                          p [δh (q + b) − rh q]2   p(q + b)
+                 Var(a1 ) − Var(a0 ) =                           =          (δh − rh β)2 .       (C.3)
+                                           (q + b)(q + b + p)      q+b+p
+For p > 0, observing pressure adds no forecast value precisely when δh = rh β.
+Proof. Known pressure separates independent raw research G + Ψ = Q + ε from Ψ. Therefore
+                                     rh2 q 2                              (rh q + δh p)2
+                        Var(a1 ) =           + δh2 p,        Var(a0 ) =                  .
+                                     q+b                                    q+b+p
+Subtracting and collecting the numerator proves (C.3). Equivalently, nested conditional expecta-
+tions give Var(a1 ) − Var(a0 ) = E[(a1 − a0 )2 ] ≥ 0. At equality, a1 = rh β(Q + ε) − δh Ψ = δh G, so
+composition cannot improve that conditional mean.
+
+    This is a deduction from the integrated baseline, not an empirical regularity. It compares
+observed pressure with a gap-only information set, holding prices and the opportunity fixed. In the
+numerical example, Var(a0 ) = 0.810268, Var(a1 ) = 1.715625, and the increase is 0.905357 squared
+dollars. Under the fixed quadratic decision penalty in Appendix E, its gross decision value is this
+increase divided by twice the penalty coeﬀicient. Data costs, changing prices, and state-dependent
+risk can change the net value.
+    If the benchmark is instead augmented by the conditional pressure premium −δh Ψ, the target
+becomes Y + δh Ψ. The known-pressure payoff component disappears, but pressure information
+can still help extract the fundamental component of the gap. Re-derive the projection for the new
+target; removing only the explicit last term of (C.2) would leave the wrong coeﬀicient on the gap.
+
+
+D     Forecast transfer and catalyst resolution
+D.1    Why correlations do not simply multiply
+Let F be a forecast score, O a realized-input score, and Y the tradable return, all centered with
+positive finite variances. Write f, o, y for standardized versions, a = Corr(F, O) and b = Corr(O, Y ).
+
+                                                        12
+Residualize f = ao + u and y = bo + v. Since u, v are orthogonal to o,
+                                           p
+                        Corr(F, Y ) = ab + (1 − a2 )(1 − b2 ) Corr(u, v).                     (D.1)
+
+This is an exact projection identity, on the same sample and weighting scheme. When a residual
+variance vanishes, use its zero covariance contribution rather than its undefined correlation. The
+product rule requires zero residual covariance.
+    For an explicit counterexample, let S = W + N be a realized earnings surprise relative to
+published consensus. Suppose W, N, ϵ are independent centered variables with positive variances,
+F = W , and announcement return Y = ψN + ϵ, ψ > 0. Then Cov(F, S) > 0 and Cov(S, Y ) > 0,
+but Cov(F, Y ) = 0 and E[Y | F ] = 0. The forecast knows only the component already reflected in
+the price.
+    Under this structural return equation, and exclusion restrictions Cov(F, ϵ) = Cov(S, ϵ) = 0, a
+covariance ratio satisfies
+                                         Cov(F, Y )   Cov(F, N )
+                                  LF =              =            .                            (D.2)
+                                         Cov(S, Y )     Var(N )
+It is a loading, sensitive to the scale of F . If x = E[N | I], the investor knows W , Cov(x, W ) =
+0, and F = x or W + x, then LF = Var(x)/ Var(N ) is an information share. Without those
+assumptions the equality fails. The ratio is also unstable when Cov(S, Y ) is small; using Y as an
+instrument does not independently establish the exclusions.
+    For a linear live forecast, the optimal population slope is βF = Cov(F, Y )/ Var(F ). A slope βS
+estimated on realized S incurs additional mean squared error
+
+                      E[(Y − βS F )2 ] − E[(Y − βF F )2 ] = (βS − βF )2 Var(F ).
+
+This loss can be zero. Thus plug-in substitution is not guaranteed to fail, but must be justified.
+                      b = E[K | I] and live controls C, its error separates as
+For nonlinear g, with K
+
+                          g( b
+                            K, C) − E[Y | I] = g( b
+                                                 K, C) − E[g(K, C) | I]
+                                                 + E[g(K, C) − Y | I].
+
+Integrating over forecast uncertainty removes the first term. The second needs conditional suﬀi-
+ciency or a correctly modeled residual and can remain nonzero.
+
+D.2    An exact binary catalyst calculation
+Let payoff be L + Bθ, θ ∈ {0, 1}, B > 0. The market assigns probability q ∈ (0, 1) and the analyst
+p. Both agree on the conditional distribution of public signal Z given θ. Assume zero risk premia
+and rates, entry price P0 = L + Bq, and exit price PZ = L + BQ, with Q = Eq [θ | Z]. Then
+
+                                                             Varq (Q)
+                       Ep [PZ ] − P0 = χB(p − q),       χ=            ∈ [0, 1].               (D.3)
+                                                             q(1 − q)
+
+To prove it, let aj = E[Q | θ = j]. The common likelihood makes aj the same under both priors.
+Since qa1 +(1−q)a0 = q, Ep [Q]−q = (p−q)(a1 −a0 ). Also q(1−q)(a1 −a0 ) = Covq (Q, θ) = Varq (Q)
+by conditional expectation. The law of total variance supplies the bound.
+   At q = 1/2 with a symmetric binary signal correct with probability c, Q takes values c and
+1 − c and χ = (2c − 1)2 . Taking L = 80, B = 40, p = 0.65, and c = 0.75 gives prices 110 and 90,
+analyst probability 0.575 of the positive finding, and expected exit price 101.50. The coeﬀicient is
+
+
+                                                 13
+a quarter, not the signal’s 75% accuracy. A catalyst that changes business value or risk capacity
+needs a different payoff model.
+   More generally, if states have reference
+                                     P       probabilities qs and conditional exit prices PsM , while
+                        A                   M
+the investor uses ps , Ps , and P0 = s qs Ps , then
+                                         X                 X
+                         EA [PH ] − P0 =   (ps − qs )PsM +     ps (PsA − PsM ).
+                                              s                       s
+
+The first term is event-probability disagreement and the second reaction disagreement. This refer-
+ence representation assumes the stated pricing relation; it does not assert that physical probabilities
+always price risky claims.
+
+
+E     Forecasts, portfolios, and decision value
+E.1   Conditional geometry and implementation
+Conditional on current information, a vector of benchmark-adjusted payoffs has true mean µ ̸= 0
+and positive-definite residual covariance Σ. For nonzero holdings w, define
+
+                                 wT µ                                             p
+                     IR(w) = √            ,       w∗ = Σ−1 µ,             IR∗ =    µT Σ−1 µ.
+                                 wT Σw
+                            p
+Let CorrΣ (w, z) = wT Σz/    (wT Σw)(z T Σz). Then
+
+                                        IR(w) = CorrΣ (w, w ∗ )IR∗ .                             (E.1)
+
+The proof is wT µ = wT Σw∗ followed by Cauchy–Schwarz. For a nonzero paper book b
+                                                                                w, write
+     b + w⊥ , with θ = wT Σ b
+w = θw                     w/(wbT Σ b         b = 0. Thus
+                                           T Σw
+                                   w) and w⊥
+                                    p
+                IR(w) = TC IR( b
+                              w) + 1 − TC2 IR(w⊥ ),      TC = CorrΣ (w, b
+                                                                       w).         (E.2)
+
+When w⊥ = 0 its contribution is defined as zero. The overlay has zero conditional expected return
+when the paper book is proportional to w∗ , but not for an arbitrary estimated book. These are
+same-horizon, conditional identities before transaction costs. They are not automatically identities
+for annualized realized strategy ratios.
+
+E.2   The independent-opportunity ceiling and its limits
+Suppose each opportunity has zero unconditional mean, a Gaussian calibrated conditional mean
+µj , and constant conditional variance Vj . If residuals across opportunities are independent, then
+
+                                                  X E[µ2j ]       X       IC2j
+                                E[(IR∗ )2 ] =                 =                   .              (E.3)
+                                                   j
+                                                       Vj
+                                                                  j
+                                                                      1 − IC2j
+
+The second equality uses Vj = (1−IC2j ) Var(Yj ) and (B.5). For small IC, replacing each denominator
+by one gives the familiar sum of squared ICs. The square root of (E.3) is a root-mean-square
+conditional optimum. It is not a realized conditional value or the unconditional strategy information
+ratio. When holdings and alphas vary over time, unconditional profit variance includes variation
+in conditional expected profit; serial dependence adds further complications. A random transfer
+coeﬀicient cannot be pulled outside an expectation without assumptions.
+
+                                                       14
+   At full recognition with pressure absent, independent Gaussian signal precision
+                                                                             P τj against market
+                      2
+precision τM gives ICj = τj /(τM + τj ). Under fixed total research precision j τj = K,
+
+                                          X     IC2j        K
+                                                        =    .                                     (E.4)
+                                           j
+                                               1 − IC2j   τM
+
+The exact ceiling is invariant to allocation
+                                           P across identical names. Under equal allocation over
+J names, the small-IC approximation is j IC2j = K/(τM + K/J), increasing toward the same
+limit. Apparent disagreement between these expressions comes from the approximation. Neither
+proves that the optimum is concentrated; setup costs and heterogeneous returns to research must
+be specified to address that question.
+
+E.3    Information value with costs
+For a scalar payoff with conditional mean a, consider a fixed quadratic decision penalty k > 0 and
+proportional cost c ≥ 0:
+                                    
+                          k 2                  sign(a)(|a| − c)+            (|a| − c)2+
+             max wa − w − c|w| , w∗ =                            , J(a) =               .     (E.5)
+              w           2                            k                        2k
+
+Differentiating separately for positive and negative positions gives the solution; w = 0 is optimal
+for |a| ≤ c. The penalty can combine a fixed risk charge and a quadratic impact approximation. If
+k changes with state or information, the following simplification must be rederived.
+    For nested information sets I0 ⊆ I1 , let aj = E[Y | Ij ]. At c = 0, keeping the same prices and
+fixed penalty,
+                                                       E[(a1 − a0 )2 ]
+                                  E[J(a1 ) − J(a0 )] =                 .                           (E.6)
+                                                            2k
+This follows because E[a1 | I0 ] = a0 , making a1 − a0 orthogonal to a0 . For c > 0, convexity of J still
+gives nonnegative gross expected value of more information, but the square-increment expression
+no longer holds. Data acquisition costs must be deducted, and public information can change prices
+rather than merely enlarge a price-taking investor’s information set.
+    For a pure mean–variance objective with constant conditional variance V and k = γV , zero
+unconditional payoff mean, and no costs, E[w∗ Y ] = IC2 /[γ(1 − IC2 )] and the certainty-equivalent
+gain is half that quantity. Conditional heteroskedasticity replaces this expression by E[a2 /(γV (I))];
+IC alone is insuﬀicient.
+
+
+F     Payouts, funding, and unstable pressure
+F.1   A payout-and-re-rating model
+Let intrinsic ex-dividend value be Vt = V0 egt , cash dividend rate yVt , and benchmark required rate
+g + y, where y > 0. Let the proportional discount close deterministically:
+                                                                                       dt
+              Pt = (1 − dt )Vt ,    dt = d0 e−κt ,     0 < d0 < 1,   κ ≥ 0,   Ut =          .
+                                                                                     1 − dt
+The capital-gain rate is g + κUt , the dividend yield on price is y(1 + Ut ), and instantaneous gross
+excess return is
+                                          arate
+                                           t    = (y + κ)Ut .                                   (F.1)
+
+
+                                                     15
+This deterministic decomposition takes value growth, payout policy, discount dynamics, and the
+benchmark as assumptions. It does not establish risk-adjusted alpha from a valuation estimate.
+    Repurchases require a per-share calculation. If firm equity value is nV before spending bP to
+retire b shares, continuing per-share value becomes
+
+                                     nV − bP                  b(V − P )
+                              V′ =           ,     V′−V =               .                         (F.2)
+                                      n−b                       n−b
+The continuing investor receives no dividend. Under a cash budget ynV dt repurchased at the
+discounted price, and a pre-payout business value-growth rate g + y, subtraction of the cash and
+reduction of shares yield continuing per-share growth g + y(1 + Ut ) to first order. With the same
+imposed discount dynamics this delivers the same instantaneous excess rate as (F.1). The equiv-
+alence relies on execution at the assumed price, equal cash budgets, no taxes or financing effects,
+and the same underlying business policy. It is not an unconditional equivalence of payout methods.
+
+F.2   Independent funding termination
+Suppose the dividend-model position is liquidated at independent τ ∼ Exp(ν), ν > 0, with propor-
+tional exit loss ℓPτ , 0 ≤ ℓ < 1. Define discounted lifetime excess payoff per initial dollar by
+                                Z τ                                        
+                                       −(g+y)t yVt        −(g+y)τ (1 − ℓ)Pτ
+                          Π=E        e             dt + e                     − 1.
+                                   0           P0                    P0
+
+For each fixed τ , the gross expression before slippage telescopes to U0 [1−e−(y+κ)τ ]. Since E[e−aτ ] =
+ν/(ν + a),                                                               
+                                    y+κ              ν            κU0
+                             Π=             U0 − ℓ         1+               .                     (F.3)
+                                  y+κ+ν            ν+y         y+κ+ν
+For d0 = 0.2, U0 = 0.25, y = 0.04, κ = 0, ℓ = 0.05, the payoff is 0.08333 at ν = 0.05 and −0.02778
+at ν = 0.5. These are discounted lifetime payoffs, not annualized alphas. The no-termination value
+is the ν ↓ 0 limit, U0 , under the stated y > 0 assumption.
+    Funding in practice can depend on the same bad states that increase mispricing (Shleifer and
+Vishny, 1997). Then the independent exponential formula is inappropriate; evaluate the joint
+distribution of payouts, prices, survival, and liquidation costs. A constant hazard is an illustration
+of horizon truncation, not a substitute for modeling drawdown stops.
+
+F.3   Local crowding feedback
+Let x be a local price deviation, z an external demand shock, A > 0 active depth, s+ , s− ≥ 0
+corporate supply-response slopes, and f ≥ 0 forced-sale sensitivity. A local clearing rule gives
+                           (
+                             z/(A + s+ ),      z ≥ 0,
+                       x=                                  A + s− − f > 0.                      (F.4)
+                             z/(A + s− − f ), z < 0,
+
+For x < 0, forced sales are f (−x) and net external demand is z + f x, so (A + s− )x = z + f x. This
+proves the downside expression. Downside impact exceeds upside impact when s+ > s− − f . The
+slopes are assumptions; a corporate share-accommodation ratio does not identify them. As the
+denominator approaches zero, local amplification rises. At or below zero the assumed stable local
+response has failed. Cash-flow changes, nonlinear constraints, and endogenous capital must then
+be modeled explicitly.
+
+
+                                                  16
+   Crowding and reflexivity therefore modify the joint return process and the feasible decision set.
+They do not supply additional independent alpha terms to be added to the same earnings event.
+The coherent object remains the conditional payoff of the position, evaluated under a pricing model
+and a survival policy that can coexist.
+
+
+References
+Franklin Allen, Stephen Morris, and Hyun Song Shin. Beauty contests and iterated expectations in
+  asset markets. The Review of Financial Studies, 19(3):719–752, 2006. doi: 10.1093/rfs/hhj036.
+
+Valentin Haddad, Paul Huebner, and Erik Loualiche. How competitive is the stock market? theory,
+  evidence from portfolios, and implications for the rise of passive investing. American Economic
+  Review, 115(3):975–1018, 2025. doi: 10.1257/aer.20230505.
+
+Sandra G. Schafhäutle and David Veenman. Crowdsourced forecasts and the market reaction to
+  earnings announcement news. The Accounting Review, 99(2):421–456, 2024. doi: 10.2308/TA
+  R-2021-0055.
+
+Andrei Shleifer and Robert W. Vishny. The limits of arbitrage. The Journal of Finance, 52(1):
+ 35–55, 1997. doi: 10.1111/j.1540-6261.1997.tb03807.x.
+
+
+
+
+                                                17
+

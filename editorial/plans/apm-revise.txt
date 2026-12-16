@@ -1,0 +1,13 @@
+# apm-revise - an existing chapter of the second edition. 8 turns.
+# The text is already there, so there is no draft turn. Three critics from three
+# families read it against the whole book, you rule, one writer revises, a
+# different family checks the revision, a third does the style pass, you read.
+# Each line:  agent  role  [--blind]  [| focus for this turn]
+codex    critic-math
+gemini   critic-reader    --blind
+grok     critic-skeptic   --blind
+you      decide
+claude   revise
+codex    verify
+gemini   tighten
+you      read

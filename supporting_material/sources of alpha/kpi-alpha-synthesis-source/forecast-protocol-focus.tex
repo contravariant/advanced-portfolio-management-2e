@@ -1,0 +1,647 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xparse,environ,xcolor}
+\usepackage{graphicx,booktabs,tabularx,array}
+\input{newcommands.tex}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathOperator{\KCorr}{Corr}
+\DeclareMathOperator{\KCov}{Cov}
+\DeclareMathOperator{\KVar}{Var}
+\newcommand{\kIC}{\mathrm{IC}}
+\newcommand{\gbar}{\bar\gamma}
+\newcommand{\vs}{\textsuperscript{\textsf{v}}}
+\newcommand{\ck}{\textsuperscript{\textsf{c}}}
+\newcommand{\ab}{\textsuperscript{\textsf{a}}}
+\setlength{\emergencystretch}{2em}
+\title{What a Forecast Protocol Should Optimize\\[4pt]
+\large Priorities for turning KPI forecasts into earnings returns}
+\author{}
+\date{November 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A forecast earns a return only on the part of its information that the price
+does not already contain. The current protocol grades forecasts on accuracy
+against sell-side consensus, a benchmark the marginal investor has already
+corrected. On the team's own numbers the forecast-fed score loads on the
+return-relevant part of the Oracle score at $8\%$ of its loading on the score
+as a whole; pooled across the six KPI cells the figure is $16\%$. Published
+evidence says this is the normal outcome in well-followed stocks. It reverses
+for information the market lacks, in names it watches less, or on a different
+clock. The protocol should (i) grade forecasts against the market's
+expectation and on returns, (ii) choose the clock and the names where the
+forecast is early or different, and (iii) run as a frozen, timestamped ledger
+whose test sample postdates the forecasting model. Accuracy against
+consensus, repairs to the plug-in interface, and larger models come last.
+\end{abstract}
+
+\noindent\emph{Status.} Companion to the synthesis \cite{synthesis}; same
+notation. The evidence comes from a multi-agent literature search run on
+November 23--24, 2026. Marks on each empirical statement give its
+verification status: \vs\ three independent adversarial checks against the
+source, \ck\ one check against the full text, \ab\ abstract only.
+Section~\ref{sec:limits} states what the search did not cover.
+
+\section{Core idea: manage the transfer ratio}
+The synthesis writes the forecast-fed IC as $r=ab+\Delta$. Divide by the
+product:
+\begin{equation}
+\tau \;\equiv\; \frac{r}{ab} \;=\; 1+\frac{\Delta}{ab},
+\qquad\text{and per KPI cell}\qquad
+\tau=\frac{\KCorr(F,Y)}{\KCorr(F,S)\,\KCorr(S,Y)} .
+\label{eq:tau}
+\end{equation}
+With the reported $a=0.435$, $b=0.440$, $r=0.016$, the score-level
+\emph{transfer ratio} is $\tau=0.08$.
+
+The ratio has a structural meaning. Take Anderson's representation
+$S=W+N$, $Y=\lambda N+\varepsilon$ with $W,N,\varepsilon$ uncorrelated, and a
+forecast $F=\alpha W+\gamma N+\eta$ with $\eta$ orthogonal to all three. Then
+\[
+\KCov(F,S)=\alpha\sigma_W^2+\gamma\sigma_N^2,\qquad
+\KCov(F,Y)=\lambda\gamma\sigma_N^2,\qquad
+\KCov(S,Y)=\lambda\sigma_N^2 ,
+\]
+so that, with $\omega=\sigma_W^2/\sigma_S^2$ the priced share of surprise
+variance,
+\begin{equation}
+\gamma=\frac{\KCov(F,Y)}{\KCov(S,Y)},\qquad
+\gbar\equiv\frac{\KCov(F,S)}{\KVar(S)}=\alpha\omega+\gamma(1-\omega),\qquad
+\tau=\frac{\gamma}{\gbar}.
+\label{eq:iv}
+\end{equation}
+$\tau$ is the forecast's loading on the unpriced innovation divided by its
+loading on the surprise as a whole. The numerator is an instrumental-variables
+slope: regress $F$ on $S$, using the announcement return as the instrument for
+$S$. The return moves only with the part of the surprise the market did not
+expect, so it isolates the forecast's exposure to that part. The exclusion
+restriction is that the return is unrelated to $W$ and to $\eta$ given $N$.
+
+Three consequences follow.
+\begin{itemize}
+\item \textbf{The product benchmark assumes $\alpha=\gamma$.} It describes a
+forecaster with no idea which part of the surprise is priced. A forecaster
+who recovers the priced part has $\tau\to0$ at any accuracy.
+\item \textbf{$\tau$ responds to innovation content; $q$ does not.} In the
+synthesis example $F=W+0.2N$, $q$ stays at $-0.252$ while $r$ rises from $0$
+to $0.151$. $\tau$ rises from $0$ to $0.50$.
+\item \textbf{$\tau$ bounds the useful share of forecast skill.} The part of
+$\KCov(F,S)$ that comes from the innovation is
+$\gamma\sigma_N^2/\KCov(F,S)=\tau(1-\omega)\le\tau$.
+\end{itemize}
+Biostatistics calls the general problem the surrogate paradox: a treatment
+raises a surrogate, the surrogate is positively related to the outcome, and
+the treatment still fails to raise the outcome. That requires a direct effect
+of opposite sign, confounding of the surrogate--outcome relation, or a lack
+of transitivity across units \cite{vanderweele}.\ck\ The whisper is the
+first. Composition across strata, taken up in
+Section~\ref{sec:priorities}, is the third.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & $\KCorr(F,S)$ & $\KCorr(S,Y)$ & $\KCorr(F,Y)$ & product & $\tau$ & s.e.$(\tau)$ \\
+\midrule
+Score level $(X,O)$ & $0.435$ & $0.440$ & $0.016$ & $0.191$ & $0.08$ & $0.06$ \\
+Pooled KPI row & $0.38$ & $0.13$ & $0.008$ & $0.049$ & $0.16$ & $0.22$ \\
+\addlinespace
+Current revenue & $0.473$ & $0.087$ & $0.005$ & $0.041$ & $0.12$ & $0.27$ \\
+Current diluted EPS & $0.309$ & $0.142$ & $0.011$ & $0.044$ & $0.25$ & $0.25$ \\
+Current EBITDA & $0.433$ & $0.133$ & $0.011$ & $0.058$ & $0.19$ & $0.19$ \\
+Next revenue & $0.351$ & $0.113$ & $-0.005$ & $0.040$ & $-0.13$ & $0.28$ \\
+Next diluted EPS & $0.373$ & $0.166$ & $0.010$ & $0.062$ & $0.16$ & $0.18$ \\
+Next EBITDA & $0.295$ & $0.161$ & $0.009$ & $0.047$ & $0.19$ & $0.24$ \\
+\bottomrule
+\end{tabular}
+\caption{Transfer ratios implied by the correlations reported in the team
+note. Standard errors are rough: $1/\sqrt{n}$ for the numerator, with
+$n=8{,}692$ events at the score level and on the pooled row and an assumed
+$8{,}000$ per cell, and no allowance for the denominator, for dependence
+across events, or for the rounding of the inputs.}
+\label{tab:tau}
+\end{table}
+
+Full transfer is rejected: at the score level $\tau$ sits sixteen of these
+rough standard errors below one, and below $0.2$ at two. Zero transfer is
+rejected nowhere. The point estimates say that at most a twelfth (score) to a
+sixth (pooled KPI) of the forecast's covariance with its target comes from
+the innovation. The implied loading on the priced component is at least six
+to twelve times the loading on the innovation, since
+$\alpha/\gamma=(1/\tau-1+\omega)/\omega\ge1/\tau$, and several times that at
+Anderson's $\omega=0.25$. Current-quarter revenue, the cell the forecasts
+track best, transfers least among the current-quarter cells, and next-quarter
+revenue is negative. No cell differs from zero or from another cell at
+conventional levels. That pattern is a lead, not a finding.
+
+The exclusion restriction can fail. If the market over-anticipates a
+component, the return loads negatively on it and $\hat\gamma$ turns negative.
+Section~\ref{sec:evidence} gives a published case. The remedy is the same in
+either case: find out which component the forecast is recovering.
+
+The protocol's first deliverable is therefore $\hat\gamma$ and $\tau$, with
+confidence intervals, for every forecast family, cell, stratum and vintage. A
+forecast upgrade counts when it raises $\gamma$. Raising $\gbar$ alone
+reproduces the failure the team has already measured.
+
+\section{Evidence: three ways a forecast pays}
+\label{sec:evidence}
+A pre-print forecast can earn a return in three ways. It can be
+\emph{different}: it holds part of $N$ and pays at the print. It can be
+\emph{early}: it sees $W$ before the price does and pays between the forecast
+date and the print. It can be a \emph{yardstick}: after the print it says how
+much of $S$ was expected, and it pays only if the price has not finished
+adjusting. The current system has been tested as a trading signal on the
+first route only.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+\toprule
+Route & Pays & Published evidence & Current system \\
+\midrule
+Different & At the print & $3$--$5\%$ event spreads on scarce data; up to
+$74$~bp on laborious public signals, fading to $16$~bp under crowd coverage &
+Tested: $\tau\approx0.1$ \\
+\addlinespace
+Early & Forecast date to print & Most earnings information reaches the
+price before the print; the sign depends on the window & Untested \\
+\addlinespace
+Yardstick & After the first executable quote & Explains the reaction;
+headline drift is gone in liquid names; a slow channel remains in what
+management does not disclose & Explanation only \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Consensus-relative skill is priced where the market pays attention}
+Schafh\"autle and Veenman study $48{,}586$ firm-quarters with a crowdsourced
+(Estimize) consensus, 2012--2020 \cite{sv}. The gap between the crowd and the
+sell-side consensus predicts the beat: $79.1\%$ of firms beat the Street when
+the crowd sits one cent above it, $66.6\%$ when one cent below. The same gap
+has no relation to the two-day announcement return ($|t|\le0.33$ for the EPS
+gap, $|t|\le1.24$ for the revenue gap).\vs\
+Beating the Street while missing the crowd earns $0.2\%$ ($p=0.20$), against
+$1.6\%$ ($t=8.45$) when both are met.\vs\ This is the team's result in public
+data: a forecast with real skill against consensus and no return content.
+
+The market's benchmark is cheap to approximate. Adjust the Street consensus
+for the firm's median surprise over the prior twelve quarters. In a joint
+decile-rank regression the surprise against that adjusted consensus carries
+$3.9\%$ of return from bottom to top decile, the crowd surprise $2.7\%$, and
+the raw Street surprise $1.9\%$.\ck\ Campbell, Ham, Lu and Wood reach the same conclusion from the
+other side: prices ``largely---but do not fully---correct'' the analyst
+biases that the best machine-learning forecast removes, the remainder is
+realized over as long as nine months, and $80\%$ of the machine
+specifications they evaluate fail to beat analysts at all \cite{campbell}.\ab\
+
+\subsection{Different: it pays at the print while the information is scarce}
+Two alternative-data studies show the route exists. A within-quarter sales
+nowcast for about fifty US retailers earned a $3.40\%$ top-minus-bottom
+quintile spread over days $-1$ to $+3$ in 2009--2014 \cite{froot}.\ck\ Its
+correlation with the announcement return ($0.127$) exceeded its correlation
+with the consensus earnings surprise ($0.082$), which suggests the return
+content did not run only through the surprise against consensus.\ck\ A
+quartile long-short on satellite counts of parking-lot traffic for 44
+retailers earned $4.76\%$ over the three days around the announcement in
+2011--2017, with the return ``effectively realized at the time of the
+earnings announcement'' \cite{katona}.\ck\ Both figures are per event and
+gross of trading costs.
+
+The route closes as the information spreads. After a satellite-data vendor
+starts covering a retailer, the share of the earnings-window return that
+arrives at the announcement falls by about $0.09$ on a mean near $0.5$, and
+sell-side forecast errors do not change \cite{bonelli}.\ck\ Information
+enters the price and not the consensus. That is how a whisper is made. Active
+funds' stock-picking in the covered names falls by a third of a standard
+deviation within four quarters \cite{bonelli}.\ck\
+
+The public-data version of ``different'' is persistence that is laborious to
+compute. Veenman and Verwijmeren score forecast pessimism from twelve
+quarters of beat history and the covering analysts' own records. The top
+quintile earns $74$~bp more than the bottom over days $0$ to $+2$
+($t=7.76$, 1986--2015).\vs\ The four-quarter version, available on free
+websites, earns $22$~bp ($t=1.92$).\vs\ In the same regressions the prior
+quarter's surprise raises the probability of a beat by fourteen points and
+\emph{lowers} the announcement return by $25$~bp ($t=-2.65$), and the prior
+month's return raises the beat probability by eleven points with no return
+effect \cite{vv}.\vs\ Predicting the beat and predicting the return are
+different problems on the same public data, and a salient predictor of the
+beat can carry the wrong sign. Once the crowd consensus covered a firm, the
+twelve-quarter spread fell from $68$~bp ($t=5.87$) to $16$~bp ($t=1.16$). It
+survives in never-covered names, and the matching effect for revenue stays
+significant after coverage ($0.37\%$, $p=0.009$) \cite{sv}.\vs\
+
+Unpriced expectation errors concentrate where attention is thin. So's
+long-short on an independent earnings forecast minus consensus earns $6.6\%$
+a year in the smallest size tercile, $3.9\%$ in the middle and $0.2\%$
+($t=0.58$) in the largest \cite{so}.\ck\ The independent forecast is
+\emph{less} accurate than the consensus (correlation with realized earnings
+$0.729$ against $0.778$).\ck\ The return comes from independence, not
+accuracy. Expectations-management incentives predict an announcement-month
+spread of $64$~bp equal-weighted and $80$~bp value-weighted (1985--2015)
+\cite{jks}.\vs\ The spread concentrates in newly listed and high-uncertainty
+firms.\ck\
+
+Costs rise in the same places. The pessimism alpha is $134$~bp a month in
+microcaps and $53$~bp ($t=2.13$) in firms above the NYSE median, against
+cited trading costs above $100$~bp a month for strategies with this turnover.
+The authors conclude the spread may not exceed costs \cite{vv}.\ck\ Effective
+spreads and price impact rose by $19\%$ and $29\%$ of their means in the
+pre-announcement window once satellite-informed traders were present, mainly
+in small, young and volatile retailers \cite{katona}.\ck\
+
+\subsection{Early: most information arrives before the print, and the sign
+depends on the window}
+A quarterly announcement carries one to two percent of a year's price-relevant
+information. Substantial information arrives beforehand through management
+forecasts and analyst revisions, and not afterwards \cite{ballshiv}.\ab\ The
+return to So's predicted consensus error accrues mostly outside announcement
+windows: $33.8$~bp at the first subsequent announcement, of a $5.3\%$
+market-adjusted annual spread \cite{so}.\vs\ Pre-announcement drift in the
+direction of the coming surprise has declined since the 1980s and remains
+positive and significant \cite{martineau}.\ck\
+
+The window sets the sign. Firms with strong incentives to manage expectations
+underperform by about $50$~bp in the month before the announcement, while
+consensus is walked down, and then outperform at the release
+\cite{jks}.\vs\ A forecast that predicts their beat is right about the print
+and wrong about the month.
+
+\subsection{Yardstick: true in explanation, hard to trade}
+The yardstick works as explanation. The crowd and bias-adjusted surprises
+above are examples, and the team's own two-variable regression
+($0.534\,o-0.216\,x$) is another. Trading it is a different matter. Since
+2006 the analyst-based earnings surprise has not predicted returns over days
+$2$ to $60$ outside microcaps, and the 2016--2019 coefficient is negative
+\cite{martineau}.\ck\ In the fifty S\&P~500 names with the most after-hours
+volume, a rule that trades the just-released EPS surprise at quoted prices
+and closes at 6:30pm earned $1.23\%$ per trade ($t=4.84$) in 2008--2015 and
+$0.01\%$ ($t=0.03$) in 2016--2020. The later profit exists only at the
+midquote or the last trade price \cite{christensen}.\ck\ About four-fifths of
+the announcement day's price move occurs in the after-hours session of the
+release.\ck\
+
+The slow channel is information management does not disclose. In the retail
+sample, a nowcast of \emph{next}-quarter sales made between quarter end and
+the print predicts returns over days $+4$ to $+60$, with and without fixed
+effects ($t$ near $2.5$). Given the within-quarter nowcast, it is negatively
+related to the announcement return, significantly so only in pooled
+regressions. Stronger private information went with guidance that later
+proved pessimistic and with a more negative call tone \cite{froot}.\ck\
+
+\subsection{What moves the price at the print}
+Hand, Laurion, Lawrence and Martin regress three-day announcement returns on
+34 realized surprises against analyst forecasts and guidance, 2008--2016
+\cite{hand}. The Street EPS surprise alone gives an adjusted $R^2$ of
+$2.8\%$, all 34 give $7.7\%$, and ranking the surprises into quantiles
+raises these to $7.6\%$ and $13.4\%$.\vs\ The four most important items in
+the linear specification are next-quarter sales guidance (mean $t=8.2$), the
+analyst sales surprise ($7.6$), annual earnings guidance ($5.9$) and the
+Street EPS surprise ($5.8$). Five of the thirteen reliably significant items
+are guidance measured against consensus.\vs\ Firms that guide have a full-model
+$R^2$ of $10.2\%$ against $6.0\%$ for those that do not.\ck\ Guidance,
+analyst forecasts and line items released with earnings account for much of
+the rise in the announcement response since 2001 \cite{beaver}.\ab\
+
+Soft information adds as much again. Across $1{,}849$ earnings events in
+October--December 2025, the rank of the EPS surprise explains $5.0\%$ of the
+rank of the one-day market-adjusted return. A language-model score of the
+call transcript explains $10.9\%$ alone and $14.3\%$ together with the
+surprise \cite{koijen}.\vs\ These are contemporaneous fits on
+announcement-time information, not forecasts. Two points carry over. Much of
+what moves the price is in what management says, which a KPI vector does not
+carry. And the model's default error was the team's: it predicted positive
+returns for strong results, and the optimized prompt learned that ``good'' is
+not the same as ``news''.\ck\
+
+For scale, the Oracle's $b=0.44$ is an $R^2$ of $0.19$, larger than every
+explanatory figure in this section ($13.4\%$ for 34 ranked surprises,
+$14$--$17\%$ with transcripts). Targets, windows and samples differ, so the comparison is
+loose. It still suggests that part of the Oracle's power comes from inputs
+nobody holds at the print, the next-quarter actuals first among them.
+
+\section{Priorities}
+\label{sec:priorities}
+In order of work. The evidence grade is for the claim that the item changes
+realized returns, not for the claim that it is good practice.
+
+\paragraph{1. Grade against the market's expectation and on returns
+(evidence: strong).}
+Make two numbers the headline of every forecast review: the paired
+incremental return IC of a direct pre-print model with and without the
+forecast block, and $\hat\gamma$ with its interval. Report IC against
+consensus and never optimize it. Error statistics are poor guides to profit:
+conventional accuracy measures have ``only very weak relationships'' with
+forecast profits \cite{leitch},\ab\ and a prompt optimizer that cut squared
+error by about $30\%$ left the cross-sectional $R^2$ inside its confidence
+interval, because it had removed a mean bias \cite{koijen}.\ck\ Then rebuild
+the benchmark in layers and re-grade the existing forecasts against each
+layer:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+$\widehat W_0$ & Street consensus (the current benchmark). \\
+$\widehat W_1$ & $\widehat W_0$ plus the firm's median surprise over the
+prior twelve quarters, per KPI \cite{sv,vv}. \\
+$\widehat W_2$ & $\widehat W_1$ plus revisions since the last print,
+estimate age and dispersion. \\
+$\widehat W_3$ & $\widehat W_2$ plus the pre-forecast return and the
+option-implied move. \\
+$\widehat W_4$ & $\widehat W_3$ plus crowd or buy-side estimates where
+licensed. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+The forecast's skill on $S-\widehat W_k$ at each layer shows where the
+$0.38$ comes from. My conjecture is that much of it is $\widehat W_1$:
+cross-sectional persistence in the size of the beat, which a model trained on
+surprise history learns first and which the market prices in followed names.
+The conjecture is cheap to refute. New forecasting work should target
+$S-\widehat W_k$ for the richest layer available, and ultimately $Y$.
+
+\paragraph{2. Choose the clock, and test the anticipation window first
+(evidence: moderate, signs mixed).}
+Issue forecasts on a fixed schedule before each release and score each
+vintage on three separate legs: forecast date to the last close before the
+release, the print, and the first executable quote after the release
+onward. The team note says the forecast is reflected in pre-print drift. The
+question that matters is whether the drift comes before or after the forecast
+timestamp. If after, the system is early and the trade is the weeks before
+the print, closed before the release. This test needs no new model.
+
+\paragraph{3. Measure transfer by attention stratum, net of costs
+(evidence: strong on location, weak on net profitability).}
+Pre-register strata by size, analyst count, crowd and alternative-data
+coverage, institutional ownership, option volume, and consensus age and
+dispersion. Report $a_s$, $b_s$, $\tau_s$ and net returns in each. Two things can
+lower the pooled ratio. One is composition: with within-stratum
+standardization,
+$\tau_{\text{pooled}}=1+\KCov_s(a_s,b_s)/(\bar a\,\bar b)$ even when
+transfer is complete inside every stratum, so a forecast that is accurate
+where the surprise matters little transfers poorly in the pool. The other is
+a general whisper, with $\tau_s$ low everywhere. The published evidence
+predicts something between the two, with $\tau_s$ lowest where attention is
+highest. If that is what the data show, gate the forecasts by stratum.
+
+\paragraph{4. Forecast what moves the price: guidance and revenue
+(evidence: strong for explanation, thin for prediction).}
+The Oracle's next-quarter inputs are later actuals. They are unavailable at
+the print and stand in for guidance. Replace them with guidance measured
+against the pre-print consensus. The Oracle becomes a legal model at the
+time of the print, and the forecaster gets a target with the right sign:
+what management will say, not what the next quarter will be. Management's
+guidance policy is itself forecastable from its record of guiding below the
+eventual actual. The retail evidence, one sector and fragile at the print,
+says the two targets can have opposite signs there \cite{froot}. The one
+negative cell in Table~\ref{tab:tau} is next-quarter revenue.
+
+\paragraph{5. Fit the return map on the forecasts that are served
+(evidence: analytic and from machine-learning benchmarks; none from
+finance).}
+Serving forecasts to a map fitted on realized inputs is what meteorology
+calls perfect prog, and fitting the map on archived forecasts is model
+output statistics. For one predictor and squared loss, with
+$\beta=\KCov(S,Y)/\KVar(S)$ and $\theta=\KCov(F,Y)/\KVar(F)$,
+\[
+\MSE(\beta F)-\MSE(\theta F)=(\beta-\theta)^2\,\KVar(F)\;\ge\;0 .
+\]
+Marzban, Sandgathe and Kalnay derive the general version: the fit on served
+forecasts beats the fit on observations in bias, error variance and mean
+squared error \cite{marzban}.\ck\ With $\gamma=0$ the fitted $\theta$ is zero and the plug-in
+adds $\beta^2\KVar(F)$ of noise. If the rest of the score is $G$ with
+$\KCov(F,G)=0$, the IC falls from $\kIC(G)$ to
+$\kIC(G)/\sqrt{1+\beta^2\KVar(F)/\KVar(G)}$. The team's finding that the
+missing-value default does as well as the plug-in fits this account. Koh et al.\ report the same ordering,
+small and not always consistent, in concept-bottleneck models whose first
+stage is accurate; they do not study a weak first stage \cite{koh}.\ck\
+Expect the refit to put a weight near zero on the current
+forecasts. That is the correct answer to the question asked of it, and it
+frees the Oracle to serve as a source of auxiliary labels only.
+
+\paragraph{6. Validate on events the model cannot have seen, with enough of
+them (evidence: strong).}
+Language models remember the test set. GPT-4o named the company behind
+masked earnings-call text in every Apple, Meta and Microsoft call and in
+$66\%$, $41\%$ and $31\%$ of calls across large, medium and small NYSE
+terciles. Its recall of month-end prices is about five times more accurate
+for the largest size quintile than for the smallest
+\cite{lopezlira}.\ck\ Masking does not sanitize a backtest, and contamination
+is worst in the liquid names. A headline signal scored by a model with a
+December 2023 cutoff predicted next-day returns about twice as strongly on
+firm-days the model could recall from the date alone \cite{gao}.\ck\ Both
+papers, and \cite{koijen}, reach the same rule: events after the model's
+training cutoff are the primary sample, and a frozen prospective run is the
+only clean one. If any of the $8{,}692$ events predate the forecasting
+model's cutoff, the measured accuracy and the $0.016$ are both upper bounds.
+
+Sample size binds. With $n$ independent events the standard error of an IC
+is $1/\sqrt n$: $0.011$ at $n=8{,}692$ and $0.020$ for one quarter of
+$2{,}500$ events. A $t$ of three \cite{hlz} needs an IC of $0.032$ and
+$0.060$. Paired comparison is the way out. For two scores with correlation
+$\rho$ the standard error of the IC difference is about $\sqrt{2(1-\rho)/n}$,
+or $0.005$ at $\rho=0.9$ and $n=8{,}692$. Earnings dates cluster, so
+resample by date block.
+
+\paragraph{Last: accuracy against consensus, plug-in repairs, larger models.}
+More accuracy against $\widehat W_0$ raises $\gbar$. Integrating over the
+forecast distribution repairs a nonlinear interface and leaves $\gamma$
+where it was. An end-to-end return model trained on a few thousand
+independent events will find the same zero with wider error bars.
+
+\section{Protocol specification}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}X@{}}
+\toprule
+Element & Specification \\
+\midrule
+Ledger & One append-only row per issuer, fiscal period and vintage:
+forecast timestamp, model and prompt version, model training cutoff, vendor
+timestamps of every input, the consensus snapshot used, point and quantile
+forecasts, expected release time, first executable price after the
+timestamp. Nothing enters a backtest that is not in the ledger. \\
+\addlinespace
+Vintages & Fixed offsets before the expected release, for example 40, 20, 5
+and 1 trading days. \\
+\addlinespace
+Targets & (i) $Y$ on three legs: anticipation, print, post-print.
+(ii) $S-\widehat W_k$ for each benchmark layer. (iii) Guidance against
+consensus, revenue first. \\
+\addlinespace
+Headline scores & Paired incremental rank IC and net return of the direct
+model with and without the forecast block, per leg and stratum.
+$\hat\gamma$ and $\tau$ with intervals. \\
+\addlinespace
+Training & Return map fitted walk-forward on ledger forecasts as served.
+Realized-input Oracle supplies auxiliary labels and the explanation audit. \\
+\addlinespace
+Validation & Primary sample: events after the forecasting model's training
+cutoff. Prospective shadow period for every new family. Date-block
+resampling. Hurdle $t\ge3$ on the paired net difference. Strata and legs
+fixed in advance. \\
+\addlinespace
+Decision & Fund a forecast family for a given leg and stratum only if its
+paired net increment clears the hurdle there. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{First four experiments}
+Each uses data the team already holds, and each changes what is built next.
+\begin{enumerate}
+\item \textbf{Re-grade against $\widehat W_1$.} Add the trailing
+twelve-quarter median surprise to consensus and recompute
+Table~\ref{tab:tau}. The realized leg $\KCorr(S-\widehat W_1,Y)$ should
+rise, as it does in \cite{sv}. If $\KCorr(F,S-\widehat W_1)$ collapses, the
+forecasts learned the habitual beat; retarget them. If it survives and
+$\tau$ stays low, the whisper is information arriving during the quarter; go
+to 2.
+\item \textbf{Anticipation leg.} Regress the return from the forecast
+timestamp to the last pre-release close on $F$, controlling for the return
+before the timestamp. A positive slope is a tradable result on a different
+clock. A zero slope, with $F$ positively related to the return \emph{before}
+the timestamp, says the forecast reads the tape.
+\item \textbf{$\tau$ by stratum.} Compute $a_s$, $b_s$, $\tau_s$ on the
+pre-registered strata. This separates a general whisper from a composition
+effect and locates any stratum worth trading.
+\item \textbf{Served-forecast refit.} Fit the direct model with and without
+the forecast block on ledger forecasts, against the frozen missing-input
+default. This is the synthesis's first ladder; it closes the question of
+whether the current forecasts carry any pre-print return content.
+\end{enumerate}
+
+\section{Evidence base and limits}
+\label{sec:limits}
+The search split the question into five angles: expectations benchmark,
+drivers of the reaction, returns to superior forecasts, model design, and
+tradability and validation. It read 24 primary sources and extracted 118
+claims. The 25 it ranked highest went to adversarial verification, three
+independent votes each. Fifteen were confirmed and none was refuted. Ten
+received no verdict, and the automated synthesis did not run, because the
+session hit a usage limit. I wrote this note from the claims and then
+checked each statement cited here that lacked a verdict against its source,
+once. The bibliography records the result for each source. One claim was
+dropped because its source could not be read.
+
+The checks changed several statements. The negative announcement effect of
+the next-quarter nowcast in \cite{froot} is significant only in pooled
+regressions. The 2016--2020 after-hours result in \cite{christensen} depends
+on paying the quoted spread, ignores market impact, and covers fifty stocks
+chosen after the fact. The evidence in \cite{katona} that satellite coverage
+moved price discovery ahead of the print is graphical and marginal, and is
+not used. The headline date-instruction result in \cite{lopezlira} holds for
+one prompt variant only, and is not used. Every $R^2$ in \cite{koijen} is
+fitted on its own evaluation sample, one quarter long.
+
+The search did not cover everything it set out to. No source tests a
+language-model forecast made before the print against announcement returns.
+Not read: studies of whisper numbers and of option-implied expectations;
+Hughes, Liu and Su (2008), whose ``already priced'' result appears here only
+through So's rebuttal; van~Binsbergen, Han and Lopez-Lira (2023) and its 2025
+re-examination; Cao and You (2024); Kim, Muhn and Nikolaev (2024); the
+literatures on decision-focused learning and on learning with privileged
+information. Most of the return evidence ends by 2020, is gross of trading
+costs, and comes from US equities.
+
+The transfer-ratio analysis is mine and not the literature's. It uses the
+rounded correlations in the team note, a linear model, and standard errors
+that ignore dependence across events. Recompute it on the event panel before
+relying on it.
+
+\begin{thebibliography}{99}
+\bibitem{synthesis} \emph{When Better KPI Forecasts Do Not Produce Better
+Earnings Alpha}. Internal synthesis of two research notes, November 2026.
+Source of every team figure used here.
+
+\bibitem{sv} S.~Schafh\"autle and D.~Veenman. Crowdsourced forecasts and the
+market reaction to earnings announcement news. \emph{The Accounting Review}
+99(2):421--456, 2024. [Three claims confirmed 3--0; Table~2 checked once.]
+
+\bibitem{vv} D.~Veenman and P.~Verwijmeren. Do investors fully unravel
+persistent pessimism in analysts' earnings forecasts? \emph{The Accounting
+Review} 93(3):349--377, 2018. [Three claims confirmed 3--0; cost passage
+checked once.]
+
+\bibitem{jks} T.~L.~Johnson, J.~Kim, and E.~C.~So. Expectations management
+and stock returns. \emph{Review of Financial Studies} 33(10):4580--4626,
+2020. [Two claims confirmed 3--0; one passage checked once.]
+
+\bibitem{so} E.~C.~So. A new approach to predicting analyst forecast errors:
+Do investors overweight analyst forecasts? \emph{Journal of Financial
+Economics} 108(3):615--640, 2013. Figures from the January 2012
+working-paper draft. [Three claims confirmed 3--0; two tables checked once.]
+
+\bibitem{hand} J.~R.~M.~Hand, H.~Laurion, A.~Lawrence, and N.~Martin.
+Explaining firms' earnings announcement stock returns using FactSet and
+I/B/E/S data feeds. \emph{Review of Accounting Studies} 27:1389--1420, 2022.
+[Three claims confirmed 3--0; guidance split checked once.]
+
+\bibitem{koijen} R.~S.~J.~Koijen and B.~Levy. Assessing the benefits of
+optimized agentic AI systems for asset pricing. Becker Friedman Institute
+Working Paper 2026-100, July 2026. [One claim confirmed 2--0, third vote
+lost; full text checked once.]
+
+\bibitem{froot} K.~Froot, N.~Kang, G.~Ozik, and R.~Sadka. What do measures
+of real-time corporate sales say about earnings surprises and
+post-announcement returns? \emph{Journal of Financial Economics}
+125(1):143--162, 2017. Figures from NBER Working Paper 22366. [Full text
+checked once.]
+
+\bibitem{katona} Z.~Katona, M.~Painter, P.~N.~Patatoukas, and J.~Zeng. On
+the capital market consequences of big data: Evidence from outer space.
+\emph{Journal of Financial and Quantitative Analysis} 60(2):551--579, 2025.
+[Full text checked once.]
+
+\bibitem{bonelli} M.~Bonelli and T.~Foucault. Displaced by big data:
+Evidence from active fund managers. Working paper, November 2023. [Full text
+checked once.]
+
+\bibitem{martineau} C.~Martineau. Rest in peace post-earnings announcement
+drift. \emph{Critical Finance Review} 11(3--4):613--646, 2022. [Accepted
+draft checked once; internet appendix not available.]
+
+\bibitem{christensen} K.~Christensen, A.~Timmermann, and B.~Veliyev. Warp
+speed price moves: Jumps after earnings announcements. \emph{Journal of
+Financial Economics}, 2025, doi:10.1016/j.jfineco.2025.104010.
+arXiv:2601.08962. [arXiv text checked once.]
+
+\bibitem{campbell} J.~L.~Campbell, H.~Ham, Z.~Lu, and K.~Wood. Expectations
+matter: When (not) to use machine learning earnings forecasts.
+\emph{Management Science} 72(10):8863--8887, 2026. [Abstract only.]
+
+\bibitem{ballshiv} R.~Ball and L.~Shivakumar. How much new information is
+there in earnings? \emph{Journal of Accounting Research} 46(5):975--1016,
+2008. [Abstract only.]
+
+\bibitem{beaver} W.~H.~Beaver, M.~F.~McNichols, and Z.~Z.~Wang. Increased
+market response to earnings announcements in the 21st century: An empirical
+investigation. \emph{Journal of Accounting and Economics} 69(1), 2020.
+[Abstract only.]
+
+\bibitem{lopezlira} A.~Lopez-Lira, Y.~Tang, and M.~Zhu. The memorization
+problem: Can we trust LLMs' economic forecasts? arXiv:2504.14765v2, December
+2025. [Full text checked once.]
+
+\bibitem{gao} Z.~Gao, W.~Jiang, and Y.~Yan. Detecting lookahead bias in LLM
+forecasts. arXiv:2512.23847v2, June 2026. [Full text checked once.]
+
+\bibitem{marzban} C.~Marzban, S.~Sandgathe, and E.~Kalnay. MOS, perfect
+prog, and reanalysis. \emph{Monthly Weather Review} 134, 2006. [Author
+preprint checked once.]
+
+\bibitem{koh} P.~W.~Koh, T.~Nguyen, Y.~S.~Tang, S.~Mussmann, E.~Pierson,
+B.~Kim, and P.~Liang. Concept bottleneck models. \emph{Proceedings of the
+37th International Conference on Machine Learning}, PMLR 119, 2020.
+[Table~1 checked once.]
+
+\bibitem{vanderweele} T.~J.~VanderWeele. Surrogate measures and consistent
+surrogates. \emph{Biometrics} 69(3):561--569, 2013. [Text checked once.]
+
+\bibitem{hlz} C.~R.~Harvey, Y.~Liu, and H.~Zhu. \dots and the cross-section
+of expected returns. \emph{Review of Financial Studies} 29(1):5--68, 2016.
+[Abstract as quoted by the search; not rechecked.]
+
+\bibitem{leitch} G.~Leitch and J.~E.~Tanner. Economic forecast evaluation:
+Profits versus the conventional error measures. \emph{American Economic
+Review} 81(3):580--590, 1991. [Abstract only.]
+\end{thebibliography}
+\end{document}

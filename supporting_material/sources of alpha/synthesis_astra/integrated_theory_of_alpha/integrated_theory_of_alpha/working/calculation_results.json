@@ -1,0 +1,1171 @@
+{
+  "purpose": "Deterministic arithmetic and model-algebra checks; no empirical validation or market simulation.",
+  "source_sha256": {
+    "sections/chapter.tex": "d2c9c9898e167c50a293c6e3698ca754aede4435a9e01c5e233d44e3594a95fb",
+    "sections/appendix.tex": "a8bf51f24ef120578eab4c6a5d8235e181a8b71f3892be5e403a05b7e547a3f0"
+  },
+  "checks_passed": 89,
+  "checks_failed": 0,
+  "maximum_absolute_error": 7.993605777301127e-14,
+  "illustration": {
+    "gap": 10.0,
+    "expected_gap_parts": [
+      1.9047619047619047,
+      7.619047619047619,
+      0.47619047619047616
+    ],
+    "gap_alpha": 1.3095238095238093,
+    "known_negative_three_pressure_alpha": 2.95,
+    "total_return_variance": 53.375,
+    "component_variances": [
+      25.0,
+      25.0,
+      1.265625,
+      2.109375
+    ],
+    "component_variance_shares": [
+      0.468384074941452,
+      0.468384074941452,
+      0.023711943793911006,
+      0.039519906323185014
+    ],
+    "gap_only_ic_squared": 0.015180662428905986,
+    "separated_ic_squared": 0.03214285714285712,
+    "information_variance_gain": 0.9053571428571419
+  },
+  "composition_baseline": {
+    "q": 9,
+    "b": 36,
+    "p": 2.25,
+    "recognition": 0.5,
+    "decay": 0.75,
+    "gap_only_explained_variance": 0.810267857142857,
+    "separated_explained_variance": 1.7156249999999988,
+    "incremental_explained_variance": 0.9053571428571419,
+    "theoretical_increment": 0.905357142857143,
+    "total_return_variance": 53.375
+  },
+  "composition_boundaries": [
+    {
+      "q": 9,
+      "b": 36,
+      "p": 2.25,
+      "recognition": 0.5,
+      "decay": 0.1,
+      "gap_only_explained_variance": 0.4724999999999999,
+      "separated_explained_variance": 0.4724999999999997,
+      "incremental_explained_variance": -2.220446049250313e-16,
+      "theoretical_increment": 0.0,
+      "total_return_variance": 50.45
+    },
+    {
+      "q": 9,
+      "b": 36,
+      "p": 0,
+      "recognition": 0.5,
+      "decay": 0.75,
+      "gap_only_explained_variance": 0.45000000000000007,
+      "separated_explained_variance": 0.45000000000000007,
+      "incremental_explained_variance": 0.0,
+      "theoretical_increment": 0.0,
+      "total_return_variance": 50.0
+    },
+    {
+      "q": 0,
+      "b": 36,
+      "p": 2.25,
+      "recognition": 0.5,
+      "decay": 0.75,
+      "gap_only_explained_variance": 0.0744485294117647,
+      "separated_explained_variance": 1.265625000000001,
+      "incremental_explained_variance": 1.1911764705882364,
+      "theoretical_increment": 1.1911764705882353,
+      "total_return_variance": 53.375
+    },
+    {
+      "q": 9,
+      "b": 0,
+      "p": 2.25,
+      "recognition": 0.5,
+      "decay": 0.5,
+      "gap_only_explained_variance": 2.8125,
+      "separated_explained_variance": 2.8124999999999987,
+      "incremental_explained_variance": -1.3322676295501878e-15,
+      "theoretical_increment": 0.0,
+      "total_return_variance": 52.25
+    },
+    {
+      "q": 9,
+      "b": 36,
+      "p": 2.25,
+      "recognition": 0,
+      "decay": 0.75,
+      "gap_only_explained_variance": 0.06026785714285714,
+      "separated_explained_variance": 1.2656249999999993,
+      "incremental_explained_variance": 1.2053571428571421,
+      "theoretical_increment": 1.2053571428571428,
+      "total_return_variance": 3.375
+    },
+    {
+      "q": 9,
+      "b": 36,
+      "p": 2.25,
+      "recognition": 1,
+      "decay": 1,
+      "gap_only_explained_variance": 2.678571428571429,
+      "separated_explained_variance": 4.049999999999998,
+      "incremental_explained_variance": 1.3714285714285692,
+      "theoretical_increment": 1.3714285714285717,
+      "total_return_variance": 104.5
+    },
+    {
+      "q": 9,
+      "b": 36,
+      "p": 2.25,
+      "recognition": 0,
+      "decay": 0,
+      "gap_only_explained_variance": 0.0,
+      "separated_explained_variance": 0.0,
+      "incremental_explained_variance": 0.0,
+      "theoretical_increment": 0.0,
+      "total_return_variance": 0.0
+    }
+  ],
+  "partial_pressure": [
+    {
+      "known_fraction": 0.0,
+      "coefficient": 0.13095238095238096,
+      "explained_variance": 0.810267857142857,
+      "ic_squared": 0.015180662428905986
+    },
+    {
+      "known_fraction": 0.25,
+      "coefficient": 0.12349397590361445,
+      "explained_variance": 1.0284262048192772,
+      "ic_squared": 0.019267938263593014
+    },
+    {
+      "known_fraction": 0.5,
+      "coefficient": 0.11585365853658537,
+      "explained_variance": 1.251905487804878,
+      "ic_squared": 0.0234549037527846
+    },
+    {
+      "known_fraction": 1.0,
+      "coefficient": 0.1,
+      "explained_variance": 1.7156249999999988,
+      "ic_squared": 0.03214285714285712
+    }
+  ],
+  "binary_catalysts": [
+    {
+      "market_probability": 0.5,
+      "analyst_probability": 0.65,
+      "signal_accuracy": 0.75,
+      "posterior_probabilities": [
+        0.25,
+        0.75
+      ],
+      "exit_prices": [
+        90.0,
+        110.0
+      ],
+      "analyst_signal_probabilities": [
+        0.42499999999999993,
+        0.575
+      ],
+      "recognition_coefficient": 0.25,
+      "expected_exit": 101.49999999999999,
+      "expected_gain": 1.4999999999999858
+    },
+    {
+      "market_probability": 0.5,
+      "analyst_probability": 0.65,
+      "signal_accuracy": 0.5,
+      "posterior_probabilities": [
+        0.5,
+        0.5
+      ],
+      "exit_prices": [
+        100.0,
+        100.0
+      ],
+      "analyst_signal_probabilities": [
+        0.5,
+        0.5
+      ],
+      "recognition_coefficient": 0.0,
+      "expected_exit": 100.0,
+      "expected_gain": 0.0
+    },
+    {
+      "market_probability": 0.5,
+      "analyst_probability": 0.65,
+      "signal_accuracy": 1.0,
+      "posterior_probabilities": [
+        0.0,
+        1.0
+      ],
+      "exit_prices": [
+        80.0,
+        120.0
+      ],
+      "analyst_signal_probabilities": [
+        0.35,
+        0.65
+      ],
+      "recognition_coefficient": 1.0,
+      "expected_exit": 106.0,
+      "expected_gain": 6.0
+    },
+    {
+      "market_probability": 0.3,
+      "analyst_probability": 0.7,
+      "signal_accuracy": 0.8,
+      "posterior_probabilities": [
+        0.0967741935483871,
+        0.6315789473684211
+      ],
+      "exit_prices": [
+        83.87096774193549,
+        105.26315789473685
+      ],
+      "analyst_signal_probabilities": [
+        0.38,
+        0.62
+      ],
+      "recognition_coefficient": 0.3208828522920204,
+      "expected_exit": 97.13412563667234,
+      "expected_gain": 5.134125636672337
+    },
+    {
+      "market_probability": 0.7,
+      "analyst_probability": 0.2,
+      "signal_accuracy": 0.9,
+      "posterior_probabilities": [
+        0.20588235294117635,
+        0.9545454545454545
+      ],
+      "exit_prices": [
+        88.23529411764706,
+        118.18181818181819
+      ],
+      "analyst_signal_probabilities": [
+        0.7400000000000001,
+        0.26
+      ],
+      "recognition_coefficient": 0.5989304812834225,
+      "expected_exit": 96.02139037433156,
+      "expected_gain": -11.97860962566844
+    },
+    {
+      "market_probability": 0.4,
+      "analyst_probability": 0.4,
+      "signal_accuracy": 0.75,
+      "posterior_probabilities": [
+        0.18181818181818185,
+        0.6666666666666666
+      ],
+      "exit_prices": [
+        87.27272727272728,
+        106.66666666666666
+      ],
+      "analyst_signal_probabilities": [
+        0.5499999999999999,
+        0.45
+      ],
+      "recognition_coefficient": 0.24242424242424238,
+      "expected_exit": 96.0,
+      "expected_gain": 0.0
+    }
+  ],
+  "survival": [
+    {
+      "payout_yield": 0.04,
+      "rerating": 0,
+      "exit_hazard": 0.05,
+      "exit_slippage": 0.05,
+      "quadrature": 0.0833333333333126,
+      "formula": 0.08333333333333334
+    },
+    {
+      "payout_yield": 0.04,
+      "rerating": 0,
+      "exit_hazard": 0.5,
+      "exit_slippage": 0.05,
+      "quadrature": -0.027777777777781565,
+      "formula": -0.027777777777777776
+    },
+    {
+      "payout_yield": 0.04,
+      "rerating": 0.08,
+      "exit_hazard": 0.05,
+      "exit_slippage": 0.05,
+      "quadrature": 0.14542483660128233,
+      "formula": 0.1454248366013072
+    },
+    {
+      "payout_yield": 0.04,
+      "rerating": 0.08,
+      "exit_hazard": 0.5,
+      "exit_slippage": 0.05,
+      "quadrature": 0.0005973715651049678,
+      "formula": 0.0005973715651135039
+    },
+    {
+      "payout_yield": 0.04,
+      "rerating": 0.08,
+      "exit_hazard": 0.05,
+      "exit_slippage": 0,
+      "quadrature": 0.17647058823527242,
+      "formula": 0.17647058823529413
+    }
+  ],
+  "finite_trees": [
+    {
+      "persistence": 0.0,
+      "backward_nodes": 30,
+      "enumerated_path_prefixes": 2728,
+      "maximum_price_error": 2.842170943040401e-14,
+      "maximum_horizon_identity_error": 3.907985046680551e-14,
+      "maximum_expected_carry_error": 6.800116025829084e-14,
+      "coefficients": [
+        0.0,
+        0.37,
+        0.37,
+        0.37,
+        0.37,
+        0.37
+      ]
+    },
+    {
+      "persistence": 0.6,
+      "backward_nodes": 30,
+      "enumerated_path_prefixes": 2728,
+      "maximum_price_error": 4.263256414560601e-14,
+      "maximum_horizon_identity_error": 4.618527782440651e-14,
+      "maximum_expected_carry_error": 3.6415315207705135e-14,
+      "coefficients": [
+        0.0,
+        0.37,
+        0.592,
+        0.7252,
+        0.8051200000000001,
+        0.853072
+      ]
+    },
+    {
+      "persistence": 0.95,
+      "backward_nodes": 30,
+      "enumerated_path_prefixes": 2728,
+      "maximum_price_error": 4.263256414560601e-14,
+      "maximum_horizon_identity_error": 5.46229728115577e-14,
+      "maximum_expected_carry_error": 7.993605777301127e-14,
+      "coefficients": [
+        0.0,
+        0.37,
+        0.7215,
+        1.055425,
+        1.37265375,
+        1.6740210624999998
+      ]
+    },
+    {
+      "persistence": 1.0,
+      "backward_nodes": 30,
+      "enumerated_path_prefixes": 124,
+      "maximum_price_error": 5.684341886080802e-14,
+      "maximum_horizon_identity_error": 6.039613253960852e-14,
+      "maximum_expected_carry_error": 6.039613253960852e-14,
+      "coefficients": [
+        0.0,
+        0.37,
+        0.74,
+        1.1099999999999999,
+        1.48,
+        1.85
+      ]
+    }
+  ],
+  "portfolios": [
+    {
+      "case": "general",
+      "held_ir": 0.040608495405735676,
+      "optimal_ir": 0.04761903926882694,
+      "optimal_transfer": 0.8527785530591204,
+      "paper_transfer": 0.6723706989948238,
+      "overlay_ir": 0.01908572213180573,
+      "reconstructed_ir": 0.04060849540573568
+    },
+    {
+      "case": "negative transfer",
+      "held_ir": -0.040608495405735676,
+      "optimal_ir": 0.04761903926882694,
+      "optimal_transfer": -0.8527785530591204,
+      "paper_transfer": -0.6723706989948238,
+      "overlay_ir": -0.01908572213180573,
+      "reconstructed_ir": -0.04060849540573568
+    },
+    {
+      "case": "paper book",
+      "held_ir": 0.039384472602090596,
+      "optimal_ir": 0.04761903926882694,
+      "optimal_transfer": 0.827074069675173,
+      "paper_transfer": 1.0,
+      "overlay_ir": 0.0,
+      "reconstructed_ir": 0.039384472602090596
+    },
+    {
+      "case": "negative paper book",
+      "held_ir": -0.039384472602090596,
+      "optimal_ir": 0.04761903926882694,
+      "optimal_transfer": -0.827074069675173,
+      "paper_transfer": -1.0,
+      "overlay_ir": 0.0,
+      "reconstructed_ir": -0.039384472602090596
+    },
+    {
+      "case": "optimal",
+      "held_ir": 0.04761903926882695,
+      "optimal_ir": 0.04761903926882694,
+      "optimal_transfer": 1.0,
+      "paper_transfer": 0.8270740696751732,
+      "overlay_ir": 0.026766326209273827,
+      "reconstructed_ir": 0.04761903926882696
+    }
+  ],
+  "research_budget": [
+    {
+      "names": 1,
+      "ic_squared": 0.047619047619047616,
+      "exact_squared_ceiling": 0.05,
+      "small_ic_approximation": 0.047619047619047616
+    },
+    {
+      "names": 5,
+      "ic_squared": 0.009900990099009901,
+      "exact_squared_ceiling": 0.05,
+      "small_ic_approximation": 0.04950495049504951
+    },
+    {
+      "names": 50,
+      "ic_squared": 0.0009990009990009992,
+      "exact_squared_ceiling": 0.05000000000000001,
+      "small_ic_approximation": 0.04995004995004996
+    }
+  ],
+  "checks": [
+    {
+      "name": "baseline: gap-only variance",
+      "computed": 0.810267857142857,
+      "formula": 0.8102678571428571,
+      "absolute_error": 1.1102230246251565e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "baseline: separated variance",
+      "computed": 1.7156249999999988,
+      "formula": 1.715625,
+      "absolute_error": 1.1102230246251565e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "baseline: composition value",
+      "computed": 0.9053571428571419,
+      "formula": 0.905357142857143,
+      "absolute_error": 1.1102230246251565e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "baseline: nested-projection gain",
+      "computed": 0.9053571428571423,
+      "formula": 0.905357142857143,
+      "absolute_error": 6.661338147750939e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "equal realization coefficients: gap-only variance",
+      "computed": 0.4724999999999999,
+      "formula": 0.4724999999999999,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "equal realization coefficients: separated variance",
+      "computed": 0.4724999999999997,
+      "formula": 0.47250000000000003,
+      "absolute_error": 3.3306690738754696e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "equal realization coefficients: composition value",
+      "computed": -2.220446049250313e-16,
+      "formula": 0.0,
+      "absolute_error": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "equal realization coefficients: nested-projection gain",
+      "computed": 3.640007594891876e-32,
+      "formula": 0.0,
+      "absolute_error": 3.640007594891876e-32,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no pressure variance: gap-only variance",
+      "computed": 0.45000000000000007,
+      "formula": 0.45,
+      "absolute_error": 5.551115123125783e-17,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no pressure variance: separated variance",
+      "computed": 0.45000000000000007,
+      "formula": 0.45,
+      "absolute_error": 5.551115123125783e-17,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no pressure variance: composition value",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no pressure variance: nested-projection gain",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no found truth: gap-only variance",
+      "computed": 0.0744485294117647,
+      "formula": 0.0744485294117647,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no found truth: separated variance",
+      "computed": 1.265625000000001,
+      "formula": 1.265625,
+      "absolute_error": 1.1102230246251565e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no found truth: composition value",
+      "computed": 1.1911764705882364,
+      "formula": 1.1911764705882353,
+      "absolute_error": 1.1102230246251565e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no found truth: nested-projection gain",
+      "computed": 1.1911764705882364,
+      "formula": 1.1911764705882353,
+      "absolute_error": 1.1102230246251565e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no analyst error and equal coefficients: gap-only variance",
+      "computed": 2.8125,
+      "formula": 2.8125,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no analyst error and equal coefficients: separated variance",
+      "computed": 2.8124999999999987,
+      "formula": 2.8125,
+      "absolute_error": 1.3322676295501878e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no analyst error and equal coefficients: composition value",
+      "computed": -1.3322676295501878e-15,
+      "formula": 0.0,
+      "absolute_error": 1.3322676295501878e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no analyst error and equal coefficients: nested-projection gain",
+      "computed": 1.3866695599588098e-31,
+      "formula": 0.0,
+      "absolute_error": 1.3866695599588098e-31,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no recognition: gap-only variance",
+      "computed": 0.06026785714285714,
+      "formula": 0.060267857142857144,
+      "absolute_error": 6.938893903907228e-18,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no recognition: separated variance",
+      "computed": 1.2656249999999993,
+      "formula": 1.265625,
+      "absolute_error": 6.661338147750939e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no recognition: composition value",
+      "computed": 1.2053571428571421,
+      "formula": 1.2053571428571428,
+      "absolute_error": 6.661338147750939e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no recognition: nested-projection gain",
+      "computed": 1.2053571428571423,
+      "formula": 1.2053571428571428,
+      "absolute_error": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "complete recognition and decay: gap-only variance",
+      "computed": 2.678571428571429,
+      "formula": 2.6785714285714284,
+      "absolute_error": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "complete recognition and decay: separated variance",
+      "computed": 4.049999999999998,
+      "formula": 4.05,
+      "absolute_error": 1.7763568394002505e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "complete recognition and decay: composition value",
+      "computed": 1.3714285714285692,
+      "formula": 1.3714285714285717,
+      "absolute_error": 2.4424906541753444e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "complete recognition and decay: nested-projection gain",
+      "computed": 1.3714285714285708,
+      "formula": 1.3714285714285717,
+      "absolute_error": 8.881784197001252e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "zero horizon payoff: gap-only variance",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "zero horizon payoff: separated variance",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "zero horizon payoff: composition value",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "zero horizon payoff: nested-projection gain",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "component variances sum",
+      "computed": 53.375,
+      "formula": 53.375,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "raw gap alpha",
+      "computed": 1.3095238095238093,
+      "formula": 1.3095238095238095,
+      "absolute_error": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "pressure -3 observed alpha",
+      "computed": 2.95,
+      "formula": 2.95,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "no pressure observed alpha",
+      "computed": 1.0,
+      "formula": 1.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "partial pressure 0.0: prediction",
+      "computed": 3.640007594891876e-32,
+      "formula": 0.0,
+      "absolute_error": 3.640007594891876e-32,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "partial pressure 0.0: variance",
+      "computed": 0.810267857142857,
+      "formula": 0.8102678571428572,
+      "absolute_error": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "partial pressure 0.25: prediction",
+      "computed": 1.5925033227651956e-32,
+      "formula": 0.0,
+      "absolute_error": 1.5925033227651956e-32,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "partial pressure 0.25: variance",
+      "computed": 1.0284262048192772,
+      "formula": 1.0284262048192772,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "partial pressure 0.5: prediction",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "partial pressure 0.5: variance",
+      "computed": 1.251905487804878,
+      "formula": 1.251905487804878,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "partial pressure 1.0: prediction",
+      "computed": 1.8893372754438784e-31,
+      "formula": 0.0,
+      "absolute_error": 1.8893372754438784e-31,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "partial pressure 1.0: variance",
+      "computed": 1.7156249999999988,
+      "formula": 1.7156250000000002,
+      "absolute_error": 1.3322676295501878e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "binary q=0.5, p=0.65, accuracy=0.75",
+      "computed": 1.4999999999999858,
+      "formula": 1.5000000000000002,
+      "absolute_error": 1.4432899320127035e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "binary q=0.5, p=0.65, accuracy=0.5",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "binary q=0.5, p=0.65, accuracy=1.0",
+      "computed": 6.0,
+      "formula": 6.000000000000001,
+      "absolute_error": 8.881784197001252e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "binary q=0.3, p=0.7, accuracy=0.8",
+      "computed": 5.134125636672337,
+      "formula": 5.1341256366723265,
+      "absolute_error": 1.0658141036401503e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "binary q=0.7, p=0.2, accuracy=0.9",
+      "computed": -11.97860962566844,
+      "formula": -11.97860962566845,
+      "absolute_error": 8.881784197001252e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "binary q=0.4, p=0.4, accuracy=0.75",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "binary worked positive finding probability",
+      "computed": 0.575,
+      "formula": 0.575,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "binary worked gain",
+      "computed": 1.4999999999999858,
+      "formula": 1.5,
+      "absolute_error": 1.4210854715202004e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "survival y=0.04, kappa=0, nu=0.05, loss=0.05",
+      "computed": 0.0833333333333126,
+      "formula": 0.08333333333333334,
+      "absolute_error": 2.0747292772682613e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "survival y=0.04, kappa=0, nu=0.5, loss=0.05",
+      "computed": -0.027777777777781565,
+      "formula": -0.027777777777777776,
+      "absolute_error": 3.788636071533347e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "survival y=0.04, kappa=0.08, nu=0.05, loss=0.05",
+      "computed": 0.14542483660128233,
+      "formula": 0.1454248366013072,
+      "absolute_error": 2.4868995751603507e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "survival y=0.04, kappa=0.08, nu=0.5, loss=0.05",
+      "computed": 0.0005973715651049678,
+      "formula": 0.0005973715651135039,
+      "absolute_error": 8.536140544412874e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "survival y=0.04, kappa=0.08, nu=0.05, loss=0",
+      "computed": 0.17647058823527242,
+      "formula": 0.17647058823529413,
+      "absolute_error": 2.170486013142181e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "survival worked 20-year funding life",
+      "computed": 0.08333333333333334,
+      "formula": 0.08333333333333333,
+      "absolute_error": 1.3877787807814457e-17,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "survival worked two-year funding life",
+      "computed": -0.027777777777777776,
+      "formula": -0.027777777777777776,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=0.0: backward prices",
+      "computed": 2.842170943040401e-14,
+      "formula": 0.0,
+      "absolute_error": 2.842170943040401e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=0.0: horizon path identity",
+      "computed": 3.907985046680551e-14,
+      "formula": 0.0,
+      "absolute_error": 3.907985046680551e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=0.0: expected carry",
+      "computed": 6.800116025829084e-14,
+      "formula": 0.0,
+      "absolute_error": 6.800116025829084e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=0.6: backward prices",
+      "computed": 4.263256414560601e-14,
+      "formula": 0.0,
+      "absolute_error": 4.263256414560601e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=0.6: horizon path identity",
+      "computed": 4.618527782440651e-14,
+      "formula": 0.0,
+      "absolute_error": 4.618527782440651e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=0.6: expected carry",
+      "computed": 3.6415315207705135e-14,
+      "formula": 0.0,
+      "absolute_error": 3.6415315207705135e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=0.95: backward prices",
+      "computed": 4.263256414560601e-14,
+      "formula": 0.0,
+      "absolute_error": 4.263256414560601e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=0.95: horizon path identity",
+      "computed": 5.46229728115577e-14,
+      "formula": 0.0,
+      "absolute_error": 5.46229728115577e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=0.95: expected carry",
+      "computed": 7.993605777301127e-14,
+      "formula": 0.0,
+      "absolute_error": 7.993605777301127e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=1.0: backward prices",
+      "computed": 5.684341886080802e-14,
+      "formula": 0.0,
+      "absolute_error": 5.684341886080802e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=1.0: horizon path identity",
+      "computed": 6.039613253960852e-14,
+      "formula": 0.0,
+      "absolute_error": 6.039613253960852e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "finite tree phi=1.0: expected carry",
+      "computed": 6.039613253960852e-14,
+      "formula": 0.0,
+      "absolute_error": 6.039613253960852e-14,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio general: optimal geometry",
+      "computed": 0.040608495405735676,
+      "formula": 0.040608495405735676,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio general: overlay orthogonality",
+      "computed": 5.421010862427522e-20,
+      "formula": 0.0,
+      "absolute_error": 5.421010862427522e-20,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio general: overlay identity",
+      "computed": 0.040608495405735676,
+      "formula": 0.04060849540573568,
+      "absolute_error": 6.938893903907228e-18,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio negative transfer: optimal geometry",
+      "computed": -0.040608495405735676,
+      "formula": -0.040608495405735676,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio negative transfer: overlay orthogonality",
+      "computed": -5.421010862427522e-20,
+      "formula": 0.0,
+      "absolute_error": 5.421010862427522e-20,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio negative transfer: overlay identity",
+      "computed": -0.040608495405735676,
+      "formula": -0.04060849540573568,
+      "absolute_error": 6.938893903907228e-18,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio paper book: optimal geometry",
+      "computed": 0.039384472602090596,
+      "formula": 0.039384472602090576,
+      "absolute_error": 2.0816681711721685e-17,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio paper book: overlay orthogonality",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio paper book: overlay identity",
+      "computed": 0.039384472602090596,
+      "formula": 0.039384472602090596,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio negative paper book: optimal geometry",
+      "computed": -0.039384472602090596,
+      "formula": -0.039384472602090576,
+      "absolute_error": 2.0816681711721685e-17,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio negative paper book: overlay orthogonality",
+      "computed": 0.0,
+      "formula": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio negative paper book: overlay identity",
+      "computed": -0.039384472602090596,
+      "formula": -0.039384472602090596,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio optimal: optimal geometry",
+      "computed": 0.04761903926882695,
+      "formula": 0.04761903926882694,
+      "absolute_error": 6.938893903907228e-18,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio optimal: overlay orthogonality",
+      "computed": 2.168404344971009e-19,
+      "formula": 0.0,
+      "absolute_error": 2.168404344971009e-19,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "portfolio optimal: overlay identity",
+      "computed": 0.04761903926882695,
+      "formula": 0.04761903926882696,
+      "absolute_error": 1.3877787807814457e-17,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "precision budget 1 names",
+      "computed": 0.05,
+      "formula": 0.05,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "precision budget 5 names",
+      "computed": 0.05,
+      "formula": 0.05,
+      "absolute_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "precision budget 50 names",
+      "computed": 0.05000000000000001,
+      "formula": 0.05,
+      "absolute_error": 6.938893903907228e-18,
+      "tolerance": 1e-10,
+      "passed": true
+    }
+  ]
+}

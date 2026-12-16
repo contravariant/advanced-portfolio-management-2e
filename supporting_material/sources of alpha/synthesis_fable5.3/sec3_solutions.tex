@@ -1,0 +1,873 @@
+% ===========================================================================
+\section{Proposed solutions}
+\label{sec:solutions}
+
+\subsection{One identity at three levels}
+\label{sec:identity}
+Problem~1 asks whether the master equations \eqref{eq:f2identity}, \eqref{eq:chidentity} and
+\eqref{eq:a6identity} agree. They do, once two objects that \CH{} posits are defined inside
+the market of Assumption~\ref{ass:market}.
+
+\begin{definition}[Wedge, anchor, gap]
+\label{def:gap}
+Let $\Ebar_t[v]=\sum_iw_i\E_{i,t}[v]$ be the average of the investors' own forecasts of the
+payoff. The \emph{beauty-contest wedge} is $B_t=\Ebar^{(T-t)}_t[v]-\Ebar_t[v]$. The analyst's
+\emph{anchor} is $V^A_t=\E^A_t[v]-(T-t)\pi$, the price at which she would expect to earn
+exactly the premium by holding to $T$. Her \emph{gap} is $g_t=V^A_t-p_t$.
+\end{definition}
+
+\begin{proposition}[{Anatomy of price, gap and alpha \deduc}]
+\label{prop:anatomy}
+Under Assumption~\ref{ass:market}, for every $t<T$:
+\begin{enumerate}
+\item[\textup{(a)}] \textup{Level.}\quad $p_t=\Ebar_t[v]+B_t+\Psi_t-(T-t)\pi$,\quad and\quad
+$g_t=\Dis^A_t[v]-B_t-\Psi_t$.
+\item[\textup{(b)}] \textup{Change.}\quad $\alpha^A_t=\E^A_t\bigl[\Ebar_{t+1}[v]-\Ebar_t[v]\bigr]
++\E^A_t[B_{t+1}-B_t]+\E^A_t[\Psi_{t+1}-\Psi_t]$.
+\item[\textup{(c)}] \textup{Bridge.}\quad $\alpha^A_{t,h}=g_t-\E^A_t[g_{t+h}]$ for $1\le h\le
+T-t$; in particular $\alpha^A_{t,T-t}=g_t$.
+\item[\textup{(d)}] \textup{Structural form.}\quad $\alpha^A_t=\Dis^A_t\bigl[\Ebar^{(T-t-1)}_{t+1}[v]\bigr]
++\Dis^A_t[\Psi_{t+1}]-\lambda u_t$. If the analyst knows how today's price divides between
+beliefs and pressure, that is, knows $\Psi_t$, the first term is the sum of the first two
+terms of \textup{(b)} and the last two are the third.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Add and subtract $\Ebar_t[v]$ in \eqref{eq:iterated}, and subtract the result from
+$V^A_t$. (b) By (a), $p_{t+1}-p_t-\pi$ is the sum of the one-period changes in $\Ebar[v]$, $B$ and $\Psi$; apply $\E^A_t$. (c) The analyst obeys the LIE, so $\E^A_t[V^A_{t+h}]=V^A_t+h\pi$ and
+$\E^A_t[p_{t+h}]-p_t-h\pi=\E^A_t[V^A_{t+h}-g_{t+h}]-(V^A_t-g_t)-h\pi=g_t-\E^A_t[g_{t+h}]$.
+At $T$, $p_T=v=\E^A_T[v]$, so $g_T=0$. (d) By Definition~\ref{def:iter},
+$\Psi_t=\lambda u_t+\Ebar_t[\Psi_{t+1}]$ and
+$\Ebar^{(T-t)}_t[v]=\Ebar_t\bigl[\Ebar^{(T-t-1)}_{t+1}[v]\bigr]$. Hence
+$\E^A_t[\Psi_{t+1}]-\Psi_t=\Dis^A_t[\Psi_{t+1}]-\lambda u_t$, and
+$\E^A_t\bigl[\Ebar_{t+1}[v]+B_{t+1}\bigr]-\Ebar_t[v]-B_t=\Dis^A_t\bigl[\Ebar^{(T-t-1)}_{t+1}[v]\bigr]$.
+Their sum is $\alpha^A_t$ by \eqref{eq:pricing} and \eqref{eq:iterated}, and they are the
+grouped terms of (b) when $\E^A_t[\Psi_t]=\Psi_t$.
+\end{proof}
+
+\paragraph{Three readings of one equation \deduc.}
+Part (a) is the price equation that \CH{} posits, $p=\bar v+\mathcal B+\Phi/\zeta$, and its
+master identity \eqref{eq:chidentity}, with both wedges now defined. The wedge is the
+difference between the iterated and the first-order consensus. It vanishes when one round
+remains, and whenever $\Ebar$ happens to obey the LIE. The flow term is priced pressure
+$\Psi_t$, which contains expected future positions as well as the current one. Two details
+differ from \CH: weights are risk capacities, not head counts, and the identity is in price
+levels, not logs.
+
+Part (b) says that alpha is the analyst's expectation of three changes: the revision of the
+first-order consensus, the change in the wedge, and the change in priced pressure. It is
+the first difference of (a).
+
+Part (c) is the valuation-gap identity \eqref{eq:a6identity} of \Asix, in price units and
+without cash or costs, for the particular anchor $V^A$. For that anchor the first term of
+\eqref{eq:a6identity}, growth in modeled value, equals the benchmark exactly, so all of the
+alpha sits in the gap term. \Asix{} notes that a different anchor reallocates the same return
+between the two terms; (c) identifies the anchor that makes the reallocation disappear.
+
+Part (d) is the identity \eqref{eq:f2identity} of \Ftwo, regrouped. As printed, \Ftwo{} splits
+$\Dis^A_t[p_{t+1}]$ into a ``beliefs'' term $\Dis^A_t[\Ebar_{t+1}[p_{t+2}]]$ and a ``flows''
+term $\lambda\Dis^A_t[u_{t+1}]$. Substituting \eqref{eq:iterated} at $t+2$ shows that the
+beliefs term equals $\Dis^A_t[\Ebar^{(T-t-1)}_{t+1}[v]]+\Dis^A_t[\Ebar_{t+1}[\Psi_{t+2}]]$.
+It therefore contains the analyst's disagreement about how much \emph{future} pressure
+tomorrow's market will price. The regrouping in (d) assigns that piece to pressure, and the
+distinction has content. Suppose everyone agrees about $v$, $\pi=0$, and an index provider
+may announce tomorrow that funds will buy 10 shares the day after and hold them for the
+single period then left before the payoff. With $\lambda=0.1$, tomorrow's priced pressure is
+$1$ if the announcement comes and $0$ if it does not. If the consensus gives the
+announcement a probability of 20\% and the analyst gives it 70\%, her alpha is $0.5$. In (d)
+it is all pressure: $\Dis^A_t[\Psi_{t+1}]=0.5$. In \eqref{eq:f2identity} the flows term is
+zero, because $u_{t+1}=0$ in both states, and the whole $0.5$ appears under ``beliefs,''
+although no belief about the payoff differs.
+Parts (a) to (c) hold whatever the analyst knows. The term-by-term match between (b) and
+(d) requires her to know the split of today's price. If she does not, her error about
+$\Psi_t$ enters the belief group and the pressure group with opposite signs: the
+identification problem of Section~\ref{sec:pricing} appears inside the identity.
+
+\paragraph{A level is not an alpha \deduc.}
+By (c) the gap is the alpha of holding to the terminal date, and the alpha of a shorter
+holding period is the gap less what the analyst expects to remain. By (a) the gap has three
+components, and nothing makes them close at the same speed. The first-order view closes as
+the consensus learns (Section~\ref{sec:recognition}). The wedge closes as resale rounds run
+out or public signals arrive (Section~\ref{sec:beauty}). Priced pressure decays at the rate
+$1-\phi$, or not at all (Section~\ref{sec:pressure}). Two source statements are qualified
+by this. The single convergence rate $\kAsix$ of \Asix[eq.~(6)] is a mixture of three rates
+whose weights are the components' shares of the gap. And the trade archetypes of \CH[\S7],
+which read an opportunity off the sign of each wedge, are valid only when the wedge in
+question is expected to shrink within the investor's horizon; \CH's own formula
+\eqref{eq:chproduct} supplies a recognition factor for the first component alone.
+
+Part (b) also bears on the double counting that \Asix, \Asixtwo{} and \Ftwo{} warn about.
+Their warning is against describing one price change in two vocabularies and adding the
+descriptions: a strong report that is at once cash-flow news, common knowledge and an
+inflow is one return. In (b) each change is counted once. A second form of the error is
+our own observation: adding a level (a discount, a crowded position) to a change (an
+expected re-rating, an expected flow) when the two are one component seen at two dates.
+
+\begin{example}[The manufacturer]
+\label{ex:manufacturer}
+Take the opening story of \CH{} with illustrative numbers of our own and $\pi=0$. The
+analyst's anchor is \$80 and the price \$55, so $g_t=25$. Suppose the first-order consensus
+is \$65, there is no wedge, and forced selling has $\Psi_t=-10$; then
+$g_t=15-0-(-10)$. She expects results to move the consensus to her view and pressure to stay
+put, so $\alpha^A_{t,h}=15$ and the expected remaining gap is 10. Nine months later the
+consensus has moved to \$80, exactly as forecast, and the price is \$42. By (a),
+$B+\Psi=-38$: further liquidation, or a wedge that opened because holders feared what
+other holders would do with the stock. Her view was recognized in full, and the gap widened
+from 25 to 38. The example of \Asix, in which one business forecast gives a 25\% return if a \$20 gap narrows to \$10 and nothing if it widens to \$30, is the same calculation.
+\end{example}
+
+\begin{corollary}[{Who pays \deduc}]
+\label{cor:zerosum}
+Under Assumption~\ref{ass:market}:
+\begin{enumerate}
+\item[\textup{(a)}] \textup{Positions.}\quad
+$n_{i,t}=w_i(\nbar-u_t)+a_i\,\Dis^i_t[p_{t+1}]$,\quad and\quad
+$\sum_ia_i\,\Dis^i_t[p_{t+1}]=0$.
+\item[\textup{(b)}] \textup{Expected returns.}\quad For any $X$, $\sum_iw_i\,\Dis^i_t[X]=0$.
+Consequently $\sum_iw_i\,\alpha^i_t=-\lambda u_t$, equivalently $\sum_ia_i\,\alpha^i_t=-u_t$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By \eqref{eq:pricing}, $\Ebar_t[p_{t+1}]-p_t=\pi-\lambda u_t$, so
+$\E_{i,t}[p_{t+1}]-p_t=\Dis^i_t[p_{t+1}]+\lambda(\nbar-u_t)$. Multiplying by $a_i$ gives (a).
+Since $\sum_iw_i\E_{i,t}[X]=\Ebar_t[X]$ and $\sum_iw_i=1$, the disagreements sum to zero
+with weights $w_i$, hence with weights $a_i$. Finally
+$\alpha^i_t=\Dis^i_t[p_{t+1}]-\lambda u_t$.
+\end{proof}
+
+Part (a) is the content. Each fundamental investor holds a share $w_i$ of the supply left
+to the group, which is a position taken without a view, plus an active position
+proportional to her disagreement with the consensus. The active positions cancel share for
+share, so the profits realized on them cancel in every state, whoever turns out to be
+right. Part (b) is the same fact in expectations; it adds alphas computed under different
+beliefs and should be read as a statement about the average of the investors' forecasts.
+
+The corollary sorts the terms of the identity into two kinds. \emph{Belief terms are
+zero-sum} among fundamental investors, weighted by capacity. This is the arithmetic of
+\citet{sharpe1991arithmetic} inside the model, and it gives the question ``who is on the
+other side?'' an exact answer for a belief: the other fundamental investors, in proportion
+to the risk they can bear. \emph{The pressure term is common to all of them.} It is paid by
+the holders whose demand ignores value, and it equals the difference between the premium
+$\lambda(\nbar-u_t)$ that clears the supply fundamental investors must actually hold and
+the constant $\pi$. Whether $-\lambda u_t$ is alpha therefore depends on the benchmark. It
+is alpha against a benchmark that ignores $u_t$ and a risk premium against one that
+conditions on it. \citet{pedersen2018sharpening} amends Sharpe's arithmetic on the same
+ground: investors who do not respond to prices still have to trade, and the others are paid
+for accommodating them. This is the exact form of the cautions in \Asix{} (the return to scarce
+capital may be compensation for funding or liquidity risk) and \Asixtwo{} (the spread may
+compensate exposure to bad times), and it qualifies two bolder statements: that the
+positioning term is earned ``with no forecast of the future at all'' \Ftwo, and that a
+liquidity provider needs ``zero heroic forecasting edge'' \CH[\S7]. Both are true of an
+investor who is small relative to the pool that absorbs the pressure and exempt from the
+constraint that created it. For the pool as a whole the term is the price of
+immediacy \citep{grossman1988liquidity}.
+
+\begin{remark}[{The present-value decomposition, and whose expectations it uses \deduc}]
+\label{rem:campbell}
+\Asix, \Asixtwo, \Ftwo{} and \CH{} invoke Campbell's decomposition of an unexpected return into cash-flow news
+less discount-rate news. The decomposition is obtained by applying $\E_{t+1}-\E_t$ to an
+approximate identity that holds path by path, so it is valid for any pair of linear
+operators that leave quantities known at their dates unchanged. That includes an
+econometrician's objective expectations, one investor's subjective expectations, and the
+average $\Ebar_t$, although the last violates the LIE. What changes with the operator is
+the behavior of ``news.'' Under one agent's beliefs, news has conditional mean zero. Under
+average beliefs it need not. When the current consensus is public, for instance,
+$\Ebar_t[(\Ebar_{t+1}-\Ebar_t)v]=\Ebar_t\Ebar_{t+1}[v]-\Ebar_t[v]$, which is the wedge $B_t$
+when two rounds remain. Under the analyst's beliefs, expected consensus news is the first term of her alpha in (b). The sources use three different operators without
+saying so. \Asix{} calls the decomposition an accounting representation. \CH[\S3] writes it
+under ``the market's pricing operator'' and then quotes magnitudes estimated under
+objective expectations from a vector autoregression \citep{vuolteenaho2002drives} and
+under subjective survey expectations \citep{delao2021subjective}. \Ftwo{} reads the terms of
+its identity as the analyst's forecasts of news as the consensus will perceive it, and gives
+the version with a time-varying premium and price impact,
+$\alpha^A_t=\Dis^A_t[\Ebar_{t+1}[p_{t+2}]]-\Dis^A_t[\pi_{t+1}]+\Dis^A_t[\lambda_{t+1}u_{t+1}]-\lambda_tu_t$.
+The algebra is common; the magnitudes are not comparable across operators.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\subsection{Knowledge: the information share}
+\label{sec:knowledge}
+The first link of the chain is the analyst's knowledge of the payoff relative to the
+market's. The model is that of \Ftwo[``Non-consensus and right''].
+
+\begin{proposition}[{Value of a signal \src{} \Ftwo; proofs \recon}]
+\label{prop:kappa}
+Under Assumption~\ref{ass:info}, let $\kappa=\tau_a/(\tau_m+\tau_a)$ and $x=\kappa(s-m)$.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{Shrinkage.}\quad $\E^A[v]=m+x$.
+\item[\textup{(b)}] \textup{Information coefficient.}\quad $\corr(x,N)=\sqrt{\kappa}$.
+\item[\textup{(c)}] \textup{Expected profit of a position equal to the view.}\quad $\E[xN]=\kappa/\tau_m$.
+\item[\textup{(d)}] \textup{Correlated errors.}\quad If the analyst's error $\eps_a$ and the
+market's error $e=-N$ have correlation $\rho_{e\eps}$ and standard deviations
+$\sigma_\eps=\tau_a^{-1/2}$, $\sigma_e=\tau_m^{-1/2}$, the weight on $s-m$ becomes
+\[
+\kappa_\rho=\frac{\sigma_e^{2}-\rho_{e\eps}\sigma_e\sigma_\eps}
+{\sigma_e^{2}+\sigma_\eps^{2}-2\rho_{e\eps}\sigma_e\sigma_\eps},
+\]
+which is zero at $\rho_{e\eps}=\sigma_e/\sigma_\eps$ and negative beyond it.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) is normal updating of the prior $\mathcal N(m,\tau_m^{-1})$ with a signal of precision
+$\tau_a$. For (b) and (c) note that $s-m=N+\eps_a$, so $\Cov(x,N)=\kappa/\tau_m$ and
+$\Var(x)=\kappa^{2}(\tau_m^{-1}+\tau_a^{-1})=\kappa/\tau_m$. For (d), project $N=-e$ on
+$s-m=\eps_a-e$.
+\end{proof}
+
+The coefficient $\kappa$ is the analyst's share of all the precision that exists about the
+payoff. Part (a) says that the tradeable view is a fraction $\kappa$ of the raw
+disagreement; an analyst who trades the full distance between her number and the
+market's is overconfident by the factor $1/\kappa$. Part (b) is what \Ftwo{} and \CH{}
+convert into an information ratio by the fundamental law \eqref{eq:flam}. An information
+ratio of 1 on 100 independent bets a year needs $\IC=0.1$, which is $\kappa=1\%$ \Ftwo. The
+concentrated investor of \CH[\S2], who makes 15 to 36 independent decisions and wants an
+information ratio of $0.8$, needs $\IC$ between $0.13$ and $0.21$ at a transfer coefficient
+of one, which is $\kappa$ between $2\%$ and $4\%$ (\CH{} prints $0.15$ to $0.25$;
+Table~\ref{tab:audit}). By Proposition~\ref{prop:book} these are \emph{attainable} ratios,
+the most that any book could earn from such shares, for independent bets held until the
+payoff is known. The shares named are therefore the least that will do. On either
+business model the requirement is to own at least a few percent of what can be
+known about each outcome. That is why the activity survives, and why skill is hard to tell from
+luck. Part (d) says what ``non-consensus''
+has to mean: independence of the analyst's error from the market's, not distance between
+two numbers. Research built from the same models, expert calls and data vendors as
+everyone else's has high $\rho_{e\eps}$, and at $\rho_{e\eps}=\sigma_e/\sigma_\eps$ the
+signal is the consensus plus noise. We add that the direction of the effect depends on who is more
+precise: $\kappa_\rho-\kappa$ has the sign of $\rho_{e\eps}(\sigma_e^{2}-\sigma_\eps^{2})$, so a
+positive correlation lowers the weight of an analyst less precise than the market, which is
+the usual case, and raises the weight of one who is more precise.
+
+\begin{remark}[{The skill parameter of \CH{} is the information share \deduc}]
+\label{rem:skill}
+\CH{} defines skill by the requirement that the truth differ from the consensus by
+$\lCH$ times the investor's disagreement. In the present notation this is the regression
+of $N$ on the disagreement. If the disagreement is the raw gap $s-m$, the regression
+coefficient is $\kappa$, or $\kappa_\rho$ with correlated errors. If it is the view $x$ of
+a calibrated Bayesian, the coefficient is 1. So $\lCH$ is not a second primitive beside
+information: it is the information share when views are raw, and a measure of
+miscalibration when they are not. Its negative range, in which the investor's ``contrarianism is misguided,'' is the
+case $\rho_{e\eps}>\sigma_e/\sigma_\eps$ of (d): an analyst less precise than the market
+whose error is mostly the market's own. The bound $\lCH\in[-1,1]$ is not general, since
+$\kappa_\rho$ exceeds 1 when $\rho_{e\eps}>\sigma_\eps/\sigma_e$.
+\end{remark}
+
+Two further results of \Ftwo{} explain why $\kappa$ can be positive at all and how it should
+be spent. \emph{The market's precision is finite.} If each investor's forecast error has
+variance $\sigma_0^{2}$ and any two errors have correlation $\bar\rho$, the capacity-weighted
+consensus has error variance
+\begin{equation}
+\frac{1}{\tau_m}=\sigma_0^{2}\bigl[\bar\rho+(1-\bar\rho)\HHI\bigr],\qquad\HHI=\sum_iw_i^{2}.
+\label{eq:diversity}
+\end{equation}
+Averaging removes only the independent part of investors' errors. With many small investors
+the floor is $\bar\rho\,\sigma_0^{2}$: the market is imprecise where investors share a
+narrative, a data source or an incentive, and where capacity sits in few hands. \Ftwo{}
+credits the verbal version to \citet{mauboussin2026who}, and \citet{asness2024less} argues
+that the correlation has risen. \emph{Breadth does not multiply a fixed budget.} \Ftwo{}
+writes the fundamental law with a different coefficient on each bet,
+$\IR^{2}\approx\sum_n\IC_n^{2}=\sum_n\kappa_n$. If research produces total precision $K$ a
+year, spread evenly over $J$ names with the same market precision, then
+\begin{equation}
+\sum_n\kappa_n=\frac{K}{\tau_m+K/J}\le\frac{K}{\tau_m}.
+\label{eq:budget}
+\end{equation}
+With $K/\tau_m=0.05$, going from one name to fifty raises the sum from $0.048$ to $0.050$,
+and in \Ftwo{} the ratio from $0.218$ to $0.224$. The exact statement is stronger \deduc.
+The squared ratio attainable from independent views has mean $\sum_n\kappa_n/(1-\kappa_n)$
+(Section~\ref{sec:implementation}), and $\kappa_n/(1-\kappa_n)=\tau_{a,n}/\tau_m$. The sum
+is $K/\tau_m$ however the budget is split: breadth does not multiply a fixed budget at all.
+The benchmark assumes precision proportional to effort; with a fixed
+cost of understanding a business, concentration does strictly better
+\citep{vannieuwerburgh2010information}. Finally, $\kappa$ decays as $\tau_m$ rises. \Ftwo{}
+cites \citet{mclean2016does}, who find that the returns of published predictors fall out of
+sample and fall further after publication (Table~\ref{tab:published}).
+
+The model takes the market's error as given. \Ftwo{} lists three regularities in the
+evidence on where it comes from, which \Asix{} and \CH{} also invoke: forecasts of near-term
+numbers move too little, so prices drift after surprises; forecasts of long-term growth
+move too much \citep{bordalo2019diagnostic,laporta1996expectations}; and the implications of
+public news travel slowly from one firm to another \citep{cohen2008economic}, as in the
+gradual-diffusion model of \citet{hong1999unified}.
+
+The other essays reach the same place without a model. \Asix{} locates the advantage in
+``incremental forecasting value, not the quantity of information collected,'' and
+\Asixtwo{} opens with Callaway and Coastcast, where the news was public and its implication
+for the supplier traveled slowly \citep{cohen2008economic}. Both rest the possibility of a
+positive $\kappa$ on \citet{grossman1980impossibility}: prices cannot reveal everything
+that costly research finds, and the surplus is competed down to the cost of the research.
+
+% ---------------------------------------------------------------------------
+\subsection{Pricing: which consensus, and what transfers}
+\label{sec:pricing}
+Assumption~\ref{ass:info} lets the analyst observe $m$, the consensus in the price. The KPI
+notes study an analyst who grades herself against the published consensus $m^{\pub}$
+instead. Half of their model \eqref{eq:whisper} follows from Assumption~\ref{ass:info}:
+$W=m-m^{\pub}$ is known to the market and $N=v-m$ is independent of what the market knows
+by (K1), so $W$ and $N$ are uncorrelated. That orthogonality, which Anderson assumes, is
+rational pricing of the release. The other half is a further assumption: the announcement
+return is $\psi N+\eps$ with $\eps$ uncorrelated with $W$ and $N$. It rules out a reaction
+that depends on the whisper gap or on who holds the stock, and
+Section~\ref{sec:disagree} returns to it.
+
+\paragraph{Anderson's cancellation \src.} Let the forecaster recover the whisper exactly,
+$F=W$. Then $a=\sqrt{\omega}$ and $b=\psi\sigma_N^{2}/(\sigma_S\sigma_Y)$ are both positive,
+yet $\Cov(F,Y)=0$, so $r=0$ and $\Delta=-ab$ \KS[\S2.3]. In the calibration that \KS{}
+reports ($\sigma_W^{2}=0.25$, $\sigma_N^{2}=0.75$, $\psi=1$, $\sigma_\eps^{2}=2.765625$) the
+legs are $0.5$ and $0.4$, the product is $0.2$, and the partial correlation is $q=-0.252$.
+Holding the surprise fixed, a higher forecast means a higher whisper and a smaller
+innovation, hence a worse return. A real forecaster is not a pure whisper. The next result places her between the whisper and the news.
+
+\begin{proposition}[{Three Bayesian forecasters \deduc}]
+\label{prop:forecasters}
+Assume \eqref{eq:whisper} and Assumption~\ref{ass:info}, with $W,N,\eps_a,\eps$ jointly
+normal and independent, and write $\sigma_a^{2}=1/\tau_a$, so that
+$\kappa=\sigma_N^{2}/(\sigma_N^{2}+\sigma_a^{2})$. Consider three users of the same signal
+$s$.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{Blind.} She sees $m^{\pub}$ and $s$ but not $m$, and reports
+$F_0=\E[S\mid s-m^{\pub}]$. Then $a_0^{2}=\sigma_S^{2}/(\sigma_S^{2}+\sigma_a^{2})$,
+$r_0=a_0b$, $q=0$ and $\tau=1$.
+\item[\textup{(b)}] \textup{Whisper-aware, plug-in.} She also sees $m$ and reports the
+best forecast of the surprise, $F_1=\E[S\mid m,m^{\pub},s]=W+\kappa(s-m)$. Then
+\begin{equation}
+a_1^{2}=\omega+\kappa(1-\omega),\qquad r_1=\frac{\kappa\,b}{a_1},\qquad
+\tau=\frac{\kappa}{a_1^{2}} .
+\label{eq:kappatau}
+\end{equation}
+\item[\textup{(c)}] \textup{Whisper-aware, stripped.} She reports $F_2=F_1-W=\kappa(s-m)$.
+Then $r_2=b\sqrt{\kappa/(1-\omega)}$, the largest correlation with $Y$ attainable from
+$(m,m^{\pub},s)$.
+\end{enumerate}
+Moreover $a_0\le a_1$ and $r_1\le r_0\le r_2$, strictly when $0<\omega<1$ and $0<\kappa<1$.
+For any forecast that is calibrated in the sense $\Cov(F,S)=\Var(F)$, the loading on the
+innovation is $\gamma_N=\tau\cdot a^{2}=ra/b$. The loading equals $\kappa$ for forecasters
+\textup{(b)} and \textup{(c)}, who know $m$. For the blind forecaster it is $a_0^{2}$,
+which exceeds $\kappa$ by the factor $(1-\omega a_0^{2})/(1-\omega)$.
+\end{proposition}
+\begin{proof}
+Since $s-m^{\pub}=S+\eps_a$ and $s-m=N+\eps_a$: (a) $F_0=k_0(S+\eps_a)$ with
+$k_0=\sigma_S^{2}/(\sigma_S^{2}+\sigma_a^{2})$, so $\Var(F_0)=\Cov(F_0,S)=k_0\sigma_S^{2}$ and
+$a_0^{2}=k_0$; also $\Cov(F_0,Y)=k_0\psi\sigma_N^{2}$, whence
+$r_0=\sqrt{k_0}\,\psi\sigma_N^{2}/(\sigma_S\sigma_Y)=a_0b$. (b)
+$\Var(F_1)=\sigma_W^{2}+\kappa^{2}(\sigma_N^{2}+\sigma_a^{2})=\sigma_W^{2}+\kappa\sigma_N^{2}
+=\Cov(F_1,S)$, so $a_1^{2}=\Var(F_1)/\sigma_S^{2}=\omega+\kappa(1-\omega)$; and
+$\Cov(F_1,Y)=\kappa\psi\sigma_N^{2}$ gives $r_1=\kappa b/a_1$. (c) $\Var(F_2)=\kappa\sigma_N^{2}$
+and $\Cov(F_2,Y)=\kappa\psi\sigma_N^{2}$ give $r_2=\sqrt{\kappa}\,\psi\sigma_N/\sigma_Y=
+b\sqrt{\kappa}\,\sigma_S/\sigma_N$; it is maximal because
+$\E[Y\mid m,m^{\pub},s]=\psi F_2$. For the ordering normalize $\sigma_S^{2}=1$, so that
+$\sigma_N^{2}=1-\omega$, $k_0=1/(1+\sigma_a^{2})$ and
+$\kappa=(1-\omega)/(1-\omega+\sigma_a^{2})$. Then $r_0^{2}/b^{2}=1/(1+\sigma_a^{2})$ and
+$r_2^{2}/b^{2}=1/(1-\omega+\sigma_a^{2})$, which gives $r_0\le r_2$. The inequality $r_1\le
+r_0$ is $\kappa^{2}(1+\sigma_a^{2})\le\omega+\kappa(1-\omega)$; since
+$\kappa\sigma_a^{2}=(1-\omega)(1-\kappa)$ the left side is
+$\kappa^{2}+\kappa(1-\omega)(1-\kappa)$, and the inequality reduces to $\kappa^{2}\omega\le\omega$.
+Next, $a_0\le a_1$ because $F_1$ conditions on more. For a calibrated forecast
+$\bar\gamma=\Cov(F,S)/\Var(S)=\Var(F)/\Var(S)=a^{2}$ in \eqref{eq:tau}, so
+$\gamma_N=\tau\bar\gamma=\tau\cdot a^{2}$. The loadings are read off the forecasts: $\kappa$ on $N$
+in $F_1$ and $F_2$, and $k_0$ on both $W$ and $N$ in $F_0$; with $\sigma_S^{2}=1$,
+$k_0/\kappa=(1-\omega+\sigma_a^{2})/\bigl((1-\omega)(1+\sigma_a^{2})\bigr)=(1-\omega k_0)/(1-\omega)$.
+\end{proof}
+
+\begin{example}
+\label{ex:forecasters}
+In Anderson's calibration, give the analyst a signal with $\sigma_a^{2}=3$, so that
+$\kappa=0.2$. Table~\ref{tab:forecasters} lists the four forecasters. The first two have
+the same accuracy against the published consensus and return correlations of $0$ and
+$0.20$. Learning the whisper raises accuracy from $0.50$ to $0.63$ and \emph{lowers} the
+return correlation from $0.20$ to $0.13$, unless the whisper is subtracted, in which case
+it rises to $0.21$. The last column is the loading on the innovation. It equals
+$\kappa=0.20$ for the two forecasters who know the whisper and $0.25$ for the one who does
+not.
+\end{example}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Forecaster & $F$ & $a=\corr(F,S)$ & $r=\corr(F,Y)$ & $\tau=r/(ab)$ & $\gamma_N=\tau\cdot a^{2}$ \\
+\midrule
+Whisper only (Anderson) & $W$ & $0.500$ & $0$ & $0$ & $0$ \\
+Blind & $k_0(S+\eps_a)$ & $0.500$ & $0.200$ & $1$ & $0.250$ \\
+Whisper-aware, plug-in & $W+\kappa(N+\eps_a)$ & $0.632$ & $0.126$ & $0.50$ & $0.200$ \\
+Whisper-aware, stripped & $\kappa(N+\eps_a)$ & $0.387$ & $0.207$ & $1.33$ & $0.200$ \\
+\bottomrule
+\end{tabular}
+\caption{Proposition~\ref{prop:forecasters} in Anderson's calibration ($\omega=0.25$,
+$b=0.4$) with $\kappa=0.2$. Closed forms; a Monte Carlo check is in Table~\ref{tab:checks}.}
+\label{tab:forecasters}
+\end{table}
+
+The proposition is the title of \KS{} as a theorem: a better forecast of the surprise can be
+a worse predictor of the return. It also ties the two halves of the corpus together. For a
+forecaster who knows the market's expectation, \eqref{eq:kappatau} says that the transfer
+ratio \KP{} proposes to measure is the information share of \Ftwo{} divided by the forecast's
+$R^{2}$ against the published consensus,
+\[
+\kappa=\tau\cdot a^{2}\qquad\text{(forecasters (b) and (c))}.
+\]
+For any calibrated forecast the product $\tau\cdot a^{2}$ is the loading $\gamma_N$, and the
+return correlation is $r=\gamma_N\,b/a$. The loading is the information share only when the
+forecaster can tell the priced part from the unpriced. The blind forecaster cannot. She
+spreads one signal over $W+N$ and loads on $N$ with the weight appropriate to the larger
+variance, so her $\tau\cdot a^{2}$ is $0.25$ against $\kappa=0.20$, and her forecast's
+$R^{2}$ about the innovation is lower still, $k_0(1-\omega)=0.19$. Accuracy $a$ is what the
+forecaster sees; the loading $\gamma_N$ is what the return pays for; $\tau$ is the exchange
+rate between them.
+
+\begin{remark}[{The right intermediate variable \deduc}]
+\label{rem:sufficient}
+By Proposition~\ref{prop:transfer} the product rule $r=ab$ holds exactly when the part of
+the return not explained by the intermediate variable is uncorrelated with the forecast.
+The surprise fails this test: with $\beta$ the regression coefficient of $Y$ on $S$, the
+residual $Y-\beta S$ loads on $-W$, which the forecast contains. The
+innovation passes it: $\corr(F,Y)=\corr(F,N)\corr(N,Y)$ whenever $\Cov(F,\eps)=0$, because
+then $\Cov(F,Y)=\psi\Cov(F,N)$. In the example of \KS[\S2.3], $F=W+0.2N$, the chain
+through $N$ gives $0.327\times0.462=0.151$, which is the reported $r$, while the chain
+through $S$ gives $0.756\times0.4=0.302$. Skill transfers by multiplication through the
+unpriced innovation and not through the consensus surprise. This is the structural reason
+for the first priority of \KP[\S3]: grade forecasts against the market's expectation. It
+also locates the assumption of \citet{paleologo2026ictc} that forecast and return are
+uncorrelated given the KPI. That note's example, earnings less the analyst consensus, is
+the surprise $S$. The assumption holds for $N$, and for $S$ only if nothing is priced or the
+forecast loads equally on the priced and the unpriced part
+(Proposition~\ref{prop:forecasters}(a)).
+\end{remark}
+
+\begin{remark}[{The range of the transfer ratio \deduc}]
+\label{rem:taurange}
+From \eqref{eq:tau}, a forecaster who cannot tell the priced from the unpriced part has
+$\gamma_W=\gamma_N$ and $\tau=1$; a forecaster of pure news has $\gamma_W=0$ and
+$\tau=1/(1-\omega)>1$. So $\tau=1$ is the benchmark of an uninformed \emph{allocation} of
+skill, not a ceiling. Nor is $b$ a ceiling for $r$: forecaster (c) of
+Proposition~\ref{prop:forecasters} has $r_2>b$ whenever $\kappa>1-\omega$. The share of a forecast's covariance with the surprise that comes
+from the innovation is $\tau(1-\omega)$ \KP[\S1], and it is this product that lies between
+0 and 1 when both loadings are nonnegative. The ratio is negative when the loading on the
+innovation is: one of the six KPI cells of \KP[Table~1] has $\tau=-0.13$, not distinguishable
+from zero. So $\tau$ is a ratio of loadings and not a variance share.
+\end{remark}
+
+\paragraph{Three clocks \src{} \KP[\S2].} A pre-release forecast can pay in three ways. It
+can be \emph{different}: it holds part of $N$ and is paid at the release. It can be
+\emph{early}: it sees $W$ before the price does and is paid between the forecast date and
+the release. It can be a \emph{yardstick}: after the release it says how much of $S$ was
+expected, and it pays only if the price has not finished adjusting. The yardstick is
+visible in the reported moments: the standardized regression of the return on both scores
+is $0.534\,o-0.216\,x$ \KS[\S3.4], so that for a given realized score a higher forecast is worse news. That coefficient explains the reaction and is not a trading rule.
+
+\paragraph{The clocks in the identity \deduc.} What follows is our reading and not \KP's. In
+Proposition~\ref{prop:anatomy}(b) all three routes are the first term, the expected revision
+of the consensus, collected on three different dates. The reading also suggests what
+$\omega$ is: the share of the variance of $v-m^{\pub}$ that is in the price on the eve of the
+release. If the published consensus were the market's belief at an earlier date, $\omega$
+would be a recognition share in the sense of Section~\ref{sec:recognition}, measured from
+that date to the eve of the release, and ``priced in'' and ``recognized'' would be one
+variable at two dates. \KP[\S3] conjectures something else about the reported accuracy: that
+much of it is persistence in the size of a firm's habitual beat, which the market prices in
+the names it follows. That part of $\omega$ is a standing bias of the published number and
+not information that arrived between two dates. So $\omega$ mixes staleness with bias, and
+only the first is recognition.
+
+\paragraph{Data and the whisper \src{} \KP[\S2], \Ftwo.} \KP{} reports that after a
+vendor of satellite data begins to cover a retailer, less of the earnings-window return
+arrives at the announcement while sell-side forecast errors do not change
+\citep{bonelli2023displaced}: information enters the price and not the published consensus,
+which raises $\omega$. \Ftwo{} cites a finding that pulls $\omega$ the other way: cheap
+short-horizon data made analysts' short-term forecasts more informative and their long-term
+forecasts less \citep{dessaint2024alternative}, so the published consensus itself improved.
+The two agree on what matters for the first link, and the inference is ours: the market's
+precision about near-term numbers has risen, which lowers $\kappa$ there.
+
+\paragraph{Design responses \src{} \KS[\S3], \KP[\S3].} The notes turn the analysis into
+rules for building and grading a forecasting system. Four carry the argument.
+
+(i) \emph{Establish a floor.} Compare the forecast-fed score with the same model fed missing
+values in place of forecasts, and with a direct model of the return on pre-release
+information with and without the forecasts.
+
+(ii) \emph{Fit the return map on the forecasts that are served, not on realized inputs.} For
+one predictor and squared loss, with $\beta=\Cov(S,Y)/\Var(S)$ and
+$\theta=\Cov(F,Y)/\Var(F)$,
+\begin{equation}
+\MSE(\beta F)-\MSE(\theta F)=(\beta-\theta)^{2}\,\Var(F)\ge0 .
+\label{eq:mos}
+\end{equation}
+The left side is the cost of plugging a forecast into a map estimated on realized surprises
+instead of regressing the outcome on the forecast itself. Meteorologists call the first the
+perfect-prognosis method and the second model output statistics \citep{marzban2006mos}. In
+the calibration of Table~\ref{tab:forecasters}, by our calculation, $\beta=0.75$. The pure
+whisper has $\theta=0$, and plugging it in adds $0.75^{2}\times0.25=0.14$ to a return
+variance of $3.52$. The whisper-aware plug-in forecaster has $\theta=0.375$ and a penalty
+of $0.056$. The blind forecaster has $\theta=\beta$ and no penalty.
+
+(iii) \emph{Rebuild the benchmark in layers} $\widehat W_0,\dots,\widehat W_4$, starting from the
+published consensus and adding the firm's habitual beat, revisions, the pre-forecast
+return, and other investors' estimates; grade the forecast on $S-\widehat W_k$. This is the
+operational form of Remark~\ref{rem:sufficient}.
+
+(iv) \emph{Measure transfer within strata of investor attention, on events after the
+forecasting model's training cutoff.} Language models recall their training period
+\citep{lopezlira2025memorization,gao2026detecting}. And composition alone can lower a
+pooled ratio: with complete transfer inside every stratum, the pooled ratio is one plus the
+covariance across strata of the two legs, divided by the product of their means. It is
+below one when the forecast is accurate where the surprise matters little.
+
+Two further rules are left to the notes: when to keep an intermediate target, such as the
+``teacher'' of \KS[\S3.3], an offline calibration of the realized-input score that a
+pre-release model is trained to predict; and how to compare candidates in pairs
+(Section~\ref{sec:swordfish}). The limits of all of them are those of the whisper model,
+discussed in Section~\ref{sec:disagree}.
+
+\paragraph{The inverse problem and identification \src{} \Asixtwo; \deduc.} The essays' reverse-valuation problem
+is the same difficulty for a whole firm. \Asixtwo[``What the price already pays for''] gives
+the example. A retailer's price can be justified if new stores earn a premium over their
+cost of capital and existing stores keep their margins. An analyst who visits stores finds
+that sales at the new locations come from customers of nearby branches. The finding changes
+the economics of the whole rollout, and a more accurate estimate of next quarter's reported
+sales ``could miss the point entirely.'' It is Proposition~\ref{prop:forecasters} without
+the algebra: accuracy about the reported number is not the scarce input, and knowledge of
+which assumption the price rests on is.
+
+The pricing equation shows that the inverse problem is harder than the essays say; this part is ours.
+Equation~\eqref{eq:pricing} reveals the sum $\Ebar_t[p_{t+1}]+\lambda u_t$. Any reallocation
+between the two terms leaves the price unchanged, and by Proposition~\ref{prop:anatomy}(a)
+the same holds for the three components of the level. Beliefs and pressure are not
+identified from a price, whatever valuation model is inverted. \Ftwo{} makes the point as a
+remark (``Nobody can say what is `priced in' without a view on who has been buying'').
+Identification needs one of three additions: data on beliefs, such as surveys or
+crowdsourced estimates; data on quantities with a source of exogenous variation; or the
+dynamic signature, since the components close on different clocks
+(Section~\ref{sec:identity}).
+
+% ---------------------------------------------------------------------------
+\subsection{Recognition: how much of a view the horizon pays}
+\label{sec:recognition}
+The essays leave free the fraction of a view that is paid within the holding period:
+$1-e^{-\kAsix h}$ in \Asix, $\kCH{h}$ in \CH, $\beta$ in \Ftwo, 25\% in the permit example of
+\Asixtwo. The next result identifies it.
+
+\begin{proposition}[{Recognition share \deduc}]
+\label{prop:recognition}
+At date $t$ the market's belief about $v$ has mean $m$ and variance $\sigma_m^{2}$, and the
+price is $m$ (premium and pressure are held fixed). Before the analyst sells at $t+h$ a
+public signal $y$ arrives, and the price becomes the market's updated mean
+$p_{t+h}=\E^{M}[v\mid y]$. Suppose (i) the update is linear in the signal,
+$\E^{M}[v\mid y]=m+b_M(y-\E^{M}[y])$, and (ii) the analyst and the market agree on the
+conditional mean of the signal, $\E[y\mid v]=c_0+c_1v$. Write $x=\E^A_t[v]-m$ for the
+analyst's view. Then
+\begin{equation}
+\E^A_t[p_{t+h}]-p_t=\rec_h\,x,\qquad
+\rec_h=\corr_M(v,y)^{2}=\frac{\Var_M\bigl(\E^M[v\mid y]\bigr)}{\Var_M(v)} ,
+\label{eq:recognition}
+\end{equation}
+where the subscript $M$ denotes moments under the market's belief.
+\end{proposition}
+\begin{proof}
+By (i), $\E^A_t[p_{t+h}]-m=b_M(\E^A_t[y]-\E^M[y])$. By (ii), $\E^A_t[y]-\E^M[y]=c_1x$ and
+$\Cov_M(v,y)=c_1\sigma_m^{2}$, so $b_M=\Cov_M(v,y)/\Var_M(y)=c_1\sigma_m^{2}/\Var_M(y)$.
+The product is $c_1^{2}\sigma_m^{2}x/\Var_M(y)=\corr_M(v,y)^{2}x$. The second expression for
+$\rec_h$ follows from $\Var_M(\E^M[v\mid y])=b_M^{2}\Var_M(y)$.
+\end{proof}
+
+Condition (i) holds when $(v,y)$ are jointly normal and whenever the signal is binary;
+condition (ii) holds in the Gaussian case $y=v+\text{noise}$ and whenever the payoff is
+binary. The share is computed under the market's prior and is therefore the
+same for every analyst. It is the market's own $R^{2}$: the fraction of its uncertainty
+about the payoff that the horizon's public information resolves.
+
+Outside the two conditions the result can fail in sign. Let the payoff be 0, 1 or 3 with
+equal probabilities under the market's belief, and let a signal fire with probability $0.9$
+when the payoff is 1 and $0.1$ otherwise. The price is $1.33$ before the signal, $1.09$ if
+it fires and $1.47$ if it does not. An analyst with probabilities $(0.6,0.1,0.3)$ values
+the stock at $1.00$, a view of $-0.33$. She gives the signal an 18\% chance against the
+market's 37\%, and so expects the price to rise by $0.07$. Condition (ii) fails because the
+probability of the signal is not linear in the payoff. A bearish view of value coexists
+with a bullish view of the next price, with no strategic motive anywhere in the model.
+
+The four parametrizations of the sources are instances. For a Gaussian signal of precision
+$\tau_y$, $\rec_h=\tau_y/(\tau_m+\tau_y)$, the $\beta$ of \Ftwo; its example of a \$6 view
+on a stock about which the market's uncertainty is \$10 pays \$3 at an earnings report with
+\$10 of noise and \$0.60 at a data point three times as noisy. For a binary signal of
+accuracy $\varsigma$ and a market at even odds, $\rec_h=(2\varsigma-1)^{2}$; with
+$\varsigma=0.75$ this is $0.25$, and $0.25\times\$6=\$1.50$ is the permit example of
+\Asixtwo. Combining \eqref{eq:recognition} with Proposition~\ref{prop:kappa}(a) and
+Remark~\ref{rem:skill} gives one product in four notations \deduc,
+\begin{equation}
+\alpha^A_{t,h}=\rec_h\cdot\kappa\cdot(s-m)
+\qquad\Bigl[\;=\kCH{h}\,\lCH\,\DCH\ \text{in \CH};\quad=\beta\,d\ \text{in \Ftwo};\quad
+=(1-e^{-\kAsix h})\,g_t\ \text{in \Asix}\Bigr],
+\label{eq:product}
+\end{equation}
+valid when beliefs are first-order and pressure is constant, so that the gap is the view
+($g_t=x$; \Ftwo{} writes the view as $d$). The first factor belongs to the market and the
+calendar, the second to the analyst.
+
+\paragraph{The shape of recognition over time \deduc.} If public signals arrive in sequence
+and the $j$-th corrects a share $\rec_{(j)}$ of what remains of the market's error at date
+$t$, then $\rec_h=1-\prod_{j=1}^{h}(1-\rec_{(j)})$. Two cases bracket the essays'
+assumptions. If $v$ is a \emph{fixed fact} about which public precision $\iota$ arrives each
+period, then $\rec_{(j)}=\iota/(\tau_m+\iota j)$ and
+\begin{equation}
+\rec_h=\frac{\iota h}{\tau_m+\iota h}.
+\label{eq:hyperbolic}
+\end{equation}
+Recognition is hyperbolic, with half-life $\tau_m/\iota$: the time it takes public
+information to double the market's precision. The remainder decays like $1/h$, because a
+market that grows confident updates less. Suppose instead that value follows a \emph{moving
+state}, a random walk that the market observes each period with noise. Once the market has
+watched for a while, its best estimate moves by a constant fraction $\bar\rec$ of each
+period's surprise. This is the constant gain of the steady-state Kalman filter,
+$\bar\rec=\bigl[-q+\sqrt{q^{2}+4q}\,\bigr]/2$, where $q$ is the variance of the state's
+shocks divided by the variance of the observation noise. An analyst who knows the current
+state expects the market's estimate to close a fraction $\bar\rec$ of the remaining
+distance each period, so $\rec_h=1-(1-\bar\rec)^{h}$. This is the exponential form of
+\Asix{} with $\kAsix=-\ln(1-\bar\rec)$. In this case the share is of the market's error
+about the current state, which is what the analyst's view is about. It is not the market's
+$R^{2}$ about a payoff several periods ahead, which also depends on shocks that nobody has
+seen; condition (ii) of Proposition~\ref{prop:recognition} fails there, and $\bar\rec$ is
+the market's $R^{2}$ about next period's state. The two shapes agree at the half-life and differ in the tail: after
+three half-lives the exponential has closed $87.5\%$ and the hyperbola $75\%$
+(Figure~\ref{fig:profiles}). The illustrative values of \CH, 10\% at two quarters and 90\%
+at five years, cannot both come from one constant rate of public learning: on the hyperbola
+\eqref{eq:hyperbolic} they imply half-lives of $4.5$ and $0.56$ years, and on the
+exponential $3.3$ and $1.5$ years. Taken literally they describe recognition that
+accelerates, the shape derived in Section~\ref{sec:beauty}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.74\textwidth, height=0.36\textwidth,
+  xmin=0, xmax=6, ymin=0, ymax=1.02,
+  xlabel={Periods held, $h$}, ylabel={Share of the initial gap closed},
+  xtick={0,1,2,3,4,5,6}, ytick={0,0.25,0.5,0.75,1},
+  axis lines=left, tick style={black!60}, grid=major, grid style={black!10},
+  label style={font=\small}, tick label style={font=\small},
+  clip=false]
+\addplot[black, thick, domain=0:6, samples=80] {x/(1+x)};
+\addplot[black, thick, dashed, domain=0:6, samples=80] {1-2^(-x)};
+\addplot[black, thick, densely dotted, mark=*, mark size=1.6pt, mark options={solid}]
+  coordinates {(0,0) (1,0.0159) (2,0.0476) (3,0.1111) (4,0.2381) (5,0.4921) (6,1)};
+\node[font=\footnotesize, anchor=west, fill=white, inner sep=1.5pt] at (axis cs:0.25,0.93) {moving state, $1-2^{-h}$ (dashed)};
+\node[font=\footnotesize, anchor=west, fill=white, inner sep=1.5pt] at (axis cs:1.75,0.56) {fixed fact, $h/(1+h)$ (solid)};
+\node[font=\footnotesize, anchor=west, fill=white, inner sep=1.5pt] at (axis cs:0.85,0.25) {resale rounds, $(2^{h}-1)/63$ (dotted)};
+\end{axis}
+\end{tikzpicture}
+\caption{Three recognition profiles. Solid: Bayesian learning from public news about a
+fixed fact, equation \eqref{eq:hyperbolic} with a half-life of one period. Dashed:
+constant-gain learning about a moving state. Dotted with markers: the higher-order example
+of Section~\ref{sec:beauty} with $\mu=1/2$ and six rounds to the payoff, in which no news
+arrives and the gap closes as resale rounds run out. Illustrative, not data.}
+\label{fig:profiles}
+\end{figure}
+
+\subsubsection{The beauty contest: recognition when others must resell}
+\label{sec:beauty}
+Proposition~\ref{prop:recognition} lets the price equal the market's own belief about $v$.
+When holders must resell before $v$ is known, the price is the iterated belief
+$\Ebar^{(k)}_t[v]$ of \eqref{eq:iterated}, and by \eqref{eq:lie-fails} that is a different
+object. \Ftwo{} computes it in a stripped-down version of the example of
+\citet{allen2006beauty}.
+
+\paragraph{The example \src{} \Ftwo[``The beauty contest''].} Every investor sees a public
+signal $y=v+\eta$ of precision $\tau_y$ and a private signal of precision $\tau_x$ whose
+noise is independent across investors; the prior is flat and investors do not learn from
+the price. Each forecast of $v$ weights the two signals by their precisions, and averaging
+washes out the private noise:
+\[
+\Ebar[v]=(1-\mu)\,y+\mu\,v,\qquad\mu=\frac{\tau_x}{\tau_x+\tau_y}.
+\]
+Now each investor forecasts that average. She knows $y$; she must forecast $v$, and her
+forecast of $v$ again puts only weight $\mu$ on what is private to her. Averaging again
+gives weight $\mu^{2}$ on the truth, and after $k$ rounds
+\begin{equation}
+\Ebar^{(k)}[v]=(1-\mu^{k})\,y+\mu^{k}\,v .
+\label{eq:muk}
+\end{equation}
+Each round of asking what others think discards a fraction $1-\mu$ of the private
+information. Equation~\eqref{eq:muk} is the lemma of \citet[Section~I.D]{morris2002social}
+on repeated average expectations, which \Ftwo{} reaches through the example of
+\citet{allen2006beauty}. In the full model, where investors also learn from prices,
+\citeauthor{allen2006beauty} prove that until the final date the mean price is further from
+the fundamental than the average investor's own estimate, that the weight on the truth
+rises as the payoff date approaches, and that the bias weakens when investors are
+long-lived (as cited by \Ftwo{} and \Asix).
+
+Three consequences follow from \eqref{eq:muk}. First, the wedge of
+Definition~\ref{def:gap} has a closed form, by our calculation \deduc,
+\begin{equation}
+B=(\mu-\mu^{k})(y-v).
+\label{eq:wedge}
+\end{equation}
+It has the sign of the public signal's error and mean zero. Second, recognition is
+\emph{back-loaded}. An analyst who knows $v$ faces a gap $(1-\mu^{k})(v-y)$ and expects to
+earn $\mu^{k-1}(1-\mu)(v-y)$ over the next round. With $\mu=\half$ and four rounds left
+the fractions of $v-y$ earned are $1/16$, $1/8$, $1/4$ and $1/2$ \Ftwo. The profile is
+convex in time, where the Bayesian profiles above are concave (Figure~\ref{fig:profiles}); the comparison is ours.
+A correct view of value with no mechanism to move the consensus has almost no alpha at a
+short horizon, and the question to ask of a slow position is whether its gap is closing
+with the news or with the calendar. Third, what moves the price before the end is new
+public information, which every investor knows every other investor has seen. A scheduled
+public signal converts a view about $v$ into a view about the next consensus, and \Ftwo{}
+identifies this with the ``trigger event'' that \citet{steinhardt2001nobull} demanded of
+every thesis.
+
+\Ftwo{} adds three results that bound the game, the second of which \CH{} also cites. In
+the laboratory version of the contest, subjects reason one or two steps from a focal
+starting point, and the winning entry is one step ahead of the crowd, not at the
+equilibrium \citep{nagel1995unraveling}. Investors who know a price is too high may
+rationally hold, because a correction needs coordinated selling
+\citep{abreu2003bubbles}. And where shorting is costly, pessimists are missing from the
+average $\Ebar_t$ altogether \citep{miller1977risk,stambaugh2012short}.
+
+\CH[\S4] presents the idea through the static game of \citet{morris2002social} and a
+strategic weight that it calls beauty-contest intensity. It cites the dynamic model beside
+the game and does not connect them. The connection is in Morris and Shin's own paper. In
+the example above, information does not change from one date to the next, so the iterated
+expectation of Definition~\ref{def:iter} over $k$ dates and the $k$-fold iteration of one
+date's average-expectation operator are the same object, $\Ebar^{(k)}[v]$.
+
+\begin{proposition}[{The static weight as a mixture of iterated expectations \src{}
+\citet[Section~I.D]{morris2002social}; proof \recon}]
+\label{prop:geometric}
+In the example above, let each investor choose a target
+$\vhat_i=(1-\xi)\E_i[v]+\xi\,\E_i[\bar{\vhat}]$, where $\bar{\vhat}$ is the average target and
+$0\le\xi<1$. In equilibrium
+\begin{equation}
+\bar{\vhat}=(1-\xi)\sum_{k\ge1}\xi^{k-1}\,\Ebar^{(k)}[v]=(1-w_\xi)\,y+w_\xi\,v,\qquad
+w_\xi=\frac{(1-\xi)\mu}{1-\xi\mu}=\frac{\tau_x(1-\xi)}{\tau_y+\tau_x(1-\xi)} ,
+\label{eq:geometric}
+\end{equation}
+where $\Ebar^{(k)}[v]=(1-\mu^{k})y+\mu^{k}v$ as in \eqref{eq:muk}.
+\end{proposition}
+\begin{proof}
+Averaging the best responses gives $\bar{\vhat}=(1-\xi)\Ebar[v]+\xi\,\Ebar[\bar{\vhat}]$.
+Substituting the equation into itself $k$ times leaves a remainder of $\xi^{k}$ times a
+$k$-fold average expectation of $\bar{\vhat}$, which vanishes as $k$ grows for the linear
+strategies considered here; what is left is the series. By \eqref{eq:muk} the weight on
+$v$ is $(1-\xi)\sum_{k\ge1}\xi^{k-1}\mu^{k}=(1-\xi)\mu/(1-\xi\mu)$, and inserting
+$\mu=\tau_x/(\tau_x+\tau_y)$ gives the last expression. \citeauthor{morris2002social} show
+that the equilibrium is unique.
+\end{proof}
+
+The right-hand side of \eqref{eq:geometric} is the pricing formula of \CH, whose
+$\alpha,\beta,r$ are $\tau_y,\tau_x,\xi$ here. In the calibration of \CH, $\xi=0.85$ and
+private research twice as precise as the public signal ($\mu=2/3$), the weight on the truth
+is $w_\xi=0.23$, and the average target puts 77\% on the public signal against the 33\% of a
+Bayesian, as \CH{} reports.
+
+\paragraph{The intensity read as a resale probability \deduc.} \CH{} motivates the weight in
+words: the average valuation ``governs short-term resale prices,'' and the weight rises as
+horizons shrink. The left-hand side of \eqref{eq:geometric} lets the motivation be stated
+exactly, and shows its limits.
+Take the demands of Assumption~\ref{ass:market} with zero net supply and no pressure, so
+that the price is the average expectation of what a holder receives next period. Each
+period the stock pays $v$ and the game ends with probability $1-\xi$; otherwise it is
+resold to a new cohort whose signals have the same precisions. Suppose forecasts use the
+public and the private signals and not the current price. Then
+\[
+p=(1-\xi)\,\Ebar[v]+\xi\,\Ebar[p'] ,
+\]
+where $p'$ is the next price, and the stationary solution is the series in
+\eqref{eq:geometric}: a mixture of the iterated expectations \eqref{eq:muk} over a
+geometrically distributed number of resale rounds. On this reading the intensity is the
+probability of having to resell before fundamentals pay, and $1/(1-\xi)$ is the expected
+number of rounds. In the calibration of \CH{} that is $6.7$ rounds, and a fixed horizon of
+$3.6$ rounds in \eqref{eq:muk} gives the same weight.
+
+The reading is an interpretation and not an equivalence, for two reasons. First, it needs
+forecasts that ignore the current price. In a stationary chain the next price is the same
+function of $(y,v)$ as today's. A holder who used the price she trades at to forecast the
+next one would know that $p'=p$, and the equation would give $p=\Ebar[v]$, with weight $\mu$
+on the truth and no wedge. One who also used the price to infer $v$ would learn it exactly,
+since nothing in this example adds noise to the price. The wedge survives when prices
+reveal only part of what investors know, as in the model of \citet{allen2006beauty} with
+noisy supply. Second, \citeauthor{morris2002social} give their game a market
+interpretation of their own (their Section~I.E, an island economy in the manner of Lucas
+and Phelps), in which the weight is fixed by the slopes of supply and demand and is not a resale probability. What the game, the resale chain and the dynamic model share is the mechanism:
+weight moves from private to public information whenever a decision depends on the average
+belief of others.
+
+Three points in the account of \CH{} need qualification. (1) \CH{} calls the average
+target ``the market-clearing price.'' As a statement about stock prices this is an analogy,
+and the resale reading shows what must be assumed to make it more: holders who cannot
+learn from the price they trade at. (2) \CH{} illustrates the wedge
+with a stock that ``can trade at \$120 even when the average investor in the market
+privately believes its fundamental value is \$80.'' In its own calibration the wedge is
+$[\xi\mu(1-\mu)/(1-\xi\mu)](y-v)=0.44\,(y-v)$, so a \$40 wedge requires a public signal that
+overstates value by \$92: a signal of \$141 on a stock worth \$49. The effect is real and
+the illustration is extreme. (3) The introduction of \CH{} cites the resale-option models of
+\citet{harrison1978speculative} and \citet{scheinkman2003overconfidence} beside the wedge,
+in a ``see also,'' as if they were the same mechanism; its dossier describes the two
+separately and correctly. They are not the same. The wedge \eqref{eq:wedge} arises among
+investors with a common prior and dispersed information, is signed by the public signal's
+error, and averages zero. The resale option arises from heterogeneous priors with
+constrained short sales, and it raises the price above every investor's valuation in every
+state. \Ftwo{} keeps the two apart.
+
+\paragraph{Odds and reaction \src{} \Asixtwo, \Ftwo.} The analyst's forecast of an event and
+her forecast of the price reaction are separate skills. Index the outcomes of a public
+signal by $j$. A reference scenario that reproduces the consensus assigns probability
+$P^M_j$ to outcome $j$ and expects price $p^M_j$ after it; the analyst assigns $P^A_j$ and
+$p^A_j$. Then, exactly,
+\begin{equation}
+\Dis^A_t[p_{t+1}]=\underbrace{\sum_j\bigl(P^A_j-P^M_j\bigr)p^M_j}_{\text{different odds}}
++\underbrace{\sum_jP^A_j\bigl(p^A_j-p^M_j\bigr)}_{\text{different reaction}} .
+\label{eq:odds}
+\end{equation}
+Proposition~\ref{prop:recognition} evaluates the first sum when the reaction is Bayesian and
+its two conditions hold; the example that follows it is a case in which the first sum and
+the view have opposite signs.
+The second sum is where the wedge, positioning and reflexivity enter, and the two can be
+scored separately. Both essays cite \citet{schmidtengelbertz2025speculating} for the
+difficulty of the second forecast; \Asixtwo{} attributes to that paper a finding that a
+timing strategy based on respondents' short-term forecasts performed poorly, which this
+survey could not confirm from the published abstract.
+
+\subsubsection{Realization without recognition: cash and contract}
+\label{sec:realization}
+A gap can also close without anyone changing their mind. \Ftwo[``How the gap closes'']
+drops the terminal date. Let fair value $V_t$, the price at which a holder earns the
+required return, grow at rate $\mu_V$; let the company pay out cash at rate $\theta_cV_t$;
+let the price be $P_t=(1-\delta_t)V_t$; and let the discount close at rate $\theta_r$. The
+required return is $\mu_V+\theta_c$ and the excess return is
+\begin{equation}
+\alpha_t=(\theta_c+\theta_r)\,\frac{\delta_t}{1-\delta_t}.
+\label{eq:realization}
+\end{equation}
+The upside to fair value, $\delta_t/(1-\delta_t)$, is multiplied by the sum of two rates.
+Cash enters exactly as re-rating does, because a dollar paid out is received at par
+whatever the discount. This is the argument of \citet{treynor1976long}, which \Asix{} also
+cites, that an investor who is right about a slow idea is paid whether or not the consensus
+responds.
+
+\begin{proposition}[{The realization formula inside the gap identity \deduc}]
+\label{prop:realization}
+Under the parametrization above, the terms of \eqref{eq:a6identity} per unit of time are
+\[
+\frac{\E[dV+D]}{P\,dt}-(\mu_V+\theta_c)=(\mu_V+\theta_c)\frac{\delta}{1-\delta},\qquad
+-\frac{\E[dg]}{P\,dt}=(\theta_r-\mu_V)\frac{\delta}{1-\delta},
+\]
+and their sum is \eqref{eq:realization}.
+\end{proposition}
+\begin{proof}
+$\E[dV+D]/P=(\mu_V+\theta_c)V\,dt/((1-\delta)V)$. The dollar gap is $g=\delta V$, so
+$dg=(-\theta_r+\mu_V)\,\delta V\,dt$, and division by $P=(1-\delta)V$ gives the second
+term.
+\end{proof}
+
+The split is instructive. In the accounting of \Asix{} the payout channel sits in the
+\emph{value} term: cash and growth earned on a discounted price exceed the benchmark. The
+\emph{dollar} gap of a growing business widens at rate $\mu_V$ even when the percentage
+discount is constant, which is the caution \Asix{} attaches to its identity. Numerically,
+with a discount of 20\% the upside is 25\%. If the company pays out 4\% of value a year
+and nothing changes minds, alpha is 1\% a year; if the discount has a half-life of 17
+months ($\theta_r=0.5$) it is 13.5\% \Ftwo. A company that retains everything and is never
+re-rated pays the patient holder nothing extra, however cheap it is.
+
+Two limits are stressed by the sources. The rate $\theta_r$ is not a property of the stock;
+it is the output of everything above, and it is where most of the forecast alpha in a
+valuation model is assumed \Ftwo, \Asix. And realization by contract, of which \Asixtwo{} gives Buffett's exchange of Rockwood
+shares for cocoa beans as the cleanest example, can fail. In the cases studied by
+\citet{mitchell2002limited}, in which a parent traded below the value of its stake in a
+listed subsidiary, the link was often severed before the discrepancy closed \Asixtwo,
+\Ftwo{} (Table~\ref{tab:published}).

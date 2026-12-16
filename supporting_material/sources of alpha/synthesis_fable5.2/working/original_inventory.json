@@ -1,0 +1,107 @@
+[
+  {
+    "path": ".DS_Store",
+    "bytes": 6148,
+    "sha256": "98170241af8a4186baef168cbb092c069a38abafa2ac370ae10d2fdf27c9805b"
+  },
+  {
+    "path": "astra6/.DS_Store",
+    "bytes": 6148,
+    "sha256": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3"
+  },
+  {
+    "path": "astra6/Astra6_alpha.tex",
+    "bytes": 24983,
+    "sha256": "9723b82333a43bce8a4731b76fabc4bcbe786aa0980dee3907cd93dee1414a40"
+  },
+  {
+    "path": "astra6.2/astra6.2_alpha.tex",
+    "bytes": 26883,
+    "sha256": "1bc4e14dd4b8378dad29b701e923c3ea7b5d8498ae05854298b08d0161e1126c"
+  },
+  {
+    "path": "carbon_high/sources_of_alpha.tex",
+    "bytes": 87333,
+    "sha256": "c20a946bd10408f1b5dc420d3c7310a57a6ab07fa7a9a225bf9db6cac2a430e6"
+  },
+  {
+    "path": "fable2/main.tex",
+    "bytes": 806,
+    "sha256": "539dc92117643d07faacd8ec1bc0d366f8645723be409bbc7761e986a973b44d"
+  },
+  {
+    "path": "fable2/sources_of_alpha.bib",
+    "bytes": 15659,
+    "sha256": "cd0f079ee8a09e9bd55bfdddb829e6aea4d158406a2cf66cbc5d3329ae22667e"
+  },
+  {
+    "path": "fable2/sources_of_alpha.pdf",
+    "bytes": 125569,
+    "sha256": "78cf9b0857655dd62e4c417d4f7cb349f91a4a5fab38aaef74b8ad0ff54aeab5"
+  },
+  {
+    "path": "fable2/sources_of_alpha.tex",
+    "bytes": 37609,
+    "sha256": "13cf84901c5673f770e494c5932553820913fdec5779e5e6dabcf95a741bc6c8"
+  },
+  {
+    "path": "fable2/sources_of_alpha_presentation.html",
+    "bytes": 50210,
+    "sha256": "a807b69730aa1ee26ddd9ca0468c18a6ce427dfbaa182c693c702c6a33d88e8f"
+  },
+  {
+    "path": "fable2v2/main.tex",
+    "bytes": 807,
+    "sha256": "239a846bf21eb6fd693a925377a560907ad83e68adccdcac0ccf19fc68b52479"
+  },
+  {
+    "path": "fable2v2/sources_of_alpha.bib",
+    "bytes": 23382,
+    "sha256": "5d801af0582522e9951df8d8987c9b86c9fd4c745da7bc68cb6a6e17665d5d32"
+  },
+  {
+    "path": "fable2v2/sources_of_alpha.pdf",
+    "bytes": 164678,
+    "sha256": "815982b3010a7bb0c50ef92d31f92c0fffd3f9308309870077b8b7707ba953d9"
+  },
+  {
+    "path": "fable2v2/sources_of_alpha.tex",
+    "bytes": 56210,
+    "sha256": "2bc8f4c61d83fbf9227105b4719a4d3231ac156661079d8dada438a2a391ced8"
+  },
+  {
+    "path": "kpi-alpha-synthesis-source/README.txt",
+    "bytes": 258,
+    "sha256": "62032a290ce624a228c43b1efb138aab97e0b57c0d110fc7114f47ee3ac61321"
+  },
+  {
+    "path": "kpi-alpha-synthesis-source/forecast-protocol-focus.pdf",
+    "bytes": 101745,
+    "sha256": "0cf4688518ddecab58afef99a46aded0045215b48894dca32a59fb699fc2c190"
+  },
+  {
+    "path": "kpi-alpha-synthesis-source/forecast-protocol-focus.tex",
+    "bytes": 35747,
+    "sha256": "fc5f5af7c406ec1e1272b957c167a12c4bc1ad0153447432cc3e9cc4d6d415c1"
+  },
+  {
+    "path": "kpi-alpha-synthesis-source/kpi-alpha-synthesis.pdf",
+    "bytes": 618283,
+    "sha256": "35540e7018079dc5d5740ef1f4eb04458bbe032f2a67851a34aea213c3739605"
+  },
+  {
+    "path": "kpi-alpha-synthesis-source/kpi-alpha-synthesis.tex",
+    "bytes": 33543,
+    "sha256": "f4488a9b99d88202541c289c3c9c0da4b367ac7598fb105383d07039cb92786f"
+  },
+  {
+    "path": "kpi-alpha-synthesis-source/newcommands.tex",
+    "bytes": 21669,
+    "sha256": "59d7b59ae92a18a5d12e1eedf2092b221bd9cbb7873394148a1026426c5c076d"
+  },
+  {
+    "path": "kpi-alpha-synthesis-source/residual-correlations.png",
+    "bytes": 379452,
+    "sha256": "d9dd57406b367362f84625e8e826a9072eafcbc1db9e4bd18b57b1c954120bad"
+  }
+]

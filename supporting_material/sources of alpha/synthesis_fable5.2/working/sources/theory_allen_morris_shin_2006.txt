@@ -1,0 +1,2550 @@
+Beauty Contests and Iterated Expectations
+in Asset Markets
+Franklin Allen
+University of Pennsylvania
+
+Stephen Morris
+Princeton University
+
+Hyun Song Shin
+Princeton University
+
+
+    In a financial market where traders are risk averse and short lived and prices are
+    noisy, asset prices today depend on the average expectation today of tomorrow’s
+    price. Thus (iterating this relationship) the date 1 price equals the date 1 average
+    expectation of the date 2 average expectation of the date 3 price. This will not, in
+    general, equal the date 1 average expectation of the date 3 price. We show how this
+    failure of the law of iterated expectations for average belief can help understand the
+    role of higher-order beliefs in a fully rational asset pricing model.
+
+
+
+
+   ‘‘… professional investment may be likened to those newspaper com-
+   petitions in which the competitors have to pick out the six prettiest
+   faces from a hundred photographs, the prize being awarded to the
+   competitor whose choice most nearly corresponds to the average pre-
+   ferences of the competitors as a whole; so that each competitor has to
+   pick, not those faces which he himself finds prettiest, but those which
+   he thinks likeliest to catch the fancy of the other competitors, all of
+   whom are looking at the problem from the same point of view. It is not
+   a case of choosing those which, to the best of one’s judgement, are
+   really the prettiest, nor even those which average opinion genuinely
+   thinks the prettiest. We have reached the third degree where we devote
+   our intelligences to anticipating what average opinion expects the
+   average opinion to be. And there are some, I believe, who practise
+   the fourth, fifth and higher degrees.’’ Keynes (1936), page 156.
+
+
+We are grateful to seminar participants at LSE, Bank of England, IMF, Kellogg, Stanford, the Chicago
+accounting theory conference, the Gerzensee finance meetings, and to participants at the AFA San Diego
+meetings and our discussant Andrei Shleifer for their comments. We thank Mehul Kamdar for capable
+research assistance. We are grateful to the editor, Maureen O’Hara, and a referee for their guidance.
+Address correspondence to Hyun Song Shin, Princeton University, Bendheim Center for Finance,
+NJ 08540, or e-mail: hsshin@princeton.edu
+
+
+ The Author 2006. Published by Oxford University Press on behalf of The Society for Financial Studies. All rights
+reserved. For permissions, please email: journals.permissions@oxfordjournals.org.
+doi:10.1093/rfs/hhj036                                                  Advance Access publication March 2, 2006
+The Review of Financial Studies / v 19 n 3 2006
+
+
+
+   Keynes (1936) introduced the influential metaphor of financial markets
+as a beauty contest. An implication of the metaphor is that an under-
+standing of financial markets requires an understanding not just of market
+participants’ beliefs about assets’ future payoffs, but also an understanding
+of market participants’ beliefs about other market participants’ beliefs, and
+higher-order beliefs. Judging by how often the above passage from Keynes
+is quoted in academic and nonacademic circles, many people find the
+metaphor highly suggestive. Yet the theoretical literature on asset pricing
+has, until recently, failed to develop models that validate the role of higher-
+order beliefs in asset pricing. The purpose of our article is to illuminate the
+role of higher-order expectations in an asset-pricing context, and thereby to
+explore the extent to which Keynes’s beauty-contest metaphor is valid as a
+guide for thinking about asset prices.
+   Higher-order expectations do not make an appearance in standard
+competitive asset pricing models with a representative investor. Asset
+prices in such settings reflect the discounted expected value of payoffs
+from the asset, suitably adjusted for risk. Since we believe that the beauty-
+contest phenomenon alluded to above is consistent with competitive asset
+pricing models, our explanation must include an account of why asset
+prices in a competitive market may fail to reflect solely the discounted
+expected payoffs.
+   A key feature of the representative investor model of asset prices that
+makes higher-order expectations redundant is the martingale property of
+asset prices. The price of an asset today is the discounted expected value
+of the asset’s payoff stream with respect to an equivalent martingale
+measure, conditional on the information available to the representative
+individual today. This allows the folding back of future outcomes to the
+present in coming up with today’s price. An implication of the martingale
+property in a representative individual economy is the law of iterated
+expectations, in which the representative investor’s expectation today of
+his expectation tomorrow of future payoffs is equal to his expectation
+today of future payoffs.
+   But if there is differential information between investors so that there is
+some role for the average expectations about payoffs, the folding back of
+future outcomes to the present cannot easily be achieved. In general,
+average expectations fail to satisfy the law of iterated expectations. It is
+not the case that the average expectation today of the average expectation
+tomorrow of future payoffs is equal to the average expectation of future
+payoffs. The key observation in this article is not only that the law of
+iterated expectations fails to hold for average opinion when there is
+differential information, but that its failure follows a systematic pattern
+that gives rise to features of interest in finance.
+   Suppose that an individual has access to both private and public
+information about an asset’s payoffs, and they are of equal value in
+
+
+720
+    Beauty Contests and Iterated Expectations
+
+
+
+    predicting the asset’s payoffs. In predicting the asset’s payoffs, the indi-
+    vidual would put equal weight on private and public signals. Now sup-
+    pose that the individual is asked to guess what the average expectation of
+    the asset’s payoffs is. Since he knows that others have also observed the
+    same public signal, the public signal is a better predictor of average
+    opinion; he will put more weight on the public signal than on the private
+    signal. Thus if individuals’ willingness to pay for an asset is related to
+    their expectations of average opinion, then we will tend to have asset
+    prices overweighting public information relative to the private informa-
+    tion. Thus any model where higher-order beliefs play a role in pricing
+    assets will deliver the conclusion that there is an excess reliance on public
+    information.
+       This bias toward the public signal is reminiscent of the result in Morris
+    and Shin (2002), where the coordination motive of the agents induces a
+    disproportionate role for the public signal. Although there is no explicit
+    coordination motive in the rational expectations equilibrium, the fact that
+    the public signal enters into everyone’s demand function means that it still
+    retains some value for forecasting the aggregate demand above and
+    beyond its role in estimating the liquidation value. Another way of
+    expressing this is to say that, whereas the noise in the individual traders’
+    private signals get ‘‘washed out’’ when demand is aggregated across
+    traders, the noise term in the public signal is not similarly washed out.
+    Thus, the noise in the public signal is still useful in forecasting aggregate
+    demand and, hence, the price.
+       Grossman (1976), Hellwig (1980), and Diamond and Verrecchia (1981)
+    showed how equilibrium can be constructed when prices play an informa-
+    tional role in competitive asset markets with differential information.
+    Admati (1985) extended the analysis to a multiasset setting and showed
+    the importance of correlations between the traders’ prediction errors in
+    determining asset returns, over and above the traditional emphasis on the
+    correlation of asset returns.
+       Our main focus, however, is on the dynamic, multiperiod asset
+    pricing context with a single risky asset. Do asset prices reflect aver-
+    age opinion, and average opinion about average opinion, in the
+    manner that Keynes suggests? Our answer is a resounding ‘‘yes.’’ We
+    look at a version of the dynamic, noisy rational expectations asset
+    pricing model, of the type developed by Singleton (1987), Brown and
+    Jennings (1989), Grundy and McNichols (1989), and He and Wang
+    (1995).1 Much of the early literature has focussed on trading volume
+    and has not highlighted the role of higher-order beliefs in asset prices
+    Our purpose is to show how higher-order beliefs are reflected in asset
+
+1
+    Wang (1993) examines a model where some traders are strictly better informed than the rest, so that the
+    informed traders’ information is a sufficient statistic for the economy.
+
+
+
+
+                                                                                                     721
+    The Review of Financial Studies / v 19 n 3 2006
+
+
+
+    prices.2 Bacchetta and Van Wincoop (2002, 2004) have also examined
+    higher-order beliefs in asset pricing, and we return to a more detailed
+    description of the related work in the final section.
+       In our model, there is a single risky asset that will be liquidated at date
+    T þ 1 but is traded at dates 1 to T by overlapping generations of traders,
+    who trade when young and consume when old. Our assumption of
+    overlapping generations of traders is intended to accentuate the impor-
+    tance of short-run price movements for traders. Even for long-lived
+    traders, if they have a preference for smoothing consumption over time,
+    they will care about short-run price movements, as well as the underlying
+    fundamental value of the asset at its ultimate liquidation. For example,
+    one reason for short horizons is that individuals’ funds are managed by
+    professionals, and inefficiencies resulting from the agency problem give
+    rise to short horizons [Allen and Gorton (1993)]. In the concluding
+    section (Section 3), we discuss some of the existing literature with similar
+    conclusions. The assumption of overlapping generations is used as a
+    device to throw into sharper relief this concern for short-run prices. Our
+    motivation for making this assumption is to attempt to capture some of
+    the intuition behind Keynes’s beauty-contests metaphor, in which traders
+    are motivated to second- and third-guess other traders in order to profit
+    from short-run price movements. Our assumption of overlapping genera-
+    tions of traders makes it similar to the short-lived trader version of the
+    model examined in Brown and Jennings (1989).
+       By developing a framework of analysis that can accommodate higher-
+    order beliefs, we show how Keynes’s beauty-contest metaphor can be
+    formalized in our setting, and how it has a direct impact on asset prices.
+    There are two themes to our results.
+       . First, the mean path of prices will, in general, depart from the market
+         consensus of the expected fundamental value of the asset. Even
+         though prices result from forward-looking expectations, there is no
+         unravelling of the iterated expectations to force prices to be the same
+         as consensus expectations of fundamentals. To the extent that the
+         mean price path deviates from the consensus liquidation value, we
+         have elements of a bubble.
+       . Second, prices in a beauty contest react much more sluggishly to
+         changes in the fundamental value of the asset. Prices exhibit inertia,
+
+2
+    Although the early literature did not address higher-order beliefs explicitly, Brown and Jennings (1989)
+    did focus on asset pricing issues, showing that, in noisy rational expectations equilibria (unlike in a
+    martingale asset pricing world), past prices convey information to market participants. He and Wang
+    (1995) note (in the discussion following their Lemma 3) how their finite horizon assumption allows
+    higher-order expectations to be reduced to lower-order expectations in solving the model. Our purpose in
+    this article is to show how and why equilibrium price relationships in dynamic noisy rational expectations
+    models, such as those of Brown and Jennings (1989) and He and Wang (1995), reflect the higher-order
+    beliefs intuition of Keynes’ beauty contest metaphor.
+
+
+
+
+    722
+    Beauty Contests and Iterated Expectations
+
+
+
+          or ‘‘drift.’’ In particular, prices react more sluggishly to changes in
+          fundamentals than does the consensus fundamental value. Even as
+          traders update their views of the fundamental value, the price does
+          not react as much.
+       The second bullet point is reminiscent of the literature on the
+    apparent underreaction of asset prices over short horizons. An enduring
+    empirical regularity that has received much attention is that, over hor-
+    izons of perhaps 1 to 12 months, there is a predictable component to
+    asset returns where asset prices exhibit momentum.3 In a beauty contest,
+    prices exhibit the same outward sign of momentum or drift. Thus, even
+    though prices are forward-looking expectations of future liquidation, we
+    find considerable inertia in such forward-looking expectations.
+       The insights of this article are relevant beyond the asset pricing
+    application. The macroeconomic literature on forecasting the fore-
+    casts of others, as initiated by Townsend (1978, 1983) and Phelps
+    (1983) and developed by Sargent (1991) and others, looked at dynamic
+    models where agents follow linear decision rules, but their choices
+    depend on others’ choices and their heterogeneous expectations
+    about future realizations of economic variables. As a consequence,
+    forward-looking iterated average expectations matter. The CARA-
+    normal noisy rational expectations asset prices of this article inherit
+    both the linear decision rules and the forward-looking iterated average
+    expectations. One insight highlighted in this article is that forward-
+    looking iterated average expectations exhibit inertia. This is relevant
+    for the recently renewed interest in heterogeneous expectations in
+    macroeconomics.4 Explicit solutions for such macroeconomic models
+    are rarely possible, due to their complexity. In contrast, the questions
+    addressed in our article are sufficiently simple for us to derive a number
+    of explicit results. These results may have some bearing on the general
+    problem of the role of iterated expectations in differential information
+    economies.
+       Before launching into our asset pricing model, we provide some
+    background by examining the abstract properties of higher-order
+    expectations in Section 1. Our main asset pricing analysis follows
+    this initial discussion. We conclude in Section 3 by discussing the
+    robustness of our model to changes in assumptions (in particular,
+    relaxing the short-lived trader assumption) and relating our results
+    to some of the recent literature.
+
+
+3
+    There is a very large empirical literature. Barberis, Shleifer, and Vishny (1998) gather together some of the
+    evidence.
+4
+    For example, Amato and Shin (2006), Hellwig (2002), Stasavage (2002) and Woodford (2003). Pearlman
+    and Sargent (2002) show that some cases of such problems reduce to the common knowledge case.
+
+
+
+
+                                                                                                           723
+  The Review of Financial Studies / v 19 n 3 2006
+
+
+
+1. Background
+  For any random variable , let Eit ðÞ be player i’s expectation of  at date
+  t; write E t ðÞ for the average expectation of  at time t, and write Et* ðÞ
+  for the public expectation of  at time t (i.e., the expectation of 
+  conditional on public information only; in a partition model, this
+  would be conditional on the meet of players’ information).
+     We know that individual and public expectations satisfy the law of
+  iterated expectations:
+                                             
+                                Eit Ei;tþ1 ðÞ ¼ Eit ðÞ
+                                     *       
+                             and Et* Etþ1  ðÞ ¼ Et* ðÞ:
+
+  But the analogous property for average expectations will typically
+  fail under asymmetric information. In other words, we will typically
+  have
+                                                   
+                                       E t E tþ1 ðÞ 6¼ E t ðÞ:
+
+  This is most easily seen by considering the case where there is no learning
+  over time. Suppose  is distributed normally with mean y and variance 1 .
+  Each agent i in a continuum observes a signal xi ¼  þ "i , where "i is
+  distributed in the population with mean 0 and variance 1 . Suppose that
+  this is all the information available at all dates. Then we may drop the
+  date subscripts. Now observe that
+
+                                  y þ xi
+                          Ei ðÞ ¼
+                                   þ
+                                  y þ 
+                         E ð Þ ¼
+                                   þ
+                             y þ Ei ðÞ
+                     Ei E ðÞ ¼
+                                     þ
+                                                
+                                  y þ  yþx
+                                           þ
+                                               i
+
+                                ¼
+                                      þ
+                                              2 !        2
+                                                        
+                                ¼ 1                yþ         xi
+                                         þ            þ
+                                              2 !        2
+                                                      
+                     E E ð Þ ¼ 1                  yþ         
+                                         þ            þ
+
+  Iterating this operation, one can show that
+
+
+
+
+  724
+    Beauty Contests and Iterated Expectations
+
+
+
+                                                        k !       k
+                            k                                    
+                         E ð Þ ¼       1                   yþ         :                            ð1Þ
+                                           þ                   þ
+
+    Note that (1) the expectation of the expectation is biased toward the
+    public signal y; that is,
+                                                    
+                    sign E E ðÞ  E ðÞ ¼ sign y  E ðÞ ;
+                                 k
+    and (2) as k ! 1; E ðÞ ! y.5 Putting back the time subscripts, we have
+                               2 !           2
+                                                    y þ 
+      E t E tþ1 ðÞ ¼ 1             yþ             6¼         ¼ E t ðÞ:
+                           þ             þ           þ
+
+    and
+                                                                      Tt !                   Tt
+                                                                             
+    E t E tþ1 ……E T2 E T1 ðÞ     ¼                   1                      yþ                      :
+                                                           þ                     þ
+
+    Now suppose that there is an asset that has liquidation value  at date T.
+    Suppose—in the spirit of the Keynes beauty contest—that the asset is
+    priced according to the asset pricing formula
+                                                pt ¼ E t ðptþ1 Þ:                                     ð2Þ
+
+    Then we would have
+                                                   Tt !        Tt
+                                                               
+                         pt ¼     1                      yþ            :                            ð3Þ
+                                     þ                       þ
+
+    Given the realization of the public signal, the period t price is biased
+    toward the public signal relative to fundamentals.
+       There is an alternative way to present the argument that is revealing,
+    and which also anticipates our general argument later. Let us recast the
+    inference problem for individual i in matrix form as follows.
+                                    "          #
+                                 y      1    0     y
+                            Ei     ¼        
+                                      þ þ     x i
+
+
+    Averaging over individuals,
+5
+    Property (1) does not hold for all distributions; one can construct examples where it fails to hold.
+    However, property (2) holds independently of the normality assumption; this is, for any random variable
+    and information system with a common prior, the average expectation of the average expectations… of
+    the random variable converges to the expectation of the random variable conditional on public informa-
+    tion [see Samet (1998)].
+
+
+
+
+                                                                                                     725
+   The Review of Financial Studies / v 19 n 3 2006
+
+
+
+                                                "               #
+                                      y              1     0          y
+                                    E   ¼                  
+                                                    þ   þ        
+
+   Thus, the average belief operator E can be represented by the transition
+   matrix of a two-state Markov chain defined over the state space fy; g.
+   Note that the public signal y is an absorbing state in this Markov chain,
+   since once the system has entered the state, it never leaves. Then, higher-
+   order average expectations can be obtained by iteration of the transition
+   matrix.
+                              "           #k 
+                      k y         1      0       y
+                    E       ¼           
+                                þ þ         
+                               "                           #
+                                       1            0         y
+                            ¼              k         k
+                                                   
+                                 1  þ           þ        
+                                   
+                                     y
+                               !               as k ! 1
+                                     y
+
+   The weight on the true value of  is the probability of being in a transitory
+   state in the Markov chain. Hence, as the order of beliefs increases, the
+   true value of  receives less and less weight.
+      We will now show how this Markov chain insight can be used in the
+   main analysis. So far, we have given no justification for asset pricing
+   formula (2), other than an appeal to the authority of Keynes. We would
+   like to describe an asset pricing model that generates the asset pricing
+   formula in Equation (2), or something like it, and deals with the issue of
+   learning from prices. We will turn to this problem now.
+
+2. Asset Prices
+   Time is discrete and is labelled by the set f1; 2;    ; T; T þ 1g. There is a
+   single risky asset that will be liquidated at date T þ 1 but is traded at
+   dates 1 to T. The liquidation value  of the asset is determined before
+   trading at date 1 and is a normally distributed random variable with
+   mean y and variance 1=. Once  is determined at date 1, it remains fixed
+   until the asset is liquidated at date T þ 1 (Figure 1). There are over-
+   lapping generations of traders who each live for two periods. A new
+   generation of traders of unit measure is born at each date t and is indexed
+   by the unit interval [0,1]. At date t, when the traders are young, they
+   trade the asset to build up a position in the asset but do not consume. We
+   assume that they have sufficient endowments so that they are never
+   wealth constrained. In the next period (at date t þ 1), when they are
+
+
+
+   726
+    Beauty Contests and Iterated Expectations
+
+
+
+
+    Figure 1
+    Path of fundamental value
+
+
+
+
+    old, they unwind their asset holding and acquire the consumption good,
+    consume, and die. Thus, at any trading date t, there is a unit mass of
+    young traders and a unit mass of old traders.
+       Our assumption of overlapping generations of traders is intended to
+    accentuate the importance of short-run price movements for traders.
+    Even for long-lived traders, if they have a preference for smoothing
+    consumption over time, they will care about short-run price movements,
+    as well as the underlying fundamental value of the asset at its ultimate
+    liquidation. The assumption of overlapping generations is used as a
+    device to throw into sharper relief this concern for short-run prices. Our
+    motivation for making this assumption is to attempt to capture some of
+    the intuition behind Keynes’s beauty-contests metaphor, in which traders
+    are motivated to second- and third-guess other traders in order to profit
+    from short-run price movements. Our assumption of overlapping genera-
+    tions of traders makes it similar to the short-lived trader version of the
+    model examined in Brown and Jennings (1989).6
+       When each new trader is born, they do not know the true value of .
+    However, for a trader i born at date t, there are two sources of informa-
+    tion. First, the full history of past and current prices are available,
+    including the ex ante mean y of . Second, this trader observes the
+    realization of a private signal
+                                                xit ¼  þ "it
+
+
+6
+    In contrast, other authors such as He and Wang (1995) have examined the case where traders only
+    consume at the terminal date and trade up to that date. We discuss this case further below.
+
+
+
+
+                                                                                              727
+The Review of Financial Studies / v 19 n 3 2006
+
+
+
+where "it is a normally distributed noise term with mean 0 and variance
+1=. We assume that the noise terms f"it g are i.i.d. across individuals i
+and across time t. There is no other source of information for the trader.
+In particular, the private signals of the previous generation of traders
+are not observable. Hence, the information set of trader i at date t is
+                                     f y; p1 ; p2 ;    ; pt ; xit g
+
+where pt is the price of the asset at date t (Figure 2). As a convention, we
+take pTþ1 ¼ . All traders have the exponential utility function
+             c
+uðcÞ ¼ e defined on consumption c when they are old. The parameter
+ is the reciprocal of the absolute risk aversion, and we shall refer to it as
+the traders’ risk tolerance.
+   Finally, in each trading period, we assume that there is an exogenous
+noisy net supply of the asset, st , distributed normally with mean 0 and
+precision t . The supply noise is independent over time, and independent
+of the fundamentals and the noise in traders’ information.
+   The modeling device of noisy supply is commonly adopted in rational
+expectations models so as to prevent the price from being a fully revealing
+signal of the fundamentals. Noisy supply is sometimes justified as the
+result of noise traders or in terms of the subjective uncertainty facing
+traders on the ‘‘free float’’ of the asset that is genuinely available for sale
+[see Easley and O’Hara (2001), footnote 9, page 52].
+   One potentially unsatisfactory feature of our setup is the feature
+that random net supplies are independent draws over time. When
+there are overlapping generations of traders, such an assumption is
+
+
+
+
+Figure 2
+Private information
+
+
+
+
+728
+Beauty Contests and Iterated Expectations
+
+
+
+not always a natural one. Independence could be justified by means of
+the following scenario. At each date, a group of noise traders arrive
+on the market, trade the asset, and then automatically reverse their
+trade at the next date. The amounts traded by these groups of noise
+traders are random and insensitive to price. Thus, at any date, there
+are four groups in the market who trade. These are the new and old
+groups of noise traders and the new young generation who wish to
+buy the asset and the old generation who sell what they purchased at
+the previous date. The important feature is that the uncertainty facing
+the young traders is the new net supply, and this new net supply is an
+independent Gaussian random variable.
+   Clearly, the interpretation given above is somewhat contrived, but we
+advance it merely as a modeling device that serves the purpose of pre-
+venting prices being fully revealing, and preserving the independence of
+the supply shocks over time, so as to aid tractability of the analysis. Our
+assumption that noisy supply is independent over time can be seen as a
+special case of He and Wang (1995), who assumed that supply follows a
+Gaussian AR(1) process. Brown and Jennings (1989) assumed that noisy
+supply follows a random walk.
+   The role of iterated expectations can be brought out in our context.
+Begin with a trader i who trades at the final trading date T. The trader’s
+demand for the asset is linear due to constant absolute risk aversion and
+normally distributed payoffs and is given by
+
+                                      
+                                             ðEiT ðÞ  pT Þ             ð4Þ
+                                   VariT ðÞ
+
+
+where EiT ðÞ is the expectation of  conditional on trader i’s information
+set at date T, and VariT ðÞ is the conditional variance of  with respect to
+the same information set. Because the traders have private signals that
+are i.i.d. conditional on , the conditional variances fVariT ðÞg are
+identical across traders, and we denote by VarT ðÞ this common condi-
+tional variance across traders. Summing condition (4) across traders, the
+aggregate demand at date T is given by
+                                                           
+                                              E T ð Þ  p T             ð5Þ
+                                   VarT ðÞ
+
+where E T ðÞ is the average expectation of  at date T. Market clearing
+then implies that
+                                        VarT ðÞ
+                         pT ¼ E T ðÞ           sT                  ð6Þ
+                                           
+
+
+
+
+                                                                         729
+The Review of Financial Studies / v 19 n 3 2006
+
+
+
+The price at the previous date T  1 can be derived from an analo-
+gous argument, bearing in mind that young traders who trade at date
+T  1 care about pT rather than the final liquidation value of the asset,
+since their own consumption is related to pT . The price at date T  1 is
+given by
+                                                   VarT1 ðpT Þ
+                          pT1 ¼ E T1 ðpT Þ                   sT1         ð7Þ
+                                                       
+
+Substituting Equation (6) into Equation (7), and noting that
+E T1 ðsT Þ ¼ 0, we have the following expression for price at T  1.
+
+                                                    VarT1 ðpT Þ
+                         pT1 ¼ E T1 E T ðÞ                   sT1        ð8Þ
+                                                        
+
+This is a recursive relationship that can be iterated further back in time.
+Thus, the price at date t is given by
+                                                           Vart ðptþ1 Þ
+                          pt ¼ E t E tþ1    E T ðÞ                 st   ð9Þ
+                                                                
+
+The price at date t is the average expectation at date t of the average
+expectation at the next trading date, etc., of the final liquidation value .
+Expressions such as Equation (9) should encourage us that we have an
+approach that may enable us to address Keynes’s beauty-contest meta-
+phor. However, we need to delve deeper into the consequences of the
+iterated expectations in order to make any headway. In particular, we
+would like to address two questions.
+   . Is there any systematic difference between the price pt and the
+     consensus value of the fundamentals given by E t ðÞ? The term
+     ‘‘systematic’’ is important here, since the noisy supply will mean
+     that the actual realization of the price is noisy. Rather, the question
+     is whether, averaging over the noisy realizations of the supply, the
+     price deviates systematically from the average expectations of the
+     fundamentals. If so, we have elements of a bubble to the extent that
+     the market price does not reflect the consensus about the true value
+     of the fundamentals.
+   . How quickly does the price adjust to the shift in fundamentals at date 1?
+     Does the price adjust rapidly to take account of the new fundamental
+     value, or is there inertia or ‘‘drift’’ in the path followed by prices?
+     In particular, how does the speed of the adjustment of the price path
+     differ from the speed of the adjustment of the average expectations of
+     fundamentals?
+
+
+
+
+730
+Beauty Contests and Iterated Expectations
+
+
+
+   We will answer these questions by means of three propositions. Figure 3
+illustrates our results. The line labelled as pt is the mean of the price path
+with respect to the noisy realizations of supply. The line labelled as E t ðÞ is
+the mean path of the average expectation of  with respect to the noisy
+realizations of supply. The mean price path deviates systematically from the
+mean path of average expectations, and the price path lies further away from
+the true value than the average expectations. So, prices not only fail to reflect
+the consensus on true fundamental value, but are further away from the true
+value. Also, the initial adjustment in price at date 1 is too sluggish, failing to
+reflect the true extent of the shift in fundamentals from y to . Thereafter,
+the price does adjust, but slowly. It only catches up with the average
+expectations of fundamentals at the last trading date. The line labelled by
+qt is the path followed by the naive iterated expectation given by Equation
+(3) in Section 1 that ignores the information given by prices. The mean path
+for price lies between this path and the mean path for average expectations.
+One of our results below identifies a limiting case for when the mean price
+path coincides with the naive iterated expectations path.
+   In what follows, we denote by Es ðÞ the expectation with respect to the
+noisy supply terms fst g. The propositions below are proved in Appendix A.
+
+Proposition 1. For all t < T
+                                                              
+                                Es ðjpt  jÞ > Es E t ðÞ  
+                                                                          
+It is only at the final trading date, T, that we have Es ðpT Þ ¼ Es E T ðÞ .
+
+
+
+
+Figure 3
+                              t ðqÞ
+Mean of time paths of pt and E
+
+
+
+
+                                                                             731
+The Review of Financial Studies / v 19 n 3 2006
+
+
+
+   Prices deviate systematically from the average expectations of the
+fundamental value of the asset. Even though price is a forward-looking
+expectation of the final liquidation value, the beauty-contests element of
+the problem prevents the folding back of the final liquidation value into
+prices. The proof of Proposition 1 in Appendix A reveals that the root
+cause of the deviation of price from the average expectation of the
+fundamental value can be traced to the the excess weight given to past
+prices and the ex ante mean of  in the determination of price, where
+‘‘excess’’ is defined relative to the statistically optimal forecast of the
+fundamental value .
+   Arbitrage by short-lived traders will not pull the price back toward
+fundamentals. This is because the short-lived traders are risk averse, and
+their private signals are imprecise estimates of the true value. However, as
+the traders become less risk averse, or when their private signals become
+more precise, their demands become more aggressive (more sensitive to
+price), rendering prices to be more precise signals of the fundamentals. In
+the limit as the traders become risk neutral, or when the signal becomes
+infinitely precise (so that the conditional variance of  tends to zero), the
+demand curves become horizontal, and prices become fully revealing.
+However, short of this extreme case, there is some divergence between the
+price and the fundamental value.
+
+Proposition 2. There exist weights ft g with 0 < T < T1 <    <
+2 < 1 < 1 such that
+
+                                   Es ðpt Þ ¼ t y þ ð1  t Þ
+
+  Prices exhibit inertia, or ‘‘drift’’ in adjusting to the fundamental value .
+Taken together with Proposition 1, this implies that after fundamentals
+are realized at date 1, the price does not adjust sufficiently. Instead, it
+approaches the true fundamental value slowly in incremental steps. Such
+a price path would have many outward appearances of short-run
+momentum in prices, as documented in many empirical studies.
+
+Proposition 3. Let qt be defined as
+                               Ttþ1 !        Ttþ1
+                                             
+             qt ¼ 1                    yþ              
+                          þ                þ
+
+Then, as  ! 0, we have
+
+                                            Es ðpt Þ ! qt
+
+
+
+
+732
+Beauty Contests and Iterated Expectations
+
+
+
+
+   The sequence fqt g is the naive iterated exectations that we encoun-
+tered in Equation (3) in Section 1. As traders become more and more
+risk averse, the mean price path approaches the naive iterated expecta-
+tions where prices do not figure at all in the inference about the
+fundamentals. As we will see below, the intuition for the result lies in
+the fact that, as traders become more risk averse, they become less
+aggressive in setting their demand functions, thereby making prices
+less informative. In the limit, prices cease to have any information
+value at all.
+   We will argue for our results by presenting a framework that uses the
+intuitions from the Markov chain argument that we saw in Section 1.
+We begin with the expression for pt in terms of the iterated average
+expectations.
+
+                                                          Vart ðptþ1 Þ
+                         pt ¼ E t E tþ1    E T ðÞ                 st
+                                                               
+
+From joint normality of the random variables, Eit E tþ1    E T ðÞ is a linear
+combination lðxi ; y; p1 ; p2 ;    ; pt Þ of random variables in i’s information
+set. Taking averages across i; E t E tþ1    E T ðÞ is given by
+lð; y; p1 ; p2 ;    ; pt Þ—the same linear combination in which xi is replaced
+by . Thus, pt can be written as a linear function Lt ðÞ of y; ; st and past
+prices.
+
+                             p1 ¼ L1 ð y; ; s1 Þ
+                             p2 ¼ L2 ð y; ; s2 ; p1 Þ
+                                  ..
+                                   .
+                             pT ¼ LT ð y; ; sT ; p1 ; p2 ;    ; pT Þ
+
+Then p2 ¼ L2 ðy; ; s2 ; L1 ðy; ; s1 ÞÞ, which is a linear function of y; ; s1
+and s2 . By recursive substitution, pt can be expressed as a linear combi-
+nation of fy; ; s1 ; s2 ;    ; st g. Thus,
+
+                  p1 ¼  1 y þ  1         11 s1
+                  p2 ¼  2 y þ  2         21 s1     22 s2
+                       ..                                                           ð10Þ
+                        .
+                 pT ¼  T y þ  T           T1 s1     T2 s2         TT sT
+
+
+Let us write Equation (10) in matrix form as follows.
+
+
+
+                                                                                    733
+The Review of Financial Studies / v 19 n 3 2006
+
+
+
+              2   3 2 3        2 3       2                            32   3
+               p1      1       1          11            0       0     s1
+              6 . 7 6 . 7      6 7       6                           76 . 7
+              6 . 7 ¼ 6 . 7y þ 6 .. 7  6 ..            ..          76 7
+              4 . 5 4 . 5      4 . 5     4 .                  .   0 54 .. 5
+               pT      T       T         T1                  TT   sT
+
+The matrix  of coefficients f st g is lower triangular and, hence, inver-
+tible. Multiplying both sides by the inverse and rearranging, we
+can obtain random variables f 1 ; 2 ;    ; T g that are independent
+conditional on .
+
+             ð1Þ
+             11 ðp1  1 yÞ                 s1
+  1              ð1Þ
+                            ¼           ð1Þ
+                  11 1                   11 1
+        ..
+         .
+             ð1Þ                          ð1Þ
+             T1 ðp1  1 yÞþ    þ       TT ðpT  T yÞ                  sT
+ T                  ð1Þ                  ð1Þ
+                                                          ¼     ð1Þ            ð1Þ
+                     T1 1 þ    þ       TT T                  T1 1 þ    þ TT T
+
+
+              ð1Þ
+where st denotes the ðs; tÞth entry of 1 . Here, t can be seen as a
+random variable that is a noisy signal of  conveyed by price pt . t is
+normally distributed with mean , and some given precision t . The
+precision t of this signal is, of course, endogenously determined in
+equilibrium, and a full solution of the rational expectations equili-
+brium will entail solving for the precisions of all signals t . However,
+for our qualitative results below, a full solution turns out not to be
+necessary.
+  By using the transformed variables, trader i’s information set at date t
+can be written as fxi ; y; 1 ; 2 ;    ; t g. The expectation of  conditional on
+this information set is given by
+                                                    P
+                                     xi þ y þ ti¼1 i i
+                        Eit ðÞ ¼                  P                           ð11Þ
+                                           þ  þ ti¼1 i
+
+Now, consider the vectors z and zit where
+                          2 3              2 3
+                             y               y
+                          6 7              6 7
+                          6 17             6 17
+                          6 7              6 7
+                          6 .. 7           6 7
+                      z¼6 . 7        zit ¼ 6 ... 7
+                          6 7              6 7
+                          6 7              6 7
+                          4 T5             4 T5
+                                           xit
+
+
+
+734
+Beauty Contests and Iterated Expectations
+
+
+
+(the difference between z and zit is that the  is replaced by xit ). Denote by
+Eit z the conditional expectation of z according to i’s information set at
+date t. That is,
+                                      2        3
+                                         Eit y
+                                      6        7
+                                      6 Eit 1 7
+                                      6        7
+                                      6 . 7
+                              Eit z ¼ 6 .. 7
+                                      6        7
+                                      6        7
+                                      4 Eit T 5
+                                         Eit 
+
+From Equation (11), and since s is either known at date t or is a random
+variable centred on , we can write down a stochastic matrix Bt such that
+
+                                            Eit z ¼ Bt zit                     ð12Þ
+
+The Bt matrix will play a crucial role in our analysis. This matrix can be
+depicted as follows.
+
+
+
+
+where I is the identity matrix of order t þ 1; Rt is a ðT  t þ 1Þðt þ 1Þ
+matrix and rt is a T  t þ 1 column vector given by
+
+                            2                             3       2        3
+                                t     1t         tt               t
+                          6                         7          6 7
+                          6 t          1t            tt 7          6 t7
+                     Rt ¼ 6
+                          6 ..         ..            .. 7
+                                                        7;    rt ¼ 6    7
+                                                                   6 .. 7
+                          4 .           .             . 5          4 . 5
+                                t     1t         tt               t
+
+
+
+
+                                                                               735
+The Review of Financial Studies / v 19 n 3 2006
+
+
+
+where
+                                                       k                             
+ t ¼         Pt                ;     kt ¼         Pt               ;   t ¼        Pt
+        þ        i¼1   i þ                 þ       i¼1    i þ              þ    i¼1   i þ
+
+
+are, respectively, the relative precisions of the ex ante mean y, the date k
+price signal at date t, and the private signal xit . All other entries in Bt are
+zero. Taking the average over i of both sides of Equation (12),
+                                             E t z ¼ Bt z                                   ð14Þ
+
+since the mean of all the fxi g gives . Meanwhile, trader i’s expectation of
+E t z at date t  1 is given by
+                                    Ei;t1 E t z ¼ Ei;t1 Bt z
+                                                 ¼ Bt Ei;t1 z
+                                                  ¼ Bt Bt1 zi;t1
+
+Taking averages across i on both sides,
+                                       E t1 E t z ¼ Bt Bt1 z                              ð15Þ
+
+Note the reversal of the order of the belief operator when it is converted
+to the equivalent matrix operation. The intuition for this reversal is the
+fact that the date t average expectation must be a linear combination of
+random variables realized up to date t. However, since z contains all
+random variables up to date T, the average expectation at date t must put
+zero weight on any random variable realized later than date t. Iterating
+the relationship in Equation (15), we have
+
+                             E t E tþ1    E T z ¼ BT    Btþ1 Bt z
+                                                                                            ð16Þ
+                                                   ¼ B*t z
+
+where
+                                       B*t  BT    Btþ1 Bt
+
+Since the bottom entry of z is , the bottom entry of B*t z thus gives the
+iterated average expectation of .
+   The matrix Bt can be interpreted as the transition matrix of a Markov
+chain defined on the set fy; 1 ;    ; T ; g. This suggests that we can use
+the Markov chain argument with absorbing states used in Section 1 to
+evaluate iterated expectations. However, we can see from Equation (16)
+that the transition matrix used in each step of the iteration is different. In
+other words, we have a nonhomogenous Markov chain where the
+
+
+736
+Beauty Contests and Iterated Expectations
+
+
+
+transition probabilities change over time. From Equation (13) we can track
+the transition probabilities. We note the following features of the Markov
+chain defined by the sequence of transition matrices BT ; BT1 ;    ; B1 .
+   . The state y is an absorbing state of this chain. We can see from
+     Equation (13) that, once the system has entered this state, it never
+     emerges. Therefore, it gathers more probability mass with each
+     transition.
+   . The price signals t are ‘‘temporary absorbing states’’ in the sense that
+     initially they act like absorbing states, but after T  t periods in the
+     transition, they suddenly become transient states by giving up all
+     their probability mass to other states
+   Let us denote by bt the last row of Bt , and denote by b*t the last row of
+B*t , where
+
+                         bt ¼ ½t ; 1t ; 2t ;    ; tt ; 0;    ; 0; t 
+                         b*t ¼ *t ; *1t ; *2t ;    ; *tt ; 0;    ; 0; t*
+
+Let us reiterate the following properties.
+
+Lemma 4. For all t; Es ðpt Þ ¼ b*t z and Es ðE t ðÞÞ ¼ bt z.
+   In other words, the mean price path can be calculated using fB*t g while
+the mean path for E t ðÞ can be calculated using fBt g. Lemma 4 follows
+directly from Equations (14) and (16). It shows the usefulness of the
+matrices B*t and Bt . The aggregate demand for the risky asset at date t
+is given by
+
+                                                                                 
+                      E t ðptþ1 Þ  pt ¼                 E t E tþ1    E T ðÞ  pt
+       Vart ðptþ1 Þ                       Vart ðptþ1 Þ
+                                                       *          
+                                        ¼                bt z  pt
+                                          Vart ðptþ1 Þ
+
+Market clearing then implies that
+
+                                    Vart ðptþ1 Þ
+                      pt ¼ b*t z                st
+                                         
+                                    X t
+                                                        Vart ðptþ1 Þ
+                          ¼ *t y þ       *         *
+                                          it t þ t                st
+                                     i¼1
+                                                             
+
+Since t is the sum of  and a noise term that depends on the supply noise
+at date t, and since the sum of elements in b*t must sum to 1, we can write
+price pt in general as
+
+
+
+                                                                                          737
+The Review of Financial Studies / v 19 n 3 2006
+
+
+
+                                    
+                 pt ¼ *t y þ 1  *t           t1 s1    t2 s2        tt st   ð17Þ
+
+The following pair of lemmas are proved in appendix A.
+
+Lemma 5. 0 < *T <    < *t < *t1 <    < *1 < 1.
+Lemma 6. For t < T, we have *t > t . At date T; *T ¼ T .
+  Then Proposition 2 follows from Lemma 5 by setting t ¼ *t . Thus,
+equilibrium prices exhibit inertia or ‘‘drift’’ in adjusting to the new
+fundamentals. We can then prove Proposition 1, which shows that the
+mean time path of prices is further away from fundamentals than the
+mean time path of E t ðÞ. Using an exactly analogous argument to that
+used to derive Equation (10), we can write down the time path of average
+expectations of the fundamentals E t ðÞ as
+
+                 E 1 ðÞ ¼^1 y þ ^1   ^11 s1
+                 E 2 ðÞ ¼^2 y þ ^2   ^21 s1  ^22 s2
+                         ..                                                           ð18Þ
+                          .
+                E T ðÞ ¼^T y þ ^T   ^T1 s1  ^T2 s2      ^TT sT
+
+Then Lemma 6 shows that ^t < t for all t < T, but ^T ¼ T . This proves
+Proposition 1.
+   The intuition for why ^t < t lies in the fact that in the Markov chain
+defined by the matrices fBt g, the state y is an absorbing state. The price pt
+is determined by the iterated average expectations of , and hence in the
+Markov chain, the probability of being absorbed at y is large, and certainly
+much larger than the one shot transition implied by the mean path of E t ðÞ.
+Thus, the mean price path gives a higher weight to history than does the
+mean path of E t ðÞ. This explains both the greater sluggishness of prices
+and the systematic deviation of price from average belief of fundamentals.
+   In Appendix B, we present the solution for the two-trading-period
+version of our model that uses more direct methods that have much in
+common with the earlier literature. As well as confirming the general form
+of the solution identified so far, it also serves to show the respective role
+of the informational parameters in the solution. In particular, as the
+precision of the private signal becomes small, or when the noise in the
+supply becomes large, prices become less precise signals of the fundamen-
+tal value, and the mean price path follows the naive iterated expectations
+given by Equation (3) in Section 1 that ignores the information given by
+prices. In such cases, the expression in Proposition 3 gives us the mean
+path of price.
+
+
+738
+Beauty Contests and Iterated Expectations
+
+
+
+   We conclude our formal discussion by reexamining the role of the
+short-horizon assumption in our model. An alternative way of proceeding
+would have been to assume that consumption takes place only at the very
+end of the trading period, and that traders are long-lived. In such con-
+texts, we know from the work of Samuelson (1969) that, if traders either
+have log utility or have constant relative risk aversion and the returns are
+independent, then traders will act as if they are myopic. The relevant
+question is how much quantitative significance the assumption of short-
+lived traders has. Simulations in Bacchetta and Van Wincoop (2002)
+suggest that the difference between the short- and long-lived trader
+assumption may not be very large quantitatively. For these reasons, as
+well as for the insights gained, our assumption of short-lived traders
+would be a useful starting point for a more general analysis.
+   For the two-period version of our model, some formal analysis of the
+long-horizon case can be provided as a comparison to the short-horizon
+counterpart. In the long-horizon case, the same traders are present in the
+market at dates 1 and 2 and maximize the utility of final period consump-
+tion. This more complex case is again analyzed formally in Appendix B.
+We present here the limiting results as the supply noise becomes large. In
+the following proposition, Es ð:Þ denotes the expectation with respect to the
+noisy supplies. For the limit when the supply becomes very noisy, there is
+no difference between the expected prices at dates 1 and 2.
+
+Proposition 7. In the two-period model with long-lived traders, as
+ð1 ; 2 Þ ! ð0; 0Þ,
+                                                           
+                                                          
+                     Es ðp1 Þ ¼ Es ðp2 Þ ¼            þ       y
+                                                 þ      þ
+
+   The formal limiting argument is in Appendix B, but we can present here
+the simple heuristic argument. Period 2 will look identical to the short-
+lived trader model. So consider the problem of a trader in the first period.
+He can anticipate what his second-period demand for the asset will be.
+His first-period demand is not the same as in the short-lived trader model,
+because of his hedging demand. Even if he thought that holding the asset
+from period 1 to period 2 had a zero or negative expected return, he might
+want to buy a positive amount of the asset because it hedges the risk that
+he will be taking on in period 2. It turns out that in this case, this hedging
+demand implies that the period 1 trader will purchase his expected
+demand for the asset in the next period, as a hedge. The net effect of
+this is that he will behave as if the period 2 trading opportunity does not
+exist. Of course, this makes sense, since p2 is very noisy in the limit, and
+much noisier than .
+
+
+
+                                                                          739
+  The Review of Financial Studies / v 19 n 3 2006
+
+
+
+     The comparison of the short-run and long-run trader models is instruc-
+  tive. The expected price is biased toward the public signal in the first
+  trading round of the short-run trader model relative to the long-run
+  trader model. Short horizons are generating an over-reliance on public
+  information. To be sure, our comparison between short-run and long-run
+  models is somewhat stark. However, it is worth noting that, even in a
+  long-lived asset market, all that is required to get the qualitative features
+  of the short-run model is that some traders consume before all the
+  expected future dividends reflected in the assets they are trading are
+  realized. This is surely a realistic assumption. We could easily introduce
+  hybrid traders who, with probability , will face liquidity needs and be
+  forced to consume at date 2 and, with probability 1  , will not consume
+  until period 3. The model would move smoothly between the two limits
+  discussed here as we let  vary between 0 and 1.
+
+3. Discussion
+  Our article has a number of antecedents that touch upon the main themes
+  that we have introduced here. A number of articles have examined the role
+  of higher-order beliefs in asset pricing. However, fully rational models are
+  typically somewhat special and hard to link to standard asset pricing
+  models [see, e.g., Allen, Morris, and Postlewaite (1993), Morris, Shin,
+  and Postlewaite (1995), and Biais and Boessarts (1998)]. Also, our article
+  is closely related to two recent articles by Bacchetta and Van Wincoop
+  (2002, 2004). The former article presents numerical solutions of asset
+  pricing formulae in the context of foreign exchange markets. The latter
+  article develops the results of our article in the direction of deriving a
+  formula for the ‘‘higher-order wedge’’ in the asset price (i.e., the difference
+  between the asset price and the average expectation of fundamentals).
+     A number of authors have noted that agents will not act on private
+  information if they do not expect that private information to be reflected
+  in asset prices at the time that they sell the asset [e.g., Froot, Scharfstein,
+  and Stein (1992)]. This phenomenon is clearly related to the horizons of
+  traders in the market [see, e.g., Dow and Gorton (1994)]. Tirole (1982)
+  emphasized the importance of myopic traders in breaking down the back-
+  ward induction argument against asset market bubbles. The behavioral
+  approach exploits this feature to the full by assuming that rational (but
+  impatient) traders forecast the beliefs of irrational traders [e.g., De Long,
+  Shleifer, Summers, and Waldmann (1990)]. But since irrationality is by no
+  means a necessary ingredient for higher-order beliefs to matter, it seems
+  useful to have a model where rational agents are worried about the
+  forecasts of other rational agents.
+     The existence of an equivalent martingale measure in the standard repre-
+  sentative investor asset pricing model has become a cornerstone of modern
+
+
+  740
+    Beauty Contests and Iterated Expectations
+
+
+
+    finance since the early contributions, such as Harrison and Kreps (1979). In
+    some cases, it is possible to extend the martingale property to differential
+    information economies. For instance, Duffie and Huang (1986) showed
+    that, as long as there is one agent who is more informed than any other, we
+    can find an equivalent martingale measure. In general, however, the exis-
+    tence of an equivalent martingale measure cannot be guaranteed. Duffie
+    and Kan (1991) give an example of an economy with true asymmetric
+    information (i.e., no agent who is more informed than any other) where
+    there is no equivalent martingale measure.7 In our case, the average expec-
+    tations operator fails to satisfy the law of iterated expectations. So, if the
+    average expectations operator is also the pricing operator, then we know
+    that there cannot be an equivalent martingale measure. This failure of the
+    martingale property is, of course, hardly surprising. What we want to
+    emphasize is that the martingale property fails for average expectations in
+    a systematic way (e.g., there is a bias toward public information).8
+       The arguments that we have presented in this article combine all the
+    above ingredients. The noisy rational expectations model with short-lived
+    traders exhibits the following features: prices reflect average expectations of
+    average expectations of asset returns; prices are overly sensitive to public
+    information; and traders underweight their private information. Our
+    assumption of overlapping generation of traders is designed to highlight
+    how closely connected these three features are in a standard asset pricing
+    model. We believe they should be linked in a wide array of asset pricing
+    models.
+       An important issue for future research is the extent to which asset
+    prices in models like the one presented above can be construed as
+    bubbles. Chapter 4 of Shiller (2000) is devoted to the idea that the
+    news media, by propagating information in a public way, may create
+    or exacerbate asset market bubbles by coordinating market partici-
+    pants’ expectations. News stories without much information content
+    may play a role akin to ‘‘sunspots’’ (i.e., payoff irrelevant signals that
+    coordinate players’ expectations). In our model, if public information
+    suggests that payoffs will be high, then this can lead to high asset
+    prices even if many traders have private information that the true
+    value is low. To the extent that market prices are biased signals of
+    the underlying fundamental liquidation value of the asset, our article
+    may shed light on one important aspect of bubbles in terms of the
+    systematic departure of prices from the common knowledge value of the
+
+7
+    More precisely, there is no ‘‘universal equivalent martingale measure’’ (i.e., no one probability distribu-
+    tion that could be used to price assets conditional on each trader’s information).
+8
+    In Harrison and Kreps (1978), the martingale asset pricing formula fails because there are short sales
+    constraints and the asset price depends in each period on the most optimistic expectation in the economy.
+    Most optimistic expectations also fail to satisfy a martingale property in a systematic way (they are a
+    submartingale).
+
+
+
+
+                                                                                                         741
+  The Review of Financial Studies / v 19 n 3 2006
+
+
+
+  asset. In our model, public information exercises a disproportionate
+  influence on the price of the asset — pushing it away from the funda-
+  mentals. Having said all this, it is also clear that our model fails to
+  capture many aspects of bubbles as they are conventionally under-
+  stood, such as the rapid run-up in prices followed by a precipitous
+  crash. Abreu and Brunnermeier (2003) have recently modeled such
+  features using the failure of common knowledge of fundamentals.
+  To the extent that failure of common knowledge of fundamentals is
+  the flip side of higher-order uncertainty, Abreu and Brunnermeier’s
+  work rests on ideas that are closely related to those explored in our
+  article.
+
+Appendix A
+
+  Proofs of lemmas 5 and 6. We can verify from the product B*t Bt1 that
+                                                            
+                                *t1 ¼ *t þ t1 *tt þ t*
+                                *        *
+                                                     *      *
+                                                               
+                                s;t1 ¼ s;t þ s;t1 tt þ t , for s  t  1                  ð19Þ
+                                  *
+                                              *     *
+                                                       
+                                t1 ¼ t1 tt þ t
+
+  This defines a dynamic system whose boundary conditions are given by
+
+                                           *T ¼ T
+                                            *
+                                            sT ¼ sT ;          for s  T                     ð20Þ
+                                           T* ¼ T
+
+  We can see that *t is a decreasing function of t. This proves Lemma 5. To prove Lemma 6,
+  let us first prove that *st > st for s  t < T. The proof is by induction backwards from T.
+  From Equations (19) and (20),
+
+                                       *           *
+                                                                        *       *
+                                                                                         
+                                       s;T 1 ¼    s;T þ      s;T 1       TT þ T
+                                            ¼      s;T þ      s;T 1 ð TT þ T Þ
+                                            ¼      s;T1 ð1 þ T Þ
+                                                  >   s;T1
+
+                                        *
+  For the inductive step, suppose       st >      st . Then
+
+                                       *           *
+                                                                     *      *
+                                                                                 
+                                       s;t1 ¼     s;t þ    s;t1      tt þ t
+                                                                                  *
+                                                                                       
+                                                  >   s;t þ s;t1            tt þ t
+                                                              *
+                                                                 
+                                            ¼      s;t1 1 þ t
+                                                  >   s;t1
+
+                      *                                            *
+  This proves that    st >   st for s  t < T. From Equation (20) T ¼ T . Then,
+
+                                                                     *              
+                                       *T1 ¼ *T þ T 1                    *
+                                                                        TT þ T
+                                               ¼ T þ T 1 ð TT þ T Þ
+                                               ¼ T 1 ð1 þ T Þ > T 1
+
+  For the inductive step, suppose that *t > t . Then
+
+
+
+
+  742
+Beauty Contests and Iterated Expectations
+
+
+
+                                                        *          
+                                       a*t1 ¼ *t þ t1     þ t*
+                                                          tt         
+                                              > t þ t1 tt þ t*
+                                                       *
+                                                          
+                                            ¼ t1 1 þ t > t1
+
+                                                                           *
+where the second inequality follows from the fact that                     tt >         tt . This proves Lemma 6.
+
+Proof of Proposition 3. We begin by demonstrating a result that has some independent
+interest. We will show that the information value of price pt depends in a simple way on risk
+tolerance  and the weight given to the private signal xit in forming demands. Suppose price
+takes the form
+
+                                pt ¼    t E ðjy; 1 ;    ; t1 Þ þ   t        t st                             ð21Þ
+
+The aggregate demand at date t is given by
+
+                                          *       
+                                           b z  pt
+                              Vart ðptþ1 Þ t
+                                                                                          !
+                                              X
+                                               t1
+                              ¼                      i i þ        t t þ t   pt
+                                Vart ðptþ1 Þ i¼i
+
+
+Setting this equal to supply st , solving for p and comparing coefficients with Equation (21),
+                                    þt
+we have t ¼ t þ t and t ¼ t       t
+                                        Vart ðptþ1 Þ. Thus the random variable
+
+                                 pt     t E ðjy; 1 ;    ; t1 Þ           t
+                                                                       ¼         st
+                                                                               t
+
+
+has variance
+                                                            
+                                              1 Varit ðptþ1 Þ 2
+                                                  t *
+
+
+
+which goes to infinity as  ! 0. In this limit, prices lose all their information value. The
+precisions f t g all tend to zero, and the dynamical system above reduces to the pair
+
+                                            *t1 ¼ *t þ t1 t*
+                                               t* ¼ t tþ1
+                                                         *
+
+
+
+where t ¼ =ð þ Þ for any t. Thus, t* ¼ ð=ð þ ÞÞTtþ1 . We claim that
+                                                                T tþ1
+                                                           
+                                         *t ¼ 1 
+                                                          þ
+
+The proof is by induction backwards from T. For T, we have *T ¼ T ¼ =ð þ Þ ¼ 1
+ð=ð þ ÞÞ. For t,
+                                                   Tt
+                                                
+                              *t ¼ *tþ1 þ
+                                        þ þ
+                                           Tt          Tt
+                                                       
+                                 ¼1             þ
+                                       þ         þ þ
+                                           Ttþ1
+                                        
+                                 ¼1
+                                       þ
+
+This proves Proposition 3.
+
+
+
+                                                                                                                743
+  The Review of Financial Studies / v 19 n 3 2006
+
+
+
+
+Appendix B
+  In this appendix, we solve our model for the two-period-trading case, first for the short-lived
+  trader model, and then for the long-lived trader model.
+
+
+  The Short-Lived Trader Model
+  We first solve the short-lived trader model in four steps. We assume that prices follows linear
+  rules and deduce the resulting public and private information in periods one and two (in
+  steps 1 and 2). Second, by backward induction for what the linear rules must be in the two
+  periods (in steps 3 and 4).
+  Step 1: Learning from first-period prices. Assume that period 1 prices follow a linear rule
+
+                                          p1 ¼ 1 ð1 y þ       1   s1 Þ                   ð22Þ
+
+  Observe that
+                                         1                      1
+                                            ðp1  1 1 yÞ ¼   s1 ;                        ð23Þ
+                                       1 1                      1
+
+
+  so
+                                                  1
+                                                     ðp1  1 1 yÞ
+                                                1 1
+
+  is distributed normally with mean  and precision 21 1 . Thus at period 1, based on prior
+  information alone,  is distributed normally with mean
+
+                                                y þ 1 1 1 ðp1  1 1 yÞ
+                                        y2 ¼                   2
+                                                        þ     1 1
+                                                                     1 1
+                                                ð     1 1 1 Þy þ 1 p1
+                                           ¼
+                                                         þ 21 1
+
+  and precision
+                                                               2
+                                                 2 ¼  þ      1 1 :
+
+
+  Trader i who in addition observes private signal xi will believe that  is normally distributed
+  with mean
+
+                                                                          1 1
+                                               ð     1 1 1 Þy þ xi þ 1 p1
+                                   Ei1 ðÞ ¼                                                 ð24Þ
+                                                          þ  þ 21 1
+
+  and precision
+                                                               2
+                                                  þþ         1 1
+
+
+  Step 2: Learning from second-period prices. Now assume that second-period prices follow a
+  linear rule:
+
+                                          p2 ¼ 2 ð2 y2 þ      2   s2 Þ
+
+
+  Hence
+                                                 1
+                                                    ðp2  2 2 y2 Þ
+                                               2 2
+                                                                      2
+  is distributed normally with mean  and precision                   2 2 .
+
+
+
+
+  744
+Beauty Contests and Iterated Expectations
+
+
+
+   Trader i who in addition observes private signal xi will believe that  is normally
+distributed with mean
+                                                                                      2 2    
+                          2  2 2 2                                                    2
+                Ei2 ðÞ ¼             2
+                                            y2 þ                    2
+                                                                          xi þ                   2
+                                                                                                     p2
+                         2 þ  þ 2 2                2 þ  þ 2 2                  2 þ  þ 2 2
+                        8                               0                                  1   9
+                        >
+                        >                               1 1 1 Þy þ 1 1 p1 >             >
+                        >
+                        >
+                        >     þ 21 1  2 2 2 Bð                                  1    C>  >
+                        >
+                        >        2              2       @                    2             A>  >
+                                                                                               >
+                        >
+                        >    þ     1  þ  þ      2                  þ       1             >
+                                                                                               >
+                        >
+                        >        1              2                            1                 >
+                                                                                               >
+                        >
+                        <                                                                      >
+                                                                                               =
+                                                                        
+                      ¼                                  
+                        >
+                        >                þ                                 x i                 >
+                                                                                               >
+                        >
+                        >                     þ 21 1 þ  þ 22 2                             >
+                                                                                               >
+                        >
+                        >                                                !                     >
+                                                                                               >
+                        >
+                        >                                2 2                                  >
+                                                                                               >
+                        >
+                        >                                                                     >
+                                                                                               >
+                        >
+                        >                þ                 2
+                                                                           p                   >
+                                                                                               >
+                        :                     þ 21 1 þ  þ 22 2
+                                                                              2                ;
+                        8         2
+                                                                             9
+                        >
+                        >     þ     
+                                   1 1        
+                                             2 2 2               
+                                                                  1 1 1        >
+                        >
+                        >                                                   y>  >
+                                                                                >
+                        >
+                        >    þ 21 1 þ  þ 22 2            þ 21 1           >
+                                                                                >
+                        >
+                        >                                                     >
+                                                                                >
+                        >
+                        >          2
+                              þ 1 1   2 2 2                                >
+                                                                                >
+                        >
+                        >                                       1 1            >
+                        >
+                        >                                                p1 > >
+                                                                                >
+                        <  þ 1 1 þ  þ 2 2 1  þ 1 1
+                                 2              2                    2          =
+                      ¼                                        
+                        >
+                        >                                                      >
+                                                                                >
+                        >
+                        >       þ                                  xi           >
+                                                                                >
+                        >
+                        >             þ 21 1 þ  þ 22 2                      >
+                                                                                >
+                        >
+                        >                                        !              >
+                                                                                >
+                        >
+                        >                       2  2                           >
+                                                                                >
+                        >
+                        >                       2                              >
+                                                                                >
+                        >
+                        >       þ                                  p2           >
+                                                                                >
+                        :                    2
+                                       þ 1 1 þ  þ 2 2    2                  ;
+
+
+and precision
+
+                                                      2            2                 2
+                                          2 þ  þ    2 2 ¼  þ   1 1 þ  þ        2 2 :
+
+
+Step 3: Solving for second-period prices. Trader i’s demand for the asset will be
+                                                                                                  2 2         
+                    2
+                                     2  2 2 2                                                     2
+        2 þ  þ    2 2                       2
+                                                     y2 þ                2
+                                                                                   xi þ                        2
+                                                                                                                      p2  p2
+                                     2 þ  þ 2 2          2 þ  þ     2 2                  2 þ  þ         2 2
+
+
+Collecting terms and simplifying, we have
+                                                                                                
+                                                                                              1
+                        ð2  2 2 2 Þy2 þ xi  2 þ  þ                2 2        2               p2
+                                                                                              2
+
+Total demand for the asset will be
+                                                                                                
+                                                                                              1
+                         ð2  2 2 2 Þy2 þ   2 þ  þ               2 2        2                p2
+                                                                                              2
+
+Market clearing implies that this equals s2 (i.e., rearranging),
+
+                                                   ð2  2 2 2 Þy2 þ   1 s2
+                                            p2 ¼                           
+                                                     2 þ  þ 2 2 2  12
+
+So
+                                                            2 ¼                                                               ð25Þ
+
+                                                                              
+                                                        2           þ 21 1 
+                                             2 ¼                ¼                                                              ð26Þ
+                                                     1 þ 2  2     1 þ 2  2
+
+
+
+
+                                                                                                                                745
+The Review of Financial Studies / v 19 n 3 2006
+
+
+                                       1                             1
+                                        þ 2                       þ 2
+                            2 ¼                      ¼            2  þ  þ  2 2 
+                                                                                                     ð27Þ
+                                   2 þ  þ  2  2 2  þ         1 1                2
+
+
+This is implies that the second-period price is normally distributed with mean
+                                                                         
+                                  þ 21 1                   1 þ  2 2
+                                                     y þ                            
+                           þ 21 1 þ  þ  2  2 2      þ 21 1 þ  þ  2  2 2
+
+and variance
+                                                 1                  2
+                                                   þ 2              1
+                                                2  þ  þ  2 2 
+                                                                           :
+                                          þ    1 1                2    2
+
+Define z as
+                                                               
+                                                   1 þ  2 2
+                                          z       2
+                                                þ 1 1 þ  þ  2  2 2
+
+Then, p2 can be written as a linear combination of y, , and s2 where
+
+                                                                       s2
+                            p2 ¼ ð1  zÞy þ z                                                  ð28Þ
+                                                                                       1
+                                                 2 þ  þ              2 2       2  2
+
+
+Integrating out the supply shock s2 , we have that the mean of p2 is
+
+                                                  ð1  zÞy þ z
+
+Step 4: Solving for first-period prices. For the short-lived trader, the demand for the asset in
+period 1 is
+
+                                                  ðE1i ðp2 Þ  p1 Þ
+                                                     Var1i ðp2 Þ
+
+where E1i ðp2 Þ is the i’s conditional expectation of p2 at date 1, and Var1i ðp2 Þ is i’s condi-
+tional variance of p2 at date 1. From Equation (28), trader i’s demand is given by
+
+                    ðzE1i ðÞ þ ð1  zÞy  p1 Þ
+                              Var1i ðp2 Þ
+                                                                                          
+                                       ð  1 1 1 Þy þ xi þ 1 1 1 p1
+                   ¼                z                                        þ ð1  zÞy  p1
+                       Var1i ðp2 Þ               1=Vari1 ðÞ
+where
+
+                                                            1
+                                          Var1i ðÞ ¼                  2
+                                                         þþ          1 1
+
+
+is i’s conditional variance of  based on information at date 1. The conditional var-
+iances Var1i ðp2 Þ and Var1i ðÞ are identical across traders, and so we can write them
+simply as Var1 ðp2 Þ and Var1 ðÞ. Integrating over all traders, the aggregate demand is
+given by
+                                   8                                                  2
+                                                                                               9
+                                   >
+                                   > y zð  1 1 1 Þ þ ð1  zÞ  þ  þ               1 1     >
+                                                                                                >
+                                   >
+                                   <                                                            >
+                                                                                                =
+                        Var1 ðÞ þ z
+                                          
+                        Var1 ðp2 Þ >
+                                   >                                                          >
+                                                                                                 >
+                                   >
+                                   :  p1  þ  þ 21 1  z 1 1                                  >
+                                                                                                 ;
+                                                                 1
+
+
+
+
+746
+Beauty Contests and Iterated Expectations
+
+
+
+Market clearing implies that this is equal to s1 . Rearranging in terms of p1 and comparing
+coefficients with Equation (22), we have
+
+                                                        
+                                              þ 21 1
+                                1 1 ¼ z              2
+                                            þ  þ 1 1
+                                                            
+                                                   þ 21 1
+                                1 1 ¼ 1  z             2
+                                                 þ  þ 1 1
+                                                     Var1 ðp2 Þ
+                                   1 ¼           h                       i
+                                        Var1 ðÞ  þ  þ 21 1  z 1 1 1
+
+
+Thus, defining
+
+                                                       þ 21 1
+                                               w
+                                                     þ  þ 21 1
+
+
+we can express first-period price as a linear combination of y, , and s1 where
+
+                                                                Var1 ðp2 Þ
+                      p1 ¼ ð1  wzÞy þ wz  s1              h                        i
+                                                    Var1 ðÞ  þ  þ 21 1  z 1 1 1
+
+Integrating out the supply noise s1 , we have
+
+                                         Es ðp1 Þ ¼ ð1  wzÞy þ wz
+
+
+The Long-Lived Trader Model
+Now consider the long-lived trader model. The analysis is unchanged until we derive the
+first-period prices (Step 4). Now trader’s anticipations of their asset purchases in period two
+create ‘‘hedging demand.’’ To deduce first-period demand, we need to know trader i’s beliefs
+about the joint distribution of p2 and E2i ðÞ at date 1. Letting
+
+                                               i ¼   E1i ðÞ
+
+we have
+
+             p2 ¼ 2 ð2 y2 þ 2   s2 Þ
+                     0                                                                          1
+                            ð  1 1 1 Þy þ 1 1 1 p1
+                     B 2           þ 21 1                                                        C
+                     B                                                                              C
+                     B                                                                            C
+                     B                                                         1 1                 C
+                ¼ 2 B            1 1 1                                   1                   C
+                     Bþ 2
+                     B                       yþ                     xi þ                  p1 þ  i CC
+                     @          þ  þ 21 1          þþ     2
+                                                               1  1       þ   þ   2
+                                                                                    1  1           A
+                       s2
+                  8                                                9
+                  >           1 1 1                  1 1 1                                      ð29Þ
+                  >
+                  >
+                  > 2 2             2
+                                              þ 2                 2
+                                                                         y>
+                                                                          >
+                                                                          >
+                                                                          >
+                  >
+                  >           þ      1 1              þ     þ  1 1     >
+                                                                          >
+                  >
+                  >                                                     >
+                                                                          >
+                  >
+                  >                                                       >
+                                                                          >
+                  >
+                  >                                                      >
+                                                                          >
+                  < þ 2 2                2
+                                                 xi þ                     =
+                ¼             þ      þ  1  1
+                  >
+                  >                                                 >
+                                                                          >
+                  >
+                  >            1  1                     1  1            >
+                                                                          >
+                  >
+                  > 2 2      1
+                                          þ 2            1
+                                                                       p1 >
+                                                                          >
+                  >
+                  >                 2                           2         >
+                                                                          >
+                  >
+                  >          þ 1 1                þ  þ 1 1           >
+                                                                          >
+                  >
+                  >                                                       >
+                                                                          >
+                  :                                                       ;
+                    þ 2 2 i  2 s2
+
+
+
+
+                                                                                                        747
+The Review of Financial Studies / v 19 n 3 2006
+
+
+
+So trader i’s expected value of p2 at date 1 is
+                                    8                                              9
+                                    >          1 1  1                 1 1 1
+                                    >
+                                    >
+                                    > 2 2            2
+                                                              þ 2                 2
+                                                                                         y>
+                                                                                          >
+                                                                                          >
+                                                                                          >
+                                    >
+                                    >           þ     1 1              þ     þ 1 1     >
+                                                                                          >
+                                    >
+                                    >                                                   >
+                                                                                          >
+                                    <                                                    =
+                        E1i ðp2 Þ ¼   þ 2 2               2
+                                                                 x i þ                      :
+                                    >
+                                    >           þ     þ  1 1                            >
+                                                                                          >
+                                    >
+                                    >                                               >
+                                                                                          >
+                                    >
+                                    >            1  1                    1  1           >
+                                                                                          >
+                                    >
+                                    >                                                     >
+                                    : 2 2
+                                                 1
+                                                           þ 2            1
+                                                                                       p1 >
+                                                                                          ;
+                                              þ 21 1               þ  þ 21 1
+
+
+Recall from Equation (24) that trader i’s expected value of  at period two will be
+
+                                      8                                          9
+                                      >     þ 21 1  2 2 2        1 1  1
+                                      >
+                                      >
+                                      >        2              2              2
+                                                                                     y> >
+                                                                                        >
+                                                                                        >
+                                      >
+                                      >    þ 1 1 þ  þ 2 2           þ 1 1         >
+                                                                                        >
+                                      >
+                                      >                                               >
+                                                                                        >
+                                      >
+                                      >     þ   2
+                                                                                   >
+                                                                                        >
+                                      >
+                                      >          1 1       2 2 2
+                                                                         1 1
+                                                                                       >
+                                                                                        >
+                                      >
+                                      <  þ 2 þ  þ 2   þ 2                     p 1>
+                                                                                        =
+                                               1 1            2 2    1         1 1
+                            E2i ðÞ ¼                                                   :
+                                      >
+                                      >                                                >
+                                                                                        >
+                                      >
+                                      > þ                              xi               >
+                                                                                        >
+                                      >
+                                      >             2
+                                              þ 1 1 þ  þ 2 2 2                      >
+                                                                                        >
+                                      >
+                                      >                                                 >
+                                                                                        >
+                                      >
+                                      >                2 2                           >
+                                                                                        >
+                                      >
+                                      >                                                 >
+                                                                                        >
+                                      >
+                                      :þ                2
+                                                                       p2               >
+                                                                                        ;
+                                                    2
+                                              þ 1 1 þ  þ 2 2 2
+
+
+
+
+The expected value of the expected value of  at period 2 is
+                   8                                                                                                 9
+                   >
+                   >     þ 21 1  2 2 2           1 1 1                                                          >
+                                                                                                                         >
+                   >
+                   >                                                    y                                                >
+                                                                                                                         >
+                   >
+                   >    þ 21 1 þ  þ 22 2           þ 21 1                                                          >
+                                                                                                                         >
+                   >
+                   >                                                                                                     >
+                                                                                                                         >
+                   >
+                   >                                                                                                   >
+                                                                                                                         >
+                   >
+                   >          2
+                         þ 1 1  2 2 2                 1 1
+                                                                                                                         >
+                                                                                                                         >
+                   >
+                   >                                                  p1                                               >
+                                                                                                                         >
+                   >
+                   >        2              2                    2                                                        >
+                                                                                                                         >
+                   >
+                   >    þ  1  1  þ    þ 2  2   1    þ     1  1                                                    >
+                                                                                                                         >
+                   >
+                   >                                                                                                   >
+                                                                                                                         >
+                   >
+                   >                                                                                                     >
+                                                                                                                         >
+                   >
+                   >                                                                                                    >
+                                                                                                                         >
+                   >
+                   > þ                                x i                                                                >
+                                                                                                                         >
+                   >
+                   <             2
+                           þ 1 1 þ  þ 2 2   2                                                                        >
+                                                                                                                         =
+   E1i ðE2i ðÞÞ ¼                                    8                                                          9 :
+                   >
+                   >                                  >                  1 1  1                   1 1 1        > >
+                                                                                                                         >
+                   >
+                   >                                  >
+                                                      >   2 2                          þ 2                          y>
+                                                                                                                       > >
+                                                                                                                         >
+                   >
+                   >                                  >
+                                                      >                  þ 21 1                   þ  þ 21 1       >
+                                                                                                                       > >
+                                                                                                                         >
+                   >
+                   >                                  >
+                                                      >                                                                >
+                                                                                                                       > >
+                                                                                                                         >
+                   >
+                   >                                  >
+                                                      >                                                              >
+                                                                                                                       > >
+                                                                                                                         >
+                   >
+                   >                 2 2          ><                                                                >
+                                                                                                                       = >
+                                                                                                                         >
+                   >
+                   >                 2                                                                                 >
+                                                                                                                         >
+                   >
+                   > þ                                    þ    2   2                        x i þ                       >
+                                                                                                                         >
+                   >
+                   >       þ    2 þ  þ 2          >                   þ     þ   2
+                                                                                                                       > >
+                                                                                                                         >
+                   >
+                   >             1 1            2 2 > >                               1  1                             >
+                                                                                                                       > >
+                                                                                                                         >
+                   >
+                   >                                  >
+                                                      >                                                                >
+                                                                                                                       > >
+                                                                                                                         >
+                   >
+                   >                                  >
+                                                      >                                                        >
+                                                                                                                       > >
+                                                                                                                         >
+                   >
+                   >                                  >
+                                                      >
+                                                                           1   1                      1   1
+                                                                                                                       >
+                                                                                                                       > >
+                                                                                                                         >
+                   >
+                   :                                  >
+                                                      :    2    2
+                                                                            1
+                                                                                      þ    2
+                                                                                                       1
+                                                                                                                  p 1
+                                                                                                                       >
+                                                                                                                       ; >
+                                                                                                                         ;
+                                                                        þ 1 1 2               þ  þ 1 1 2
+
+
+
+This equals:
+
+8                                                 2 2                                                       9
+>
+>    þ 21 1  2 2 2   1 1 1                                            1 1  1            1 1  1       >
+>
+>                                     þ             2
+                                                                      2 2                   þ 2                   y>>
+                                                                                                                      >
+>
+>        2           2
+    þ 1 1 þ  þ 2 2  þ 1 1  2              2
+                                           þ 1 1 þ  þ 2 2   2              þ 1 1  2                    2
+                                                                                                   þ  þ 1 1        >
+                                                                                                                      >
+>
+>                                                                                                                     >
+                                                                                                                      >
+>
+>   "                                                                                                        #    >
+                                                                                                                      >
+<            2
+        þ 1 1 2 2 2
+                                                       2 2                        1 1               1 1            =
+                                1 1                   2                         1                  1
+  þ                                  þ                                2 2                þ 2                   p1
+>
+>
+           2           2
+       þ 1 1 þ þ 2 2 1 þ 1 1 2             2
+                                            þ 1 1 þ  þ 2 2    2            þ 1 1 2                   2
+                                                                                                  þ  þ 1 1         >
+                                                                                                                      >
+>
+>                                                                                                                     >
+                                                                                                                      >
+>
+>                                                                                                                >
+                                                                                                                      >
+>
+>                
+                                           2 2
+                                                                                                                     >
+                                                                                                                      >
+>
+>                                          2                                                                         >
+                                                                                                                      >
+:þ                           þ                               2  2                       x i                          ;
+        þ 21 1 þ  þ 22 2      þ 21 1 þ  þ 22 2                þ  þ 21 1
+
+
+Now E1i ðp2 Þ  p1 equals
+
+
+
+
+748
+Beauty Contests and Iterated Expectations
+
+
+                                 8                                                    9
+                                 >            1 1 1                    1 1  1
+                                 >
+                                 >
+                                 >  2   2                   þ    2                          y>>
+                                                                                                >
+                                                                                                >
+                                 >
+                                 >            þ 21 1                   þ  þ 21 1           >
+                                                                                                >
+                                 >
+                                 >                                                            >
+                                                                                                >
+                                 >
+                                 <                                                              >
+                                                                                                =
+                                                     
+                                   þ 2 2                 2
+                                                                  x i þ                            p1
+                                 >
+                                 >             þ  þ 1 1                                      >
+                                                                                                >
+                                 >
+                                 >                                                              >
+                                                                                                >
+                                 >
+                                 >            1 1                     1 1               >
+                                                                                                >
+                                 >
+                                 >                                                              >
+                                                                                                >
+                                 >
+                                 : 2 2
+                                                1
+                                                          þ 2              1
+                                                                                           p1 > ;
+                                             þ 21 1                 þ  þ 21 1
+                                 8                                                               9                                                ð30Þ
+                                 >
+                                 >            1 1 1                    1 1  1                  >
+                                                                                                       >
+                                 >
+                                 > 2 2             2
+                                                              þ 2                   2
+                                                                                              y        >
+                                                                                                       >
+                                 >
+                                 >            þ 1 1                    þ  þ 1 1                   >
+                                                                                                       >
+                                 >
+                                 >                                                                   >
+                                                                                                       >
+                                 >
+                                 <                                                                     >
+                                                                                                       =
+                                                     
+                                ¼ þ 2 2                  2
+                                                                  xi þ
+                                 >
+                                 >             þ    þ   1  1                                        >
+                                                                                                       >
+                                 >
+                                 >                                                                     >
+                                                                                                       >
+                                 >
+                                 >                      1 1                     1 1           >
+                                                                                                       >
+                                 >
+                                 >                                                                     >
+                                                                                                       >
+                                 >
+                                 :  1  2 2
+                                                           1
+                                                                       þ 2            1
+                                                                                                    p1 >
+                                                                                                       ;
+                                                        þ 1 12                 þ  þ 1 12
+
+
+
+and E1i ðE2i ðÞÞ  E1i ðp2 Þ equals
+ 28           2
+                                                                                   2 2                                                               
+   >  þ 1 1  2 2 2   1 1 1 þ
+   >                                                                                2                            1  1 1                1  1 1
+ 6>>
+   >         2
+       þ 1 1 þ  þ 2 2  þ 1 1  2                   2                     2
+                                                                       þ 1 1 þ  þ 2 2          2
+                                                                                                         2 2
+                                                                                                                   þ 1 1  2
+                                                                                                                                    þ 2
+                                                                                                                                          þ  þ 1 12
+                                                                                                                                                           y
+ 6>
+ 6>>
+   >
+ 6>    "                                                                                                                                                 #
+ 6><                2
+                                                                                            2 2                         1 1               1 1
+ 6 þ  þ 1  1  2 2  2                                    
+                                                      1 12 þ                               2
+                                                                                                              2 2          1
+                                                                                                                                     þ 2        1
+                                                                                                                                                             p1
+ 6>               2                    2                                            2                  2                         2                     2
+ 6>        þ 1 1 þ þ 2 2 1  þ 1 1                                    þ 1 1 þ  þ 2 2                           þ 1 1           þ  þ 1 1
+ 6>
+ 6>>
+   >
+ 6>                                                                                                                    
+ 6>>                         
+                                                                           2 2
+                                                                                                                
+ 6>>                                                                       2
+ 6 : þ  þ 2 1 þ  þ 2 2 þ  þ 2 1 þ  þ 2 2 2 2  þ  þ 2 1 xi
+ 6                    1                       2                       1                  2                              1
+ 6 8                                                                       9
+ 6 >                  1  1 1                              1 1 1                >
+ 6 > >                                        þ                                   y  >
+                                                                                       >
+ 6 >      2    2
+                        þ 21 1
+                                                     2
+                                                            þ  þ 21 1               >
+                                                                                       >
+ 6 >                                                                                   >
+ 6 > >                                                                                 >
+                                                                                       >
+ 6 > >
+     >
+     <                                                                               >
+                                                                                       >
+                                                                                       =
+ 6                                 
+ 6  þ 2 2                                         x   þ
+ 6 >                     þ       þ        2        i
+                                                                                       >
+ 6 >                                        1   1                                      >
+                                                                                       >
+ 6 >                                                                                   >
+ 6 > >
+     >                                                                           >
+                                                                                       >
+                                                                                       >
+ 4 > >
+     >
+                           1 1                                 1 1
+                                                                                       >
+                                                                                       >
+     >
+     : 2 2
+                            1
+                                            þ     2
+                                                                 1
+                                                                                p 1
+                                                                                       >
+                                                                                       ;
+                     þ 21 1                          þ  þ 21 1
+ 82            2
+                                                                                                                                 3 9
+ >
+ >       þ 1  1  2 2  2                        1  1 1                                                                           >
+                                                                                                                                         >
+ >
+ > 6  þ 1 þ  þ 2                                                                                                                7 >  >
+ >                                                                                                                                  7 >
+              2                      2               þ 1 1  2
+ >
+ > 6          1                      2                                                                                                   >
+                                                                                                                                         >
+ >
+ > 6                                                                                                                                7 y  >
+                                                                                                                                         >
+ >
+ > 6                                                                                                                      7    >
+                                                                                                                                         >
+ >
+ > 4                          2 2
+                                                                             1 1 1                         1 1 1            5    >
+                                                                                                                                         >
+ >
+ >   þ
+                               2
+                                                           1                                     þ                                    >
+                                                                                                                                         >
+ >
+ >                     2 þ  þ 2                                 2    2              2               2                 2             >
+                                                                                                                                         >
+ >
+ >             þ         1                       2                            þ            1               þ  þ          1           >
+                                                                                                                                         >
+ >
+ >
+                       1                       2                                       1                                  1              >
+                                                                                                                                         >
+ >
+ >    2                                                                                                                            3   >
+                                                                                                                                         >
+ >
+ >           þ      2
+                        1        2     2  2               1  1                                                                      >
+                                                                                                                                         >
+ >
+ >                   1                                                                                                                 >
+                                                                                                                                         >
+ >
+ < 6               2                        2                                                                                        7   >
+                                                                                                                                     7 =
+            þ           þ       þ                       þ     2
+      6            1 1                      2 2        1            1 1
+¼ þ6  6                                                                                                                   
+                                                                                                                                     7p1
+                                                                                                                                     7 >
+ >
+ >    4                             2  2                                              1  1                      1  1
+                                                                                                                                     5 >
+ >
+ >                                 2                                                  1                         1                     >
+                                                                                                                                         >
+ >
+ >      þ                                                    1 2 2                                þ 2                                 >
+                                                                                                                                         >
+ >
+ >                þ 21 1 þ  þ 22 2                                           þ 21 1                    þ  þ 21 1                >
+                                                                                                                                         >
+ >
+ >                                                                                                                                       >
+                                                                                                                                         >
+ >
+ >    2                                                                                              3                                 >
+                                                                                                                                         >
+ >
+ >                                                                                                                                      >
+                                                                                                                                         >
+ >
+ >                                                                                                                                       >
+                                                                                                                                         >
+ >
+ >    6            2
+           þ 1 1 þ  þ 2 2               2                                                          7                                 >
+                                                                                                                                         >
+ >
+ >    6                                                                                                7                                 >
+                                                                                                                                         >
+ >
+ >    6
+    þ 6                                                                                              7 xi                              >
+                                                                                                                                         >
+ >
+ >                                                                                                 7                                 >
+                                                                                                                                         >
+ >
+ >    4                               
+                                    2 2
+                                                                                                      5                                 >
+                                                                                                                                         >
+ >
+ >      þ
+                                   2
+                                                             1 2 2                                                                     >
+                                                                                                                                         >
+ :                         2                       2                                             2                                       ;
+                  þ 1 1 þ  þ 2 2                                           þ  þ 1 1
+
+
+Now the variance of  at period 2 will be
+
+                                                                                 1
+                                                              ¼            2 þ  þ          2
+                                                                  þ       1 1               2 2
+
+
+The variance of p2 for a trader in period 1 is
+
+                                                                       22 22    2
+                                                             ¼                 þ 2:
+                                                                    þ  þ 21 1 2
+
+
+
+
+                                                                                                                                                      749
+The Review of Financial Studies / v 19 n 3 2006
+
+
+
+                                                                                                 2
+At period 1, E2i ðÞ is perfectly correlated with p2 . The variance of E2i ðÞ is equal to           times
+the variance of p2 , where
+
+                                                           2 2
+                                                           2
+                                              ¼        2 þ  þ   2
+                                                  þ   1 1        2 2
+
+
+Using the formula in Brown and Jennings (1989) [see also Brunnermeier (2001), page 110],
+trader i’s demand for the asset will be
+                      "             !                                                   #
+                          1 ð1  Þ2                       1
+                           þ        ðE1i ðp2 Þ  p1 Þ þ       ðE1i ðE2i ðÞÞ  E1i ðp2 ÞÞ
+                          
+
+
+                                                                                                 2 2
+                                                                           1         2          2
+Now observe that, as 1 ! 0 and 2 ! 0, we have                         ! þ ;  ! 22 and   ! þ . So
+         2
+   ð1 Þ
+1
+þ      !  þ  and 1 !  þ . Also observe from Equations (30) and (31) that, as
+1 ! 0 and 2 ! 0,
+                                             2 !        2 !
+                                                        
+              E1i ðp2 Þ  p1 !       1            yþ        xi  p1
+                                         þ           þ
+                                                               2 !         2 !
+                                                                              
+      E1i ðE2i ðÞÞ  E1i ðp2 Þ !          yþ         xi    1            yþ         xi
+                                     þ       þ                þ           þ
+
+Thus total demand for the asset is
+                                                                  
+                                                           
+                                    ð þ  Þ         yþ           p1 :
+                                                þ        þ
+
+This is the same as in period two, so we get the same distribution of p1 .
+
+
+References
+Abreu, D., and M. Brunnermeier, 2003, ‘‘Bubbles and Crashes,’’ Econometrica, 71, 173–204.
+
+Admati, A. R., 1985, ‘‘A Noisy Rational Expectations Equilibrium for Multi-Asset Securities Markets,’’
+Econometrica, 53, 629–657.
+
+Allen, F., and G. Gorton, 1993, ‘‘Churning Bubbles,’’ Review of Economic Studies 60, 813–836.
+
+Allen, F., S. Morris, and A. Postlewaite, 1993, ‘‘Finite Bubbles with Short Sales Constraints and
+Asymmetric Information,’’ Journal of Economic Theory 61, 206–229.
+
+Amato, J., and H. S. Shin, 2006, ‘‘Imperfect Common Knowledge and the Information Value of Prices,’’
+Economic Theory, 27, 213–241.
+
+Bacchetta, P., and E. van Wincoop, 2002, ‘‘Can Information Heterogeneity Explain the Exchange Rate
+Determination Puzzle?’’ forthcoming in American Economic Review
+
+Bacchetta, P., and E. van Wincoop, 2004, ‘‘Higher Order Expectations in Asset Pricing,’’ unpublished
+paper, Studienzentrum Gerzensee.
+
+Biais, B., and P. Bossaerts, 1998, ‘‘Asset Prices and Trading Volume in a Beauty Contest,’’ Review of
+Economic Studies 65, 307–340.
+
+Brown, D., and R. Jennings, 1989, ‘‘On Technical Analysis,’’ Review of Financial Studies 2, 527–551.
+
+Brunnermeier, M., 2001, Asset Pricing Under Asymmetric Information, Oxford University Press, Oxford.
+
+
+
+
+750
+Beauty Contests and Iterated Expectations
+
+
+
+De Long, B., A. Shleifer, L. Summers, and R. Waldmann, 1990, ‘‘Positive Feedback Investment Strate-
+gies and Destabilizing Rational Speculation,’’ Journal of Finance 45, 379–395.
+
+Diamond, D., and R. Verrecchia, 1981, ‘‘Information Aggregation in a Noisy Rational Expectations
+Economy,’’ Journal of Financial Economics 9, 221–235.
+
+Dow, J., and G. Gorton, 1994, ‘‘Arbitrage Chains,’’ Journal of Finance 49, 819–849.
+
+Duffie, D., and C.-F. Huang, 1986, ‘‘Multiperiod Security Markets with Differential Information,’’
+Journal of Mathematical Economics 15, 283–303.
+
+Duffie, D., and R. Kan, 1991, ‘‘Universal State Prices and Asymmetric Information.’’ unpublished paper,
+Stanford GSB.
+
+Easley, D., and M. O’Hara, 2001, ‘‘Information and the Cost of Capital,’’ Available at http://papers.ssrn.
+com/sol3/papers.cfm?abstract_id¼300715.
+
+Froot, K., D. Scharfstein, and J. Stein, 1992, ‘‘Herd on the Street: Informational Inefficiencies in a
+Market with Short-Term Speculation,’’ Journal of Finance 47, 1461–1484.
+
+Grossman, S., 1976, ‘‘On the Efficiency of Competitive Stock Markets where Traders Have Diverse
+Information,’’ Journal of Finance 31, 573–585.
+
+Grundy, B., and M. McNichols, 1989, ‘‘Trade and Revelation of Information through Prices and Direct
+Disclosure,’’ Review of Financial Studies 2, 495–526.
+
+Harrison, M., and D. Kreps, 1978, ‘‘Speculative Investor Behavior in a Stock Market with Heterogeneous
+Expectations,’’ Quarterly Journal of Economics XCII, 323–336.
+
+Harrison, M., and D. Kreps, 1979, ‘‘Martingales and Arbitrage in Multiperiod Securities Markets,’’
+Journal of Economic Theory 2, 381–408.
+
+He, H., and J. Wang, 1995, ‘‘Differential Information and Dynamic Behavior of Stock Trading Volume,’’
+Review of Financial Studies 8, 914–972.
+
+Hellwig, M., 1980, ‘‘On the Aggregation of Information in Competitive Markets,’’ Journal of Economic
+Theory 22, 477–498.
+
+Hellwig, C., 2002, ‘‘Public Announcements, Adjustment Delays and the Business Cycle,’’ unpublished
+paper, UCLA.
+
+Keynes, J. M., 1936, The General Theory of Employment, Interest and Money, Macmillan, London.
+
+Morris, S., and H. S. Shin, 2002, ‘‘The Social Value of Public Information,’’ American Economic Review,
+92, 1521–1534.
+
+Morris, S., H. S. Shin, and A. Postlewaite, 1995, ‘‘Depth of Knowledge and the Effect of Higher Order
+Uncertainty,’’ Economic Theory 6, 453–467.
+
+Pearlman, J., and T. Sargent, 2002, ‘‘Knowing the Forecasts of Others,’’ unpublished paper, NYU.
+
+Phelps, E., 1983, ‘‘The Trouble with ‘‘Rational Expectations’’ and the Problem of Inflation Stabilization,’’
+in R. Frydman and E. S. Phelps (eds.), Individual Forecasting and Aggregate Outcomes, Cambridge
+University Press, New York.
+
+Samet, D., 1998, ‘‘Iterated Expectations and Common Priors,’’ Games and Economic Behavior 24,
+131–141.
+
+Samuelson P., 1969, ‘‘Lifetime Portfolio Selection by Dynamic Stochastic Programming,’’ Review of
+Economics and Statistics, 51, 239–246.
+
+Sargent, T. J., 1991, ‘‘Equilibrium with Signal Extraction from Endogenous Variables,’’ Journal of
+Economic Dynamics and Control, 15, 245–273.
+
+Shiller, R., 2000, Irrational Exuberance. Princeton University Press, Princeton.
+
+
+
+
+                                                                                                      751
+The Review of Financial Studies / v 19 n 3 2006
+
+
+
+Singleton, K., 1987, ‘‘Asset Prices in a Time-Series Model with Disparately Informed, Competitive
+Traders,’’ in W. Barnet and K. Singleton (eds.), New Approaches to Monetary Economics, Proceedings
+of the Second International Symposium in Economic Theory and Econometrics, Cambridge University
+Press, Cambridge, England.
+
+Stasavage, D., 2002, ‘‘Communication, Coordination and Common Knowledge in Monetary Policy:
+Implications for the Euro Zone,’’ unpublished paper, LSE.
+
+Tirole, J., 1982, ‘‘On the Possibility of Speculation Under Rational Expectations,’’ Econometrica 50,
+1163–1181.
+
+Townsend, R., 1978, ‘‘Market Anticipations, Rational Expectations and Bayesian Analysis,’’ Interna-
+tional Economic Review, 19, 481–94.
+
+Townsend, R., 1983, ‘‘Forecasting the Forecasts of Others,’’ Journal of Political Economy 91, 546–588.
+
+Wang, J., 1993, ‘‘A Model of Intertemporal Asset Prices Under Asymmetric Information,’’ Review of
+Economic Studies, 60, 249–282.
+
+Woodford, M., 2003, ‘‘Imperfect Common Knowledge and the Effects of Monetary Policy,’’ in
+P. Aghion, R.Frydman, J. Stiglitz and M. Woodford (eds.), Knowledge, Information and Expectations
+in Modern Macroeconomics: In Honor of Edmund S. Phelps, Princeton University Press.
+
+
+
+
+752
+

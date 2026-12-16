@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.06}
+\newcommand{\EI}{\mathbb{E}^{I}_{t}}
+\title{Sources of Alpha in Fundamental Investing}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+Fundamental investing begins with a business, but an investment return depends on the terms on which its securities are bought and sold. A company can prosper while its shareholders earn disappointing returns, because the purchase price anticipated even greater prosperity. A troubled company can produce an excellent investment if its difficulties prove less severe than its price implied. The central task is therefore to connect an assessment of the business with an assessment of what the security already discounts, and then to explain how the difference can become a return to its owner.
+
+This distinction helps organize several ideas often presented as separate sources of alpha: non-consensus views, the beauty contest, positioning, and flows. They describe different parts of the same problem. A non-consensus view concerns the relationship between an investor's judgment and the price. The beauty contest concerns the beliefs that will influence the future selling price. Positioning describes who holds the security and how those holders might respond to events. Flows transmit changes in desired holdings into transactions and prices. None, by itself, establishes an investment advantage. An adequate thesis explains what the price fails to reflect, why the discrepancy persists, why this investor can exploit it, and how the resulting benefit reaches the shareholder.
+
+The word \emph{alpha} requires a benchmark. A high return may compensate for market exposure, illiquidity, or losses in especially unfavorable states of the world. It may also be luck. For an investor $I$ buying at date $t$ and evaluating the investment at $T=t+H$, define forecast net alpha by
+\begin{equation}
+\widehat\alpha^I_t(H)
+=\EI\!\left[\frac{P_T+D_{t,T}-P_t}{P_t}\right]
+-b_t(H)-c_t(H).
+\label{eq:alpha}
+\end{equation}
+Here $P$ is the share price; $D_{t,T}$ is the cash received over the holding period, accumulated to $T$; $b_t(H)$ is the expected return required by a chosen risk benchmark; and $c_t(H)$ is expected implementation cost as a fraction of the initial investment. Costs include trading, stock borrowing where relevant, and financing spreads beyond those already reflected in the benchmark. Prices and distributions are measured consistently for the original position, with corporate actions taken into account. This is a forecast, not proof of skill: an optimistic valuation can manufacture positive forecast alpha without identifying a real opportunity. Fama's joint-hypothesis problem makes the distinction consequential: evidence of abnormal returns tests both market efficiency and the model used to define normal returns.\cite{fama}
+
+For a fundamental investor, the first candidate source of alpha is a better assessment of future shareholder cash flows. The advantage might concern demand, pricing, costs, reinvestment, competitive durability, or capital allocation. It can concern the probability of a bad outcome as readily as the level of a central forecast. An investor who correctly anticipates that apparently recurring earnings are temporary may have as valuable an insight as one who identifies an unrecognized growth opportunity. The investment implication nevertheless depends on price: a favorable development already fully discounted offers no additional advantage merely because it occurs.
+
+Mauboussin and Rappaport's \emph{Expectations Investing} makes this comparison explicit. Their approach starts with the market price and asks what operating performance would justify it, before assessing which assumptions are likely to be revised.\cite{expectations} In schematic form,
+\begin{equation}
+P_t=V(\theta,k),
+\label{eq:reverse}
+\end{equation}
+where $\theta$ contains assumptions about growth, margins, investment, and the duration of competitive advantage, and $k$ denotes the discount-rate assumptions. Reversing a valuation model reveals combinations of assumptions consistent with the price. It does not uniquely recover the market's beliefs: one observed price cannot identify every component of $\theta$ and $k$. The useful output is a set of price-consistent scenarios against which the investor can test an explicit business thesis.
+
+Published consensus is another object. The average analyst's earnings forecast is observable; the expectations and constraints of the investors setting the transaction price are not directly observable. A business can beat the published earnings consensus and disappoint its holders. Conversely, an investor can agree with the near-term earnings forecast and still find an opportunity in the durability of future margins, the investment needed to sustain growth, or the risk attached to the cash flows. What must differ is the assessment of the investment opportunity at the current price, not necessarily the headline earnings number.
+
+Howard Marks describes the required judgment as second-level thinking: an investor must assess the outcomes, what others expect, and what the price already incorporates.\cite{marks} Being unusual is insufficient; a variant perception needs evidence. Equally, contrarianism is not a permanent trading direction. A stock that has risen may still understate an improvement in its business. A stock that has fallen may still overstate its prospects. The relevant distinction is between a price that adequately reflects the prospective payoff and one that does not.
+
+There is an economic reason why research can be rewarded. Grossman and Stiglitz show that perfectly informative prices would eliminate the incentive to pay for information; their equilibrium therefore involves imperfect revelation.\cite{grossman} This supports an informational advantage, but also disciplines the claim: trading profits can compensate for research expense without leaving exceptional economic profits after all costs. In practice, useful research need not uncover an unknown fact. It may integrate public information that other investors have neglected, interpret accounting more accurately, or connect operating evidence to long-run cash generation. The test is incremental forecasting value, not the quantity of information collected.
+
+Behavioral errors provide another possible origin of opportunity. Investors may extrapolate recent growth too far or update an established narrative too slowly. La Porta's study of analysts' long-term earnings forecasts found historical return patterns consistent with expectations being excessively extreme.\cite{laporta} Hong and Stein provide a model in which gradual information diffusion produces underreaction, while subsequent trend-following demand can produce overreaction.\cite{hongstein} The two mechanisms need not compete: a price can initially move too little and later too far. These findings motivate hypotheses about particular securities; they do not establish that every low multiple is a bargain, or that a historical return pattern remains profitable after today's costs.
+
+An assessment of cash flows is incomplete without an assessment of discount rates. In a standard log-linear present-value decomposition, unexpected returns satisfy approximately
+\begin{equation}
+r_{t+1}-\mathbb{E}_t r_{t+1}
+\simeq N^{CF}_{t+1}-N^{DR}_{t+1},
+\label{eq:campbell}
+\end{equation}
+where $r$ is a log total return, $N^{CF}$ is news about future cash flows, and $N^{DR}$ is news about future expected returns. Higher future required returns reduce today's price, other things equal. Campbell's decomposition follows from a present-value relation and a terminal condition; it is an accounting representation, not a unique identification of economic causes.\cite{campbell} For the investor, the implication is that a correct earnings forecast can be overwhelmed by a change in risk compensation. Moreover, a realized surprise is not itself a source of alpha. The advantage lies in anticipating a price-relevant development better than the current price does.
+
+The investor's horizon introduces another layer. Someone planning to sell before the business distributes its ultimate cash flows must forecast a future market price. That price depends on what future investors will believe and on their willingness and ability to hold the security. Keynes's beauty contest captures this recursive problem: participants consider how others will judge the asset, including how those others expect still other investors to judge it.\cite{keynes} A fundamental opinion and an opinion about its near-term reception can therefore differ without contradiction. An investor may expect a business to outperform over five years while anticipating a disappointing announcement next quarter.
+
+Allen, Morris, and Shin give higher-order beliefs a precise role in a rational model with heterogeneous information, short-lived investors, and noisy prices. If $\overline{\mathbb{E}}_t$ denotes the cross-sectional average of investors' conditional expectations and $X$ a terminal payoff, then generally
+\begin{equation}
+\overline{\mathbb{E}}_t\!\left[
+\overline{\mathbb{E}}_{t+1}(X)\right]
+\ne \overline{\mathbb{E}}_t(X).
+\label{eq:beauty}
+\end{equation}
+Each investor can obey the law of iterated expectations even though the average-belief operator does not. Forecasting tomorrow's collective valuation is consequently different from forecasting the ultimate payoff. Public signals can acquire additional importance because investors know that others observe them.\cite{allen} An earnings release may matter both because it contains information and because it makes an interpretation more widely shared. The practical task is to forecast the revision in beliefs and the associated trading response, not merely to label an event a catalyst.
+
+The beauty contest is particularly important for an investment whose return depends on resale within a short horizon. It is less dominant when the business itself delivers the payoff. Dividends, liquidation proceeds, or a cash acquisition can transfer value without requiring the whole market to agree with the original analysis. Treynor emphasized that correctly identifying an undervalued stream of returns need not depend on a subsequent change in consensus.\cite{treynor} This is not a promise that patience will rescue any cheap stock. Value retained indefinitely inside an enterprise can be inaccessible to minority shareholders, and compounding alone does not guarantee excess returns at a persistent percentage discount. Governance and the eventual distribution of cash are part of fundamental valuation.
+
+Positioning extends the analysis from beliefs to balance sheets. The same business can have different near-term price dynamics depending on whether its owners have durable capital or face redemptions, leverage limits, and common risk controls. Greenwood and Thesmar formalize this idea as stock-price fragility: concentrated ownership and correlated liquidity needs can help predict volatility and comovement.\cite{greenwood} The relevant question is not just who owns the security, but what those owners will do under the scenarios in the investment thesis. A position is a stock; buying or selling is a change. A large holding does not, on its own, predict which change comes next.
+
+Consequently, crowding has no automatic return sign. A popular stock can keep appreciating while its owners receive new capital. A heavily shorted stock can contain well-informed pessimism, potential future buying, or both. Positioning becomes useful for alpha when it supports a forecast of contingent transactions that the current price inadequately reflects. It may be even more useful for sizing and risk management. Knowledge of a possible common unwind can improve the portfolio without establishing that the crowded security has a negative expected return.
+
+Flows are one mechanism through which those contingent demands reach prices. Fund subscriptions and redemptions, changes in mandates, index rebalancing, and the unwinding of leveraged portfolios can induce transactions for reasons other than a new assessment of the issuer's business. Every executed purchase still has a seller. Price pressure means that investors' desired holdings change at the old price, so the price must adjust to induce somebody else to take the other side. A seller meeting withdrawals can act rationally even when the buyer expects an attractive return. Differences in constraints, liabilities, and horizons can matter as much as differences in beliefs.
+
+Coval and Stafford find evidence of price pressure associated with mutual funds experiencing extreme flows, and of returns to investors accommodating constrained funds.\cite{coval} Lou finds that expected flow-induced trading predicts return continuation in his sample, followed by reversal at longer horizons.\cite{lou} These results suggest two different trades: anticipating pressure while it develops, and supplying liquidity after it creates a sufficiently favorable price. Their profitability can depend on different holding periods. Neither follows simply from observing a flow. Anticipation may already have moved the price, the trade may be costly, or the apparent concession may compensate for adverse-selection and liquidity risk.
+
+Nor should every demand-driven price change be assumed to reverse. Gabaix and Koijen's inelastic-markets framework allows persistent shifts in desired allocations to produce persistent changes in prices and expected returns.\cite{gabaix} Noninformational does not mean temporary. Empirical identification also matters: Wardlaw shows that a widely used fund-outflow pressure measure inadvertently includes realized stock returns, substantially weakening several results when the measure is corrected.\cite{wardlaw} The appropriate inference is that flows and demand elasticity deserve analysis, with careful attention to measurement and persistence. It is not that every observed flow supplies a reliable trading rule.
+
+These mechanisms overlap. A strong earnings announcement can alter cash-flow expectations, make a thesis common knowledge, attract subscriptions into funds that own the stock, and force short sellers to reduce exposure. Calling the resulting return fundamental alpha, beauty-contest alpha, and flow alpha would count the same movement several times. The present-value decomposition describes how prices and expected payoffs fit together; beliefs, constraints, and flows describe mechanisms that can generate those changes. Separating these levels prevents a list of plausible stories from becoming an inflated estimate of expected return.
+
+A simple valuation-gap identity brings the elements together. Let $V_t$ be an investor's model-based, ex-distribution valuation, and define the dollar gap $g_t=V_t-P_t$. Apply the same valuation convention at $T$. Substituting $P=V-g$ into equation~\eqref{eq:alpha} gives
+\begin{equation}
+\widehat\alpha^I_t(H)
+=\frac{\EI[V_T-V_t+D_{t,T}]}{P_t}
++\frac{g_t-\EI[g_T]}{P_t}
+-b_t(H)-c_t(H).
+\label{eq:gap}
+\end{equation}
+The first term captures the evolution of modeled business value and distributions, measured relative to the purchase price. The second captures the expected change in the valuation gap. Ordinary growth and distributions are not automatically alpha: the benchmark and costs remain to be deducted. The identity is an organizing device developed here, not a test that identifies true intrinsic value. A different valuation anchor reallocates the same return between the first two terms.
+
+\begin{samepage}
+The gap also makes timing explicit. If, purely as a teaching assumption, its conditional expectation obeys
+\begin{equation}
+\EI[g_T]=e^{-\kappa H}g_t,\qquad \kappa>0,
+\label{eq:convergence}
+\end{equation}
+\end{samepage}
+then expected gap closure contributes $(1-e^{-\kappa H})g_t/P_t$ to the holding-period return. The convergence rate $\kappa$ must be justified or estimated; it is not supplied by the existence of a discount. A catalyst can accelerate recognition, while forced selling can widen the gap. A dollar gap also differs from a percentage discount when the business value changes.
+
+Consider a hypothetical share priced at \$80 with a model value of \$100. It trades at a 20 percent discount to value, corresponding to 25 percent upside if the current gap closes with value unchanged. Suppose that, over one year, expected ex-distribution model value rises to \$107, expected accumulated distributions are \$3, and the expected remaining gap is \$10. Expected terminal price is then \$97 and expected total return is 25 percent. A 10 percent risk benchmark and 1 percent implementation cost leave 14 percent forecast net alpha. If instead the expected gap widens to \$30, the same business assumptions imply a terminal price of \$77 and zero total return. The original valuation discount has not determined either result; the payoff forecast has.
+
+The ability to hold the position is itself economically important. Shleifer and Vishny show how professional arbitrageurs can lose outside capital when a mispricing worsens, leaving them least able to act when the apparent opportunity is largest.\cite{shleifer} Durable funding, manageable leverage, and a mandate that tolerates interim losses can therefore complement research skill. They do not create a good forecast, and part of the return to supplying scarce capital may be compensation for bearing funding or liquidity risk. But a forecast that cannot survive its likely path is of little use to the investor who must implement it.
+
+The investor's comparative advantage should therefore be stated as concretely as the opportunity. It may be access to useful information, superior interpretation, more disciplined updating, a less restrictive mandate, better execution, or greater capacity to hold an uncomfortable position. Mauboussin and Callahan organize inefficiencies into behavioral, analytical, informational, and technical categories, and emphasize understanding the motivation of the counterparty.\cite{mauboussin2026} These categories are useful explanations of why price discovery may be incomplete. They are not independent return streams to add together. Corporate action adds another possibility: an investor may forecast a restructuring or improvement in capital allocation, while an activist may help bring it about. In that case the opportunity involves a change in the payoff itself, as well as its recognition.
+
+Fundamental research becomes an investment thesis when it connects these elements in a testable sequence. The analyst specifies the prospective shareholder payoffs; compares them with scenarios consistent with the purchase price; identifies the error, friction, or constraint that creates the opportunity; and describes how cash distributions or a future transaction can realize the return. The position is then sized for uncertainty about both the business and the intervening market path. Forecasts should be recorded before outcomes are known and assessed against suitable alternatives, including the possibility that the result came from ordinary risk exposure or good fortune. The enduring skill is the ability to make this connection repeatedly, at prices and sizes that leave an advantage after costs.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.6em}
+
+\bibitem{fama} Fama, Eugene F. (1991). ``Efficient Capital Markets: II.'' \emph{Journal of Finance}, 46(5), 1575--1617. \href{https://doi.org/10.1111/j.1540-6261.1991.tb04636.x}{Publisher link}. Benchmark dependence and the joint-hypothesis problem.
+
+\bibitem{expectations} Mauboussin, Michael J., and Alfred Rappaport (2021). \emph{Expectations Investing: Reading Stock Prices for Better Returns}, revised and updated edition. Columbia Business School Publishing. \href{https://www.expectationsinvesting.com/}{Authors' website and tutorials}. Reverse valuation and expectations revisions.
+
+\bibitem{marks} Marks, Howard (2022). ``I Beg to Differ.'' Oaktree Capital Management, July 26. \href{https://www.oaktreecapital.com/insights/memo/i-beg-to-differ}{Original memo}. Differentiated judgment and second-level thinking.
+
+\bibitem{grossman} Grossman, Sanford J., and Joseph E. Stiglitz (1980). ``On the Impossibility of Informationally Efficient Markets.'' \emph{American Economic Review}, 70(3), 393--408. \href{https://terpconnect.umd.edu/~wermers/ftpsite/FAME/grossman_stiglitz_(1980).pdf}{Paper}. The economics of costly information acquisition.
+
+\bibitem{laporta} La Porta, Rafael (1996). ``Expectations and the Cross-Section of Stock Returns.'' \emph{Journal of Finance}, 51(5), 1715--1742. \href{https://doi.org/10.1111/j.1540-6261.1996.tb05223.x}{Publisher link}. Historical evidence on excessively extreme growth expectations.
+
+\bibitem{hongstein} Hong, Harrison, and Jeremy C. Stein (1999). ``A Unified Theory of Underreaction, Momentum Trading, and Overreaction in Asset Markets.'' \emph{Journal of Finance}, 54(6), 2143--2184. \href{https://users.ssc.wisc.edu/~cengel/IMF/HongSteinJF1999.pdf}{Paper}. A model linking information diffusion, continuation, and overshooting.
+
+\bibitem{campbell} Campbell, John Y. (1991). ``A Variance Decomposition for Stock Returns.'' \emph{Economic Journal}, 101(405), 157--179. \href{https://www.nber.org/papers/w3246}{NBER working version, 1990}. Cash-flow and expected-return news.
+
+\bibitem{keynes} Keynes, John Maynard (1936). \emph{The General Theory of Employment, Interest and Money}, chapter 12, ``The State of Long-Term Expectation.'' \href{https://www.hetwebsite.net/het/texts/keynes/gt/chap12.htm}{Chapter text}. The beauty contest and the investor's horizon.
+
+\bibitem{allen} Allen, Franklin, Stephen Morris, and Hyun Song Shin (2006). ``Beauty Contests and Iterated Expectations in Asset Markets.'' \emph{Review of Financial Studies}, 19(3), 719--752. \href{https://economics.mit.edu/sites/default/files/publications/morris-beautycontestsanditeratedexpectations.pdf}{Paper}. Higher-order beliefs in a rational asset-pricing model.
+
+\bibitem{treynor} Treynor, Jack L. (1976). ``Long-Term Investing.'' \emph{Financial Analysts Journal}, 32(3), 56--59. \href{https://rpc.cfainstitute.org/research/financial-analysts-journal/1976/long-term-investing}{Publisher summary}. Slow-moving ideas and returns without changed consensus.
+
+\bibitem{greenwood} Greenwood, Robin, and David Thesmar (2011). ``Stock Price Fragility.'' \emph{Journal of Financial Economics}, 102(3), 471--490. \href{https://www.hbs.edu/ris/Publication%20Files/Stock%20Price%20Fragility_eac0d3cb-4174-4a4f-af7d-610ff4e9de48.pdf}{Paper}. Ownership structure, correlated liquidity needs, and volatility.
+
+\bibitem{coval} Coval, Joshua, and Erik Stafford (2007). ``Asset Fire Sales (and Purchases) in Equity Markets.'' \emph{Journal of Financial Economics}, 86(2), 479--512. \href{https://www.hbs.edu/ris/download.aspx?name=Asset+Fire+Sales+in+Equity+Markets.pdf}{Paper}. Fund-flow pressure and liquidity provision.
+
+\bibitem{lou} Lou, Dong (2012). ``A Flow-Based Explanation for Return Predictability.'' \emph{Review of Financial Studies}, 25(12), 3457--3489. \href{https://personal.lse.ac.uk/loud/flows.pdf}{Author's paper}. Flow-driven continuation and subsequent reversal.
+
+\bibitem{gabaix} Gabaix, Xavier, and Ralph S. J. Koijen (2021). ``In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis.'' NBER Working Paper 28967. \href{https://www.nber.org/papers/w28967}{Working paper}. Demand elasticity and persistent allocation shocks; cited here as a model, not a universal impact calibration.
+
+\bibitem{wardlaw} Wardlaw, Malcolm (2020). ``Measuring Mutual Fund Flow Pressure as Shock to Stock Returns.'' \emph{Journal of Finance}, 75(6), 3221--3243. \href{https://www.malcolmwardlaw.com/papers/flow-pressure/}{Author's page}. Measurement problems in widely used flow-pressure proxies.
+
+\bibitem{shleifer} Shleifer, Andrei, and Robert W. Vishny (1997). ``The Limits of Arbitrage.'' \emph{Journal of Finance}, 52(1), 35--55. \href{https://web.stanford.edu/~piazzesi/Reading/ShleiferVishny1997.pdf}{Paper}. Delegated capital, funding constraints, and failed convergence trades.
+
+\bibitem{mauboussin2026} Mauboussin, Michael J., and Dan Callahan (2026). ``Who Is On the Other Side? A Framework for Understanding Market (In)Efficiency.'' Morgan Stanley Investment Management, January 21. \href{https://www.morganstanley.com/im/publication/insights/articles/article_whoisontheotherside.pdf}{Original report}. Practitioner taxonomy of behavioral, analytical, informational, and technical inefficiencies.
+
+\end{thebibliography}
+\end{document}

@@ -1,22 +1,22 @@
 \chapter{Use Effective Heuristics for Alpha Sizing}\label{ch:hedging} 
- %
+ \chapternotice
 \begin{introboxenv} 
 \begin{itemize}
 \item\emph{What will you learn here}. How to transform single-stock investment theses into positions that result in the highest risk-adjusted performance. And how to set the size of your portfolio under changing market conditions.
 %
-\item\emph{Why do you need it}. Your goal is to be as profitable as possible, while being resilient in any market condition. This chapter helps you being more profitable; the following ones help you become  resilient.
+\item\emph{Why do you need it}. Your goal is to be as profitable as possible, while being resilient in any market condition. In this chapter I will show you how to size positions for profitability. In the following chapters I will show you how to make your portfolio more resilient.
 %
 \item\emph{When will you need this}. On a daily basis.
 \end{itemize}
 \end{introboxenv}
 %
 \chaptermark{Alpha Sizing}
- Ed Thorp and Jim Simons are considered the most accomplished quantitative investors alive.  Thorp has authored an autobiography, ``A Man for all Markets'', while Simons is the subject of the similarly--titled biography ``The Man Who Solved The Market''.\footnote{The love child of Simons and Thorp is clearly the Man Who Solved All the Markets (But Who Is Wealthy Enough Not To Care About It).} Both books don't reveal many details about the investment processes devised by these two managers, but you can read a message between the lines. ``Alpha'' -- broadly defined as the buy and sell signals -- was not sufficient to generate outsized returns, especially in equities. Renaissance Technology (Simon's firm) had identified alpha signals, but it took years until these would produce sizable revenues. It was only in the new millennium that its Sharpe Ratio\index{Sharpe Ratio} went from an already-good 2 to an outstanding 6 and higher. What made this qualitative jump possible was \emph{portfolio construction}. Portfolio construction is the process that takes many inputs and generates a single output. The inputs are stock expected returns, transaction costs, risk models, and a manager's risk tolerance and return objective. The output is a portfolio, updated on a weekly or daily basis; for some quantitative managers, updated every minute or even every second. To be effective, the process must be principled, rule-based, automated, and efficient. Portfolio construction is a competitive advantage for quantitative managers, if not \emph{the} competitive advantage. Fundamental investors do not trade every second thousands of stocks; does it matter for them? The answer is yes, enormously. It is not sufficient to have great ideas. In order to extract the most from them in good times, and survive when they don't work as expected, a portfolio manager needs principles and rules. The good news is that these principles can be learned and adapted to a manager's style. Because a PM does not trade with the same frequency of a quantitative manager, automation and speed are not as important, even though they can help. This chapter focuses on the rules that a manager can follow with the support of some analytical tools that are widely available, but without the need of advanced tools like an optimizer or an automatic trading system. This simplicity has many virtues and very few drawbacks. At any time, you will completely understand the bets expressed in your portfolio. Consequently, if the portfolio doesn't perform as expected, it will be easy to identify what is not working as expected, and correct the course. The daily job of a fundamental portfolio manager is a continuous learning process; the better the process, the faster the learning. Transparency also means that you will be able to act quickly, and with fewer chances to make mistakes. You may then ask, Why should I bother with portfolio optimization or other sophisticated techniques? Show me a few heuristics, and I will live happily ever after. This applies to 80\%, maybe even 90\% of portfolio managers. For these managers, heuristics without any optimization suffice, and are indeed the best option. Eventually, you may have to confront two big issues. The first one is efficiency: when returns become smaller because of increased market efficiency or higher costs, then even small gains matter, and a more systematic investment process will help achieve it. The second one is the cognitive cost of managing a portfolio.  Your theses will become more sophisticated; your stock coverage broader; the risk requirement more stringent. All of this makes construction more time-consuming, which in turn takes time away from alpha research. These are nice problems to have, and are the subject of an optional section at the end of this chapter.
+ Ed Thorp and Jim Simons are considered the most accomplished quantitative investors alive.  Thorp has authored an autobiography, ``A Man for all Markets'', while Simons is the subject of the similarly--titled biography ``The Man Who Solved The Market''.\footnote{The love child of Simons and Thorp is clearly the Man Who Solved All the Markets (But Who Is Wealthy Enough Not To Care About It).} Both books don't reveal many details about the investment processes devised by these two managers, but you can read a message between the lines. ``Alpha'' -- broadly defined as the buy and sell signals -- was not sufficient to generate outsized returns, especially in equities. Renaissance Technology (Simon's firm) had identified alpha signals, but it took years until these would produce sizable revenues. It was only in the new millennium that its Sharpe Ratio\index{Sharpe Ratio} went from an already-good 2 to an outstanding 6 and higher. What made this qualitative jump possible was \emph{portfolio construction}. Portfolio construction is the process that takes many inputs and generates a single output. The inputs are stock expected returns, transaction costs, risk models, and a manager's risk tolerance and return objective. The output is a portfolio, updated on a weekly or daily basis; for some quantitative managers, updated every minute or even every second. To be effective, the process must be principled, rule-based, automated, and efficient. Portfolio construction is a competitive advantage for quantitative managers, if not \emph{the} competitive advantage. Fundamental investors do not trade every second thousands of stocks; does it matter for them? The answer is yes, enormously. It is not sufficient to have great ideas. In order to extract the most from them in good times, and survive when they don't work as expected, a portfolio manager needs principles and rules. The good news is that these principles can be learned and adapted to a manager's style. Because a PM does not trade with the same frequency of a quantitative manager, automation and speed are not as important, even though they can help. In this chapter I focus on rules a manager can follow with widely available analytical tools, even without an optimizer or an automated trading system. This simplicity has many virtues and very few drawbacks. At any time, you will completely understand the bets expressed in your portfolio. Consequently, if the portfolio doesn't perform as expected, it will be easy to identify what is not working as expected, and correct the course. The daily job of a fundamental portfolio manager is a continuous learning process; the better the process, the faster the learning. Transparency also means that you will be able to act quickly, and with fewer chances to make mistakes. You may then ask, Why should I bother with portfolio optimization or other sophisticated techniques? Show me a few heuristics, and I will live happily ever after. This applies to 80\%, maybe even 90\% of portfolio managers. For these managers, heuristics without any optimization suffice, and are indeed the best option. Eventually, you may have to confront two big issues. The first one is efficiency: when returns become smaller because of increased market efficiency or higher costs, then even small gains matter, and a more systematic investment process will help achieve it. The second one is the cognitive cost of managing a portfolio.  Your theses will become more sophisticated; your stock coverage broader; the risk requirement more stringent. All of this makes construction more time-consuming, which in turn takes time away from alpha research. These are nice problems to have, and are the subject of an optional section at the end of this chapter.
 
 
  In order to invest effectively, you need three ingredients. First, you need an estimate of the expected returns of the stocks you cover. Secondly, you need to estimate the risk associated to a portfolio. Third, you need guidelines on your strategy's maximum risk. These guidelines are converted into constraints of the portfolio. The first two are the subject of this chapter. The last one is covered in chapter \ref{ch:managingfactorrisk}.
  \section{Sharpe Ratio}\label{sec:sharperatio}
- This book uses return on GMV (usually shortened as ``return'') and Sharpe Ratio\index{Sharpe Ratio!Definition} as the primary metric to evaluate performance. Returns play a major role in Chapter \ref{ch:lossmanagement} on stop-loss decisions, and in Chapter \ref{sec:leverage} on leverage decisions. Sharpe Ratio and Information Ratio\index{Information Ratio} figure prominently in the other chapters. This section briefly defines the term and justifies its use.
+ In this book I use return on GMV (usually shortened to ``return'') and the Sharpe Ratio\index{Sharpe Ratio!Definition} as my main measures of performance. Returns play a major role in Chapter \ref{ch:lossmanagement} on stop-loss decisions, and in Chapter \ref{sec:leverage} on leverage decisions. Sharpe Ratio and Information Ratio\index{Information Ratio} figure prominently in the other chapters. In this section I define the Sharpe Ratio and explain why I use it.
  The \emph{Sharpe Ratio} (SR)\index{Sharpe Ratio|textbf} of the sequence of returns $r_1, r_2,\ldots$ is defined as the ratio of their average returns and their volatility:
  $$
   \text{\emph{Sharpe Ratio}}=\frac{\text{\emph{(average return)}}}{\text{\emph{(return volatility)}}}
@@ -142,8 +142,8 @@ The results are consistent across sectors and portfolio breadths. The simplest m
 
 \begin{table}[ht]
 \centering
-\caption{\label{tab:sizingrules_results}Sharpe Ratio for different rules based on \emph{predicted} volatility, for portfolios of breadth of 100 stocks.}{\begin{tabular}{lrrrr}  \hline
-   & \multicolumn{2}{c}{alpha}  & \multicolumn{2}{c}{loss}   \\ method & gaussian  & eq. w. & gaussian &  eq. w. \\   \hlineProportional & 1.61 & 1.29 &   &   \\   Mean Variance (shrink 75\%) & 1.55 & 1.23 & -4\% & -4\% \\   Mean Variance (shrink 50\%) & 1.46 & 1.17 & -9\% & -9\% \\   Risk Parity & 1.46 & 1.16 & -9\% & -10\% \\   Mean Variance (shrink 25\%) & 1.34 & 1.07 & -16\% & -17\% \\   Mean Variance & 1.07 & 0.83 & -34\% & -35\% \\    \hline\end{tabular}
+\caption{\label{tab:sizingrules_results}Sharpe Ratio for different rules based on \emph{predicted} volatility, for portfolios of breadth of 100 stocks.}{\begin{tabular}{lrrrr}  \toprule
+   & \multicolumn{2}{c}{alpha}  & \multicolumn{2}{c}{loss}   \\ method & gaussian  & eq. w. & gaussian &  eq. w. \\   \midruleProportional & 1.61 & 1.29 &   &   \\   Mean Variance (shrink 75\%) & 1.55 & 1.23 & -4\% & -4\% \\   Mean Variance (shrink 50\%) & 1.46 & 1.17 & -9\% & -9\% \\   Risk Parity & 1.46 & 1.16 & -9\% & -10\% \\   Mean Variance (shrink 25\%) & 1.34 & 1.07 & -16\% & -17\% \\   Mean Variance & 1.07 & 0.83 & -34\% & -35\% \\    \bottomrule\end{tabular}
 }{}
 \end{table}
 Table \ref{tab:sizingrules_results} reports the relative improvement (averaged across sectors). The results are striking for two reasons. First, they show the impact that alpha sizing alone can have on the Sharpe Ratio. By choosing a method over a different one it is possible to gain or lose 10 to 30 points in relative risk-adjusted performance. Second, they call into question the naive MV portfolio construction rule: The simple mean-variance rule performs considerably worse than the others: 34\% and 35\%  for gaussian and buy/sell signals. Shrinked Mean-Variance with 75\% of the weight assigned to the sector volatility performs quite close to the Proportional method. Why is this the case? One possibility is that estimation error of volatilities play a role. To test if volatility estimation error is the issue, we do not use the predicted volatilities but instead the realized volatility during the investment month for which we created the portfolio. In other words, we have foresight of the coming-month volatilities, which we use in Box \ref{proc:sizealphas}. The results are in Table \ref{tab:sizingrules_results1}, and do not change significantly when compared to those in Table \ref{tab:sizingrules_results}.
@@ -151,8 +151,8 @@ Table \ref{tab:sizingrules_results} reports the relative improvement (averaged a
 \begin{table}[!htbp]
 \centering
 \caption{\label{tab:sizingrules_results1}Sharpe Ratio\index{Sharpe Ratio} of different strategies using \emph{realized} volatility, for portfolios of breadth of 100 stocks.}{\begin{tabular}{lrrrr}
-  \hline  & \multicolumn{2}{c}{alpha}  & \multicolumn{2}{c}{loss}   \\ 
-   \cline{2-5} method & gaussian   & eq. w. &  gaussian & eq. w. \\   \hlineProportional & 1.61 & 1.29 &   &   \\   Mean Variance (shrink 75\%) & 1.45 & 1.16 & -10\% & -10\% \\   Mean Variance (shrink 50\%) & 1.33 & 1.06 & -18\% & -18\% \\   Risk Parity & 1.30 & 1.04 & -19\% & -19\% \\   Mean Variance (shrink 25\%) & 1.19 & 0.95 & -26\% & -27\% \\   Mean Variance & 0.86 & 0.68 & -46\% & -47\% \\    \hline\end{tabular}
+  \toprule  & \multicolumn{2}{c}{alpha}  & \multicolumn{2}{c}{loss}   \\ 
+   \cmidrule(lr){2-3} \cmidrule(lr){4-5} method & gaussian   & eq. w. &  gaussian & eq. w. \\   \midruleProportional & 1.61 & 1.29 &   &   \\   Mean Variance (shrink 75\%) & 1.45 & 1.16 & -10\% & -10\% \\   Mean Variance (shrink 50\%) & 1.33 & 1.06 & -18\% & -18\% \\   Risk Parity & 1.30 & 1.04 & -19\% & -19\% \\   Mean Variance (shrink 25\%) & 1.19 & 0.95 & -26\% & -27\% \\   Mean Variance & 0.86 & 0.68 & -46\% & -47\% \\    \bottomrule\end{tabular}
 }{}
 \end{table}
 %
@@ -165,7 +165,7 @@ In summary, it is not the volatility estimation error that matters, but rather t
 %
 \begin{table}[!htbp]
 \centering
-\caption{\label{tab:sizingrules_simulated_results}Results of simulated strategies using different sizing methods.}{ \begin{tabular}{rrrrr}  \hline  std.dev. of stock & Proportional & Risk Parity & MV & $\text{MV}_{\text{exact}}$ \\    \hline    0.0 & 3.5 & 3.5 & 3.5 & 3.5 \\     7.8 & 3.5 & 3.4 & 3.0 & 3.1 \\    18.0 & 3.4 & 3.0 & 2.1 & 2.1 \\    33.8 & 3.3 & 2.5 & 1.1 & 1.2 \\    \hline\end{tabular}
+\caption{\label{tab:sizingrules_simulated_results}Results of simulated strategies using different sizing methods.}{ \begin{tabular}{rrrrr}  \toprule  std.dev. of stock & Proportional & Risk Parity & MV & $\text{MV}_{\text{exact}}$ \\    \midrule    0.0 & 3.5 & 3.5 & 3.5 & 3.5 \\     7.8 & 3.5 & 3.4 & 3.0 & 3.1 \\    18.0 & 3.4 & 3.0 & 2.1 & 2.1 \\    33.8 & 3.3 & 2.5 & 1.1 & 1.2 \\    \bottomrule\end{tabular}
 }{}
 \end{table}
 This long section boils down to a simple recommendation, highlighted in Insight \ref{heur:sizing}: 
@@ -179,16 +179,16 @@ I have omitted an important step in the process of translating fundamental ideas
 \centering
 \caption{\label{tab:investmentideas}Expected returns and NMV}{
 \begin{tabular}{rrr}
-  \hline
+  \toprule
   Stock &  Expected Return (\%) & NMV  \\ 
-  \hline
+  \midrule
 ADBE & 7.8 & 123.3 \\ 
 MSFT & -0.8 & -13.2 \\ 
 CSCO & 2.4 & 38.2  \\ 
 IBM & -5.3 & -83.5 \\ 
 NVDA & 0.3 & 5.0   \\
 INTC & -3.3 & -51.9  \\ 
-\hline
+\bottomrule
 \end{tabular}
 }{}
 \end{table} 
@@ -248,14 +248,14 @@ There is variation across sectors, though, and this variation matters to PMs, wh
 \end{insightenv}
 \begin{table}[ht]
 \centering
-\caption{\label{tab:timing_monthly}Sharpe Ratio of unit-GMV and unit-dollar volatility scaling, with one-month-ahead forecasts and gaussian and buy-sell signal.}{\begin{tabular}{@{\extracolsep{4pt}}lrrrrrr@{}}  \hline  & \multicolumn{3}{c}{buy/sell} & \multicolumn{3}{c}{gaussian}\\   \cline{2-4} \cline{5-7} sector & GMV & vol & vol \% gain  & GMV & vol & \%  vol gain  \\     \hline   consumer & 1.29 & 1.34 & 3.9 & 1.61 & 1.67 & 3.9 \\   energy & 1.35 & 1.38 & 2.4 & 1.63 & 1.68 & 2.8 \\   financials & 1.14 & 1.27 & 11.5 & 1.47 & 1.62 & 10.6 \\   healthcare & 1.32 & 1.36 & 2.7 & 1.60 & 1.64 & 2.2 \\   industrials & 1.26 & 1.32 & 4.3 & 1.60 & 1.68 & 5.3 \\  TMT & 1.17 & 1.30 & 10.3 & 1.51 & 1.62 & 6.9 \\    \hline\end{tabular}
+\caption{\label{tab:timing_monthly}Sharpe Ratio of unit-GMV and unit-dollar volatility scaling, with one-month-ahead forecasts and gaussian and buy-sell signal.}{\begin{tabular}{@{\extracolsep{4pt}}lrrrrrr@{}}  \toprule  & \multicolumn{3}{c}{buy/sell} & \multicolumn{3}{c}{gaussian}\\   \cmidrule(lr){2-4} \cmidrule(lr){5-7} sector & GMV & vol & vol \% gain  & GMV & vol & \%  vol gain  \\     \midrule   consumer & 1.29 & 1.34 & 3.9 & 1.61 & 1.67 & 3.9 \\   energy & 1.35 & 1.38 & 2.4 & 1.63 & 1.68 & 2.8 \\   financials & 1.14 & 1.27 & 11.5 & 1.47 & 1.62 & 10.6 \\   healthcare & 1.32 & 1.36 & 2.7 & 1.60 & 1.64 & 2.2 \\   industrials & 1.26 & 1.32 & 4.3 & 1.60 & 1.68 & 5.3 \\  TMT & 1.17 & 1.30 & 10.3 & 1.51 & 1.62 & 6.9 \\    \bottomrule\end{tabular}
 }{}
 \end{table}
 %
 %
 \begin{table}[ht]
 \centering
-\caption{\label{tab:timing_quarterly}Sharpe Ratio of unit-GMV and unit-dollar volatility scaling, with one-quarter-ahead forecasts and gaussian and buy-sell signal.}{\begin{tabular}{@{\extracolsep{4pt}}lrrrrrr@{}}  \hline  & \multicolumn{3}{c}{buy/sell} & \multicolumn{3}{c}{gaussian}\\   \cline{2-4} \cline{5-7} sector & GMV & vol & vol \% gain  & GMV & vol & \%  vol gain  \\     \hline  consumer & 0.71 & 0.7 & 4.2 & 0.93 & 0.97 & 4.7 \\   energy & 0.74 & 0.77 & 4.7 & 0.98 & 1.01 & 3.3 \\   financials & 0.69 & 0.77 & 11.2 & 0.85 & 0.95 & 12.0 \\   healthcare & 0.73 & 0.75 & 3.1 & 0.92 & 0.97 & 5.2 \\   industrials & 0.75 & 0.78 & 4.1 & 0.91 & 0.98 & 7.5 \\   TMT & 0.78 & 0.81 & 4.0 & 0.88 & 0.96 & 8.1 \\    \hline    
+\caption{\label{tab:timing_quarterly}Sharpe Ratio of unit-GMV and unit-dollar volatility scaling, with one-quarter-ahead forecasts and gaussian and buy-sell signal.}{\begin{tabular}{@{\extracolsep{4pt}}lrrrrrr@{}}  \toprule  & \multicolumn{3}{c}{buy/sell} & \multicolumn{3}{c}{gaussian}\\   \cmidrule(lr){2-4} \cmidrule(lr){5-7} sector & GMV & vol & vol \% gain  & GMV & vol & \%  vol gain  \\     \midrule  consumer & 0.71 & 0.7 & 4.2 & 0.93 & 0.97 & 4.7 \\   energy & 0.74 & 0.77 & 4.7 & 0.98 & 1.01 & 3.3 \\   financials & 0.69 & 0.77 & 11.2 & 0.85 & 0.95 & 12.0 \\   healthcare & 0.73 & 0.75 & 3.1 & 0.92 & 0.97 & 5.2 \\   industrials & 0.75 & 0.78 & 4.1 & 0.91 & 0.98 & 7.5 \\   TMT & 0.78 & 0.81 & 4.0 & 0.88 & 0.96 & 8.1 \\    \bottomrule    
 \end{tabular}
 }{}
 \end{table}
@@ -279,11 +279,14 @@ There is variation across sectors, though, and this variation matters to PMs, wh
 \item[Q:] \emph{How Reliable is the estimate of my Sharpe Ratio? Shouldn't you provide a confidence band?}\index{Sharpe Ratio!Confidence Interval}
 \item[A:] Yes, the estimate of Sharpe Ratio is imprecise, and it is possible to estimate confidence intervals. The interval depends on the assumptions you make about returns; a convenient reference is \citep{lo2002}. A simple formula for the approximate 95\% confidence interval on the annualized Sharpe Ratio is the following:
 \begin{align*}
-	\text{\emph{(Sharpe Ratio)}}= \text{\emph{(Sharpe Ratio Estimate)}} \pm 1.96 \sqrt{\frac{1+(1/2)\text{\emph{(Sharpe Ratio Estimate)}}^2}{\text{\emph{(number of observations)}}}}
+	\text{\emph{(Sharpe Ratio)}}= &\text{\emph{(Sharpe Ratio Estimate)}} \\
+	& \pm 1.96 \sqrt{\frac{1+(1/2)\text{\emph{(Sharpe Ratio Estimate)}}^2}{\text{\emph{(number of observations)}}}}
 \end{align*}
 The term $\sqrt{{1+(1/2)\text{\emph{(SR Estimate)}}^2}/{\text{\emph{(\# of obs.)}}}}$ is the \emph{Standard Error of the Sharpe Ratio}.
-Let's make a concrete example. Suppose you have a three-year history of daily returns (756 trading days). The daily Sharpe Ratio is 0.1; see above for the relationship between daily and annualized Sharpe Ratios. The Standard Error is $\sqrt{(1+0.1^2/2)/756}=0.036$. If we annualized the Sharpe Ratio and the Standard Error, we obtain a Sharpe Ratio of 1.6 and an s.e. of 0.6. The 95\% confidence interval is $(1.6-1.2, 1.6+1.2)=(0.4, 2.8)$.
 \end{itemize}
+\begin{examplenev}{How precisely can three years of returns measure Sharpe?}
+Suppose you have a three-year history of daily returns (756 trading days). The daily Sharpe Ratio is 0.1; see above for the relationship between daily and annualized Sharpe Ratios. The Standard Error is $\sqrt{(1+0.1^2/2)/756}=0.036$. If we annualized the Sharpe Ratio and the Standard Error, we obtain a Sharpe Ratio of 1.6 and an s.e. of 0.6. The 95\% confidence interval is $(1.6-1.2, 1.6+1.2)=(0.4, 2.8)$.
+\end{examplenev}
 % 
 \newpage
 \section{Takeaway Messages} 

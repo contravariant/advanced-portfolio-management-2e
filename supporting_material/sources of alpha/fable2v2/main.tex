@@ -1,0 +1,32 @@
+% main.tex
+% Standalone wrapper for the chapter in sources_of_alpha.tex.
+% Build: xelatex main && bibtex main && xelatex main && xelatex main
+% (lualatex and pdflatex also work; "texify --pdf main.tex" runs the same sequence on MiKTeX.)
+\documentclass[11pt,oneside,openany]{book}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec} % default Latin Modern
+\fi
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx}
+\usepackage[round]{natbib}
+\usepackage{xurl}              % lets long URLs in the bibliography break
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{plain}
+\emergencystretch=2em
+
+\begin{document}
+
+\include{sources_of_alpha}
+
+\bibliographystyle{plainnat}
+\bibliography{sources_of_alpha}
+
+\end{document}

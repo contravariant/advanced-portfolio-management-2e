@@ -1,13 +1,25 @@
-\documentclass[12pt,letterpaper]{gappybook}
+\documentclass[12pt,letterpaper, palatino]{gappybook} 
+%\documentclass[12pt,letterpaper, libertinepress]{gappybook} 
+% accepts:
+%
+% - libertine
+% - libertinepress 
+% - times
+% - lucidabright
+% - palatino
+% - computermodern 
+%%%%%%%%%%%%%%%%%%%%%%
   
 \emergencystretch=3em
 \usepackage[authoryear]{natbib} 
+\usepackage{textcomp}
 \geometry{
  reset,
+% mag=\inteval{1000*14/12}, truedimen, % Scale the 12pt book design to 14pt, including its artwork.
+ mag=\inteval{1000*14/12}, truedimen, % Scale the 12pt book design to 14pt, including its artwork.
  letterpaper,
- total={182mm,230mm},
- left=15mm,
- top=30mm,
+ total={160mm,200mm}, % Dimensions before magnification, to keep the printed matter inside US Letter.
+ hmarginratio=15:19, vmarginratio=30:19,
  }
  
 \hypersetup{
@@ -18,10 +30,13 @@
     urlcolor=orange
 }
 \usepackage{adjustbox}
+\usepackage{apm-flowcharts}
 \usepackage{caption}   % better captions 
 %-------------
 
 \usepackage{graphicx} 
+\usepackage{tabularx}
+\usepackage{enumitem}
 \usepackage{newfloat}
 \usepackage{fancybox}
 \usepackage{xcolor} 
@@ -45,14 +60,25 @@
 
   
   
+% Leave room for three-digit pages and the appendix's longer subsection numbers.
+\makeatletter
+\renewcommand{\@pnumwidth}{2.3em}
+\renewcommand{\@tocrmarg}{3.3em}
+% Use the same compact clearance after the widest numbers at each level.
+\newlength{\APMtocsectionwidth}
+\newlength{\APMtocsubsectionwidth}
+\settowidth{\APMtocsectionwidth}{99.99\hspace{0.8em}}
+\settowidth{\APMtocsubsectionwidth}{99.99.99\hspace{0.8em}}
+\renewcommand*{\l@section}{\@dottedtocline{1}{1.5em}{\APMtocsectionwidth}}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{\dimexpr1.5em+\APMtocsectionwidth\relax}{\APMtocsubsectionwidth}}
+\makeatother
+
 \setcounter{secnumdepth}{2}
 % \settocdepth{subsection} 
 
-% Keep APC's established notation and add any commands from the shared
-% latex_old command file that APC has not already defined.
-\input{newcommands.tex}
-\def\gappyProjectCommandsLoaded{}
-\input{shared_newcommands.tex}
+\newcommand{\gappyAPMnotation}{}
+\input{../../newcommands.tex}
+\newcommand{\chapternotice}{\emph{(Draft for personal use only. Send comments and corrections to paleologo@gmail.com. This version: \today)}\\}
 \makeindex
 
 \begin{document}
@@ -60,7 +86,40 @@
 \title{Advanced Portfolio Management\\ \large{2nd edition}}
 \author{Giuseppe A. Paleologo}
 \date{}
-\maketitle
+\begin{titlepage}
+\definecolor{APMCoverGold}{HTML}{F3AC37}
+\definecolor{APMCoverInk}{HTML}{211A10}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+  % Correct the remembered origin for the book's \mag scaling.
+  \coordinate (cover origin) at
+    ([xshift=\dimexpr1in-1truein\relax,
+      yshift=\dimexpr1truein-1in\relax]current page.north west);
+  % Cover coordinates run from the upper-left to the lower-right page edge.
+  \begin{scope}[shift={(cover origin)},x=\paperwidth,y=-\paperheight,
+                every node/.style={anchor=north west,inner sep=0pt,outer sep=0pt}]
+    \fill[APMCoverGold] (0,0) rectangle (1,1);
+
+    % The title block and artwork share equal margins of .1625\paperwidth.
+    \node[text=APMCoverInk,font=\sffamily\bfseries\fontsize{.050\paperwidth}{.060\paperwidth}\selectfont]
+      at (.1625,.162) {Giuseppe A. Paleologo};
+
+    \fill[white] (.1625,.238) rectangle (.8375,.242);
+    \node[text=APMCoverInk,font=\sffamily\bfseries\fontsize{.072\paperwidth}{.089\paperwidth}\selectfont]
+      at (.1625,.266) {Advanced Portfolio};
+    \node[text=APMCoverInk,font=\sffamily\bfseries\fontsize{.072\paperwidth}{.089\paperwidth}\selectfont]
+      at (.1625,.328) {Management};
+    \fill[white] (.1625,.401) rectangle (.8375,.405);
+
+    \node[text=APMCoverInk,font=\sffamily\bfseries\fontsize{.036\paperwidth}{.045\paperwidth}\selectfont]
+      at (.1625,.450) {Second Edition};
+    % Trim the unequal transparent side margins so the ink itself is centered.
+    \node[anchor=north,blend mode=multiply] at (.5,.523)
+      {\includegraphics[trim=28bp 0bp 109bp 0bp,clip,width=.675\paperwidth]
+         {figures/cover-greek-game.png}};
+  \end{scope}
+\end{tikzpicture}
+\end{titlepage}
 %\textcolor{blue}{\textbf{Email}}: \verb!paleologo@gmail.com!\\ 
 %\maketitle
 %	\begin{figure}[ht!]
@@ -76,9 +135,12 @@
 \include{chapter_tour_wiley_edited} 
 \include{chapter_factorintro_wiley} 
 \include{chapter_factoradvanced_wiley} 
+\include{chapter_theory_of_alpha}
 \include{chapter_portfolioconstruction_wiley}
+\include{chapter_managingportfolio}
 \include{chapter_hedging_wiley}
 \include{chapter_limits_wiley}
+\include{chapter_execution_wiley}
 \include{chapter_performance_wiley}
 \include{chapter_losses_wiley}
 \include{chapter_leverage_wiley}
@@ -87,7 +149,7 @@
 \include{appendix_thematicfactors_wiley}
   
 \bibliographystyle{apalike}  
-\bibliography{bibliography}
+\bibliography{../../bibliography}
 \printindex
 \end{document}
  

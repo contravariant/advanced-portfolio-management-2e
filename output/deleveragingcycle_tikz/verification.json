@@ -1,0 +1,46 @@
+{
+  "figure": "5.7",
+  "page": 70,
+  "source_pdf": "figures/deleveragingcycle.pdf",
+  "source_sha256": "973f9ce338d819feb4c043f7d9cc6cf5403e58d1e50fa05679573776fd230678",
+  "original_font": "Linux Libertine O Regular",
+  "tex_font": "Inherited book normal roman family: LucidaBrightOT",
+  "font_size_bp": 30,
+  "line_spacing_bp": 37,
+  "outline_bp": 5,
+  "text_srgb": [
+    0.7082242,
+    0.09132584,
+    0
+  ],
+  "original_crop_bp": [
+    448.813,
+    338.5116,
+    1427.894,
+    944.9291
+  ],
+  "standalone_render_dimensions": [
+    1959,
+    1213
+  ],
+  "independent_visual_review": "Book-font preview passed; all labels clear arrow outlines",
+  "caption_and_label": "preserved",
+  "font_scale": 0.92,
+  "font_choice": "Book font, as explicitly requested",
+  "book_build": "Full latexmk XeLaTeX build passed; 263 pages",
+  "book_figure_font_check": [
+    {
+      "text": "Deleverage",
+      "font": "/AFDGLE+LucidaBrightOT-Identity-H"
+    },
+    {
+      "text": "External Shock",
+      "font": "/AFDGLE+LucidaBrightOT-Identity-H"
+    },
+    {
+      "text": "Safe Liquidity Level",
+      "font": "/AFDGLE+LucidaBrightOT-Identity-H"
+    }
+  ],
+  "book_pdf_sha256": "e2fe36fa1345963cb6a12a35d1edbc522be9971994e2bf94a75a1c69d0a79000"
+}

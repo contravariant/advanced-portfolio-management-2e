@@ -1,0 +1,1159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xparse,environ,xcolor}
+\usepackage{graphicx,booktabs,array,tabularx}
+\input{newcommands.tex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[round]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Local notation. The shared macro file newcommands.tex is used unchanged.
+% From it: \E, \Var, \Cov, \corr, \bw, \hatbw, \bd, \balpha, \bSigma, \inv, \transpose,
+% and the environments theorem, proposition, corollary, definition, assumption, example, remark.
+% ---------------------------------------------------------------------------
+\newcommand{\Ebar}{\overline{\E}}        % capacity-weighted average expectation
+\newcommand{\Dis}{D}                     % disagreement with the average expectation
+\newcommand{\IC}{\mathrm{IC}}
+\newcommand{\IR}{\mathrm{IR}}
+\newcommand{\TCo}{\mathrm{TC}}
+\newcommand{\rec}{\varrho}               % recognition share
+\newcommand{\nbar}{\bar n}               % shares outstanding
+\newcommand{\Fm}{\mathcal F}             % the market's information
+\definecolor{cTruth}{HTML}{257DE0}
+\definecolor{cNoise}{HTML}{F47230}
+\definecolor{cDecay}{HTML}{00B894}
+\definecolor{cFlows}{HTML}{F2A600}
+\definecolor{cError}{HTML}{D4D4D4}
+\newcommand{\swatch}[1]{\textcolor{#1}{\rule{1.7ex}{1.7ex}}}
+
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{An Integrated Theory of Alpha in Fundamental Investing}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent This paper states one model of where alpha in fundamental investing comes from
+and derives from it a definition of alpha that can be computed, with its terms. A stock's
+price is the market's belief about the payoff plus the price impact of demand that ignores
+value. An investor's alpha over a holding period is therefore the sum of two expected
+changes: the market's belief moves, and pressure on the price decays or arrives. The first
+is the return to information that the price does not contain, and it is zero-sum among
+investors who trade on value. The second is the return to risk capacity, and it is paid by
+those who trade for other reasons. The return over a horizon has four independent
+components: unpriced truth that becomes public, noise in the public news, decay of the
+pressure in place, and new flows. They are the practitioner's four sources of alpha: a
+variant view, expectations, positioning and flows. Two formulas follow. The alpha of a
+position is each component of the valuation gap times the rate at which that component
+closes within the holding period; the investor's own error and information already priced
+close at rate zero. The squared information coefficient of her forecasts is the sum, over
+the four components, of the component's share of return variance times the share of the
+component that she can forecast. A book then earns the ratio attainable from its forecasts
+times the correlation of the book held with the best book. The paper gives the assumptions
+and how to read them, an estimator for each term, a numerical check of every formula, and
+the published magnitudes that bear on the terms. It reports no new evidence about markets.
+\end{abstract}
+
+% ===========================================================================
+\section{Topic description}
+\label{sec:topic}
+
+\subsection{The question}
+An analyst values a stock at \$65. It trades at \$55. How much of the \$10 gap is alpha?
+
+The valuation does not say. Part of the gap is her own error. Part may be something true
+that the price does not yet reflect, and part may be the footprint of a seller who does not
+care about value. The first part never pays. The second pays when public news confirms it,
+and only as fast as that news arrives. The third pays as the selling abates. Meanwhile the
+price moves for reasons unrelated to all three.
+
+Practitioners keep a list of the places alpha comes from: a variant perception
+\citep{steinhardt2001nobull}, expectations or the beauty contest \citep{keynes1936general},
+positioning, and flows. The list reads as four parallel streams of return. This paper
+derives the four from one pricing equation and shows that they are the four components of
+one object, the return over the holding period. The derivation gives a definition of alpha
+that can be computed and checked against outcomes, and a short list of terms, each with an
+estimator.
+
+The claim fits in one sentence. \emph{Alpha is the expected closure, within the holding
+period, of the gap between an investor's valuation and the price; the gap is made of
+unpriced truth, price pressure and her own error, and each part closes at its own rate.}
+Three results carry it.
+\begin{enumerate}
+\item \emph{Two sources.} Alpha is the return to two scarce inputs: information that the
+price does not contain, and risk capacity where demand is inelastic. The first is zero-sum
+among investors who trade on value. The second is a premium paid by holders who trade for
+other reasons (Proposition~\ref{prop:two}).
+\item \emph{Four components.} The return over a horizon is the sum of four independent
+parts: truth, noise, decay and flows (Theorem~\ref{thm:anatomy}, Table~\ref{tab:map}).
+Their shares of the return's variance shift with the horizon: noise dominates short
+horizons and truth long ones.
+\item \emph{Two formulas.} For one position, alpha is each component of the gap times its
+rate of closure (Theorem~\ref{thm:position}). For a set of forecasts, the squared
+information coefficient is each component's share of return variance times the share of it
+that the investor can forecast, summed (Theorem~\ref{thm:quality}). A book earns the ratio
+attainable from the forecasts times the correlation of the book held with the best book
+(Proposition~\ref{prop:book}).
+\end{enumerate}
+
+\subsection{Scope}
+The paper distills a longer survey, \emph{Fundamental Alpha as a Chain of Transfers}, which
+synthesized seven manuscripts on the subject and recorded where they agree, where they
+disagree and where their facts are wrong.\footnote{The reference document is the 50-page
+survey dated 27 November 2026, \nolinkurl{fundamental_alpha_chain_of_transfers.tex}. Left
+out on purpose, and to be found there: the comparison of the seven sources, the translation
+of their notation and the audit of their factual claims; the static coordination game and
+the resale reading of the beauty contest; feedback from the price to the value of the
+business; the capacity of an idea under linear and square-root price impact; the rules for
+designing a forecasting system. Each refines one term of the present theory without
+changing its structure, or answers a question that the theory does not ask.} None of that
+apparatus is repeated. The aim is one theory with reasonable assumptions, and no source is
+compared with another. Results that belong to the published literature are cited where
+they are used. The rest is derived here. Every formula was checked numerically
+(Section~\ref{sec:checks}). The terms of the reference survey's summary table (the
+measurement of knowledge, knowledge, recognition, pressure and implementation) all
+reappear, and Section~\ref{sec:book} says where.
+
+\subsection{Route and prerequisites}
+Section~\ref{sec:model} states the model, defines alpha and says how each assumption should
+be read. Section~\ref{sec:theory} derives the theory in dependency order: who pays, what
+the return is made of, the alpha of a position, the quality of a set of forecasts, the
+book, and the implications. Section~\ref{sec:evidence} checks the formulas by simulation,
+gives an estimator for each term and collects the published magnitudes.
+
+The reader is assumed to know conditional expectation and linear projection, the updating
+of a normal belief by a normal signal, and mean--variance demand. ``Precision'' is inverse
+variance. Prices and returns are in dollars per share; dividing by the price gives
+percentages.
+
+\subsection{Notation}
+Table~\ref{tab:notation} lists the symbols. A subscript $h$ marks a quantity that depends
+on the holding period.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{0.20\textwidth} Y@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$t,\ T,\ h$ & Date; date at which the payoff is paid; holding period. \\
+$v,\ p_t,\ \pi$ & Payoff per share; price; benchmark premium per period. \\
+$a_i,\ \lambda,\ \Lambda$ & Risk capacity of fundamental investor $i$; price impact
+$\lambda=(\sum_ia_i)^{-1}$ of one share of inelastic demand; impact $\Lambda=\lambda/(1-\phi)$ when the demand persists. \\
+$u_t,\ \phi,\ \Psi_t,\ \sigma_\Psi^{2}$ & Position of holders who ignore the price; its
+persistence; priced pressure $\Psi_t=\Lambda u_t$; its variance. \\
+$\Ebar_t,\ \Dis^i_t[X]$ & Capacity-weighted average expectation; investor $i$'s disagreement
+$\E_{i,t}[X]-\Ebar_t[X]$. \\
+$m_t,\ N_t,\ \sigma_N^{2}$ & The market's belief $\E^M_t[v]$; its error $N_t=v-m_t$; the
+variance of the error. \\
+$\eta_h,\ \rec_h$ & Noise in the public news of the horizon; recognition share, the fraction
+of the market's uncertainty that this news removes. \\
+$\delta_h,\ \xi_h$ & Fraction $1-\phi^{h}$ of the pressure in place that decays within the
+horizon; pressure that arrives within it. \\
+$R_{t,h},\ \nu_h$ & Return over the horizon in excess of the benchmark; news share, the
+fraction of its variance due to changes in the market's belief. \\
+$s_t,\ d_t,\ Q_t,\ \eps_{a,t}$ & The investor's valuation; her raw view $d_t=s_t-m_t=Q_t+\eps_{a,t}$;
+the part of the market's error that she has found; her own error. \\
+$\beta,\ x_t,\ \kappa$ & Reliability, the slope of the market's error on her raw view;
+calibrated view $x_t=\beta d_t$; information share $\Var(x_t)/\sigma_N^{2}$. \\
+$\kappa_\eta,\ \kappa_f$ & Shares of the noise and of the flows that she can forecast. \\
+$G_t,\ \omega_Q,\omega_a,\omega_\Psi$ & Raw gap between her valuation and the price; shares of
+its variance due to truth found, her own error, and pressure. \\
+$\alpha_{t,h},\ \IC_h$ & Alpha of a position; information coefficient
+$\corr(\alpha_{t,h},R_{t,h})$. \\
+$\bw,\ \bw^{\star},\ \IR,\ \TCo^{\star}$ & A book of positions; the best book; information
+ratio; correlation of the book held with the best book. \\
+$W,\ S,\ F,\ Y$ & Section~\ref{sec:estimators} only: priced part of a published surprise;
+the surprise; a forecast of it; the return at the release. \\
+\bottomrule
+\end{tabularx}
+\caption{Notation.}
+\label{tab:notation}
+\end{table}
+
+% ===========================================================================
+\section{Problem statement: the model and its assumptions}
+\label{sec:model}
+
+\subsection{What a theory of alpha has to deliver}
+Four things are asked of the theory.
+\begin{enumerate}
+\item A definition of alpha that is relative to an information set and to a benchmark, and
+that is the same object for one position, for a set of forecasts and for a book.
+\item An account of who pays. A return with nobody on the other side is a risk premium or
+a mistake.
+\item The size of alpha in terms of a few quantities that can be estimated.
+\item Assumptions stated so that one can see what each rules out, and what changes when it
+fails.
+\end{enumerate}
+
+\subsection{The market}
+\begin{assumption}[Market]
+\label{ass:market}
+One stock with $\nbar$ shares trades at dates $t=0,1,\dots,T$ and pays $v$ per share at
+$T$, so $p_T=v$. The interest rate is zero.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{Finite risk capacity.} Fundamental investors $i=1,\dots,I$ hold
+$n_{i,t}=a_i\bigl(\E_{i,t}[p_{t+1}]-p_t\bigr)$ shares, with constant risk capacities $a_i>0$.
+\item[\textup{(b)}] \textup{Inelastic demand.} Other holders hold $u_t$ shares whatever the
+price. Their average holding is counted out of $\nbar$, so $u_t$ has mean zero.
+\item[\textup{(c)}] \textup{Clearing.} $\sum_in_{i,t}+u_t=\nbar$.
+\end{enumerate}
+\end{assumption}
+
+A fundamental investor buys in proportion to the price change she expects. For a
+mean--variance investor, $a_i$ is risk tolerance divided by the variance of the next price.
+Nothing is assumed yet about how the expectations $\E_{i,t}$ are formed. Summing the demands
+in (c) and solving for the price gives the pricing equation
+\begin{equation}
+p_t=\Ebar_t[p_{t+1}]-\pi+\lambda u_t,\qquad
+\Ebar_t[X]=\sum_iw_i\,\E_{i,t}[X],\quad w_i=\lambda a_i,\quad
+\lambda=\Bigl(\sum_ia_i\Bigr)^{-1},\quad\pi=\lambda\nbar .
+\label{eq:pricing}
+\end{equation}
+The price is the average expectation of the next price, less a premium $\pi$ for holding
+the supply, plus the impact of demand that ignores value. The weights of the average are
+risk capacities: an investor with ten times the capacity counts ten times. The coefficient
+$\lambda$ is the price concession that fundamental investors need to absorb one more share.
+The premium $\pi$ is what the stock earns per period when pressure is absent, and it is the
+benchmark of this paper.
+
+\subsection{Beliefs, news and pressure}
+\begin{assumption}[Beliefs and news]
+\label{ass:beliefs}
+\begin{enumerate}
+\item[\textup{(a)}] \textup{One market belief.} Fundamental investors share one prior and
+one information set $\Fm_t$, which contains the prices, the position $u_t$ and all public
+news to date. Write $\E^M_t$ for their common expectation, $m_t=\E^M_t[v]$ for the market's
+belief and $N_t=v-m_t$ for the market's error.
+\item[\textup{(b)}] \textup{An error the market cannot predict.} Given $\Fm_t$, the payoff
+is normal with mean $m_t$ and variance $\sigma_N^{2}$, the market's uncertainty at the date
+considered. So $N_t$ is independent of everything the market knows.
+\item[\textup{(c)}] \textup{Public news.} Between $t$ and $t+h$ the public news about the
+payoff is equivalent to one signal $y_h=v+\eta_h$, where the noise $\eta_h$ is normal with
+mean zero and variance $\sigma_\eta^{2}(h)$, independent of $v$ and of $\Fm_t$.
+\end{enumerate}
+\end{assumption}
+
+More news arrives over a longer horizon, so $\sigma_\eta^{2}(h)$ falls with $h$. The
+\emph{recognition share} is the fraction of the market's uncertainty that the horizon's
+news removes,
+\begin{equation}
+\rec_h=\frac{\sigma_N^{2}}{\sigma_N^{2}+\sigma_\eta^{2}(h)}\in[0,1] .
+\label{eq:rec}
+\end{equation}
+If public news arrives at a constant rate, with precision $\iota$ per period, then
+$\sigma_\eta^{2}(h)=1/(\iota h)$ and $\rec_h=h/(h+H_\rec)$, where
+$H_\rec=1/(\iota\sigma_N^{2})$ is the time it takes public news to double the market's
+precision. At $h=H_\rec$ half of the market's uncertainty is gone.
+
+\begin{assumption}[Pressure]
+\label{ass:pressure}
+The position of the inelastic holders follows $u_t=\phi u_{t-1}+\zeta_t$ with
+$0\le\phi<1$, where the $\zeta_t$ are independent normal shocks with mean zero, independent
+of the payoff and of all news. The process is stationary. Fundamental investors know $u_t$ and $\phi$. The payoff date
+is distant: $\phi^{T-t}$ is negligible at the dates considered.
+\end{assumption}
+
+\subsection{The investor}
+\begin{assumption}[The investor]
+\label{ass:investor}
+\begin{enumerate}
+\item[\textup{(a)}] \textup{Small.} The investor $A$ takes the price as given, and her
+private information is not in $\Fm_t$.
+\item[\textup{(b)}] \textup{Research.} Her research produces a valuation $s_t$ of the
+payoff. Measured against the market's belief, her \emph{raw view} is
+\[
+d_t=s_t-m_t=Q_t+\eps_{a,t},
+\]
+where $Q_t$ is the part of the market's error that her research has found and $\eps_{a,t}$
+is her own error. The variables $Q_t$, $N_t-Q_t$ and $\eps_{a,t}$ are independent and normal
+with mean zero, and $\eps_{a,t}$ is independent of everything the market knows;
+$\Var(Q_t)=\sigma_Q^{2}\le\sigma_N^{2}$ and $\Var(\eps_{a,t})=\sigma_a^{2}$.
+\item[\textup{(c)}] \textup{Other information.} She may also hold a signal about the noise
+$\eta_h$ in the coming news and a signal about the pressure that will arrive within the
+horizon. These signals are independent of each other, of her research and of the pressure
+in place.
+\end{enumerate}
+\end{assumption}
+
+Three numbers summarize her research. Her \emph{reliability} is the fraction of a raw view
+that is true on average, the slope of the market's error on her raw view:
+\[
+\beta=\frac{\Cov(N_t,d_t)}{\Var(d_t)}=\frac{\sigma_Q^{2}}{\sigma_Q^{2}+\sigma_a^{2}} .
+\]
+Her \emph{calibrated view} is $x_t=\E[N_t\mid d_t]=\beta d_t$, so that $\E[v\mid\Fm_t,d_t]=m_t+x_t$. Her
+\emph{information share} is the fraction of the variance of the market's error that she can
+forecast,
+\begin{equation}
+\kappa=\frac{\Var(x_t)}{\sigma_N^{2}}=\beta\cdot\frac{\sigma_Q^{2}}{\sigma_N^{2}}
+=\corr(x_t,N_t)^{2} .
+\label{eq:kappa}
+\end{equation}
+It is reliability times \emph{coverage}, the share $\sigma_Q^{2}/\sigma_N^{2}$ of what the
+market does not know that her research addresses. In the textbook case her research is one
+independent signal of the whole payoff, $s_t=v+\eps_{a,t}$ with precision $\tau_a$. Then
+$Q_t=N_t$, coverage is one, and $\kappa=\beta=\tau_a/(\tau_m+\tau_a)$ with
+$\tau_m=1/\sigma_N^{2}$: her share of all the precision that exists about the payoff. The
+general form matters in practice. An analyst is usually reliable about a narrow part of
+what the market does not know, and unreliable when she values the whole company from
+scratch. The shares $\kappa_\eta$ and $\kappa_f$ of (c) are defined the same way: the
+variance of her forecast of the component divided by the variance of the component.
+
+\subsection{Alpha, defined so that it can be checked}
+\label{sec:alpha-def}
+\begin{definition}[Alpha]
+\label{def:alpha}
+The \emph{benchmark-adjusted return} of a share from $t$ to $t+h$ is
+$R_{t,h}=p_{t+h}-p_t-h\pi$. The \emph{alpha} of a position opened at $t$ and held for $h$
+periods is the investor's expectation of it,
+\[
+\alpha_{t,h}=\E^A_t[R_{t,h}],
+\]
+less expected costs when costs are present. The \emph{information coefficient} $\IC_h$ is
+the correlation of $\alpha_{t,h}$ with $R_{t,h}$ across positions. The alpha of a strategy
+that holds $w_t$ shares, with $w_t$ a function of what she knows at $t$, is its expected
+benchmark-adjusted profit $\E[w_tR_{t,h}]$.
+\end{definition}
+
+Alpha so defined is a forecast, and a forecast can be checked. Three properties tie the
+position, the forecasts and the strategy together; they hold for any correct conditional
+expectation.
+\begin{enumerate}
+\item \emph{Calibration.} A regression of $R_{t,h}$ on $\alpha_{t,h}$ across positions has
+slope one. A lower slope means that the investor's alphas are overstated.
+\item \emph{Resolution.} The $R^{2}$ of that regression is
+$\IC_h^{2}=\Var(\alpha_{t,h})/\Var(R_{t,h})$: the share of the variation in returns that she
+forecasts.
+\item \emph{Realized alpha.} The benchmark-adjusted return has mean zero in the model, so
+$\E[w_tR_{t,h}]=\E[w_t\alpha_{t,h}]=\Cov(w_t,R_{t,h})$. The alpha of a strategy is the
+covariance between positions and the returns that follow, the ``active component'' of
+\citet{lo2008where}, and it is estimated by averaging realized profit.
+\end{enumerate}
+The squared information coefficient is also alpha in units of value. A risk-limited
+investor with risk aversion $\gamma$ holds $w_t=\alpha_{t,h}/(\gamma V)$, where
+$V=\Var(R_{t,h}\mid\text{her information})=(1-\IC_h^{2})\Var(R_{t,h})$. Her expected profit is
+\begin{equation}
+\E[w_tR_{t,h}]=\frac1\gamma\cdot\frac{\IC_h^{2}}{1-\IC_h^{2}},
+\label{eq:value}
+\end{equation}
+and her gain in certainty-equivalent terms is half of it. The theory below therefore
+answers two questions with the same terms: what $\alpha_{t,h}$ is for a position
+(Theorem~\ref{thm:position}), and what $\IC_h^{2}$ is for the investor
+(Theorem~\ref{thm:quality}).
+
+Two qualifications apply throughout. Alpha is relative to the benchmark, and a measured
+abnormal return tests the benchmark together with the forecast \citep{fama1991efficient}.
+And a forecast of alpha is not evidence of skill: an optimistic valuation produces forecast
+alpha on any stock. Calibration is the test.
+
+\subsection{How to read the assumptions}
+Table~\ref{tab:assumptions} restates each assumption in plain words and says what changes
+when it fails. None of the failures changes the structure of the theory. Each moves a
+term, or adds a correlation between two components that the baseline treats as
+independent.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{0.16\textwidth} Y Y@{}}
+\toprule
+Assumption & What it says & If it fails \\
+\midrule
+\ref{ass:market}(a) Finite risk capacity & Capital that trades on value is limited, so it
+must be paid to hold more of a stock. This is why demand unrelated to value moves prices. &
+With unlimited capacity $\lambda=0$: pressure has no price impact, the price is the
+market's belief less the premium, and only information earns alpha. \\
+\ref{ass:market}(b) Inelastic demand & Some holders trade for reasons other than value:
+index funds, funds meeting redemptions, holders at a risk limit, issuers, retail flows. &
+If their selling responds to price declines, as with margin calls, a decline feeds on
+itself and bad news is amplified: pressure is then correlated with news (see
+Assumption~\ref{ass:pressure}). \\
+\ref{ass:beliefs}(a) One market belief & ``Consensus'' means the belief that is in the
+price. It is not the published estimate (Section~\ref{sec:position}). & If investors hold
+dispersed private information and must resell before $T$, the belief in the price is an
+average of forecasts of others' forecasts. It puts more weight on public news and less on what investors privately know
+\citep{allen2006beauty}, so truth enters the price more slowly and the noise in public news
+counts for more. \\
+\ref{ass:beliefs}(b) Unpredictable error & The market uses what it knows correctly. Public
+information cannot forecast its error. & If the market misweights public information, a
+signal built from public data forecasts $N_t$. It enters the theory as research with its
+own $\kappa$; this is the analytical or behavioral edge. \\
+\ref{ass:beliefs}(c) Public news & A belief gap closes when information that every investor
+accepts arrives. Cash paid out counts: a dollar paid is received at par whatever anyone
+believes. & With no news and no cash within the horizon, $\rec_h\approx0$ and a correct
+view earns nothing yet. \\
+\ref{ass:pressure} Pressure & Non-fundamental positions decay at a steady rate and are
+unrelated to news about value. & If pressure is permanent, $\delta_h=0$: it earns no
+premium and is only noise. If flows respond to news, $\xi_h=k\,(m_{t+h}-m_t)+\xi'_h$, the price moves by
+$1+k$ times the change in belief, and the truth and noise components are scaled by that
+factor. \\
+\ref{ass:investor}(a) Small investor & Her trading does not move the price or reveal her
+information. & A large investor pays impact costs that rise with size; alpha is then net
+of costs and an idea has a capacity (Section~\ref{sec:book}). \\
+\ref{ass:investor}(b,c) Independent information & Her error is unrelated to the market's
+error, and what she knows about one component of the return is unrelated to the others. &
+If her error shares the market's error, as when research is built from the inputs everyone
+uses, $\beta$ falls and can be negative. If one statistic mixes components, they must be
+separated (Theorem~\ref{thm:position}). \\
+\bottomrule
+\end{tabularx}
+\caption{The assumptions, how to read them, and what changes when each fails.}
+\label{tab:assumptions}
+\end{table}
+
+% ===========================================================================
+\section{Proposed solution: alpha and its terms}
+\label{sec:theory}
+
+\subsection{Two sources, and who pays}
+\label{sec:two}
+The first result needs only the market of Assumption~\ref{ass:market}. It holds for any
+beliefs.
+
+\begin{proposition}[Two sources]
+\label{prop:two}
+Under Assumption~\ref{ass:market}, for any investor $i$, whether one of the fundamental
+investors or the investor $A$, and any date $t<T$,
+\begin{equation}
+\alpha^{i}_{t,1}=\Dis^i_t[p_{t+1}]-\lambda u_t,\qquad
+\Dis^i_t[X]=\E_{i,t}[X]-\Ebar_t[X].
+\label{eq:two}
+\end{equation}
+The fundamental investors' positions are
+$n_{i,t}=w_i(\nbar-u_t)+a_i\,\Dis^i_t[p_{t+1}]$, with $\sum_ia_i\,\Dis^i_t[p_{t+1}]=0$ and
+$\sum_iw_i\,\alpha^i_{t,1}=-\lambda u_t$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:pricing}, $\Ebar_t[p_{t+1}]-p_t-\pi=-\lambda u_t$. Adding
+$\E_{i,t}[p_{t+1}]-\Ebar_t[p_{t+1}]$ to both sides gives \eqref{eq:two}. Multiplying
+$\E_{i,t}[p_{t+1}]-p_t=\Dis^i_t[p_{t+1}]+\lambda(\nbar-u_t)$ by $a_i$ gives the positions.
+The disagreements sum to zero with weights $w_i$ because $\sum_iw_i\E_{i,t}[X]=\Ebar_t[X]$
+and $\sum_iw_i=1$.
+\end{proof}
+
+An investor expects to beat the benchmark for two reasons, and only two. She disagrees with
+the average investor about the next price, or she is paid for holding what inelastic
+holders have sold.
+
+\emph{The first source is zero-sum.} Each fundamental investor holds a share $w_i$ of the
+supply left to the group, a position taken without a view, plus an active position
+proportional to her disagreement. The active positions cancel share for share, so the
+profits on them cancel in every state, whoever turns out to be right. This is the
+arithmetic of \citet{sharpe1991arithmetic} inside the model, and it answers ``who is on the
+other side?'' exactly: the other fundamental investors, in proportion to the risk they can
+bear. The last identity of the proposition adds alphas computed under different beliefs and
+should be read as a statement about the average forecast.
+
+\emph{The second source is a premium.} The term $-\lambda u_t$ is common to all fundamental
+investors. It is paid by the holders whose demand ignores value, and it compensates the
+others for bearing more or less than the average supply
+\citep{grossman1988liquidity,pedersen2018sharpening}. Whether it is called alpha depends on
+the benchmark. Against the constant premium $\pi$ it is alpha. Against a benchmark that
+conditions on pressure it is a risk premium. It is counted here as a source of alpha
+because the benchmarks used in practice, factor models with slowly varying premia, do not
+condition on it. What distinguishes the two sources is the scarce input. The first needs
+information. The second needs capital that is free to hold when others must sell, and the
+knowledge that a price reflects pressure and not news.
+
+\subsection{What the return is made of}
+\label{sec:anatomy}
+Assumptions~\ref{ass:beliefs} and~\ref{ass:pressure} turn the pricing equation into a
+statement about levels.
+
+\begin{proposition}[Price]
+\label{prop:price}
+Under Assumptions~\ref{ass:market} to~\ref{ass:pressure},
+\begin{equation}
+p_t=m_t-(T-t)\,\pi+\Psi_t,\qquad\Psi_t=\Lambda u_t,\quad\Lambda=\frac{\lambda}{1-\phi},
+\label{eq:price}
+\end{equation}
+so that $R_{t,h}=(m_{t+h}-m_t)+(\Psi_{t+h}-\Psi_t)$.
+\end{proposition}
+\begin{proof}
+With one market belief the average expectation is $\E^M_t$, which obeys the law of iterated
+expectations, so $\E^M_t[m_{t+1}]=m_t$; and $\E^M_t[u_{t+1}]=\phi u_t$. Try
+$p_t=m_t-(T-t)\pi+c_{T-t}\,u_t$ with $c_0=0$. Equation~\eqref{eq:pricing} requires
+$c_k=\phi\,c_{k-1}+\lambda$, hence $c_k=\Lambda(1-\phi^{k})$, which is $\Lambda$ when the
+payoff date is distant.
+\end{proof}
+
+The price is the market's belief, less the premium still to be earned, plus \emph{priced
+pressure} $\Psi_t$. A share of inelastic demand moves the price by $\Lambda$, a multiple of
+$\lambda$, because the market expects it to stay for a while. Let $\sigma_\Psi^{2}$ be the
+stationary variance of $\Psi_t$.
+
+\begin{theorem}[Anatomy of the horizon return]
+\label{thm:anatomy}
+Under Assumptions~\ref{ass:market} to~\ref{ass:pressure},
+\begin{equation}
+R_{t,h}=\underbrace{\rec_hN_t}_{\text{truth}}+\underbrace{\rec_h\eta_h}_{\text{noise}}
+\;\underbrace{-\,\delta_h\Psi_t}_{\text{decay}}+\underbrace{\xi_h}_{\text{flows}},
+\qquad\delta_h=1-\phi^{h},\quad\xi_h=\Psi_{t+h}-\phi^{h}\Psi_t .
+\label{eq:anatomy}
+\end{equation}
+The four components are independent with mean zero. Their variances are
+$\rec_h^{2}\sigma_N^{2}$, $\rec_h(1-\rec_h)\sigma_N^{2}$, $\delta_h^{2}\sigma_\Psi^{2}$ and
+$\delta_h(2-\delta_h)\sigma_\Psi^{2}$, and their shares of $\Var(R_{t,h})$ are
+\begin{equation}
+\nu_h\rec_h,\qquad\nu_h(1-\rec_h),\qquad(1-\nu_h)\frac{\delta_h}{2},\qquad
+(1-\nu_h)\Bigl(1-\frac{\delta_h}{2}\Bigr),\qquad
+\nu_h=\frac{\rec_h\sigma_N^{2}}{\rec_h\sigma_N^{2}+2\delta_h\sigma_\Psi^{2}} .
+\label{eq:shares}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The market updates a normal belief with the signal $y_h$, so
+$m_{t+h}-m_t=\rec_h(y_h-m_t)=\rec_h(N_t+\eta_h)$. The variance of the noise term is
+$\rec_h^{2}\sigma_\eta^{2}(h)=\rec_h(1-\rec_h)\sigma_N^{2}$ by \eqref{eq:rec}, and the
+variance of the change in belief is $\rec_h\sigma_N^{2}$. Pressure is autoregressive, so
+$\Psi_{t+h}=\phi^{h}\Psi_t+\xi_h$ with $\xi_h$ a sum of shocks dated after $t$, of variance
+$(1-\phi^{2h})\sigma_\Psi^{2}=\delta_h(2-\delta_h)\sigma_\Psi^{2}$. The variance of the
+change in pressure is therefore $2\delta_h\sigma_\Psi^{2}$. Independence is assumed in
+\ref{ass:beliefs}(b), \ref{ass:beliefs}(c) and~\ref{ass:pressure}.
+\end{proof}
+
+The theorem is the centre of the paper. The return over a holding period has four parts,
+and each is a thing an investor can try to know.
+\begin{itemize}
+\item \emph{Truth.} The part of the market's present error that the horizon's news will
+correct. An investor who knows the payoff knows this part.
+\item \emph{Noise.} The market's reaction to the part of the coming news that is not about
+the payoff: this quarter's number where it departs from the long-run value, the tone of
+guidance, the narrative the market will adopt. An investor who knows what will be reported
+knows the sum of this part and the first.
+\item \emph{Decay.} The reversal of pressure that is already in the price. It is known to
+anyone who can tell how much of the price is pressure.
+\item \emph{Flows.} Inelastic demand that has yet to arrive.
+\end{itemize}
+Table~\ref{tab:map} sets the four beside the practitioner's list. The list was right about
+the entries. It did not say that they partition one variance, that their shares depend on
+the horizon, or that three of them are disagreements and one is a premium.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{0.105\textwidth} L{0.135\textwidth} L{0.15\textwidth} L{0.11\textwidth} Y Y@{}}
+\toprule
+Component & Share of $\Var(R_{t,h})$ & Practitioner's name & Her share & Who pays & What erodes it \\
+\midrule
+Truth $\rec_hN_t$ & $\nu_h\rec_h$ & Variant perception & $\kappa$ &
+Other fundamental investors & Competing research, which raises the market's precision \\
+Noise $\rec_h\eta_h$ & $\nu_h(1-\rec_h)$ & Expectations, the beauty contest & $\kappa_\eta$ &
+Other fundamental investors & Every investor forecasts the same announcement \\
+Decay $-\delta_h\Psi_t$ & $(1-\nu_h)\,\delta_h/2$ & Positioning, liquidity provision &
+1 if she can see it & Holders who ignore the price & Risk capital free to absorb the pressure \\
+Flows $\xi_h$ & $(1-\nu_h)(1-\delta_h/2)$ & Flows & $\kappa_f$ &
+Fundamental investors who did not expect the flow & The forecast of the flow becoming consensus \\
+\bottomrule
+\end{tabularx}
+\caption{The four components of the return over a holding period, as sources of alpha.
+The shares sum to one. ``Her share'' is the fraction of the component's variance that the
+investor forecasts. Positioning also governs the distribution of the flows to come, since
+crowded holders sell together; the normal model does not capture that.}
+\label{tab:map}
+\end{table}
+
+\paragraph{A calibration for the examples.} The examples use one set of numbers. They are
+illustrative and none is an estimate. The stock trades at \$55. The market's error has a
+standard deviation of $\sigma_N=\$10$, and public news doubles the market's precision in
+twelve months ($H_\rec=12$). Priced pressure has a standard deviation of
+$\sigma_\Psi=\$1.50$ and a half-life of six months. At a horizon of twelve months
+$\rec_h=0.50$ and $\delta_h=0.75$; the return has a standard deviation of \$7.31, 13\% of
+the price; the news share is $\nu_h=0.94$; and the four shares are 47\%, 47\%, 2.4\% and
+4.0\%. Figure~\ref{fig:shares} shows the shares at every horizon. At one month the return
+is 87\% noise and 7\% truth. At five years it is 79\% truth. A fundamental investor and a
+trader of announcements look at the same stock and forecast different parts of its return.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+  declare function={
+    rr(\x)=\x/(12+\x);
+    dd(\x)=1-0.5^(\x/6);
+    tr(\x)=100*rr(\x)^2;
+    no(\x)=100*rr(\x)*(1-rr(\x));
+    de(\x)=2.25*dd(\x)^2;
+    fl(\x)=2.25*(1-0.5^(\x/3));
+    tot(\x)=tr(\x)+no(\x)+de(\x)+fl(\x);
+  }]
+\begin{axis}[
+  name=ax, width=0.80\textwidth, height=0.37\textwidth,
+  xmode=log, xmin=1, xmax=60, ymin=0, ymax=100,
+  xtick={1,3,6,12,24,60}, xticklabels={1,3,6,12,24,60},
+  ytick={0,25,50,75,100}, yticklabel={\pgfmathprintnumber{\tick}\%},
+  xlabel={Holding period, months (log scale)}, ylabel={Share of the variance of the return},
+  axis lines=left, axis line style={black!45}, tick style={black!45},
+  ymajorgrids, grid style={black!10},
+  label style={font=\small}, tick label style={font=\small},
+  stack plots=y, area style, clip=false,
+  legend style={at={(0.5,-0.30)}, anchor=north, legend columns=4, draw=none,
+                font=\footnotesize, /tikz/every even column/.append style={column sep=10pt}},
+  legend cell align=left,
+  legend image code/.code={\fill[#1,draw=none] (0cm,-0.11cm) rectangle (0.34cm,0.13cm);}]
+\addplot[fill=cTruth, draw=white, line width=1pt, domain=1:60, samples=70] {100*tr(x)/tot(x)} \closedcycle;
+\addlegendentry{Truth}
+\addplot[fill=cNoise, draw=white, line width=1pt, domain=1:60, samples=70] {100*no(x)/tot(x)} \closedcycle;
+\addlegendentry{Noise}
+\addplot[fill=cDecay, draw=white, line width=1pt, domain=1:60, samples=70] {100*de(x)/tot(x)} \closedcycle;
+\addlegendentry{Decay of pressure in place}
+\addplot[fill=cFlows, draw=white, line width=1pt, domain=1:60, samples=70] {100*fl(x)/tot(x)} \closedcycle;
+\addlegendentry{New flows}
+\end{axis}
+\path let \p1=(ax.south west), \p2=(ax.north east) in
+  node[font=\small, text=white] at ({\x1+0.76*(\x2-\x1)},{\y1+0.24*(\y2-\y1)}) {Truth}
+  node[font=\small] at ({\x1+0.30*(\x2-\x1)},{\y1+0.58*(\y2-\y1)}) {Noise in the public news};
+\end{tikzpicture}
+\caption{What the return over a holding period is made of, by horizon, in the calibration
+of the examples (Theorem~\ref{thm:anatomy}). The two thin bands at the top are the decay of
+pressure in place and new flows. Illustrative, not data.}
+\label{fig:shares}
+\end{figure}
+
+\FloatBarrier
+\subsection{The alpha of a position}
+\label{sec:position}
+An investor's alpha is her expectation of \eqref{eq:anatomy}. What she can expect depends
+on whether she can tell what is priced. She always sees her valuation and the price, and so
+her \emph{raw gap}
+\begin{equation}
+G_t=s_t-(T-t)\pi-p_t=Q_t+\eps_{a,t}-\Psi_t,
+\label{eq:gap}
+\end{equation}
+where the second equality uses \eqref{eq:price}. The gap is the sum of three things she
+cannot see separately: truth she has found, her own error, and pressure with the sign
+reversed. She may have an estimate $\widehat\Psi_t$ of the pressure in place, from
+ownership or flow data. Let $e_t=\Psi_t-\widehat\Psi_t$ be its error, normal with variance
+$\sigma_e^{2}$ and independent of $\widehat\Psi_t$ and of her research, and let
+$\widehat m_t=p_t+(T-t)\pi-\widehat\Psi_t$ be the market belief that she infers.
+
+\begin{theorem}[Alpha of a position]
+\label{thm:position}
+Let Assumptions~\ref{ass:market} to~\ref{ass:investor} hold. Suppose that the level of the
+price tells the investor nothing more about its components (her prior about $m_t$ is
+diffuse) and that she has no information about $\eta_h$ or $\xi_h$. Then
+\begin{equation}
+\alpha_{t,h}=c_h\,(s_t-\widehat m_t)-\delta_h\,\widehat\Psi_t,\qquad
+c_h=\frac{\rec_h\,\sigma_Q^{2}+\delta_h\,\sigma_e^{2}}{\sigma_Q^{2}+\sigma_a^{2}+\sigma_e^{2}} .
+\label{eq:position}
+\end{equation}
+Two cases bracket the rest.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{She knows what is priced} ($\sigma_e^{2}=0$, so $\widehat m_t=m_t$).
+Then $\alpha_{t,h}=\rec_h\,x_t-\delta_h\Psi_t$ with $x_t=\beta(s_t-m_t)$.
+\item[\textup{(b)}] \textup{She sees only her valuation and the price} ($\widehat\Psi_t=0$).
+Then
+\[
+\alpha_{t,h}=\bigl(\rec_h\,\omega_Q+\delta_h\,\omega_\Psi\bigr)\,G_t,
+\]
+where $\omega_Q,\omega_a,\omega_\Psi$ are the shares of $\sigma_Q^{2},\sigma_a^{2},\sigma_\Psi^{2}$ in
+$\Var(G_t)$.
+\end{enumerate}
+Information about the noise and the flows adds $\rec_h\E^A_t[\eta_h]+\E^A_t[\xi_h]$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:anatomy},
+$\alpha_{t,h}=\rec_h\E^A_t[N_t]-\delta_h\E^A_t[\Psi_t]$ when she knows nothing about
+$\eta_h$ and $\xi_h$. Her information about $N_t$ and $\Psi_t$ is $\widehat\Psi_t$ and
+$G_t+\widehat\Psi_t=Q_t+\eps_{a,t}-e_t$, a sum of three independent normal variables that is
+independent of $\widehat\Psi_t$. Projecting on that sum, each variable is expected to be
+its share of the variance times the sum:
+$\E^A_t[N_t]=\E^A_t[Q_t]=\sigma_Q^{2}(G_t+\widehat\Psi_t)/(\sigma_Q^{2}+\sigma_a^{2}+\sigma_e^{2})$
+and
+$\E^A_t[\Psi_t]=\widehat\Psi_t-\sigma_e^{2}(G_t+\widehat\Psi_t)/(\sigma_Q^{2}+\sigma_a^{2}+\sigma_e^{2})$.
+Substituting, and noting that $G_t+\widehat\Psi_t=s_t-\widehat m_t$, gives
+\eqref{eq:position}. In case (a) the coefficient is $\rec_h\beta$. In case (b)
+$\sigma_e^{2}=\sigma_\Psi^{2}$. Signals about $\eta_h$ and $\xi_h$ are independent of the
+rest by Assumption~\ref{ass:investor}(c), so their forecasts add.
+\end{proof}
+
+\begin{corollary}[What a gap is made of, and what it pays]
+\label{cor:gap}
+In case \textup{(b)}, the investor should expect a gap $G_t$ to consist of
+\[
+\omega_Q\,G_t\ \text{of truth},\qquad\omega_a\,G_t\ \text{of her own error},\qquad
+\omega_\Psi\,G_t\ \text{of pressure},
+\]
+and her alpha is each expected part times its rate of closure within the holding period:
+$\rec_h$ for truth, zero for her own error, $\delta_h$ for pressure.
+\end{corollary}
+
+The corollary is the rule that answers the opening question. A gap between a valuation and
+a price is not alpha. It is three things, and only two of them close.
+
+\begin{example}[The \$10 gap]
+\label{ex:gap}
+In the calibration, let the analyst's research find a part of the market's error with
+$\sigma_Q=\$3$, and let her own error have $\sigma_a=\$6$. Her reliability is
+$\beta=9/45=0.20$, her coverage is 9\% and her information share is $\kappa=1.8\%$. The
+raw gap has variance $9+36+2.25=47.25$, of which 19\% is truth, 76\% is her own error and
+5\% is pressure. Of the \$10 gap she should expect \$1.90 to be truth, \$7.62 her own error
+and \$0.48 pressure. Over twelve months the truth closes by half and the pressure by
+three-quarters, so
+\[
+\alpha_{t,12}=0.50\times1.90+0.75\times0.48=\$1.31,
+\]
+which is 2.4\% of the price, on an ``upside'' of 18\%. The coefficient is $c_h=0.131$
+(Figure~\ref{fig:gap}). Suppose instead that she can see that \$3 of the gap is forced
+selling. Her view against the market's belief is then \$7, of which a fifth is true and
+half of that closes, \$0.70; the pressure pays $0.75\times3=\$2.25$; her alpha is \$2.95.
+The same gap is worth more than twice as much once she knows what it is made of.
+\end{example}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.15cm, y=1cm, font=\footnotesize]
+\fill[cTruth] (0,0) rectangle (1.90,0.5);
+\fill[cDecay] (1.95,0) rectangle (2.38,0.5);
+\fill[cError] (2.43,0) rectangle (10,0.5);
+\draw[black!50] (0,-0.1) -- (0,0.8);
+\draw[black!50] (10,-0.1) -- (10,0.8);
+\node[anchor=south west, inner sep=1pt] at (0.05,0.55) {Price \$55};
+\node[anchor=south east, inner sep=1pt] at (9.95,0.55) {Her valuation \$65};
+\end{tikzpicture}
+
+\vspace{6pt}
+{\footnotesize
+\begin{tabular}{@{}llrcr@{}}
+\toprule
+ & Part of the gap & Expected size & Fraction that closes in twelve months & Pays \\
+\midrule
+\swatch{cTruth} & Unpriced truth she has found & \$1.90 & $\rec_h=0.50$ & \$0.95 \\
+\swatch{cDecay} & Pressure on the price & \$0.48 & $\delta_h=0.75$ & \$0.36 \\
+\swatch{cError} & Her own error & \$7.62 & 0 & \$0.00 \\
+\midrule
+ & The gap, and its alpha & \$10.00 & $c_h=0.131$ & \$1.31 \\
+\bottomrule
+\end{tabular}}
+\caption{The expected composition of a \$10 valuation gap for the analyst of
+Example~\ref{ex:gap}, and what each part pays over twelve months
+(Corollary~\ref{cor:gap}). Illustrative.}
+\label{fig:gap}
+\end{figure}
+
+\paragraph{The reference point matters.} The view that pays is the view against the
+market's belief $m_t$. An analyst who measures her view against a different reference
+point adds a component to the gap. Against the price, the extra component is pressure,
+which closes at the rate $\delta_h$. Against a published consensus $m^{\mathrm{pub}}_t$ the
+extra component is $W_t=m_t-m^{\mathrm{pub}}_t$, the information that is in the price and
+not in the published number. It closes at rate zero, because the price already contains it.
+An analyst who cannot see $W_t$ finds that, pressure aside, a dollar of her view against
+the published consensus pays
+$\rec_h\sigma_Q^{2}/(\sigma_Q^{2}+\sigma_a^{2}+\sigma_W^{2})$, where $\sigma_W^{2}$ is the
+variance of $W_t$. One who can see
+$W_t$ and forecasts it well is accurate about the published surprise and earns nothing from
+that accuracy. Being right about a number is not the same as knowing something the price
+does not. Section~\ref{sec:estimators} turns this into an estimator of $\kappa$.
+
+\subsection{How much of the return she can forecast}
+\label{sec:quality}
+The second formula is about the investor and not about one position.
+
+\begin{theorem}[Forecast quality]
+\label{thm:quality}
+Let Assumptions~\ref{ass:market} to~\ref{ass:investor} hold and let the investor know what
+is priced. Then
+\begin{equation}
+\IC_h^{2}=\nu_h\bigl[\rec_h\,\kappa+(1-\rec_h)\,\kappa_\eta\bigr]
++(1-\nu_h)\Bigl[\frac{\delta_h}{2}+\Bigl(1-\frac{\delta_h}{2}\Bigr)\kappa_f\Bigr] .
+\label{eq:quality}
+\end{equation}
+In general, if her forecasts of the four components are uncorrelated, $\IC_h^{2}$ is the
+sum over components of the component's share of $\Var(R_{t,h})$ times the share of the
+component's variance that she forecasts.
+\end{theorem}
+\begin{proof}
+Her alpha is a conditional expectation, so $\IC_h^{2}=\Var(\alpha_{t,h})/\Var(R_{t,h})$. It
+is the sum of her forecasts of the four components. If these are uncorrelated their
+variances add, and the variance of each is her share times the variance of the component.
+Dividing by $\Var(R_{t,h})$ and using \eqref{eq:shares} gives the general statement. When
+she knows what is priced she knows $\Psi_t$, so her share of the decay is one; her shares
+of truth, noise and flows are $\kappa$, $\kappa_\eta$ and $\kappa_f$, and the forecasts are
+independent by Assumption~\ref{ass:investor}.
+\end{proof}
+
+Each of the four terms has the same form: how much of the return the component accounts
+for, times how much of the component she knows. The first term, $\nu_h\rec_h\kappa$, is the
+alpha of fundamental research. It is a product of three shares: her share of what the
+market does not know, the share of the market's uncertainty that the horizon resolves, and
+the share of the return that is news. When one statistic forecasts two components, as the
+raw gap does in case (b) of Theorem~\ref{thm:position}, the forecasts are correlated and
+the sum gains a cross term. There $\IC_h^{2}=c_h^{2}\Var(G_t)/\Var(R_{t,h})$, which is less
+than she would have if she could tell the components apart.
+
+\begin{example}[The same analyst, in units of forecast quality]
+\label{ex:quality}
+At twelve months the analyst of Example~\ref{ex:gap} has, from research alone,
+$\IC_h^{2}=0.47\times0.018=0.0084$ and $\IC_h=0.09$. Held until the payoff is known her
+coefficient would be $\sqrt\kappa=0.13$. If she could see all the pressure in place she
+would add the decay share, $0.024$, for a coefficient of $0.18$. If she knew a twentieth of
+the noise in the year's news ($\kappa_\eta=0.05$) she would add $0.023$, nearly three times
+what her research on value contributes. That is why announcements attract so much
+forecasting effort; and because every investor forecasts the same announcement, it is the
+share that is hardest to keep. If she sees only the price, case (b), the gap has
+$\IC_h^{2}=0.015$: more than research alone, because the gap also catches some decaying
+pressure, and less than half of the $0.032$ she would have with the pressure identified.
+\end{example}
+
+\subsection{From positions to a book}
+\label{sec:book}
+Let the investor hold $J$ positions over the same horizon. Given her information, their
+benchmark-adjusted returns have mean $\balpha$, the vector of her alphas when her forecasts
+are correct, and a nonsingular covariance matrix $\bSigma$. A \emph{book} is a nonzero
+vector $\bw$ of positions that depends only on her information. Its information ratio is
+$\IR(\bw)=\bw\transpose\balpha/(\bw\transpose\bSigma\bw)^{1/2}$, and $\corr(\bu,\bw)$ is
+the correlation between the returns of two books.
+
+\begin{proposition}[What a book earns]
+\label{prop:book}
+Let $\balpha\neq0$, $\bw^{\star}=\bSigma\inv\balpha$ and
+$\IR^{\star}=(\balpha\transpose\bSigma\inv\balpha)^{1/2}$.
+\begin{enumerate}
+\item[\textup{(a)}] $\IR(\bw)=\TCo^{\star}\cdot\IR^{\star}$ with
+$\TCo^{\star}=\corr(\bw,\bw^{\star})$. No book does better than $\IR^{\star}$.
+\item[\textup{(b)}] If the positions are independent and the alphas are correct,
+$\E[\IR^{\star2}]=\sum_n\IC_{h,n}^{2}/(1-\IC_{h,n}^{2})$.
+\item[\textup{(c)}] For any other book $\hatbw$, let $\TCo=\corr(\bw,\hatbw)$ and let $\bd$
+be the part of $\bw$ whose return is uncorrelated with that of $\hatbw$. Then
+$\IR(\bw)=\TCo\cdot\IR(\hatbw)+\sqrt{1-\TCo^{2}}\;\IR(\bd)$, with $\IR(\bd)=0$ if $\bd=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $\langle\bu,\bw\rangle=\bu\transpose\bSigma\bw$ be the covariance of two books'
+returns. (a) The expected return of $\bw$ is $\bw\transpose\balpha=\langle\bw,\bw^{\star}\rangle$,
+and $\langle\bw^{\star},\bw^{\star}\rangle=\IR^{\star2}$. (b) With a diagonal $\bSigma$,
+$\IR^{\star2}=\sum_n\alpha_n^{2}/V_n$, where $V_n=(1-\IC_{h,n}^{2})\Var(R_n)$ is the variance
+given her information and $\E[\alpha_n^{2}]=\IC_{h,n}^{2}\Var(R_n)$. (c) Write
+$\bw=\theta\,\hatbw+\bd$ with $\theta$ the slope of the return of $\bw$ on that of $\hatbw$. The two
+parts are uncorrelated, with standard deviations $|\TCo|$ and $\sqrt{1-\TCo^{2}}$ times
+that of $\bw$, and $\theta$ has the sign of $\TCo$. Divide the expected return of $\bw$ by its
+standard deviation.
+\end{proof}
+
+Parts (a) and (b) complete the theory. To first order, the book that she holds has
+\begin{equation}
+\IR(\bw)^{2}\approx(\TCo^{\star})^{2}\sum_{n=1}^{J}
+\Bigl\{\nu_h\bigl[\rec_h\kappa+(1-\rec_h)\kappa_\eta\bigr]
++(1-\nu_h)\Bigl[\frac{\delta_h}{2}+\Bigl(1-\frac{\delta_h}{2}\Bigr)\kappa_f\Bigr]\Bigr\}_n ,
+\label{eq:book}
+\end{equation}
+with the terms in braces evaluated for each position. For a book built on research alone
+the sum is $\sum_n\kappa_n\rec_{h,n}\nu_{h,n}$, the chain of the reference survey:
+knowledge, recognition and the news share multiply, and implementation scales the result.
+The five terms of that survey's summary table are all here. \emph{Knowledge} is $\kappa$.
+Its \emph{measurement} is the question of the reference point
+(Section~\ref{sec:position}), with the estimator of Section~\ref{sec:estimators}.
+\emph{Recognition} is $\rec_h$. \emph{Pressure} enters twice, as the noise $1-\nu_h$ that
+dilutes research and as a source of its own. \emph{Implementation} is $\TCo^{\star}$.
+
+Part (c) says what implementation does. The book held is a multiple of the \emph{paper
+book} $\hatbw$, the one that her forecasts and her risk model call for, plus an overlay
+$\bd$ that collects whatever she does beyond her forecasts: limits, early exits,
+overrides. The overlay has an expected return of its own, of either sign. The fundamental
+law of active management \citep{grinold1989fundamental,clarke2002portfolio} is part (c)
+without its second term and with $\IC\sqrt{J}$ for the paper book. Dropping the second term is exact when the paper book is the best book, and the factor
+$\IC\sqrt{J}$ needs uncorrelated positions and a coefficient that is constant over time. In
+general the second term is not zero \citep{paleologo2026ictc}, and the law is not used in
+this paper.
+$\TCo^{\star}$ cannot be measured, because the true alphas are not observed. What can be
+measured is the correlation with the paper book, and the test of the overlay is the
+intercept in a regression of the held book's return on the paper book's.
+
+\begin{example}[A book]
+\label{ex:book}
+Thirty independent positions like that of Example~\ref{ex:quality}, built on research
+alone, have an attainable ratio of $(30\times0.0084/0.9916)^{1/2}=0.51$ over twelve months.
+Held until the payoffs are known, the same research would attain $0.74$. At
+$\TCo^{\star}=0.6$ the book earns $0.30$. Three-fifths of what the research could earn is
+lost between knowing and being paid, none of it in the research.
+\end{example}
+
+Costs come off the total. They are certain and the alpha is a forecast; and because the
+cost of trading rises with size, an idea earns a limited number of dollars
+\citep{berk2004mutual}.
+
+\subsection{Implications}
+\label{sec:implications}
+\begin{enumerate}
+\item \emph{Cheapness is not alpha; closure is.} A gap with no news due and no pressure
+decaying has $\rec_h\approx0$ and $\delta_h\approx0$, and pays nothing within the holding
+period however large it is. The first question about a position is what will close the
+gap, and by when.
+
+\item \emph{Accuracy is not alpha.} A forecast earns on the part of it that the price does
+not contain. Accuracy about a number that the market already expects closes at rate zero,
+and a forecast that mixes priced with unpriced information is diluted by the priced part
+(Section~\ref{sec:position}).
+
+\item \emph{Raw views should be shrunk twice.} Of a raw view, the fraction $\beta$ is true,
+and of that the fraction $\rec_h$ is paid within the horizon. In Example~\ref{ex:gap} an
+18\% upside is worth 2.4\%.
+
+\item \emph{The four familiar sources are parts of one return, and they are not alike.}
+Truth, noise and flows are disagreements. They are zero-sum among fundamental investors,
+and each erodes as the forecast becomes common: research raises the market's precision, and
+a flow that everyone expects is in the price before it arrives. Decay is a premium. It
+erodes as risk-bearing capital arrives and widens when that capital is scarce, which is
+when holding is hardest.
+
+\item \emph{The horizon selects the source.} The share of truth in the return rises with
+the horizon, and the share of noise falls (Figure~\ref{fig:shares}). An investor whose
+edge is knowledge of the business is paid at horizons at which $\rec_h$ is material, and
+her research is diluted at shorter ones. The constraint is her capital's patience: a view
+that pays at $h$ is marked to market every day before it, and delegated capital leaves
+after losses \citep{shleifer1997limits}. The best horizon depends on which input is scarce, since the squared ratio attainable
+from research in a year is the number of views times $\kappa\rec_h\nu_h$. If views are
+scarce, she should hold to the horizon that maximizes $\rec_h\nu_h$. An investor with a
+fresh independent view each period has a number of views proportional to $1/h$ and
+maximizes $\rec_h\nu_h/h$, which favors short horizons because $\rec_h$ is concave.
+
+\item \emph{Where to look.} For research held to resolution,
+$\IC^{2}/(1-\IC^{2})=\kappa/(1-\kappa)$, which in the textbook case is $\tau_a/\tau_m$: her
+precision relative to the market's. Research pays where the market knows little, where the
+question will be settled within the holding period, and where the price moves on news and
+not on flows. A fixed research budget, a total precision $K$ spread over $J$ similar
+names, attains $\sum_n\tau_{a,n}/\tau_m=K/\tau_m$ however it is spread. Breadth does not
+multiply a fixed budget; it is worth having only if the marginal name is one the market
+knows less about.
+
+\item \emph{Why alpha persists, and how much.} By \eqref{eq:value}, research is worth doing
+when $\IC_h^{2}/(1-\IC_h^{2})$ exceeds twice its cost per unit of risk tolerance. Entry by
+informed investors raises the market's precision until the condition binds, and prices
+cannot reveal everything, because pressure hides information in the price
+\citep{grossman1980impossibility}. Entry by risk capital lowers $\lambda$, and with it the
+share of pressure in returns. The two sources are the wages of two scarce inputs,
+information and risk capacity, and each is competed down to the cost of supplying it.
+
+\item \emph{Implementation has an alpha of its own.} Sizing, exits and limits are
+decisions, and by Proposition~\ref{prop:book}(c) they add or subtract. They should be
+measured as an overlay and not assumed to scale the forecasts.
+\end{enumerate}
+
+% ===========================================================================
+\section{Simulations and empirical analysis}
+\label{sec:evidence}
+The seven manuscripts behind the reference survey contain no simulation and one data set,
+reported only as a handful of correlations (Section~\ref{sec:estimators}). The simulations
+below are new. They check the algebra of Section~\ref{sec:theory} and say nothing about
+markets. The published findings of Section~\ref{sec:published} are reported at second
+hand.
+
+\subsection{Numerical checks of the theory}
+\label{sec:checks}
+Each result was compared with an independent computation: exact evaluation on a tree, or
+Monte Carlo with a fixed seed. Table~\ref{tab:checks} gives the comparison. The script and
+its output accompany the paper.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{0.17\textwidth} L{0.36\textwidth} Y@{}}
+\toprule
+Result & Independent computation & Formula against computed \\
+\midrule
+Prop.~\ref{prop:two} & Five-period tree, six investors and an outsider with randomly drawn
+heterogeneous beliefs; prices by backward induction. & The alpha identity, the position
+identity, the cancellation of active positions and the sum of alphas hold at every node to
+$2\times10^{-13}$. \\
+Prop.~\ref{prop:price} & The clearing condition for the conjectured price, forty dates to
+the payoff. & Holds to $4\times10^{-16}$. \\
+Thm.~\ref{thm:anatomy} & Monte Carlo, $4\times10^{6}$ draws, calibration of the examples,
+twelve months. & Shares $0.468$, $0.468$, $0.024$, $0.040$ against $0.468$, $0.469$,
+$0.024$, $0.040$; $\Var(R)$ $53.38$ against $53.38$. \\
+Thm.~\ref{thm:position}, Cor.~\ref{cor:gap} & Regressions of the simulated return and of
+the three parts of the gap on the gap; a noisy estimate of pressure that identifies none,
+half and all of it. & Shares of the gap $0.190$, $0.762$, $0.048$ against $0.190$, $0.762$,
+$0.048$. Coefficient $c_h=0.1310$ against $0.1315$. $\IC_h^{2}$: $0.0152$, $0.0235$,
+$0.0321$ against $0.0153$, $0.0235$, $0.0323$; calibration slopes $1.00$. \\
+Thm.~\ref{thm:quality} & The same draws with signals on the noise and on the flows
+($\kappa_\eta=\kappa_f=0.05$). & Research only $0.0084$ against $0.0085$; with pressure
+$0.0321$ against $0.0323$; all four components $0.0575$ against $0.0577$. \\
+Recognition, eq.~\eqref{eq:rec} & A claim paying 120 or 80, a market at even odds, an
+analyst at 65\% and a signal right three times in four, by enumeration; $2\times10^{6}$
+paths of monthly public signals. & The \$6 view is expected to pay \$1.50: a share of
+$0.25$. Slope of the return on the raw view at 1, 12 and 60 months: $0.015$, $0.100$,
+$0.167$ against $0.015$, $0.101$, $0.168$. \\
+Reference point; estimator \eqref{eq:kappahat} & Monte Carlo of forecasts of a published
+surprise of which a quarter is priced, $\kappa=0.2$. & $\Cov(F,Y)/\Cov(S,Y)$: $0.199$ for a
+forecaster who includes the priced part and $0.200$ for one who strips it; their return
+correlations are $0.126$ and $0.206$, their accuracies $0.632$ and $0.387$. \\
+Prop.~\ref{prop:book} & Forty positions with a random covariance matrix, forecasts that
+differ from the true alphas, a book that departs from the paper book; $2\times10^{5}$
+draws of thirty independent positions. & (a) and (c) hold exactly: held $0.108$,
+$\TCo^{\star}\times\IR^{\star}=0.396\times0.272$; product with the paper book alone $0.122$.
+Mean of $\IR^{\star2}$ $0.2541$ against $0.2542$. A budget $K/\tau_m=0.05$ gives $0.0500$
+over 1, 5 or 50 names. \\
+Eq.~\eqref{eq:value} & Profit and certainty equivalent of the risk-limited position in the
+simulated sample. & Expected profit $0.01667$ against $0.01664$ at $\gamma=2$; certainty
+equivalent $0.00833$ in both. Mean profit equals the covariance of positions with returns. \\
+\bottomrule
+\end{tabularx}
+\caption{Numerical checks. Monte Carlo differences are within sampling error.}
+\label{tab:checks}
+\end{table}
+
+\subsection{An estimator for each term}
+\label{sec:estimators}
+The terms can be estimated from three kinds of record: the investor's own dated views and
+what followed them; returns; and data on who holds and trades the stock.
+Table~\ref{tab:estimators} lists the estimators. All but two are regressions that the
+definition of Section~\ref{sec:alpha-def} suggests.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{0.20\textwidth} Y L{0.24\textwidth}@{}}
+\toprule
+Term & Estimator & Record needed \\
+\midrule
+Reliability $\beta$; information share $\kappa$ & Slope of the return to resolution on the
+raw view. Then $\kappa=\beta^{2}\Var(d_t)/\sigma_N^{2}$, or directly the $R^{2}$ of the
+calibrated view at resolution. & Dated views against the market's belief; outcomes \\
+The same, when only a published consensus is observed & $\widehat\kappa=\Cov(F,Y)/\Cov(S,Y)$,
+equation \eqref{eq:kappahat} & Forecasts, published consensus, release returns \\
+Recognition $\rec_h$ & The slope of $R_{t,h}$ on the raw view is $\beta\rec_h$. So $\rec_h$
+is the slope at horizon $h$ divided by the slope at resolution. & The same views, returns by
+horizon \\
+News share $\nu_h$; decay $\delta_h$; $\sigma_\Psi$ & The variance of returns by horizon:
+news variance grows with the horizon while $2\delta_h\sigma_\Psi^{2}$ is bounded, so
+pressure shows as negative autocovariance of returns
+\citep{poterba1988mean}. & Returns at three or more horizons \\
+Pressure in place $\widehat\Psi_t$ & Holdings and flows of holders who ignore the price,
+times the price impact $\Lambda$. The slope of $R_{t,h}$ on $-\widehat\Psi_t$ estimates
+$\delta_h$. & Ownership and flow data \\
+Shares $\kappa_\eta$, $\kappa_f$ & $R^{2}$ of her forecast of the announced number, beyond
+her view of value, and of her forecast of flows. & Dated forecasts of announcements and of
+flows \\
+Implementation & Correlation of the held book with the paper book; intercept of the held
+book's return on the paper book's. $\TCo^{\star}$ itself is not observed. & Returns of both
+books \\
+\bottomrule
+\end{tabularx}
+\caption{Estimators for the terms of the theory.}
+\label{tab:estimators}
+\end{table}
+
+\paragraph{Measuring knowledge against a published consensus.} The market's belief is not
+observed. Around a scheduled release there is a substitute. Let the published consensus for
+the number to be reported be $m^{\mathrm{pub}}$, the \emph{surprise}
+$S=v-m^{\mathrm{pub}}=W+N$, where $W$ is priced and $N$ is the market's error, and let $Y$ be
+the return over the release. By Theorem~\ref{thm:anatomy} with $\rec_h=1$, $Y$ is $N$ plus
+changes in pressure that are unrelated to $W$ and $N$. Hence $\Cov(S,Y)=\sigma_N^{2}$: the
+covariance of the published surprise with the return identifies the variance that was not
+priced. For any pre-release forecast $F$ whose errors are unrelated to the pressure,
+\begin{equation}
+\widehat\kappa\equiv\frac{\Cov(F,Y)}{\Cov(S,Y)}=\frac{\Cov(F,N)}{\sigma_N^{2}} ,
+\label{eq:kappahat}
+\end{equation}
+the loading of the forecast on the unpriced part. For a forecaster who knows what is
+priced and reports $F=W+x$ or $F=x$, the loading is $\Var(x)/\sigma_N^{2}=\kappa$. In terms
+of the three correlations $a=\corr(F,S)$, $b=\corr(S,Y)$ and $r=\corr(F,Y)$, a forecast that
+is calibrated against the surprise, $\Cov(F,S)=\Var(F)$, has
+$\widehat\kappa=\tau\cdot a^{2}$ with $\tau=r/(ab)$. Accuracy $a^{2}$ is what the forecaster
+sees. The loading is what the return pays for. The ratio $\tau$ is the exchange rate
+between them. It is one for a forecast that loads equally on the priced and the unpriced
+part, and it falls toward zero as the forecast loads on what is priced.
+
+\paragraph{The one data set.} The source material contains one sample: 8{,}692 earnings
+events scored by a model fed forecast KPIs before the release and realized KPIs after. It
+is reported only as moments. The two scores have a correlation of $a=0.435$. The
+realized-input score has a correlation of $b=0.440$ with the announcement return and the
+forecast-input score a correlation of $r=0.016$. Accuracy is $a^{2}=0.19$. The product $ab$
+is $0.19$, twelve times the correlation observed. The exchange rate is $\tau=0.08$ and
+$\widehat\kappa=\tau\cdot a^{2}=0.016$ after a linear recalibration of the forecast score:
+a forecast that explains 19\% of the variance of the realized score has a loading of less
+than 2\% on what was not priced. The estimate is $1.5$ standard errors from zero if the events are
+independent. There are no event-level data, the scores come from a nonlinear model, and
+the return target is not defined in the material, so the numbers illustrate the estimator
+and do not validate it.
+
+\subsection{Published magnitudes}
+\label{sec:published}
+Table~\ref{tab:published} lists the published findings that bear most directly on the
+terms. Each is as stated in the paper's abstract or text, as verified for the reference
+survey. Magnitudes from different papers are not comparable: samples, periods and
+benchmarks differ, and most figures are gross of costs.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y L{0.33\textwidth}@{}}
+\toprule
+Finding & What it bears on \\
+\midrule
+Returns of 97 published predictors were 26\% lower out of sample and 58\% lower after
+publication \citep{mclean2016does}. & $\kappa$ falls as the market's precision rises. \\
+News about a firm's customers predicts the supplier's return; a long--short strategy earned
+more than 150 basis points a month \citep{cohen2008economic}. & Public information that the
+consensus neglects is unpriced truth: Assumption~\ref{ass:beliefs}(b) fails in the
+investor's favor. \\
+Across 97 anomalies, returns are six times higher on earnings-announcement days and 50\%
+higher on news days \citep{engelberg2018anomalies}. & Belief gaps close when public news
+arrives: recognition. \\
+The average quarterly earnings announcement carries about 1\% to 2\% of a year's
+price-relevant information \citep{ball2008how}. & $\rec_h$ at one release is small. \\
+In 82 cases in which a parent traded below the value of its stake in a listed subsidiary,
+the link was severed before convergence in 30\% \citep{mitchell2002limited}. & Even a
+contractual payoff date can fail. \\
+The gap between a crowdsourced and the sell-side consensus predicts the direction of the
+surprise and is unrelated to the announcement return \citep{schafhautle2024crowdsourced}. &
+Accuracy against a published consensus can be fully priced: $W$ closes at rate zero. \\
+A dollar of inelastic demand raises the value of the aggregate stock market by about five
+dollars \citep{gabaix2021search}. & $\lambda$ is large: risk capacity is scarce. \\
+The abnormal return to joining the S\&P~500 fell from 7.4\% in the 1990s to less than 1\%
+in the past decade \citep{greenwood2025disappearing}. & A flow that everyone forecasts is in
+the price: $\kappa_f$ erodes. \\
+A standard measure of fire-sale pressure is mechanically related to the stock's own return;
+corrected, the price decline is negligible and does not reverse
+\citep{wardlaw2020measuring}. & Pressure is hard to identify, and the evidence on
+$\delta_h$ is weaker than often stated. \\
+Portfolios sorted on a measure of hedge-fund crowding differ sizably in average return, and
+funds more exposed to crowded stocks have larger drawdowns when the industry is in distress
+\citep{brown2022crowded}. &
+Pressure is not independent of bad news when holders are constrained. \\
+Institutional managers buy with skill; their sales underperform a random selection of
+their own holdings \citep{akepanidtaworn2023selling}. & The overlay can have negative
+alpha. \\
+Long--short equity funds close positions early and forgo about a third of the potential
+profit \citep{vonbeschwitz2022fundamental}. & Holding periods are shorter than recognition
+requires. \\
+\bottomrule
+\end{tabularx}
+\caption{Published findings that bear on the terms of the theory.}
+\label{tab:published}
+\end{table}
+
+\subsection{What would test the theory}
+\label{sec:tests}
+The theory is algebra under stated assumptions. Four measurements would test whether the
+assumptions describe a market, and none has been made in the material behind this paper.
+\begin{enumerate}
+\item \emph{Slopes by horizon.} For an investor's dated views, the slope of the return on
+the view should rise with the horizon in the proportions of $\rec_h$ and level off at
+$\beta$. A slope that rises faster than $\rec_h$ at short horizons would mean that part of her gap
+is pressure, which closes at the rate $\delta_h$.
+\item \emph{The exchange rate by attention.} The estimator \eqref{eq:kappahat} should give
+a lower $\tau$ where more investors follow the stock, because more of any forecast is then
+priced.
+\item \emph{Pressure identified from quantities.} A measure of pressure built from
+holdings and flows, free of the stock's own return, should predict returns with the slope
+$\delta_h$, and more strongly when risk capital is scarce.
+\item \emph{Beliefs and holdings together.} The split of the price into belief and
+pressure in \eqref{eq:price} is assumed. Estimating it needs data on what investors expect
+and on what they hold, for the same stocks.
+\end{enumerate}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

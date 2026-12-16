@@ -1,0 +1,134 @@
+\section{Topic description}
+\label{sec:topic}
+
+An analyst values a share at \$65 when it trades at \$55. The quoted valuation already allows for the benchmark compensation required before the eventual payoff. The ten-dollar difference is a question, not an expected profit. The analyst may have found something the market has missed. She may have mistaken a funding concession for pessimism about the business. She may simply be wrong. Even a correct disagreement may remain unresolved until after she must sell.
+
+A theory of alpha must therefore connect three objects: the price that can be traded, the payoff that can be forecast, and the position that can actually be held. Its organizing principle is simple: \emph{an advantage earns through a mechanism of realization, over a feasible horizon}. Research improves the estimate of the advantage; a catalyst or cash distribution helps deliver it; portfolio construction and durable capital determine how much reaches the investor.
+
+This principle accommodates two economic sources of return. An investor can know something that prices do not adequately reflect. She can also supply risk-bearing capacity when other holders need to trade. The distinction matters because an informational advantage erodes when others learn, whereas a capacity premium changes when capital enters or leaves. Both may appear as alpha against a conventional benchmark. A benchmark that explicitly compensates the same liquidity risk can classify the second as a premium instead.
+
+The account proceeds from price formation to payoff realization and then to investment decisions. Section~\ref{sec:problems} defines the questions. Section~\ref{sec:solutions} develops the connected theory. Section~\ref{sec:evidence} separates illustrative calculations from evidence and describes measurements that could challenge the model. All formalizations are in the appendix. The prerequisites are conditional expectation, linear projection, Gaussian updating, and elementary portfolio theory; the chapter explains their economic uses.
+
+The scope is deliberately limited to fundamental investing with finite holding periods. The pricing framework allows heterogeneous beliefs, but the explicit formulas for gap closure use a common-belief Gaussian specialization. Its four return components are a useful baseline, not a universal partition into independent economic causes.
+
+\section{Overview of problem statements}
+\label{sec:problems}
+
+\subsection{What is the target?}
+Alpha is an expected payoff relative to a specified benchmark, conditional on information available before execution, after relevant costs. The benchmark, the decision clock, and the holding horizon are part of the definition. A forecast of a quarterly earnings number is not a forecast of a stock's return. A return predicted at the opening auction is not necessarily available to a trade placed after that auction. A correct expected return can also be unprofitable at a size that incurs excessive impact.
+
+An investor's stated alpha must be distinguished from the true conditional expectation in a model. The latter is a theoretical object; the former is an estimate to be tested on subsequent outcomes. Calibration tests whether forecasts have the right scale. Predictive resolution asks how much variation in returns they explain. Net investment value asks whether using them improves a feasible decision. These are related tests, with different denominators and assumptions.
+
+\subsection{What does the price reveal?}
+There are three different reference points: a published consensus forecast, the beliefs of the investors who set prices, and the clearing price itself. Published forecasts can lag market expectations. The clearing price additionally reflects required returns and the demand that must be absorbed. A single price cannot identify all the beliefs, risk premia, and flow pressures that produced it.
+
+Discounted-cash-flow valuation and market clearing address different parts of this problem. Cash-flow accounting tells us what a holder receives through distributions and resale. A valuation model supplies beliefs and discounting assumptions. Market clearing determines the price at which investors collectively hold the outstanding shares. A low price can therefore reflect pessimistic cash-flow beliefs, a high required return, or both. Calling every discrepancy a fundamental mistake skips the central identification problem.
+
+\subsection{How does an advantage become a payoff?}
+The relevant horizon is the time until sale, not automatically the life of the company. A view about terminal value earns before liquidation only through cash receipts or a change in the price at which someone will buy. A public announcement may reveal part of the truth while adding noise about the eventual payoff. A temporary seller may disappear, allowing price pressure to reverse. A permanent change in demand may instead change future expected returns without a near-term reversal.
+
+Finally, the investor needs a rule for turning predictions into positions. The same expected payoff can warrant different sizes when risk, correlation, trading costs, or funding conditions differ. The performance of the research portfolio and the performance of the portfolio actually held must therefore be evaluated separately and then reconciled.
+
+\section{Proposed solutions}
+\label{sec:solutions}
+
+\subsection{Market clearing connects beliefs to required returns}
+Suppose investors demand more of a share when its expected payoff rises relative to its price, but each has finite capacity to bear risk. Adding their demands gives a price based on a capacity-weighted average expectation, reduced by the compensation needed to absorb supply and raised by additional price-insensitive demand. This is an equilibrium statement under a specified demand rule, not an accounting identity.
+
+The result separates an investor's expected excess return into disagreement with the capacity-weighted expectation and a common compensation for absorbing pressure. Disagreement positions cancel across the modeled active investors, so profits on those offsetting positions sum to zero state by state and in expectation under any single probability law. The sum of each investor's own subjective expected profit need not be zero, because those expectations can use different probability laws. Nor does this calculation establish the net gains of every investor, issuer, and intermediary in a changing market.
+
+Iterating the pricing condition forward connects today's price to future cash payments, future supply concessions, and expectations of future expectations. With a common information set and a common probability law, conditional expectations obey the tower property and collapse to ordinary expectations of future payoffs. With dispersed information, the average of investors' expectations generally does not. Resale prices can then depend on higher-order beliefs: what today's buyer thinks tomorrow's buyers will think. This is the substantive connection to beauty contests \citep{allen2006beauty}.
+
+Duration makes distant resale values and persistent changes in required returns more important. It does not, by itself, determine a coordination coefficient or the weight placed on public news. Those weights also depend on signal precision, learning from prices, trading horizons, and the supply process. Appendix~\ref{app:pricing} shows the valid recursion and explains why a static opinion-coordination formula cannot be substituted for a rational-expectations market equilibrium.
+
+\subsection{A tractable model separates what can change before exit}
+To measure realization explicitly, consider a small investor facing a market with a common Gaussian belief about a future payoff. Public news updates that belief; independent price pressure follows a mean-reverting process. The market sees the pressure. The small investor may have additional fundamental information and may observe pressure imperfectly. Her trades do not materially change prices or reveal her information.
+
+At a date sufficiently far from liquidation, the price equals the market's expected payoff, less the remaining benchmark compensation, plus pressure. The benchmark-adjusted return over a holding period then has four components:
+
+\begin{enumerate}
+\item \emph{Recognition of unpriced fundamentals.} Public news corrects part of the market's current payoff error.
+\item \emph{Noise in that news.} The same disclosure moves beliefs because it is an imperfect signal of the eventual payoff.
+\item \emph{Decay of existing pressure.} A temporary demand imbalance partly reverses.
+\item \emph{New pressure.} Demand shocks arriving after entry move the exit price.
+\end{enumerate}
+
+The four components are independent in this model because the primitive errors and demand shocks are assumed independent. Independence is not a consequence of naming them differently. If a favorable announcement attracts inflows or a loss triggers margin selling, their covariances matter. Likewise, noisy public news is not a complete model of a beauty contest: the common-belief specialization deliberately removes disagreement among the price-setting investors.
+
+Two speeds govern the baseline. The recognition share measures how much uncertainty the horizon's news resolves. The pressure-decay share measures how much of the current demand imbalance reverses. Longer holding periods can increase both, but the mix of return variance need not improve monotonically for a particular strategy. A one-time uncertain payoff has bounded uncertainty; a business receiving new permanent shocks has a different long-horizon variance structure. The two should not share a universal horizon rule.
+
+\subsection{A valuation gap must be calibrated and timed}
+The raw gap between an independent valuation and the benchmark-adjusted price contains three things: unpriced fundamentals found by the analyst, her own error, and price pressure with the sign reversed. Only the first and third have expected closure in the baseline. Gaussian projection assigns each an expected share of the observed gap, using its contribution to gap variance. The fundamental share is multiplied by the recognition share; the pressure share by the decay share. The analyst's error receives no expected payoff.
+
+Consider the \$10 gap. Suppose the analyst's research has found a component with variance nine, her error has variance thirty-six, and pressure has variance 2.25, all in squared dollars per share. The expected gap consists of \$1.90 of fundamental information, \$7.62 of analyst error, and \$0.48 of selling pressure. If half the fundamental information is recognized and three-quarters of the pressure reverses during the year, expected gross excess payoff is \$1.31, or about 2.4\% of a \$55 entry price. Eighteen percent valuation upside is compatible with much less one-year alpha.
+
+Now suppose reliable holdings data establish that three dollars of the same gap are selling pressure. Seven dollars remain as raw fundamental disagreement. With one-fifth research reliability, only \$1.40 of those seven dollars is expected to be true, and half is recognized during the year. Adding \$2.25 of pressure reversal gives expected payoff of \$2.95. If the investigation instead finds no pressure, expected payoff falls to one dollar. Better information improves decisions on average; it need not increase the alpha assigned to every stock.
+
+A further deduction makes this point precise. Separating pressure from fundamental disagreement is valuable when they imply different expected payoffs per dollar of raw gap. If they happen to imply the same payoff, the aggregate gap already contains everything needed for the baseline return forecast. Extra knowledge of its composition then adds no forecast value. Appendix~\ref{app:gap} proves an exact expression for this incremental value. It provides a criterion for buying positioning data: the benefit depends on uncertainty about composition \emph{and} differences in realization, rather than on the volume of data alone.
+
+\subsection{Accuracy must concern information that is still unpriced}
+A model can accurately predict a reported earnings surprise and still forecast no announcement return. The surprise relative to a published consensus contains both a predictable difference between that consensus and the market's expectation and an innovation relative to the market. An accurate forecast of the first component contributes no announcement news in the baseline.
+
+The information coefficient is the correlation between a forecast and the subsequent payoff. Forecast accuracy against earnings and the return relevance of realized earnings cannot generally be multiplied to obtain it. Residual covariance can cancel the apparent transfer completely. Appendix~\ref{app:forecast} gives the identity and an exact counterexample. A covariance ratio can diagnose exposure to unpriced news under restrictive assumptions, but is not a general measure of information share or a causal instrument without exclusion restrictions.
+
+The practical consequence is to train and evaluate on inputs that can be served at the decision time. A return model fitted on realized fundamentals need not retain its calibration when fed forecasts. Integrating a nonlinear model over forecast uncertainty addresses one source of error, but does not repair an omitted market expectation. Direct, chronological evaluation of the live score against the return it is meant to trade remains necessary.
+
+\subsection{Catalysts, distributions, and demand determine realization}
+A catalyst has value when it reveals the part of the payoff on which the investor has an advantage. Predicting an event and predicting its price response are separate tasks. A permit that ultimately makes a claim worth \$120 rather than \$80 can create a six-dollar valuation advantage for an investor whose approval probability is 65\% when the market uses 50\%. Yet a preliminary finding that is correct 75\% of the time delivers only \$1.50 of that advantage if the investor must sell immediately after it. The rest remains in the claim. This is Bayesian arithmetic under common likelihoods, not an empirical capture rate.
+
+Cash distributions provide another route: a continuing discount raises cash yield relative to the price paid. Repurchases work through a change in shares outstanding and continuing per-share value; they are not cash received by a nonselling shareholder. A simple continuous-time model combines payout yield and discount closure into an instantaneous excess return. Its finite-horizon value must still account for funding termination and exit costs (Appendix~\ref{app:survival}).
+
+Price pressure needs the same discipline. Transient pressure offers a potential reversal; permanent demand shifts can leave a persistent price effect and lower subsequent required returns. Neither observation establishes a general opportunity to fade passive inflows. Demand responses and corporate supply matter, and empirical quantity accommodation is not automatically a causal price elasticity.
+
+Crowding affects this path by linking investors' beliefs, holdings, and forced trades. When a fall in price causes more selling, effective demand becomes less elastic on the downside. A local clearing model shows amplification until a stability condition fails. Beyond that boundary, the local formula ceases to describe an equilibrium; it does not predict a literal infinite crash. If financing prices also affect the business's investment or solvency, intrinsic value itself changes. The four independent return components must then be replaced by a joint model of news, flows, and cash flows.
+
+\subsection{Portfolio decisions determine the value of the forecast}
+For a correctly calibrated conditional mean, squared information coefficient is the share of return variance explained by the forecast. In the independent-component model, it is the sum of each component's variance share multiplied by the fraction of that component the investor can forecast. A research-only strategy therefore depends on three elements: how much unpriced fundamental uncertainty it knows, how much the horizon resolves, and how much of total return variance comes from news. The component forecasts must be uncorrelated for the simple sum to apply.
+
+Moving from a forecast to a portfolio requires covariance geometry. The best unconstrained mean--variance direction uses the true conditional mean and covariance. Here the conditional information ratio is expected benchmark-adjusted payoff divided by its conditional standard deviation. The ratio of any other book equals its correlation with the best direction times the attainable conditional ratio. This is an exact geometric identity. The best book is unobserved in practice, so correlation with a research or paper portfolio is a different quantity. An implementation overlay can add or subtract expected return; it is not generally captured by a single attenuation factor.
+
+Breadth helps when it adds independent opportunities of sufficient quality. It is not a free multiplier for a fixed research budget. In a simple precision-budget example, the exact expected squared attainable ratio at resolution is invariant to how the budget is spread over identical independent names. Fixed costs, heterogeneous opportunities, covariance, and capacity can change the allocation. A generic preference for either concentration or diversification does not follow from the budget alone.
+
+Finally, forecast quality has value only through a feasible action. Under a fixed quadratic risk-and-impact penalty, better information is worth the increase in the squared conditional mean, scaled by the penalty. Proportional trading costs create a no-trade region. Funding restrictions can truncate the horizon precisely when the price becomes most attractive. These mechanisms connect research, sizing, execution, and capital structure within one decision problem rather than treating them as independent multipliers.
+
+\section{Simulations or empirical analysis}
+\label{sec:evidence}
+
+\subsection{What the calculations establish}
+The numerical examples are synthetic. The companion script evaluates their formulas and independently checks Gaussian projections, the finite-terminal clearing recursion, and portfolio identities by linear algebra. It does not estimate market parameters, reproduce a trading strategy, or run a new market simulation. Earlier simulation results are not presented as newly reproduced evidence.
+
+At the one-year illustrative horizon, the market's payoff uncertainty has a ten-dollar standard deviation, recognition is one-half, pressure has a \$1.50 standard deviation, and its six-month half-life implies three-quarters decay. Total return variance is 53.375 squared dollars per share. Fundamental recognition and announcement noise each account for 46.84\%, pressure decay for 2.37\%, and new pressure for 3.95\%. With the research errors used above, the gap alone explains 1.52\% of return variance; observing pressure as well raises the explained share to 3.21\%. These numbers illustrate the cost of confusing sources with different realization speeds, not expected performance in a particular market.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Check & Result & Interpretation \\
+\midrule
+Ten-dollar raw gap & \$1.31 expected gross excess payoff & Reliability and realization both reduce the raw upside. \\
+Pressure known to be minus \$3 & \$2.95 expected gross excess payoff & Composition changes the forecast for this observation. \\
+Pressure observed across opportunities & Explained variance rises by 0.9054 squared dollars & Extra information helps on average; the increase can be zero when realization coefficients coincide. \\
+Binary preliminary catalyst & \$1.50 of a \$6.00 terminal edge & Accurate event probabilities need sufficient resolution before exit. \\
+Forced-exit example & 8.33\% versus minus 2.78\% discounted lifetime payoff & Identical zero-re-rating theses differ with a 20-year versus two-year mean funding life. \\
+\bottomrule
+\end{tabularx}
+\caption{Illustrative calculations, before costs except the stated forced-exit example. The last row uses a 20\% valuation discount, 4\% fair-value payout yield, and 5\% exit slippage; it is not an annualized return.}
+\label{tab:checks}
+\end{table}
+\FloatBarrier
+
+\subsection{What the evidence supports}
+\citet{schafhautle2024crowdsourced} study 48,586 firm-quarters with crowdsourced earnings forecasts from 2012--2020. Their pre-announcement crowd-minus-analyst forecast difference predicts whether earnings meet or beat the analyst consensus, but has no significant incremental relation with announcement returns in the reported specification (Table~3). Realized crowd-based surprises do help explain returns (Table~2). These are different predictors. The sample favors large firms; coverage is not randomized, and the regressions cluster uncertainty by firm and calendar-year-quarter. The findings are consistent with some predictable differences from published consensus already being priced, but do not identify the entire latent market expectation or establish zero predictability for every forecast.
+
+\citet{haddad2025competitive} estimate investors' demand responses using holdings data from 2001--2020. Their model counterfactual implies that active responses offset about two-thirds of the effect of rising passive investment; the historical shift toward passive holdings reduces stock-level demand elasticity by about 11\% in that counterfactual. This supports endogenous, finite risk-bearing capacity. It is not a universal impact multiplier, an estimate of the pressure half-life, or evidence that the same effect persists unchanged at every horizon.
+
+Two other central connections are theoretical. \citet{allen2006beauty} show how heterogeneous information, short-horizon trading, and noisy supply can make prices depend on higher-order expectations, even when investors learn from prices. \citet{shleifer1997limits} explain how performance-sensitive funding can prevent arbitrageurs from maintaining positions when mispricing widens. Neither paper estimates the recognition or funding parameters in the examples above. Together, these sources support the mechanisms while leaving the integrated quantitative model to be tested.
+
+\subsection{What would distinguish the theory from a useful story?}
+The first requirement is a record of dated forecasts, executable prices, actual holdings, costs, and subsequent outcomes. A raw valuation-gap regression measures a mixture of research reliability and pressure reversal. It cannot identify either mechanism without additional information. Holdings or externally driven demand changes can help isolate pressure, but an impact estimate built mechanically from the same stock return is not independent evidence.
+
+Second, estimate realization by horizon using the same entry-time forecasts. Under the model, a slope at an intermediate horizon relative to the slope at resolution identifies recognition only when the view is measured against market belief and pressure is separately controlled. A catalyst specific to the researched component need not resolve the market's other uncertainty at the same speed. Return autocovariances can help identify transient pressure under stationarity and news orthogonality; those restrictions must be tested, not inferred from a negative autocorrelation alone.
+
+Third, test the incremental value of separating a gap into fundamentals and pressure. Compare chronological net decisions using the gap alone with decisions adding independently constructed pressure estimates. The model predicts larger benefits where the two components have more different payoff coefficients. This is a falsifiable implication of the synthesis, conditional on the maintained identification assumptions.
+
+Finally, reconcile research and implementation using the returns of both the paper book and the held book. Estimate whether the overlay carries additional expected return, whether costs change its value, and whether funding exits concentrate in adverse states. A theory of alpha is useful when it identifies which decision improves, what observation would overturn the forecast, and which constraint prevents the investor from being paid.

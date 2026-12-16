@@ -1,0 +1,832 @@
+American Economic Association
+
+
+
+Social Value of Public Information
+Author(s): Stephen Morris and Hyun Song Shin
+Source: The American Economic Review, Vol. 92, No. 5 (Dec., 2002), pp. 1521-1534
+Published by: American Economic Association
+Stable URL: http://www.jstor.org/stable/3083261
+Accessed: 31/03/2010 11:50
+
+Your use of the JSTOR archive indicates your acceptance of JSTOR's Terms and Conditions of Use, available at
+http://www.jstor.org/page/info/about/policies/terms.jsp. JSTOR's Terms and Conditions of Use provides, in part, that unless
+you have obtained prior permission, you may not download an entire issue of a journal or multiple copies of articles, and you
+may use content in the JSTOR archive only for your personal, non-commercial use.
+
+Please contact the publisher regarding any further use of this work. Publisher contact information may be obtained at
+http://www.jstor.org/action/showPublisher?publisherCode=aea.
+
+Each copy of any part of a JSTOR transmission must contain the same copyright notice that appears on the screen or printed
+page of such transmission.
+
+JSTOR is a not-for-profit service that helps scholars, researchers, and students discover, use, and build upon a wide range of
+content in a trusted digital archive. We use information technology and tools to increase productivity and facilitate new forms
+of scholarship. For more information about JSTOR, please contact support@jstor.org.
+
+
+
+
+                American Economic Association is collaborating with JSTOR to digitize, preserve and extend access to The
+                American Economic Review.
+
+
+
+
+http://www.jstor.org
+                            Social Valueof PublicInformation
+                                       MORRISANDHYUNSONGSHIN*
+                              By STEPHEN
+
+         What are the welfare effects of enhanced dissemination of public information
+         through the media and disclosures by marketparticipants with high public visibil-
+         ity? We examine the impact of public informationin a setting where agents take
+         actions appropriate to the underlyingfundamentals, but they also have a coordi-
+         nation motive arising from a strategic complementarityin their actions. Whenthe
+         agents have no socially valuable private information,greater provision of public
+         informationalways increases welfare. However, when agents also have access to
+         independentsources of information,the welfare effect of increased public disclo-
+         sures is ambiguous. (JEL D82)
+
+
+   The history of speculative bubbles begins                  more information is generally beneficial. This
+   roughly with the advent of newspapers.                     conclusion is unaffected by whether the incre-
+   One can assume that, although the record                   mental informationis public (shared by every-
+   of these early newspapers is mostly lost,                  one) or private (available only to the relevant
+   they regularly reportedon thefirst bubble                  individual).
+   of any consequence, the Dutch tulipmania                      How far does this conclusion extend to social
+   of the 1630s. Although the news media-                     contexts where decision makers are interested
+   newspapers, magazines, and broadcast
+   media, along with their new outlets on the                 partiesin the actions of others?Public informa-
+   Internet-present themselves as detached                    tion has attributesthat make it a double-edged
+   observersof marketevents, they are them-                   instrument.On the one hand, it conveys infor-
+   selves an integral part of these events.                   mation on the underlying fundamentals,but it
+   Significantmarketevents generally occur                    also serves as a focal point for the beliefs of the
+   only if there is similar thinking among                    group as a whole. When prevailingconventional
+   large groups of people, and the news me-                   wisdom or consensus impinge on people's
+   dia are essential vehiclesfor the spread of
+   ideas.                                                     decision-making process, public information
+                       Robert Shiller (2002)                  may serve to reinforce their impact on individ-
+                                                              ual decisions to the detrimentof private infor-
+  For a decision maker facing a choice under                  mation. The "sunspots"literaturehas explored
+uncertainty,greater access to informationper-                 this latter theme by emphasizing the ability of
+mits actions that are better suited to the circum-            public signals to serve as a coordinationdevice.
+stances. Also, to the extent that one decision                Even when the signal is "extrinsic"and has no
+maker'schoice is made in isolation from others,               direct bearing on the underlyingfundamentals,
+                                                              its very public nature allows full play to self-
+   * Morris:Cowles Foundation,Yale University,P.O. Box        fulfilling beliefs in determiningeconomic out-
+208281, New Haven,CT 06520 (e-mail:stephen.morris@yale.
+                                                              comes. Costas Azariadis (1981) and David
+edu); Shin: London School of Economics, HoughtonStreet,       Cass and Karl Shell (1983) are early references.
+London WC2A 2AE U. K. (e-mail: h.s.shin@lse.ac.uk).           Michael Woodford(1990) and PeterHowitt and
+This paper was previously circulated under the title "The     R. Preston McAfee (1992) bolster the case for
+CNBC Effect: Welfare Effects of Public Information."We
+are gratefulto JuanDubra,Tom Sargent,FrankHeinemann,          sunspot equilibria by showing how they may
+MathiasDewatripont,Takashi Ui, and Heinz Herrmannfor          arise in the context of individual learning, and
+theircomments on earlierversions of this paper,and to three   how they arise from a variety of economic
+referees for their encouragement and guidance. The first      mechanisms.
+version of this paperwas preparedfor the Bundesbank/CFS          However, while the extrinsic nature of sun-
+conferenceon "Transparency  of MonetaryPolicy,"Frankfurt,
+October2000. We also thankparticipantsat seminarsat the       spots allows a clean expression of the coordi-
+Bank of England, BIS, IMF, Pompeu Fabra, ECARES,              nation role of public information,it fails to do
+Essex, Cambridge,and the Bank of Japanfor theircomments.      justice to the fact that public informationdoes,
+                                                           1521
+1522                             THEAMERICANECONOMICREVIEW                           DECEMBER2002
+
+in general, convey information on the funda-         (i) When the agents have no private informa-
+mentals, and that such informationwill be of             tion-so thatthe only source of information
+value to decision makers. Howitt and McAfee              for the agents is the public information-
+note with irony that William Jevons (1884),              then greater precision of the public infor-
+who introduced sunspots to economics, very               mation always increases social welfare.
+much believed them to be partof the fundamen-       (ii) However, if the agents have access to some
+tals of an agricultural economy. Indeed, for             private information, it is not always the
+policy makers in a variety of contexts, it is the        case that greaterprecision of public infor-
+fundamentalsinformation conveyed by public               mation is desirable. Over some ranges, in-
+disclosures that receives all the emphasis. For          creased precision of public informationis
+instance,the proposalsto revise the 1988 accord          detrimental to welfare. Specifically, the
+on bank capital adequacyplace great emphasis             greaterthe precision of the agents' private
+on the disclosures by banks that allow market            information, the more likely it is that in-
+discipline to operate more effectively (Basel            creased provision of public information
+Committee on Banking Supervision, 1999b); it             lowers social welfare.
+is no less than the thirdof three "pillars"of the
+proposed accord. More generally, the policy            The detrimentaleffect of public information
+response to the recent turbulence in interna-       arises from the fact that the coordinationmotive
+tional financial markets has been to call for       entails placing too much weight on the public
+increased transparency through disclosures          signal relative to weights that would be used by
+from governmentsand other official bodies, as       the social planner.The impact of public infor-
+well as from the majormarketparticipants(see        mation is large, and so is the impact of any
+InternationalMonetaryFund, 1998; Basel Com-         noise in the public signal that inevitably creeps
+mittee, 1999a). Thus, assessing the social value    in. In short, although public informationis ex-
+of public information entails recognizing its       tremely effective in influencing actions, the
+dual role-- of conveying fundamentalsinforma-       dangerarises from the fact that it is too effective
+tion as well as serving as a focal point for        at doing so. Agents overreactto public informa-
+beliefs. Our task in this paper is to assess the    tion, and thereby magnify the damage done by
+social value of public informationwhen allow-       any noise. Our objective is to show how such
+ing for this dual role.                             "overreaction"need not be predicated on any
+   Our investigation centers on a model that is     wishful thinking or irrationalityon the part of
+reminiscent of Keynes's beauty contest exam-        agents.
+ple, and which also shareskey featureswith the         The dilemmaposed by the potentialfor over-
+"island economy" model of Edmund Phelps             reaction to public informationis a familiar one
+(1970) and RobertE. Lucas, Jr. (1972, 1973). A      to policy makers that command high visibility
+large populationof agents have access to public     in the market. Central bank officials have
+and private informationon the underlyingfun-        learnedto be wary of public utterancesthatmay
+damentals,and aim to take actions appropriate       unduly influence financial markets, and have
+to the underlyingstate. But they also engage in     developed their own respective strategies for
+a zero-sum race to second-guess the actions of      communicatingwith the market.In formulating
+other individuals in which a player's prize de-     their disclosure policies, centralbanks and gov-
+pends on the distance between his own action        ernmentagencies face a numberof interrelated
+and the actions of others. The smaller is the       issues concerning how much they should dis-
+distance, the greateris the prize. This impartsa    close, in what form, and how often. Frequent
+coordinationmotive to the decision makers as        and timely disseminationwould aid the decision-
+well as the desire to match the fundamentals.       making process by putting currentinformation
+When there is perfect informationconcerning         at the disposal of all economic agents, but this
+the underlying state, the unique equilibriumin      has to be set against the fact that provisional
+the game between the agents also maximizes          estimates are likely to be revised with the ben-
+social welfare. However, when there is imper-       efit of hindsight. By their nature, economic
+fect information, the welfare effects of in-        statistics are imperfect measurementsof some-
+creased public informationare more equivocal:       times imprecise concepts, and no government
+VOL.92 NO. 5           MORRISAND SHIN: SOCIALVALUEOF PUBLIC INFORMATION                             1523
+
+
+agency or central bank can guarantee flawless           nating role of central bank disclosures has the
+information. This raises legitimate concerns            potential to do good, then by the same token it
+about the publication of preliminaryor incom-           also has the potentialto do ill if expectationsare
+plete data, since the benefit of early release may      coordinatedaway from the fundamentals.Argu-
+be more than outweighed by the disproportion-           ably, central bank intentions are something on
+ate impact of any error.This trade-offbetween           which the centralbankershave very good infor-
+timely but noisy informationand slow but more           mation, and so the coordinatingrole of disclo-
+accurate information is a familiar theme, as            sures would be effective in aligning beliefs to
+witnessed by the debate in Japanabout whether           fundamentals. On other matters, such as the
+preliminaryGDP figures should be published.             appropriatelevel of equity prices, it is far from
+Australia moved from a monthly calendar in              clear that central bankers are better placed to
+reportingits balance of trade figures to a quar-        judge. Nevertheless,their coordinatingrole will
+terly calendarbecause it was felt that the noise        imply a disproportionateimpact of their judg-
+in the monthly statistics were injecting too            ments on the final outcome, whetherfor good or
+much volatility into the price signals from fi-         ill. If their judgment is faulty, the consequent
+nancial markets.1The flaws in the U.K.'s earn-          detrimentalimpact will be that much larger.
+ings data have been credited with provoking                 Before turningto our analysis, it is important
+unjustifiably tight credit conditions in the            to place our contributionin the broadercontext
+United Kingdom in the spring and summer of              of the literatureon public information.As well
+1998.2 The challenge for central banks and              as the sunspots literature already alluded to,
+otherofficial bodies is to strikethe rightbalance       there are several bodies of work that should be
+between providingtimely and frequentinforma-            borne in mind. The literatureon herding and
+tion to the private sector so as to allow it to         informationcascades focuses on the inefficien-
+pursue its goals, but to recognize the inherent         cies both in the generation of new information
+limitations in any disclosure and to guard              when free-ridingdecision makersfail to engage
+against the potential damage done by noise.             in socially valuableexperimentation,and also in
+   Central bank disclosures in the conduct of           the dissemination of informationwhen private
+monetarypolicy have become especially impor-            informationfails to find an expression through
+tant in recent years as monetary targeting has          the actions of decision makers.Abhijit V. Ban-
+given way to interestrate targeting.In the latter       erjee (1992) and Sushil Bikhchandani et al.
+regime, monetarypolicy works mainly through             (1992) are early references. Henry Cao and
+variables that are driven by market expecta-            David Hirshleifer (2000) develop a model that
+tions, such as asset prices, long-dated yields,         allows full play to both types of inefficiency.
+and exchange rates. The link from the very              The insights from this literature are comple-
+short-terminterest rates that are controlled by         mentaryto that gained from ours. In both cases,
+the central bank to these financial variables is        access to noisy public information results in
+through market expectations, where these ex-            socially valuableprivateinformationbeing lost.
+pectations are, in turn, influenced by central          However, the mechanisms are very different.
+bank disclosures. Alan Blinder (1998) and                   Jack Hirshleifer's(1971) paperis an instance
+Blinder et al. (2001) argue that this expecta-          of how public information may be damaging
+tional mechanismworks best in an environment            because it removes insurance possibilities.
+of central bank transparency.Since marketex-            There is also a large literaturein industrialor-
+pectations are shaped in part by the future             ganization and related strategic contexts where
+course of action of the central bank, monetary          the smoothingeffects of uncertaintyaffect play-
+policy is more effective if it is more effective in     ers' actions. When the unique equilibrium is
+coordinatingmarketexpectations.                         inefficient, the smoothing effect of uncertainty
+   However, if the effectiveness of the coordi-         may improve welfare. Siew Hong Teoh (1997)
+                                                        shows an instanceof this in a game of voluntary
+                                                        contribution to public goods. Michael Raith
+  1 We are grateful to Philip Lowe for this example.    (1996) reviews a literatureon private and pub-
+  2
+    See, for instance, "Garbage in, Garbage out." The   lic information in oligopoly. Simon Messner
+Economist, October 15, 1998.                            and Xavier Vives (2000) examine the welfare
+1524                            THEAMERICANECONOMICREVIEW                                        DECEMBER2002
+
+
+propertiesof a rationalexpectationsequilibrium     agents, indexedby the unit interval[0, 1]. Agent
+in which the price serves as a public signal of    i chooses an action ai E fR,and we write a for
+the distributionof costs among producers,and       the action profile over all agents. The payoff
+show how this informationmay be detrimental        function for agent i is given by
+to welfare.
+   The "global games" literaturehas examined       (1)   ui(a, 0)
+the impact of public informationin binary ac-
+tion coordinationgames where agentshave both                   -(1   -
+                                                                         r)(ai-           0)2-    r(Li-     L)
+private and public signals about some underly-
+ing state (see Morris and Shin, 1999, 2000;        where r is a constant, with 0 < r < 1 and
+ChristianHellwig, 2000; ChristinaMetz, 2000).
+Here, if privateinformationis sufficientlyaccu-
+rate relative to public information, there is a                Li                 (aj - ai)2dj
+unique equilibriumin a setting where multiple                            0o
+
+equilibriawould exist with common knowledge
+of fundamentals.The comparativestatics of the
+precision of public informationreveal complex                   L-            Ljdj.
+effects that arises from the interplay between                           o
+better fundamentals information and shifts in
+strategic uncertainty.One virtue of the simple     The loss function for individual i has two com-
+model proposedin this paperis thatequilibrium      ponents.The first componentis a standardqua-
+is unique irrespectiveof the parameters,so that    draticloss in the distancebetweenthe underlying
+we are able to examine the impact of public        state 0 and his action ai. The second component
+signals and obtain cleaner welfare implications.   is the "beauty contest" term. The loss Li is
+   The plan for the rest of the paper is as fol-   increasing in the average distance between i's
+lows. We introduceour model in the next sec-       action and the action profile of the whole pop-
+tion, and solve for the unique equilibrium,        ulation. There is an externality in which an
+highlightingalong the way the distinctivechan-     individualtries to second-guess the decisions of
+nels throughwhich public informationoperates.      other individualsin the economy. The parame-
+The core of the paper is Section II, which ex-     ter r gives the weight on this second-guessing
+amines the welfare effects of shifts in the pre-   motive. The larger is r, the more severe is the
+cision of public information. A number of          externality. Moreover, this spillover effect is
+extensions and variations of our model are         socially inefficient in that it is of a zero-sum
+discussed in Section III, although the details     nature. In the game of second-guessing, the
+of these extensions are presented separatelyin     winnersgain at the expense of the losers. Social
+an Appendix,availableonline at the AEA web         welfare, defined as the (normalized)average of
+site (http://www.aeaweb.org/aer/contents).  The    individual utilities, is
+purposeof these extensions is both to demon-
+stratethe robustnessof our main conclusions to
+                                                                        1             r1
+changes in the modeling assumptions,but also              W      )
+                                                                0)(a, 1 -r                 u(a,     0) di
+to delve deeperinto the underlyingmechanisms
+                                                                                     N0
+for the theoreticalresults. We conclude by pur-
+suing some of the policy issues on disclosures
+further.
+                                                                              -      (ai -       0)2 di
+
+                   I. Model
+                                                   so that a social planner who cares only about
+   Our model is based on a game that induces       social welfare seeks to keep all agents' actions
+strategic behavior in the spirit of the "beauty    close to the state 0. From the point of view of
+contest" example mentioned in Keynes's Gen-        agent i, however, his action is determinedby
+eral Theory (1936). There is a continuum of        the first-ordercondition:
+VOL.92 NO. 5           MORRISAND SHIN: SOCIALVALUEOF PUBLIC INFORMATION                                                  1525
+
+
+(2)      ai = (1 - r)Ei(O) + rEi(a)                      for all i; expected welfare, conditional on 0, is
+
+where a is the average action in the population                      E(WI 0)             -E[(y-                0)21 0]
+(i.e., a = f j ajdj) and Ei() is the expectation
+                                                                                                 2
+operator for player i. Thus each agent puts                                     =
+
+positive weight on the expected state and the
+expected actions of others. Note, however, that          Thus,the smallerthe noise in thepublicsignal,the
+if 0 is common knowledge, the equilibriumen-             higheris social welfare.We will now contrasthis
+tails ai = 0 for all i, so that social welfare is        with the generalcase in whichagentshaveprivate
+maximized at equilibrium. So, when there is              informationas well as public information.
+perfect information,thereis no conflict between
+individually rational actions and the socially                  B. Private and Public Information
+optimal actions. We now examine the case
+where 0 is not known with certainty.                        Consider now the case where, in addition to
+                                                         the public signal y, agent i observes the realiza-
+      A. Public InformationBenchmark                     tion of a private signal:
+
+   Consider the case where agents face uncer-            (7)                   Xi =        0 +            ei
+tainty concerning 0, but they have access to
+public information.The state 0 is drawnfrom an           where noise terms si of the continuumpopula-
+(improper)uniformprior over the real line, but           tion are normally distributedwith zero mean
+the agents observe a public signal                       and varianceo<, independentof 0 and r1,so that
+                                                         E(Sisj) = 0 for i : j. The privatesignal of one
+(3)               y=     +rl                             agent is not observableby the others.This is the
+                                                         sense in which these signals are private.
+where 7 is normallydistributed,independentof 0,             As before, the agents' decisions are made
+with mean zero and varianceo2&.   The signaly is         after observing the respective realizations of
+"public"in the sense thatthe actualrealizationof         their privatesignals as well as the realizationof
+y is commonknowledgeto all agents.Theychoose             the public signal. Denote by
+their actions after observingthe realizationof y.
+The expected payoff of agent i at the time of            (8)                            ai(li)
+decisionis thengivenby theconditionalexpectation:
+                                                         the decisionby agent i as a functionof his infor-
+(4)                 E(uily)                              mationset Ii. The informationset Ii consistsof the
+                                                         pair(y, xi) thatcapturesall the informationavail-
+where E( * |y) is the common expectation op-             able to i at the time of decision.3
+erator. Conditional on y, both agents believe               Let us denote by a the precision of the public
+that 0 is distributednormally with mean y and            information,and denote by j3 the precision of
+variance o&2.Hence, the best reply of i is               the private information,where
+
+                                        1                                                        1
+                                                                                          =
+(5)   ai(y) = (1 - r)E(Oly) + r             E(ajly) dj
+                                                         (9)                        a                2
+                                                                                                     77
+                                  ' o
+
+                                                                                                 1
+where ai(y) denotes the action taken by agent i                                     /~-              2.
+
+as a function of y. Since E(O0y) = y and since
+the strategies of both agents are measurable
+with respect to y, we have E(ajly) = aj(y), so              3 The notation in
+                                                                               (8) makes explicit that the strategy of
+that in the unique equilibrium,                          agent i in the imperfect-informationgame is a function that
+                                                         maps the information IJ to the action ai. For any given
+                                                         strategy,ai is thereforea randomvariablethatis measurable
+(6)                ai(y) = y                             on the partitiongeneratedby Ii.
+1526                                                  THEAMERICANECONOMICREVIEW                              DECEMBER2002
+
+
+Then, based on both private and public infor-                                            13(rK + 1 - r)
+mation, agent i's expected value of 0 is                                            K=
+                                                                                               a+/3
+                                    ay + f3xi
+(10)                                     a+/3                              which we can solve for
+                                                                          from
+where we have used the shorthandEi(') to de-                                        K          -
+note the conditional expectationE( * |Ii).                                               P(l        r) + a
+
+                   C. Linear Equilibrium                           Thus, the equilibriumaction ai is given by
+
+   We will now solve for the unique equilib-                                              ay +3(l - r)Xi
+rium.We do this in two steps. We first solve for                   (13)
+                                                                                           ,~a+/3(1-r)
+a linearequilibriumin which actions are a linear
+function of signals. We will follow this with a                              D. Uniquenessof Equilibrium
+demonstrationthat this linear equilibriumis the
+unique equilibrium.Thus, as the first step, sup-                      The argumentpresentedabove establishesthe
+pose that the populationas a whole is following                    existenceof a linearequilibrium.We will follow
+a linear strategyof the form                                       this by showing(througha "bruteforce"solution
+                                                                   method)thatthe linearequilibriumwe have iden-
+(11)               aj(I) = KX+ (1 -K)y.                            tified is the uniqueequilibrium.In doing so, we
+                                                                   establishthe role of higher-orderexpectationsin
+Then agent i's conditionalestimate of the aver-                    this model.In particular,we note that,if someone
+age expected action across all agents is                           observes a public signal that is worse than her
+                                                                   privatesignal,then her expectationof others'ex-
+                               +                                   pectationsof 0 is lower thanher expectationof 0
+        Ei(a) =  (ay ++
+                Kay
+           E^-a)=     + f /) -+ (1-)-K) K)y                        (i.e., it is closer to the public signal than her
+                                                                   own expectation).This in turnimplies that if we
+                                                                   look at nth orderexpectationsabout0 (i.e., some-
+               -                   Xi +
+                                                                   one's expectationof others' expectationsof oth-
+                    (21)                   (1   -     a+1   )
+                                                                   ers' expectationsof [n times] of 0), then this
+Thus agent i's optimal action is                                   approachesthe public signal as n becomes large.
+                                                                   Higher-orderexpectationsdependonly on public
+(12)                                                               signals.
+                                                                      Recall that player i's best response is to set
+ai(i)     = (1 - r)Ei(0)        + rEi(a)
+
+                                                                             ai=    (1 - r)Ei(O)       + rEi(a).
+                          +
+             (= 1- r) ay     xi-
+                      aya + px,\
+                                                                   Substitutingand writing E(0) for the average
+                                                                   expectation of 0 across agents we have
+                               KB )       K+B
+                                            I
+               +r
+                                                                   (14)    a = (1 - r)Ei(0) + (1 - r)rEi(E(0))
+
+              (3(rK + 1-            r)                                             + (1 - r)r2E(E2())             + ...
+                         a+3              Xi
+             V[
+
+                                      + 1 -
+             +      I           3(rK            r))                                (1 - r) E       rkEi(Ek(0)).
+                  +t1-             a+X                y.                                   k=O
+
+
+
+Comparing coefficients in (11) and (12), we                        In order to evaluate this expression, and check
+thereforehave                                                      that the infinite sum is bounded, we must solve
+VOL 92 NO. 5                 VOL
+                               92NO.
+                                   5 AND SHIN: SOCIALVALUEOF PUBLIC INFORMATION
+                              MORRIS                                                                                                                  1527
+                                                                                                                                                      12
+
+
+explicitly for Ej(E( 0)). Recall that player i's                            and
+expected value of 0 is                                                                                                          k            + f3xi)
+                                                                                   k~(E()) =(1                  ayky
+                                  ?
+(15)                         =ay f3/3xi
+                           E 0
+                                a+                                                                   = 1-gk?l)y           + ijk+l1Xi
+
+    thleaverageexpectationof 0 acrossagentsis
+Thbus,                                                                      which proves Lemma 1. Now substituting the
+                                                                            expression from Lemma 1 into equation (14),
+                             1                  ~~ay
+                                                   +f3O                     we obtain
+         E(0) =             Ei(0)di          a=
+                                                                              a=   (1         r) I      rk[(l     -
+                                                                                                                      tLk?l)y           ? ,llk+lXi]
+                                                                                                 k =O
+Now player i's expectation of the average ex-
+                                                                                                    -                               -
+pectation of 0 across agents is                                                          -
+                                                                                              g(l       r) y +            g(l             r)
+                                                                                     I
+                                                                                               I  -                         I -
+                                                                                                                                               Xi
+                                                                                                      rg                                rg
+                             (ay     ? 0
+       Ei (E(0))=Eik               a+ 3                                            ay + 131-r)xi
+                                                                                    a?f3(1r)
+
+                       ay+ 0 a(yf3                        i)                This is exactly the unique linear equilibrium
+                                                                            we identified earlier.
+
+                                                                               E. Lucas-Phelps Island EconomyModel
+                     _((a     +f3)2-f2)y                  +f32X~
+                             -(a             +1)                               We conclude this section by drawingout the
+and the average expectation of the average ex-                              parallels between the equilibriumin our model
+                                                                            and featuresof the celebratedLucas-Phelps"is-
+pectation of 0 is                                                           land economy" model.4 To do this, let each
+                                                                            index i refer an island whose supply ys of the
+           E   =    E(E(O))                                                 single consumptiongood is given by
+
+                   _((a +(3)2-(32)y                      +f320                                       ys=b[ai-Eia]
+                                    (a   ?13)       2
+                                                                            where ai is the price on island i, a-is the average
+                                                                            price across all islands, and b > 0 is a supply
+More generally, we have the following lemma.                                parameter.The demandyd' on island i is given
+                                                                            by
+LEMMAl1: For any k, E()(1~                                         )+
+ gkOadE-k(o))                =     (1             k
+                                                  k+1)         ?~k+     I
+                                                                                                        c[Ei(6) -ai]
+where ji = f31(a + 13).
+                                                                            where 0 is the money supply and c > 0 is the
+PROOF:                                                                      slope parameter for demand. Market-clearing
+  The proof is by induction on k. We know                                   then implies
+from (15) that the lemma holds for k = 1.
+Suppose that it holds for k - 1. Then,                                                       ai= (1 -    r)Ej(0) ? rEi(ai)
+
+           -(k l(O))          =(1        -   11~k)y+ p.kXi
+
+so                                                                            4We are indebted to Tom Sargent and to R. Preston
+            Ek(0)      =     (1 -        gk)y ? W o                         McAfee for pointing out this connection.
+1528                                   THEAMERICANECONOMICREVIEW                         DECEMBER2002
+
+where r = bl(b + c), so that we have the            levels and fundamentalsmay have some welfare
+equation (2) that characterizesequilibrium in       consequences. However, the analysis of the
+the beauty contest model. A questionthat arises     welfare consequences of our beauty contest
+in this context is how the profile of prices { ai   game can be undertakenmore systematically
+across the economy are affected by the shifts in    thanksto the explicit welfare function. We turn
+informationon money supply. Does greaterin-         to this in the following section. A more system-
+formation precision on the money supply 0           atic discussion of alternativewelfare criteriais
+mean that the prices { ai are tied closer to the    presentedin the separateAppendixto our paper,
+fundamentals0? Phelps (1983) posed this ques-       available on the AEA web site.
+tion in the context of an economy in which the
+centralbank is determinedto combat the infla-
+tion expectations of the private sector agents,            II. WelfareEffect of Public Information
+and noted that the answer depends on subtle
+ways on the, interaction of beliefs between            We are now ready to addressthe main ques-
+agents. Our analysis below may be regardedas        tion of the paper.How is welfare affected by the
+a formal solution of the original problemposed      precisions of the agents' signals? In particular,
+by Phelps in his 1983 paper.                        will welfare be increasingin the precision a of
+   A disanalogy between our model and the           the public signal? From the solution for ai, we
+island economy is that there is no clear formal     can solve for the equilibriumstrategiesin terms
+counterpartto the social welfare function in the    of the basic randomvariables 0, rj, and {e }.
+latter.For this reason, we preferto conduct our
+main analysis within the terms of reference of
+                                                    (16)       ai = 0 +      +    (-r)
+the beautycontest. Nevertheless,even withouta                              a+    3(l - r)
+formal welfare criterion, the distance between
+the set of prices {ai} across islands and the       If r = 0, the two types of noise (private and
+underlyingfundamentalsgiven by 0 (the money         public) would be given weights that are com-
+supply) will be of some interest. When this         mensuratewith theirprecision.Thatis, r would
+distance is written as                              be given weight equal to its relative precision
+                                                    a/(a + 83), while Ei would be given weight
+                                                    equal to its relative precision /3(a + /3). How-
+                          -                         ever, the weights in (16) deviate from this. The
+                    (ai       0)2 di
+                o                                   noise in the public signal is given relatively
+                                                    more weight, and the noise in the private signal
+then the resultsthatfollow in the next section on   is given relatively less weight. This feature re-
+the welfare effects of public informationhave a     flects the coordinationmotive of the agents, and
+direct bearing on the question of what effect       reflects the disproportionateinfluence of the
+greaterpublic informationon the money supply        public signal in influencingthe agents' actions.
+has on the tightness of the relationshipbetween     The magnitudeof this effect is greaterwhen r is
+prices and money supply.                            large. What effect does this have on welfare?
+   In general, any welfare conclusions will de-     Expected welfare at 0 is given by
+pend on the desirability of having the price
+levels aligned with the "fundamentals."In a         (17) E[W(a, 0)10]
+world where only relative prices matter, the
+price levels per se will not be of much conse-                      a2E(rn2) + 2(1 -r)2[E(e2)]
+quence. But in a world with incomplete infor-                             [a + /3(1 - r)]2
+mation where monetary policy works through
+the expectationsof the market(as suggested by                        a +  (1 - r)2
+Blinderet al. [2001], mentionedin the introduc-
+                                                                    [a + 3(1 -r)]2
+tion), price levels convey informationabout fu-
+ture financial conditions and hence their
+tightnesswith the underlyingfundamentalsmay         By examining (17), we can answer the compar-
+matter. If so, the distance between the price       ative statics questions concerning the effect of
+                                                             \
+
+
+
+VOL.92 NO. 5                 MORRISAND SHIN: SOCIALVALUEOF PUBLIC INFORMATION                                  1529
+
+
+increased precision of private and public
+information.
+  Welfare is always increasingin the precision
+of the private signals. We can see this by dif-
+ferentiating(17) with respect to 3, the precision
+of the private signals. We have
+                                                      0
+        aE(WI0)                                                  ,\           ine      We \(Wl)
+(18)
+
+              (1 - r)[(l  + r)a + ( - r)2j3]
+                                             >
+                      [a +  3(1 -r)]3                                                  aCE
+
+
+Thus, increasedprecision of privateinformation                        FIGURE1. SOCIALWELFARECONTOURS
+enhances welfare unambiguously. The same
+cannot be said of the effect of increased preci-         Even if greaterprecision of public informa-
+sion of the public signal. The derivativeof (17)      tion can be obtained relatively cheaply, there
+with respect to a is                                  may be technical constraintsin achieving pre-
+                                                      cision beyond some upperbound. For instance,
+         9E(Wl0)           a - (2r - 1)(1 - r)3       the social plannermay be restrictedto choosing
+       (19)                                           a from some given interval [0, a]. In this case,
+                              [    +   (1 - r)]3
+                                                      even if the choice of a entails no costs, we will
+so that                                               see a "bang-bang"solution to the choice of
+                                                      optimal a in which the social optimum entails
+                      aE(WI0)                         either providing no public information at all
+(20)                     aa
+                        doe            O              (i.e., setting a = 0), or providingthe maximum
+                                                      feasible amountof public information(i.e., set-
+if and only if                                        ting a = a). The better informedis the private
+                                                      sector, the higher is the hurdlerate of precision
+                 (                                    of public informationthat would make it wel-
+                                  1                   fare enhancing.
+                 a-   (2r-        1)(1 - r)
+                                                         Figure 1 illustratesthe social welfarecontours
+                                                      in (a, 3)-space.The curves are the set of points
+When r > 0.5, there are ranges of the param-          that satisfyE(WO0)= C, for constantsC. As can
+eters where increasedprecision of public infor-       be seen fromFigure1, when ( > a/[(2r - 1)(1 -
+mation is detrimental to welfare. Increased           r)], the social welfare contours are upward-
+precision of public information is beneficial         sloping, indicatingthat welfare is decreasing in
+only when the privateinformationof the agents         the precisionof public information.
+is not very precise. If the agents have access to        What is the intuitionfor this result? Observe
+very precise information(so that , is high), then     that equation (13) can be rewrittenas
+any increase in the precision of the public in-
+formation will be harmful. Thus, as a rule of                               ay + 3(1 - r)xi
+thumb, when the private sector agents are al-         (21)            ai=    a     (-r)
+                                                                                +   (1-r)
+ready very well informed, the official sector
+would be well advised not to make public any                                ay + 3xi
+more information,unless they could be confi-                                           + (y - xi)
+dent thatthey can provide public informationof                               a+/3
+very great precision. If a social planner were
+                                                                                                  Pr
+choosing ex ante the optimalprecision of public
+informationand increasingthe precisionof pub-                                  ( c +   \     a + ((1   - r)'
+lic informationis costly, then corer solutions at
+a = 0 may be common.                                  This equation shows well the added impact of
+1530                                   THEAMERICANECONOMICREVIEW                       DECEMBER2002
+
+
+public informationin determiningthe actions of         beliefs. This feature of higher-orderbeliefs is
+the agents. In additionto its role in forming the      a consequence of the underweighting of pri-
+conditional expectation of 0, there is an addi-        vate information.
+tional (positive) term involving the public sig-         Arguably,the role of sharedknowledge goes
+nal y, while there is a correspondingnegative          far beyond economics. Michael S. Y. Chwe
+term involving the private signal xi. Thus, the        (2001) argues for the importance of shared
+agents "overreact"to the public signal while           knowledge in a wide variety of social settings.
+suppressingthe informationcontent of the pri-          For example, he documents the high per unit
+vate signal. The impact of the noise 'r in the         cost of reaching a viewer when the audience is
+public signal is given more of an impact in the        large, and shows that goods that have a promi-
+agents' decisions than it deserves.                    nent "social" dimension are more likely to re-
+   Perhaps a more illuminating intuition is ob-        ceive the benefit of such high-cost advertising.
+tained by considering the role of higher-order           Having establishedthe possibility that public
+expectations in our model. This intuition also         information may be detrimental,we now ad-
+brings out well the unease expressed by Phelps         dress a numberof extensions and variationsof
+(1983) (justified, it turns out) concerning the        our model. The purpose is both to gauge the
+overly simplistic treatment of iterated expec-         robustnessof our conclusions, and also to delve
+tations. The key to our result is the fact that        deeper into the results.
+the "average expectations" operator E(.) vio-
+lates the "law" of iterated expectations. In our               III. Extensions and Variations
+model,
+                                                          The linear-normalsolution of our model is an
+(22)                E(0) + E(E(0))                     attractively simple illustration of our main
+                                                       ideas, but the general conclusions are robust to
+                Ei(E(O)) -        Ei(O).               alternative specifications. In the separate Ap-
+                                                       pendix to this paper (available online at the
+These propertiesare key,_sinceif we had equal-         AEA web site), we illustrateseveral extensions
+ity between E(0) and E(E(0)) and between               and variations.The first example is for a model
+Ei(E(O)) and E(0) then all higher-order-level          where signals have two realizations, in which
+expectations collapse to the first order, so that      we show overreactionto public informationrel-
+(14) would become                                      ative to the welfare benchmark.Indeed, the key
+                                                       result that increasingly higher-order expecta-
+                             oc                        tions of a random variable converges to the
+       E,(E(0))(1     - r) E      rk= Ei(E(0))         expectation with respect to public information
+                           k=O                         only is a robust feature of differentialinforma-
+                                                       tion economies (see Dov Samet, 1998). Thus,
+                                     = Ei(0)           neither the normalitynor the improperprior is
+                                                       essential for our results.
+which coincides with the socially efficient ac-           A more immediate question is how our re-
+tion. Thus, it is this failureof the law of iterated   sults vary with alternativespecification of the
+expectations for the expectationsoperatorsthat         payoffs. In our model, the overreactionto public
+injects genuine strategic uncertainty into the         information arises from the positive spillover
+problem, and which entails the overreactionto          effects of individual actions. What if actions
+public information.The importance of shared            were strategic substitutes,ratherthan strategic
+knowledge in the promulgationof policy was             complements?The solution for the unique equi-
+emphasized by Phelps in his 1983 paper, and            libriumcan be obtainedfrom the same methods
+our results could be seen as giving this asser-        used above. Suppose that the best-reply func-
+tion formal backing. More recently, Wood-              tion for i is given by
+ford (2001) has argued that the persistence
+exhibited by many macroeconomic time se-                            a,   Ei(0)-   pE,(a)
+ries can be explained by the relative inertia of
+higher-orderbeliefs as compared to first-order         for some constantp > 0. Then the unique linear
+VOL.92 NO. 5                   MORRISAND SHIN: SOCIALVALUEOF PUBLIC INFORMATION                                                                  1531
+
+
+equilibriumcan be obtainedfrom the method of                           deviationof the aggregate level of activity from
+comparingcoefficients to yield                                         the true state 0. Considera finite player version
+                                                                       of our frameworkwhere the principal's objec-
+                      1            /(1   + p)                          tive is to minimize
+(23)      ai     l+        p   a + p3(1 + p) Xi
+                                                                                                   -          aj-
+                                             a               \
+                               + a +         ( + p) y
+                                                                       so thatthe objective for the principalis to set the
+The symmetric-informationbenchmarksolution                             average action as close as possible to 0. Sup-
+is when ai = aj for all i, j which gives ai =                          pose that all agents follow a linear strategyand
+Ei(a), so that                                                         set their action accordingto
+
+                           1             +
+               ai =1               (/3xi+ay)                                                 ai = KXi + (1 -            K)y
+(24)                           p             a
+
+Comparing (23) and (24), the introductionof                            wherey is the public signal, andxi is i's private
+strategicsubstitutabilityimplies thatagents now                        signal. Then the expected loss for the principal
+overreact to private informationxi relative to                         at 0 is
+the symmetric-informationbenchmark.Players
+                                                                                                                                 2       -
+accentuate their differences in order to avoid                                 I         n
+                                                                                   K
+playing similar actions to other players.                                  E       -         xj+         (    -     K)y -   0        0
+   An early paperby Roy Radner(1962) gives a                                       n
+                                                                                       j=l
+nice instance of this.5He examines the problem
+where two membersof a team aim to minimize                                               _(        > Ln
+the loss function                                                              =-E             -         E j + (1-          K)               0
+                                                                                                   j=l
+                       -                                     -
+ (a1 -   0)2 + (a2         0)2 + 2q(al           -   0)(a2       0).
+                                                                                       K2          (1 -      K)2
+In otherwords,the loss is increasingin the prod-
+uct of the two errors.This gives rise to strategic                                     n/3               a
+substitutability betweenthe two teammembers,so
+that the optimaldecisions put less weight on the                       The value of K that minimizes the principal's
+publicinformationandmoreweighton the private                           loss is
+informationas comparedto the individualdeci-
+sion. The choice of output in a Courot model
+examined by Robert M. Townsend (1978) also                                                                     no
+falls into this categoryof strategicsubstitutes.                                                             a + 3np'
+   As well as alternativepayoff functionsfor the
+individualplayers, we could also consider alter-                       Note that when n is large, the principal would
+native forms of the welfare function. For in-                          like the agents to put small weight on the public
+stance, if we pursue our macroeconomic                                 signal, and base their decision largely on the
+interpretationof the model as the interaction                          private signal. Whereasthe noise terms { si in
+between a central bank and the private sector                          the private signals of the agents tend to cancel
+agents, one naturalway to formulate the prin-                          each other out, the noise term r1in the public
+cipal's objective function is in terms of the                          signal remainsin place irrespectiveof the num-
+                                                                       ber of agents. Thus, if the welfare function
+                                                                       places weight on some aggregate activity vari-
+   5
+     We are grateful to Takashi Ui for this reference. Ui              able, the overweighting of the public signal by
+(2001) shows thatRadner'smodel as well as our own model                the agents would cause an even greater social
+here can be analyzed as Bayesian potential games.                      welfare loss. This example is clearly rather
+1532                              THEAMERICANECONOMICREVIEW                         DECEMBER2002
+
+
+simplistic in the way that it exploits the inde-       firms making investment decisions are
+pendently and identically distributed(i.i.d.) na-      startingto emulate the hair-triggerbehav-
+tureof noise terms.More realistically,we might         ior of financial investors. That means a
+expect that private signals have sharedraw in-         growing part of the economy may be
+gredientsacross the populationthatimpartcom-           startingto act like a financialmarket,with
+                                                       all that implies-like the potential for
+plex correlation structures across private             bubbles and panics. One could argue that
+signals. As a simple example, private signals          far from makingthe economy more stable,
+that have the structure xi = 0 + ~ + ei, where         the rapid responses of today's corpora-
+( is a common noise term that enters into all          tions make their investmentin equipment
+players' private signals will impartcorrelations       and software vulnerable to the kind of
+into the privatesignals, even if we condition on       self-fulfilling pessimism that used to be
+the true state 0. In the online Appendix we            possibleonly for investmentin paperassets.
+explore two issues in some detail:
+                                                     In terms of the framework of our paper, the
+ (i) We explore alternativespecificationsof the      increased vulnerabilitymentioned by Krugman
+     welfare function and determine conditions       is an entirely rational response by individual
+     thatgive rise to the resultthatgreaterpublic    actors, but is socially inefficient.
+     informationis welfare decreasing.                  The challenge for central banks and other
+(ii) We present a general analysis of the two        public organizationsis to strike the right bal-
+     playerversion of our model where the play-      ance between providing timely and frequent
+     ers can observe many signals, where the         informationto the private sector so as to allow
+     signals are multivariatenormalwith a gen-       it to pursue its goals, but to recognize the in-
+     eral correlation structure.In this context,     herentlimitationsin any disclosureand to guard
+     we show that correlated noise terms give        against the potential damage done by noise.
+     rise to qualitativelysimilareffects as in the   This is a difficult balancing act at the best of
+     benchmarkmodel.                                 times, but this task is likely to become even
+                                                     harder. As central banks' activities impinge
+    IV. ConcludingRemarksand Discussion              more and more on the actions of marketpartic-
+                                                     ipants, the latter have reciprocatedby stepping
+   Public informationhas attributesthat make it      up their surveillanceof centralbanks' activities
+a double-edged instrument for public policy.         and pronouncements. The intense spotlight
+Whilst it is very effective at influencing the       trainedon the fledgling EuropeanCentralBank
+actions of agents whose actions are strategic        and the ECB's delicate relationship with the
+complements, the trouble is that it is too effec-    press and private sector marketparticipantsil-
+tive in doing so. Agents overreact to public         lustrate well the difficulties faced by policy
+information,and hence any unwarrantedpublic          makers.
+news or mistaken disclosure may cause great             In the highly sensitized world of today's fi-
+damage. The underweightingof private infor-          nancial markets populated with Fed watchers,
+mation may be even worse if the acquisitionof        economic analysts, and other commentatorsof
+informationis costly for the individual agents.      the economic scene, disclosure policy assumes
+Given the diminished role of private informa-        great importance.Our results suggest that pri-
+tion in the game, the ex ante value of such          vate sources of informationmay actually crowd
+information will be devalued, as would any           out the public informationby renderingthe pub-
+incentive to acquire such information if it is       lic information detrimental to the policy
+costly.                                              maker's goals. The heightened sensitivities of
+   Commentatorssuch as Paul Krugman(2001)            the market could magnify any noise in the
+have raised the possibility that the parameterr      public information to such a large extent that
+in our model-indicating the strength of the          public information ends up by causing more
+strategic motive-may have become larger in           harm than good. If the information provider
+recent years. Commentingon the recent down-          anticipates this effect, then the consequence
+turn in economic activity in the United States,      of the heightened sensitivities of the market is
+he suggests that                                     to push it into reducing the precision of the
+VOL. 92 NO. 5        MORRISAND SHIN: SOCIALVALUEOF PUBLIC INFORMATION                          1533
+
+
+public signal. In effect, private and public       Howitt, Peter and McAfee,R. Preston."Animal
+information end up being substitutes, rather        Spirits." American Economic Review, June
+than being cumulative.                               1992, 82(3), pp. 493-507.
+                                                   International Monetary Fund. Report of the
+                REFERENCES                           Managing Director to the Interim Com-
+                                                     mittee on Strengthening the Architecture
+Azariadis, Costas. "Self-Fulfilling Prophesies."     of the International Monetary System,
+  Journal of Economic Theory, December               1998   (http://www.imf.org/external/np/
+   1981, 25(3), pp. 380-96.                          omd/100198.htm).
+Banerjee,Abhijit V. "A Simple Model of Herd        Jevons,William.Investigationsin currency and
+  Behavior." QuarterlyJournal of Economics,          finance. London: Macmillan, 1884.
+  August 1992, 107(3), pp. 797-817.                Keynes, John Maynard. The general theory of
+Basel Committeeon Banking Supervision.Rec-            employment, interest, and money. London:
+  ommendationsfor public disclosure of trad-         Macmillan, 1936.
+  ing and derivatives activities of banks and      Krugman,Paul. "Out of the Loop." New York
+  securitiesfirms. Basel: Bank for International     Times, March 4, 2001, Sec. 4, p. 15.
+  Settlements, 1999a.                              Lucas, Robert E., Jr. "Expectations and the Neu-
+        . A new capital adequacy framework.          tralityof Money." Journal of Economic The-
+  Basel CommitteePublicationsNo. 50. Basel:          ory, April 1972, 4(2), pp. 103-24.
+  Bank for International Settlements, 1999b                . "Some International Evidence on
+  (http://www.bis.org/publ/bcbs50.pdf).              Output-Inflation Tradeoffs." American
+Bikhchandani, Sushil; Hirshleifer, David and         Economic Review, June 1973, 63(3), pp.
+  Welch,Ivo. "A Theoryof Fads, Fashion,Cus-          326-34.
+  tom, and Cultural Change in Informational        Messner, Simon and Vives, Xavier. "Infor-
+  Cascades." Journal of Political Economy,          mational and Economic Efficiency in REE
+  October 1992, 100(5), pp. 992-1026.               with AsymmetricInformation."Unpublished
+Blinder, Alan. Central banking in theory and        manuscript,IAE, Barcelona, 2000.
+  practice. Cambridge, MA: MIT Press,              Metz,Christina."PrivateandPublic Information
+   1998.                                            in Self-Fulfilling CurrencyCrises."Working
+Blinder, Alan; Goodhart, Charles; Hildebrand,       paper, University of Kassel, 2000.
+  Philipp;Lipton,David and Wyplosz,Charles.        Morris, Stephen and Shin, Hyun Song. "Coordi-
+  How do central banks talk? Geneva Report           nation Risk and the Price of Debt." Cowles
+  on the World Economy 3, Centre for Eco-            Foundation Discussion Paper No. 1241,
+  nomic Policy Research, London, 2001.               1999; forthcoming in European Economic
+Cao, H. Henry and Hirshleifer,David. "Conver-        Review, 2003.
+  sation, ObservationalLearningand Informa-                  "Global Games: Theory and Applica-
+  tional Cascades"WorkingPaperNo. 2001-5,            tions." Invited paper for the Eighth World
+  Ohio State University, 2000.                       Congress of the Econometric Society, Seat-
+Cass, David and Shell, Karl. "Do Sunspots Mat-       tle, 2000.
+  ter?" Journal of Political Economy, April        Phelps, Edmund S. "Introduction,"in E. S.
+   1983, 91(2), pp. 193-227.                         Phelps et al., eds., Microeconomicfounda-
+Chwe,MichaelS. Y. Rationalritual:Culture,co-         tions of employmentand informationtheory.
+  ordination,and commonknowledge.Princeton,          New York: Norton, 1970, pp. 1-23.
+  NJ: PrincetonUniversityPress, 2001.                      . "The Trouble with Rational Expec-
+Hellwig,Christian."Public Informationand the         tions and the Problem of Inflation Stabiliza-
+  Multiplicity of Equilibria in Coordination         tion," in R. Frydmanand E. S. Phelps, eds.,
+  Games." Working paper, London School of            Individual forecasting and aggregate out-
+  Economics, 2000.                                   comes. New York: Cambridge University
+Hirshleifer,Jack. "ThePrivateand Social Value        Press, 1983, pp. 31-40.
+  of Informationand the Reward to Inventive        Radner, Roy. "Team Decision Problems." An-
+  Activity." American Economic Review, Sep-          nals of MathematicalStatistics, 1962, 33(3),
+  tember 1971, 61(4), pp. 561-74.                    pp. 857-81.
+1534                            THEAMERICANJEC(3NOMICREVIEW                    DECEMBER2002
+
+
+Raith, Michael."A General Model of Informa-       TheEconomist."Garbagein, Garbageout." Oc-
+  tion Sharing in Oligopoly." Journal of Eco-       tober 15, 1998.
+  nomic Theory,October1996, 71(1), pp. 260-       Townsend, Robert M. "Market Anticipations,
+  88.                                               Rational Expectations, and Bayesian Analy-
+Samet, Dov. "IteratedExpectations and Com-          sis." International Economic Review, June
+  mon Priors."Games and EconomicBehavior,           1978, 19(2), pp. 481-94.
+  July-August 1998, 24(1-2), pp. 131-41.          Ui, Takashi."PotentialFunctionsin Game The-
+Shiller, Robert. Irrational exuberance. Prince-     ory: Theory and Applications."Mimeo, Uni-
+  ton, NJ: PrincetonUniversity Press, 2000.         versity of Tsukuba,2001.
+Spanos, Aris. Statisticalfoundations of econo-    Woodford, Michael. "Learning to Believe in
+  metric modelling. Cambridge: Cambridge            Sunspots." Econometrica, March 1990,
+  University Press, 1986.                           58(2), pp. 277-307.
+Teoh, Siew Hong. "InformationDisclosure and               . "ImperfectCommon Knowledge and
+  Voluntary Contributionsto Public Goods."          the Effects of Monetary Policy." Unpub-
+  RANDJournal of Economics, Autumn 1997,            lished manuscript, Princeton University,
+  28(3), pp. 385-406.                               2001.
+

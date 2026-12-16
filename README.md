@@ -6,7 +6,7 @@ This is a private working repository. All rights are reserved; no license to rep
 
 ## Main document
 
-The current book entry point is `APC_2nd.tex`. Chapter source files and the bibliography are in the repository root; figures and their supporting data/scripts are under `figures/`.
+The current book entry point is `APC_2nd.tex`. Chapter source files are in the repository root. The book reads the shared bibliography at `../../bibliography.bib` (in `latex_old`); the project-local `bibliography.bib` links to that same file. Figures and their supporting data/scripts are under `figures/`.
 
 ## Build
 
@@ -22,7 +22,7 @@ To remove generated build files:
 latexmk -C APC_2nd.tex
 ```
 
-The custom `gappybook.cls` class and both command-definition files used by the main document are included so that the repository is self-contained.
+The custom `gappybook.cls` class and both command-definition files used by the main document are included in the repository. Building from another checkout also requires the shared bibliography at the relative path above.
 
 ## Version-control routine
 

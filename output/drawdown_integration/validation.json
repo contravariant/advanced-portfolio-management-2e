@@ -1,0 +1,21 @@
+{
+  "build": "latexmk -pdfxe -interaction=nonstopmode -halt-on-error APC_2nd.tex",
+  "result": "success",
+  "pages": 263,
+  "chapter_11_pages": [
+    181,
+    195
+  ],
+  "drawdown_appendix_pages": [
+    221,
+    254
+  ],
+  "appendix_section": "13.10",
+  "undefined_references": false,
+  "undefined_citations": false,
+  "overfull_horizontal_boxes": false,
+  "preexisting_warning": "Oversized float in factor chapter (46.32967pt), unchanged by this task",
+  "pdf_sha256": "36c0de037845f00ce6b0afc8887208eefc699402b40e180b005951e45ab9e5b9",
+  "latest_revision": "Explicit source-ordered PM/firm benefit lists; practitioner formulas with italic parenthesized terms; portfolio dollar volatility terminology; technical models left in appendix",
+  "fidelity_review": "pm_fidelity_review.md"
+}

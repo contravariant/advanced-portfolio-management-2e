@@ -1,0 +1,15 @@
+{
+  "title": "A Theory of Investable Alpha",
+  "root": "theory_of_alpha.tex",
+  "pdf": "theory_of_alpha.pdf",
+  "pages": 11,
+  "conceptual_body_pages": 5,
+  "appendix_begins_on_page": 6,
+  "body_formula_count": 0,
+  "body_word_count_including_TeX_tokens": 2689,
+  "latex_warnings": [],
+  "scholarly_review": "Passed focused re-review; no outstanding findings.",
+  "visual_review": "All 11 pages inspected; no clipped, overlapping, or blank content. Equations and page transitions checked.",
+  "original_survey_pdf_unchanged": true,
+  "pdf_sha256": "ba562a3cc9560e3023d3fbd7cd2eff35612c9567b6b16c473b2b3e670fbb811c"
+}

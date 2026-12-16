@@ -1,5 +1,5 @@
 \chapter{Understand Factors}\label{ch:factordetails}
-
+\chapternotice
 \begin{introboxenv} 
 \begin{itemize}
 \item\emph{What will you learn here}. The definition and interpretation of the most important risk model factors, with a special emphasis on style factors.
@@ -9,11 +9,9 @@
 \end{introboxenv}
 \chaptermark{Understand Factors}
 Factors partially explain stock returns. They exhibit trends (i.e., non-zero expected returns) and volatilities. Many of these factors were first introduced to describe puzzling returns not explained by the CAPM\index{Capital Asset Pricing Model (CAPM)}. Researchers provide two explanations for the existence of a non-null factor return. First, these returns could be the compensation a portfolio manager receives for the risk taken in the portfolio. Investors are rational after all, and don't leave money on the table, in the form of non-priced risk. However, some researcher push for ``behavioral'' explanations, in which the expected returns stem from investors' bounded rationality: investors have cognitive biases, inability to process infinite information and to perform complex optimizations in their head. I am presenting both, because, while the former seems more relevant to risk management, the latter helps the investor interpret the factor.
-%1.2\textwidth,center
-\begin{figure}[h!bt]
-\makebox[\textwidth][c]{
-  \includegraphics[width=1.35\textwidth]{figures/allfactors3b_cor}
-}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/allfactors3b_cor}
     \caption{Summary correlation matrix between the factor returns of a US model (Axioma AXUS4) for the years 2008-2017.}
   \label{fig:allfactor_correlation}
 \end{figure} 
@@ -84,7 +82,7 @@ $$ 0=1\times \NMV_1 +\ldots 1\times \NMV_n= \NMV_1 +\ldots  \NMV_n$$
 Vendors also offer multi-country models, which cover regions (Europe, Asia Pacific, North America); in these models there is not a single country factor, but many; typically one per country, although it is conceivable that two different countries may have the same country factor because of very similar economic exposures.
 
 \begin{table}[ht]
-\centering\caption{\label{tab:country_industry_loadings}Country and industry loadings for a sample of US and Canadian companies.}{\begin{tabular}{rcccccc}  \hlineTicker & USA & Canada & Ind. & Fin. & Tech. & Cons. \\   \hline  AAPL & 1 & 0 & 0 & 0 & 1 & 0 \\   ATD & 0 & 1 & 0 & 1 & 0 & 1 \\   BBD & 1 & 0 & 1 & 0 & 0 & 0 \\   F & 0 & 1 & 1 & 0 & 0 & 0 \\   GE & 1 & 0 & 1 & 0 & 0 & 0 \\   GOOG & 1 & 0 & 0 & 0 & 1 & 0 \\   GS & 1 & 0 & 0 & 1 & 0 & 0 \\   L & 0 & 1 & 0 & 1 & 0 & 1 \\   MGI & 0 & 1 & 0 & 0 & 1 & 0 \\   MS & 1 & 0 & 0 & 1 & 0 & 0 \\   MSFT & 1 & 0 & 0 & 0 & 1 & 0 \\   RCI & 0 & 1 & 0 & 0 & 1 & 0 \\   RY & 0 & 1 & 0 & 1 & 0 & 0 \\   SJR & 0 & 1 & 0 & 0 & 1 & 0 \\   T & 1 & 0 & 0 & 0 & 1 & 0 \\   TD & 0 & 1 & 0 & 1 & 0 & 0 \\   TSLA & 1 & 0 & 1 & 0 & 0 & 0 \\   WMT & 0 & 1 & 0 & 1 & 0 & 1 \\    \hline\end{tabular}
+\centering\caption{\label{tab:country_industry_loadings}Country and industry loadings for a sample of US and Canadian companies.}{\begin{tabular}{rcccccc}  \topruleTicker & USA & Canada & Ind. & Fin. & Tech. & Cons. \\   \midrule  AAPL & 1 & 0 & 0 & 0 & 1 & 0 \\   ATD & 0 & 1 & 0 & 1 & 0 & 1 \\   BBD & 1 & 0 & 1 & 0 & 0 & 0 \\   F & 0 & 1 & 1 & 0 & 0 & 0 \\   GE & 1 & 0 & 1 & 0 & 0 & 0 \\   GOOG & 1 & 0 & 0 & 0 & 1 & 0 \\   GS & 1 & 0 & 0 & 1 & 0 & 0 \\   L & 0 & 1 & 0 & 1 & 0 & 1 \\   MGI & 0 & 1 & 0 & 0 & 1 & 0 \\   MS & 1 & 0 & 0 & 1 & 0 & 0 \\   MSFT & 1 & 0 & 0 & 0 & 1 & 0 \\   RCI & 0 & 1 & 0 & 0 & 1 & 0 \\   RY & 0 & 1 & 0 & 1 & 0 & 0 \\   SJR & 0 & 1 & 0 & 0 & 1 & 0 \\   T & 1 & 0 & 0 & 0 & 1 & 0 \\   TD & 0 & 1 & 0 & 1 & 0 & 0 \\   TSLA & 1 & 0 & 1 & 0 & 0 & 0 \\   WMT & 0 & 1 & 0 & 1 & 0 & 1 \\    \bottomrule\end{tabular}
 }{}\end{table}
 \emph{Interpretation}. You can interpret it as a baseline factor, whose returns are close to the average of the returns of the stocks traded. It is called a country factor because, when the risk model includes assets from different countries, it usually describes the country risk of a stock by giving it a unit exposure to the country to which it belongs. Its expected returns are positive because, to a first approximation, on any given day they are the average of the asset returns on that same day; and this equal-weighted average return is positive.
 \subsection{Industries}
@@ -190,7 +188,24 @@ We saw that short interest data describes the aggregate short positions of infor
 
 \begin{figure}[!htbp]
 \centering
-  \includegraphics[width=0.8\linewidth]{figures/deleveragingcycle}
+\begin{apmflowchart}
+\node[apm data, text width=3.15cm, minimum height=14mm] (shock) at (-6.6,0)
+  {External shock};
+\node[apm alert, text width=3.15cm, minimum height=14mm] (losses) at (-2.2,0)
+  {Portfolio losses};
+\node[apm process, text width=3.15cm, minimum height=14mm] (deleverage) at (2.2,0)
+  {Funds deleverage};
+\node[apm outcome, text width=3.15cm, minimum height=14mm] (safe) at (6.6,0)
+  {Safe liquidity\\level};
+\node[apm process, text width=3.15cm, minimum height=14mm] (supply) at (2.2,-2.3)
+  {Excess supply};
+
+\draw[apm arrow] (shock.east) -- (losses.west);
+\draw[apm arrow] (losses.east) -- (deleverage.west);
+\draw[apm arrow] (deleverage.east) -- (safe.west);
+\draw[apm arrow] (deleverage.south) -- (supply.north);
+\draw[apm arrow] (supply.west) -| (losses.south);
+\end{apmflowchart}
     \caption{The deleveraging cycle.}
   \label{fig:deleveragincgcycle}
 \end{figure}
@@ -217,16 +232,16 @@ The momentum characteristic of a stock is given by its past performance over a g
 \centering
 \caption{\label{tab:momentum}Performance of Stock and hypothetical portfolios, for trend-following and momentum. Data are relative to Nov 28, 2019.}{
 \begin{tabular}{rrrr}
-  \hline
+  \toprule
   Stock  & 1-Yr Return (\%) & TF Portfolio (\$m)  & MO Portfolio  (\$m)\\ 
-  \hline
+  \midrule
 FB & 43.5 & 1 & 1\\ 
 MSFT & 40 & 1 & 1\\ 
 GOOG & 20.7 & .5 & 0\\ 
 IBM & 11.2  & 0.25 & 0\\ 
 NFLX & 8.2 & 0.125 & -1\\
 AMZN & 7.4 & 0.125 & -1 \\
-  \hline
+  \bottomrule
 \end{tabular}
 }{}
 \end{table}
@@ -290,7 +305,7 @@ Figure \ref{fig:value_ts} shows a quartet of value factors. Earnings Yield is th
 
 \begin{itemize} 
     \item Value gives a measure of the time horizon of the portfolio, in the following sense. Value and growth together can be interpreted as a \emph{duration} exposure in the portfolio. Growth stocks receive most of their value from cash flows far into the future; not unlike a long-term bond. Value stocks, conversely are more similar to companies under distress, with a shorter time horizon; their valuation is realized at a much shorter horizon. \citep{petkova2006} finds that shocks to the term spread (the difference between long-term and short-term bonds yields) is correlated to the returns of value stocks.
-    \item It captures a specific risk profile of the portfolio. Value stocks are intrinsically riskier than growth stocks, in that they are more likely to incur earnings and dividend shocks. The excess return of a value stock is then a compensation for risk  \citep{chen1988}. If we further sort distressed firms according to BTOP, then high BTOP companies have higher returns than low BTOP ones  \citep{griffin2002}.
+	\item It may capture a specific risk profile of the portfolio. Under the risk-based explanation, some value stocks are more exposed than growth stocks to earnings, dividend and distress shocks; their higher expected return is compensation for bearing those priced risks \citep{chen1988}. This is a hypothesis, not a definition of value. If we further sort distressed firms according to BTOP, then high BTOP companies have higher returns than low BTOP ones \citep{griffin2002}.
     \item Moreover, this riskiness has an intuitive interpretation. Value stocks have high fixed costs, and high levels of unproductive capital. The slack capacity generates downside risk during recessions, which is not matched by upside profitability in times of expansion. Pro-cyclical stocks must have a return premium, a fundamental and intuitive fact of asset pricing  \citep{cochrane1999}. Value stocks are more sensitive to bad economic news (industrial production, inflation, money supply, interest rates); see \citep{black2009}. 
     \item Finally, the higher returns of value stocks may be due to investor behavior, and not to compensation for risk. If investors systematically overestimate growth of companies with high growth, for example, by extrapolating past growth, and underestimate the growth of low-growth companies, then companies with high growth (value) characteristics will experience a downward (upward) price correction. We expand on this explanation below.      
 \end{itemize}
@@ -306,7 +321,11 @@ Rearrange the terms, so that we can link the cash-flow-to-price ratio to other f
  \begin{align*}
 	\frac{\text{\emph{(cash flow)}}}{\text{\emph{price}}}=\frac{\text{\emph{(rate of return)}} - \text{\emph{(growth rate)}}}{\text{\emph{(payout ratio)}}}
 \end{align*}
-Consider two stocks with different cash flow-to-price ratios. If their payout ratio is the same, the high valuation stock has then lower expected growth.
+
+\begin{examplenev}{What a higher cash-flow yield implies}
+Consider two stocks with different cash-flow-to-price ratios. Under the Gordon assumptions, and holding payout and the required return fixed, the stock with the higher cash-flow yield has lower implied growth; equivalently, the stock with the higher price-to-cash-flow multiple has higher implied growth.
+\end{examplenev}
+Chapter~\ref{ch:idioreturns} relaxes those assumptions and examines how expected growth, required returns, and flows jointly determine the multiple.
 A similar conclusion may be obtained with the earning-to-price (E/P) ratio. However, we can read Gordon's formula the other way around: if the forecasted growth of a company is revised upward, then its C/F ratio is depressed, and the stock becomes a ``glamour'' stock. The earnings growth is usually measured by past earnings growth, growth of sales (GS), 1-year or 2-year analyst consensus growth; or a weighted average of these. The behavioral interpretation of the value anomaly is that investors overshoot in their predictions. Specifically, Lakonishok, Shleifer and Vishny show that stocks with low past growth and low expected growth outperform their glamour counterparts (high past growth and high expected growth). After forming a portfolio long Value and short Glamour, the stocks do not show the same spread in growth as originally forecasted, and from this portfolio outperformance follows.
 
 We have two takeaways from this overview of valuation factors. First: for the fundamental investor, valuation is an essential element of investing, and value factor exposures allow her to summarize an aggregate tilt of a portfolio at a glance. This is useful for portfolio \emph{synthesis}. In the long run, these factors can explain a significant fraction of the PnL of a Portfolio manager. 

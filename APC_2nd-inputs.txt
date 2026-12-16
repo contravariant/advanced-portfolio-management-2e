@@ -1,0 +1,54 @@
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/APC_2nd.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/gappybook.cls
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/apm-flowcharts.sty
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/newcommands.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/cover-greek-game.png
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_newmaterial.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_intro.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_problemstatement.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_tour_wiley_edited.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/BACreg.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_factorintro_wiley.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_factoradvanced_wiley.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/allfactors3b_cor.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/Market Intercept_ts.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/Beta_ts.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/beta_compression.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/Volatility_ts.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/Short Interest_ts.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/13F_ts.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/Medium-Term Momentum_ts.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/Medium-Term Momentum_hist.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/Earnings Yield_ts.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/Profitability_ts.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/Value_ts.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/Dividend Yield_ts.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_theory_of_alpha.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/finite_model_of_alpha.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_portfolioconstruction_wiley.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/sizing_MVO.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/alpha_sizing_ic0_05.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/alpha_sizing_signed_ic0_05.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/sharpe_vol_timing_gaussian_ic0_05.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/sharpe_vol_timing_signed_ic0_05.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_managingportfolio.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_hedging_wiley.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_limits_wiley.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/sharpedecay.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_execution_wiley.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_performance_wiley.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/perfattribution1.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/perfattribution2.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/perfattribution3.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/actualvsequal.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/actualvsequal_heatmap.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/liquidity_trading.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_losses_wiley.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/stoploss.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/stoploss_facet.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/figures/stoploss_efficiency.pdf
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_leverage_wiley.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/appendix_thematicfactors_wiley.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_idioreturns_appendix.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/_STABLEPROJECTS/Advanced Portfolio Management 2nd edition/chapter_theory_of_alpha_appendix.tex
+/Users/gappy/Library/CloudStorage/GoogleDrive-paleologo@gmail.com/My Drive/latex_old/bibliography.bib

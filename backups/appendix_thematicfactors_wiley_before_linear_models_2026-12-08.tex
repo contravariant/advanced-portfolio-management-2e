@@ -1,0 +1,3453 @@
+%\appendix
+\chapter{\starsection\starsection Appendix}
+\section{Essential Risk Model Formulas}
+Here we collect the most important equations and identities. 
+ 
+ \subsection{Factor Model}
+ We have $n$ assets, $m$ factors. Time is discrete. The master equation of returns according to factor models is
+ $$\mathbf r_t= \balpha+\bB_t \mathbf f_t+ \bepsilon_t$$
+ where
+\begin{itemize} 
+	\item[$\mathbf r_t$]: $n$-dimensional vector of asset returns in excess of cash;
+	\item[$\balpha$]: $n$-dimensional vector of expected stock-specific returns;
+	\item[$\bepsilon _t$]: $n$-dimensional vector of stock-specific surprises, each with mean zero;
+	\item[$\mathbf f_t$]: $m$-dimensional vector of factor returns;
+	\item[$ \bB_t$]: $n\times m$ matrix of factor loadings.
+\end{itemize}
+In these models there are far fewer factors than assets ($m\ll n$). The stock-specific return is $\mathbf r_t-\bB_t\mathbf f_t=\balpha+\bepsilon_t$. Its expected value is $\balpha$.
+For the risk calculation, take the loadings as given. The factor returns and residuals have covariance matrices $\COV_{f,t}$ and $\COV_{\epsilon,t}$. Assume that they are jointly normal and uncorrelated with each other. In applications $\COV_{\epsilon,t}$ is sparse and often diagonal. The asset covariance matrix is
+\begin{align}
+\bOmega_{r,t}= \bB_t{\bOmega}_{f,t}  \bB_t\transpose +\COV_{\epsilon,t}	
+\end{align} 
+
+\subsection{Factor{-\penalty0\hskip0pt\relax}Mimicking Portfolios}\label{ssc:factorestimation}
+In a fundamental model the loadings $\bB$ are given. Suppress the time subscript and take $\balpha$ as given. To estimate the realized factor returns, subtract the expected stock-specific returns and fit $\by=\br-\balpha$ by weighted least squares:
+\begin{align}
+ \min_{\bff\in\R^m}\quad (\by-\bB\bff)\transpose\bW(\by-\bB\bff).
+\end{align}
+Here $\bW$ is symmetric positive definite and $\bB$ has full column rank. With an intercept and a complete set of industry indicators, one must first drop a redundant column or impose an identifying constraint. Define
+\begin{align}
+ \bV\transpose &= (\bB\transpose\bW\bB)\inv\bB\transpose\bW,\\
+ \hat\bff &= \bV\transpose\by,\qquad
+ \hat\bepsilon=(\bI-\bB\bV\transpose)\by .
+\end{align}
+Since $\bV\transpose\bB=\bI$, the estimation error is $\bV\transpose\bepsilon$, whose conditional mean given the factors is zero. Regressing the excess returns before subtracting alpha instead adds $\bV\transpose\balpha$ to the estimate. This term vanishes when $\bB\transpose\bW\balpha=0$.
+
+Column $i$ of $\bV$ gives the weights of the \emph{factor-mimicking portfolio}\index{Factor-Mimicking Portfolios} for factor $i$. It has unit exposure to that factor and zero exposure to the others. Its realized excess return is $\bv_i\transpose\br$ and its return after subtracting $\bv_i\transpose\balpha$ estimates $f_i$. Among portfolios with those exposures, the weights obtained with $\bW=\bOmega_\epsilon\inv$ minimize residual variance. Under these weights,
+\begin{align}
+ \hat\bff &= \bff+\bV\transpose\bepsilon,\notag\\
+ \bOmega_{\hat\bff} &= \bOmega_f+(\bB\transpose\bOmega_\epsilon\inv\bB)\inv .
+ \label{eq:factormimickingvariance}
+\end{align}
+In practice the residual covariance is estimated. A common diagonal proxy sets $W_{ii}$ equal to the square root of stock $i$'s market capitalization averaged over, say, 21 trading days.
+%
+\subsection{Percentage Idio Variance} 
+ Given a portfolio $\mathbf w\in \R^n$, define the factor exposures $\mathbf b= \bB\transpose \mathbf w$.
+ \begin{align}
+ \mathbf w\transpose  \COV_r \mathbf w = & \mathbf  b\transpose  \COV_\bff \mathbf b & + & & \mathbf w\transpose \COV_{\bepsilon} \mathbf w\\
+	& {\emph{(factor var)}} & + & &{\emph{(idio var)}}
+\end{align}
+The percentage idio variance is
+\begin{align}
+	\frac{\mathbf w\transpose \COV_\epsilon \mathbf w}{\mathbf b\transpose  \COV_\bff \mathbf b + \mathbf w\transpose \COV_\epsilon \mathbf w}
+\end{align}
+\subsection{Betas}
+Consider a benchmark with weights $\mathbf v\in\R^n$ for its components. The weights are positive and sum to one. The predicted beta of a portfolio $\bw\in\R^n$ to the benchmark is
+\begin{align}
+\beta(\mathbf w, \mathbf v)=\frac{\mathbf w\transpose  \COV_r \mathbf v}{ {\mathbf v\transpose  \COV_r \mathbf v} }	
+\end{align}
+\subsection{Marginal Contribution to Factor Risk}
+The marginal contribution of asset $i$ is the derivative of portfolio factor volatility with respect to its signed holding $w_i$. With $\bb=\bB\transpose\bw$ and positive factor volatility, the vector of derivatives is
+\begin{align}
+\begin{pmatrix}
+	\text{MCFR}_1\\
+	\text{MCFR}_2\\
+	\vdots\\
+	\text{MCFR}_n
+\end{pmatrix}
+:=&  \nabla\sqrt{\mathbf{w}\transpose   \bB \COV_\bff   \bB\transpose \mathbf{w}} \\
+=& \frac{   \bB \COV_\bff  \mathbf b }{\sqrt{ \bb \transpose \COV_\bff \bb}}
+\end{align}
+\subsection{Volatility and Loss Quantiles}\label{ssc:volatilityquantiles}
+Fix a holding period. Let $R$ be a stock's return over that period, with mean
+$\mu$ and finite, positive standard deviation $\sigma$. The standardized
+return $Z=(R-\mu)/\sigma$ has mean zero and variance one. In the model of
+Insight~\ref{ins:volatilityscale}, the distribution of $Z$ is common to the
+stocks being compared. Let $F(z)=\Pr(Z\le z)$ and $\phi$ denote the
+distribution function and density of this mother distribution. Assume $F$
+is strictly increasing wherever $0<F(z)<1$, so its quantiles are unique.
+
+Since $\sigma>0$, the event $R\le r$ is the same as
+$Z\le (r-\mu)/\sigma$. The return distribution function and its derivative are
+\[
+  F_R(r)=F\!\left(\frac{r-\mu}{\sigma}\right), \qquad
+  f_R(r)=\frac{1}{\sigma}\,\phi\!\left(\frac{r-\mu}{\sigma}\right).
+\]
+To find the chance of a return above $\sigma x$, substitute
+$z=(r-\mu)/\sigma$ in the tail integral. The differential $dr=\sigma\,dz$
+cancels the factor $1/\sigma$ in the density, giving
+\[
+  \Pr(R>\sigma x)
+  =\int_{\sigma x}^{\infty}\frac{1}{\sigma}
+       \phi\!\left(\frac{r-\mu}{\sigma}\right)\,dr
+  =\int_{x-\mu/\sigma}^{\infty}\phi(z)\,dz
+  =1-F(x-\mu/\sigma).
+\]
+Measuring from the mean gives $\Pr(R>\mu+\sigma x)=1-F(x)$ for any $\mu$.
+
+Now write $L=-R$ for the loss and fix a lower-tail probability $0<p<F(0)$.
+Let $\ell_p$ be the loss exceeded with probability $p$, so $\ell_p$ is the
+$(1-p)$-quantile of $L$. Continuity gives
+\[
+  p=\Pr(L>\ell_p)=\Pr(R<-\ell_p)
+   =F\!\left(\frac{-\ell_p-\mu}{\sigma}\right).
+\]
+Let $F^{-1}(p)$ be the lower $p$-quantile of the mother distribution.
+Solving for the loss gives
+\begin{equation}\label{eq:lossquantilescale}
+  \ell_p=\sigma k_p-\mu, \qquad k_p=-F^{-1}(p).
+\end{equation}
+The $(1-p)$-quantile of the shortfall from the mean, $\mu-R$, is therefore
+exactly $\sigma k_p$. Using that threshold for a loss measured from zero
+introduces an error of $|\mu|$ in return units.
+
+For a 1\% chance of a worse loss, the Gaussian mother distribution gives
+$k_{0.01}\simeq 2.3$. The unit-variance Laplace distribution has
+$F(z)=\tfrac12 e^{\sqrt{2}z}$ for $z\le0$, so its multiplier is
+$k_{0.01}=\log(50)/\sqrt{2}\simeq 2.8$. For Student's $t$ with $\nu>2$
+degrees of freedom, let $t_{\nu,1-p}$ be its upper $p$-tail cutoff. Since
+its variance is $\nu/(\nu-2)$ and its tails are symmetric, the multiplier
+in standard deviation units is $k_p=t_{\nu,1-p}\sqrt{(\nu-2)/\nu}$.
+
+\clearpage
+\section{Sources of Alpha}\label{sec:alpha-appendix}
+The Gordon model links the earnings multiple to growth and the required return.
+Bogle's decomposition then separates the holding-period return into cash-flow
+yield, realized earnings growth, and the change in the multiple
+(Section~\ref{app:gordon-bogle}). Section~\ref{app:map} writes the price as
+the average of the active investors' valuations less a concession, and a
+manager's alpha as her disagreement with that average plus the concession.
+The sections after it treat the terms in turn. Section~\ref{app:clearing}
+derives the earnings forecast that is already in the entry price, and
+Section~\ref{app:variant} the weight that a manager's own estimate deserves
+against it. Section~\ref{app:beliefs} computes what buyers will pay at exit,
+and Section~\ref{app:flows} the effect of orders from investors who do not
+respond to the price.
+
+\input{chapter_idioreturns_appendix.tex}
+
+\input{chapter_theory_of_alpha_appendix.tex}
+
+\section{Diversification}\label{ssc:diversification}
+Consider a book with signed dollar holdings $w_i$ and daily residual volatilities $\sigma_i$. Stock $i$ contributes a daily PnL of $X_i=S_i a_i |Z_i|$, where $a_i=|w_i|\sigma_i$ and $Z_i$ is standard normal. A correct directional call gives $S_i=+1$ with probability $p$ and an incorrect call gives $S_i=-1$. Assume the sign is independent of the absolute return, bets are independent across stocks and days, and the dollar risk allocations are constant.
+
+Since $E|Z_i|=\sqrt{2/\pi}$ and $E[Z_i^2]=1$, writing $k=[p-(1-p)]\sqrt{2/\pi}$ gives
+\begin{align}
+ E[X_i]=a_i k,\qquad E[X_i^2]=a_i^2,\qquad
+ \operatorname{Var}(X_i)=a_i^2(1-k^2).
+\end{align}
+Independence lets us add the individual means and variances. For a portfolio with positive dollar risk, define the \emph{effective number of stocks} by
+\begin{equation}\label{eq:effectivestocks}
+ N_{\mathrm{eff}}=\frac{(\sum_i a_i)^2}{\sum_i a_i^2}.
+\end{equation}
+With 252 trading days, the annualized information ratio using the standard deviation of strategy PnL is
+\begin{equation}
+ \mathrm{IR}_{\mathrm{ann}}
+ =\sqrt{252}\,\frac{k}{\sqrt{1-k^2}}\sqrt{N_{\mathrm{eff}}}.
+\end{equation}
+For a hit rate close to one half, this is approximately $12.67(2p-1)\sqrt{N_{\mathrm{eff}}}$. With 70 equal-risk stocks, a 51\% hit rate gives an annualized IR of 2.12.
+
+The normalized risk shares $h_i=a_i/\sum_j a_j$ are nonnegative and sum to one. Their Herfindahl index\index{Herfindahl Index} is $H=\sum_i h_i^2=1/N_{\mathrm{eff}}$. With identical residual volatilities, $h_i=|w_i|/\mathrm{GMV}$ and $N_{\mathrm{eff}}=\|\bw\|_1^2/\|\bw\|_2^2$.\index{Vector Norm} One position gives $N_{\mathrm{eff}}=1$, while $N$ equal-risk positions give $N_{\mathrm{eff}}=N$.
+\section{Mean-Variance Formulations}
+The objective of this section is to summarize basic results in mean-variance optimization, and to assess the impact of uncertainty of alphas on the solutions. We use these results in simple asset allocation problems (e.g., determine the size of market exposure in an ideal portfolio), and for alpha sizing analysis.
+\subsection{Mean-Variance Portfolios}\label{ssc:mvo}
+Write $\boldsymbol\mu$ for expected excess returns and $\COV_\br=\bB\bOmega_f\bB\transpose+\bOmega_\bepsilon$ for the return covariance. In the factor model $\boldsymbol\mu=\balpha+\bB E[\bff]$. The mean-variance problem is
+ \begin{align}
+%	\max\, & E[(\alpha+\bB \bff+\epsilon)\transpose \bx]-\frac{1}{2\rho} \var[(\alpha+ \bB  \bff + \bepsilon)\transpose \bx]\\
+	\max\,   \boldsymbol\mu\transpose x-\frac{1}{2\rho} \bx\transpose\COV_\br  \bx &\\
+	\text{which is solved by }
+	\bx &= \rho  \COV_\br\inv \boldsymbol\mu &
+\end{align}
+There is a more intuitive interpretation of the solution. Let $\bV$ be a diagonal matrix containing the asset volatilies, and let $\bC$ be the asset correlation matrix. Then the asset covariance matrix is $\COV_\br=\bV\bC\bV$ and $\COV_\br\inv=\bV\inv \bC\inv \bV\inv$, so we can rewrite the solution as
+$$
+\bV\bx=\rho \bC\inv (\bV\inv \boldsymbol\mu)
+$$
+$\bV\bx$ is the vector of the optimal dollar volatilities $\bv$ allocated to the assets. $\bV\inv\boldsymbol\mu$ is the vector of the Sharpe Ratios $\bs$ of the individual assets. Therefore
+$$\bv=\rho \bC\inv \bs$$
+\emph{
+If the assets are uncorrelated, then the optimal dollar volatility allocation is proportional to the sharpe ratios of the assets.
+}
+
+The simplest application of this formula is in the case of two uncorrelated assets. For example, the first asset is the portfolio held by a portfolio manager, and the second is a market index. The market's share of total portfolio variance is
+$$
+\frac{\text{\emph{market var}}}{\text{\emph{total var}}}=\frac{s_m^2}{s_m^2+s_p^2}=\frac{1}{1+(s_p/s_m)^2}
+$$
+This is the formula we show in Section \ref{ssc:marketrisklimit}. We extend this formula to Gross Market Values. If $\sigma_m, \sigma_p$ are the percentage volatilities for market and portfolio respectively, then
+\begin{align}
+ \frac{g_m}{g_p}   =  \frac{\sigma_p s_m}{\sigma_m s_p}\; \text{from which} \;\frac{g_m}{g_p+g_m}   =  \frac{1}{1+\dfrac{\sigma_m s_p}{\sigma_p s_m}}
+\end{align}
+\subsection{A Robust Mean-Variance Formulation}\label{ssc:robustmvo}
+As we mentioned in Chapter \ref{ch:hedging}, in practice Mean-Variance Optimization does not produce the performance we would expect. To remedy MVO's shortcomings, Robust Portfolio Optimization relaxes the assumptions of the basic theory. Developed over the past 20 years, this is still an active area of research. I refer the reader to the monograph \citep{fabozzi2007a} and the surveys \citep{kolm2014, xidonas2020}. Here we follow the simple approach of \citep{stubbs2005} to justify the empirical observation that using a shrinked covariance matrix outperforms the na\"ive approach. \index{Optimization} 
+For the alpha-sizing problem, take expected factor returns to be zero. Let $\balpha\sim N(\bmu_\alpha,\bOmega_\alpha)$ and assume that its innovations are uncorrelated with factor and residual shocks. Write $\br=\balpha+\bB\bff+\bepsilon$, with $\COV_\br$ denoting the covariance of the factor and residual shocks before adding alpha uncertainty. The investor maximizes mean PnL less a penalty on its variance:
+\begin{align}
+ \max_{\bx}\quad E[\br\transpose\bx]-\frac{1}{2\rho}\operatorname{Var}(\br\transpose\bx).
+\end{align}
+This is equal to
+\begin{align}
+	\max\, & \mu_\alpha\transpose \bx-\frac{1}{2\rho}\bx\transpose(\bOmega_\balpha+\COV_\br) \bx
+\end{align}
+Hence the solution is given by	
+\begin{align}
+	\bx &= \rho (\bOmega_\balpha+\COV_\br)\inv \bmu_\balpha
+\end{align} 
+And the optimum is
+\begin{align}
+	\frac{\rho}{2}\mu_\alpha\transpose (\bOmega_\balpha+\COV_\br)\inv \bmu_\balpha  \end{align}
+If $\bOmega_\alpha=\tau^2\bI$, the unconstrained solution is $\bx=\rho(\COV_\br+\tau^2\bI)\inv\bmu_\alpha$. Suppose now that $\bB\transpose\bx=0$ and the residual covariance is diagonal. Let $D=\operatorname{diag}(\sigma_{\epsilon,i}^2+\tau^2)$. The constrained first-order conditions give
+\[
+ \bx=\rho D^{-1}(\bmu_\alpha-\bB\lambda),\qquad
+ \lambda=(\bB\transpose D^{-1}\bB)^{-1}\bB\transpose D^{-1}\bmu_\alpha .
+\]
+The elementwise rule $x_i=\rho\mu_{\alpha,i}/(\sigma_{\epsilon,i}^2+\tau^2)$ applies when $\bB\transpose D^{-1}\bmu_\alpha=0$. With $\tau=0$ we recover factor-neutral mean-variance sizing. As $\tau$ grows, all positions tend to zero at fixed risk tolerance. If we rescale to a fixed GMV, their limiting proportions are those of the residuals from regressing $\bmu_\alpha$ on $\bB$, provided that residual vector is nonzero.
+ 
+% DON'T INCLUDE BUT DON'T DELETE FOR NOW. 
+% Two observations. First we, compare this to the expected value of the objective function if we ignore the randomness of alphas. In that case, we solve for a realized value of $\balpha$
+%\begin{align}
+%	\max\, & \alpha\transpose \bx- \frac{1}{2\rho} \bx\transpose\COV_\br \bx\Rightarrow \bx^\star(\balpha) = \rho\COV_\br\inv \balpha
+%\end{align}
+% And the expected value of the objective function is
+% \begin{align}
+%E_\balpha\left[\bmu_\balpha \bx^\star(\balpha) - \frac{1}{2\rho} (\bx^\star(\balpha) )\transpose \COV_\br  (\bx^\star(\balpha))\right]= \rho \bmu_\balpha\transpose \COV_\br\inv   \bmu_\balpha - \frac{\rho}{2}(\bOmega_\alpha^{1/2})\transpose\COV_\br(\bOmega_\alpha^{1/2})
+% \end{align}
+ 
+Adding $\tau^2\bI$ to the covariance matrix is related to linear covariance shrinkage toward a multiple of the identity \citep{ledoit2003b}. A different model treats the expected returns as unknown within a ball of squared radius $L$ around $\bmu_\alpha$. For a given portfolio the least favorable expected PnL is
+\begin{equation}
+ \min_{\|\balpha-\bmu_\alpha\|_2^2\le L}\balpha\transpose\bx
+ =\bmu_\alpha\transpose\bx-\sqrt L\,\|\bx\|_2 .
+\end{equation}
+For $\bx\ne0$ the minimum occurs by moving the expected-return vector a distance $\sqrt L$ opposite the holdings. The robust portfolio therefore solves
+\begin{equation}
+ \max_{\bx}\quad \bmu_\alpha\transpose\bx-\sqrt L\,\|\bx\|_2
+       -\frac{1}{2\rho}\bx\transpose\COV_\br\bx .
+\end{equation}
+Doubling the position doubles the worst-case return penalty. The additive covariance penalty, $\tau^2\|\bx\|_2^2/(2\rho)$, quadruples. For example, with one asset, a 10\% expected return and a 20\% uncertainty radius, the worst-case investor holds zero. The covariance model gives a positive holding for every finite $\tau$.
+\section{Proportional-Rule Formulations}\label{sec:proprule}
+Let $g>0$ be the target GMV and $t>0$ convert forecast returns into dollar positions. To find the factor-neutral holdings closest to the target $t\balpha$, solve
+\begin{align}
+ \min_{\bx}\quad &\|t\balpha-\bx\|_2^2
+ & \text{s.t.}\quad \bB\transpose\bx=0 .
+\end{align}
+The solution is the residual vector from regressing $t\balpha$ on the columns of $\bB$:
+\[
+ t\balpha=\bB\beta+\bx,\qquad
+ \bx=(\bI-\bB(\bB\transpose\bB)\inv\bB\transpose)t\balpha .
+\]
+For the connection between projection and regression, see Chapters 3 and 4 of \citet{luenberger1969}. If $\bx\ne0$, scale these holdings to the target gross:
+\[
+ \bw=\frac{g}{\sum_i|x_i|}\bx .
+\]
+For a dollar volatility target $\sigma$, use $\bw=\sigma\bx/\sqrt{\bx\transpose\bOmega_\epsilon\bx}$ when the denominator is positive. Factor neutrality makes the residual variance equal to the total variance.
+%
+\section{Generating Custom Factors}\label{sec:customfactors}
+We have a new data source that allows us to create a new ``characteristic'' for each stock in our coverage. Our objective is to determine whether it has any informative value for our alpha. Let  $\mathbf{c}_t\in \R^n$ be the \emph{characteristic vector} at time $t$; $c_{t,i}$ is the characteristic of asset $i$ available at close of date $t-1$. We also call this the \emph{custom loading} vector of the assets.
+
+The steps for testing the loadings are:
+\begin{enumerate}
+    \item Feature generation;
+    \item Return estimation;
+    \item PnL attribution;
+    \item Evaluation of incremental performance.
+\end{enumerate}  
+
+\textbf{Feature Generation}. This is the process that takes as input the raw data and outputs a meaningful characteristic vector $\mathbf c_t$. In part, feature generation is an art. For example, an observation by Eugene Fama is that many financial ratios use market cap or similar measures of size to normalize the raw data. If the numerator (raw data) has lower turnover than the denominator (market cap), this characteristic behaves like an inverse of the size factor. In order to make the denominator more stable, a useful practice is to take the equal-weighted average of the denominator over a rolling period (usually 21 days); a similar reasoning applies to normalization by Average Daily Trading Volume (averaging here is usually longer, e.g., 63 days). Some transformations that should be considered at this stage are:
+\begin{itemize}
+	\item \emph{normalization}: by market cap, trading volume, or  other firm-specific quantity (e.g., enterprise value, total debt, assets);
+	\item \emph{interaction}: we can multiply raw characteristics with the loadings of a different factor, or take the asset-wise maximum of the loadings with this factor. A very common application of this transformation is the multiplication of the custom loadings by industry or sector proxies, so that the only non-zero terms are the ones belonging to a sector of interest.
+	\item \emph{cross-sectional transformations}. These transformations are usually monotonic. Most common transformations are
+	\begin{itemize}
+	\item logarithmic transformation: only the order of magnitude of a quantity matters: $y=\log(x)$. The size factor is an example;
+	\item square-root transformation: $y=\sqrt x$. Trading volume terms sometimes use this form;
+	\item square transformation: $y=x^2$. Non-linear versions of factors (like non-linear beta) are based on this transformation;
+	\item Box-Cox transformation: for some $\lambda >0$,
+	$$y=\frac{x^\lambda -1 }{\lambda}$$
+	 of which the previous three instances are special cases (log transformation as limit case $\lambda\rightarrow 0$).
+     \item ranking: $y=N^{-1}\sum_{i=1}^N H(x-x_i)$, with $H(u)=1$ for $u\ge0$ and zero otherwise. Among $N$ distinct observations, the ranks are $1/N,2/N,\ldots,1$. Tied observations receive the same rank.
+     \item arctan transformation: $y=\arctan(x)$ takes values in $(-\pi/2,\pi/2)$. The rescaled value $(2/\pi)\arctan(x)$ lies in $(-1,1)$.
+	\end{itemize}
+	\item \emph{Time-series transformations} are also important. Among these, we highlight three:
+	\begin{itemize}
+	\item Changes in loadings/trends: $y_t=x_t - x_{t-1}$.
+	\item Changes vs average levels: $y_t=x_t - n\inv\sum_{i=1}^n x_{t-i}$.
+	\item Term structure, in which we generalize the change transformation by computing non-overlapping changes in $x_t$, say, past-day change, past-month change excluding past day change, and past-year change excluding past month. Momentum is a prominent example.
+	\end{itemize} 
+    \item \emph{Standardize characteristics}. Using the regression weights $\bW$, subtract the weighted mean $\bar c=(\mathbf{1}\transpose\bW\bc)/(\mathbf{1}\transpose\bW\mathbf{1})$. Divide by the weighted standard deviation when it is positive. A unit loading then represents one cross-sectional standard deviation. The centered characteristic is orthogonal to the intercept under these weights, so adding an intercept to its single-characteristic regression leaves its slope unchanged.
+ \end{itemize} 
+\textbf{Return Estimation}. Suppress the time subscript. Regressing total returns $\br$ on the characteristic $\bc$ alone gives $g^{\mathrm{tot}}=\bc\transpose\bW\br/(\bc\transpose\bW\bc)$. To measure the return attributable to the characteristic beyond the existing factors $\bB$, use the same weights in both regressions. Define
+\begin{align}
+ P&=\bB(\bB\transpose\bW\bB)\inv\bB\transpose\bW,\\
+ \tilde\bc&=(\bI-P)\bc,\qquad \bepsilon=(\bI-P)\br .
+\end{align}
+This weighted orthogonalization\index{Orthogonalization} gives $\tilde\bc$, the component of the characteristic left after regressing it on the existing loadings, and $\bepsilon$ is the vector of fitted return residuals. If $\tilde\bc=0$, the characteristic supplies no independent exposure and its incremental coefficient is unidentified.
+
+For $\tilde\bc\ne0$, regress $\bepsilon$ on $\tilde\bc$. Since $\tilde\bc\transpose\bW\bB=0$, the coefficient is also the one on $\bc$ in the joint regression of $\br$ on $\bB$ and $\bc$:
+\begin{equation}\label{eq:fmp}
+ g^{\mathrm{res}}
+ =\frac{\tilde\bc\transpose\bW\bepsilon}{\tilde\bc\transpose\bW\tilde\bc}
+ =\frac{\tilde\bc\transpose\bW\br}{\tilde\bc\transpose\bW\tilde\bc}.
+\end{equation}
+The denominator is $\bc\transpose\bW\tilde\bc$ and can be smaller than $\bc\transpose\bW\bc$. For example, take two stocks with equal regression weights, an existing intercept, and returns and characteristics both equal to $(0,1)$. After subtracting the mean, both vectors are $(-1/2,1/2)$ and the incremental slope is 1. Using the raw characteristic against the residual returns would give $1/2$.
+
+Equation~\eqref{eq:fmp} gives the mimicking portfolio directly. Its weights are $\bx=\bW\tilde\bc/(\tilde\bc\transpose\bW\tilde\bc)$, so its return is $\bx\transpose\br=g^{\mathrm{res}}$ and its exposure to the existing factors is zero.
+\subsection{Interpretation and Use}
+Repeat the regressions each day using only loadings and holdings available before that day's returns. With dollar holdings $\bw$, the stand-alone characteristic portfolio attribution is $(\bw\transpose\bc)g^{\mathrm{tot}}$. To retain the original model's factor PnL and explain part of its residual PnL, use the incremental exposure $\bw\transpose\tilde\bc$ and attribute $(\bw\transpose\tilde\bc)g^{\mathrm{res}}$ to the custom factor. For a time-series factor with estimated stock loadings $\beta$ and return $h$, the analogous dollar contribution is $(\bw\transpose\beta)h$.
+% 
+
+\section{Optimization Formulations}\label{sec:optimization}
+
+\subsection{Equal-Sized Portfolio with Constraints on Participation Rate}\label{ssc:equalsizedportfolio}
+This subsection describes the liquidity-aware equal-sized portfolio optimization formulation presented in subsection \ref{sec:selectionsizingtiming}. The sides of the stocks $s_{t,i}=1/-1$ and the GMV $G_t$ of the portfolio at time $t$ are inputs, derived from the strategy we are analyzing.
+
+Let: 
+\begin{itemize}
+	\item[$s_{t,i}$:]the sign of stock $i$ on date $t$, 1/-1 for long/short respectively;
+	\item[$v_i$:]the average daily trading volume of asset $i$;
+	\item[$p$:]the maximum participation rate;
+	\item[$G_t$:]the target GMV on date $t$. Alternative parameter: $\tilde\sigma_t$ the target idio portfolio idiosyncratic volatility on date $t$;
+	\item[$\sigma_f$:]the maximum factor risk;
+	\item[$ \bx_t$:]the portfolio vector at time $t$;
+	\item[$\mathbf b_t$:]the vector of factor exposures for portfolio $ \bx_t$.
+	\item[$| \bx|$:] the sum of the absolute values of the elements of $ \bx$: $\sum_i |x_i|$.
+\end{itemize} 
+The equal-sized solution problem is a sequence of problems for each period $t=1,\ldots, T$, as follows:
+\begin{align}
+\text{OPT:}
+	\min\, &  | \bx_t -z \mathbf s_t| &\text{\small\emph{(minimize distance from ideal portfolio)}}\\
+	\text{s.t.}\,& |[ \bx_{t}- \bx_{t-1}]_i| \le p v_i  &\text{\small\emph{(do not exceed participation rate)}}\\
+	& \mathbf b_t\transpose \mathbf \bOmega_{f_t} \mathbf b_t \le \sigma_f^2  &\text{\small\emph{(do not exceed max factor risk)}}\\  
+	& \mathbf b_t =  \bB_t\transpose  \bx_t  &\text{\small\emph{(meet factor exposure identity)}}\\
+    & s_{t,i}x_{t,i}\ge0\quad (\text{all }i) &\text{\small\emph{(hold each stock on its prescribed side)}}\\
+    & \sum_i s_{t,i}x_{t,i}=G_t &\text{\small\emph{(meet GMV requirement)}}\\
+		& z \ge 0 &\text{\small\emph{(scale ideal portfolio by $z$)}}
+\end{align}
+On the prescribed side, $s_{t,i}x_{t,i}=|x_{t,i}|$. The GMV equality is therefore linear, and the optimization problem is convex.
+The formulation above targets dynamic GMV, not portfolio variance, or idiosyncratic portfolio variance. It is not possible to add a constraint of the form $\sum_i \sigma_i^2 x_{t,i}^2=\sigma^2$ because the feasible region is non-convex when we add this constraint, resulting in a problem that is difficult to solve and whose solution would be hard to interpret. A workaround is to iterate for different values of the GMV parameter $G_t$, until the constraint $\sum_i \sigma_i^2 x_{t,i}^2=\sigma^2_t$ is satisfied.
+
+The procedure is then the following:
+\begin{procedureenv}{alpha testing}
+\begin{enumerate}
+	\item \textbf{inputs}: $s_t, G_t \,(\text{or $\sigma_t$}), \sigma_f, \COV_{f_t}, p$.
+	\item set $x_0=0$.
+	\item for $t=1,\ldots, T-1$, solve OPT using $ \bx_{t-1}$ as input and obtain $ \bx_t$ as output.
+	\item \textbf{outputs}: performance metrics (PnL, returns, Sharpe Ratio) on the time series $ \bx_1\transpose \mathbf r_1,\ldots,  \bx_{T-1}\transpose \mathbf r_{T-1}$.
+\end{enumerate}
+\end{procedureenv}
+\section{Tactical Portfolio Optimization}\label{ssc:tacticaloptimization}
+Let:
+\begin{enumerate}
+    \item[$\bw$:] starting portfolio.
+    \item [$\bx$:] traded portfolio. 
+    \item [$\bC$:] matrix of custom factor loadings. These could include short interest, hedge fund ownership data, ESG loadings, yield sensitivity.
+    \item [$TC$:] market impact model. 
+    $$TC(x)=\kappa\sum_i \sigma_i^\beta(|x_i|/v_i)^\gamma$$ 
+    where $v_i$ is the average daily trading volume (in dollars), $\sigma_i$ the volatility, $\beta\simeq 1$, $\gamma\simeq 3/2$ and $\kappa >0$ a region-calibrated constant.
+    \item [$\bl^\bb, \bu^\bb$:] lower and upper bounds on factor exposures (usually, but not always, $\bl^b=-\bu^b$).
+    \item [$\bl^\bc, \bu^\bc$:] lower and upper bounds on custom exposures (usually, but not always, $\bl^c=-\bu^c$).
+    \item[$s_i$:] permitted side of the final holding, $+1$ for a long and $-1$ for a short.
+    \item[$\sigma_f,\sigma_t$:] annual dollar volatility limits for factor risk and total risk, respectively.
+    \item[$g$:] minimum gross market value.
+    \item[$E$:] maximum annual dollar tracking-error volatility relative to the starting portfolio.
+\end{enumerate}
+Use annual return covariance matrices and dollar holdings. Write $\bv=\bw+\bx$ for the final portfolio. The minimum-cost trade solves
+\begin{align}
+    \min \,& TC(\bx) & \\
+    \suchthat\,& \bv=\bw+\bx & \text{\emph{(final portfolio)}}\\
+    & \bx\transpose\COV_\br\bx\le E^2 & \text{\emph{(tracking-error limit)}}\\
+    & \bv\transpose\COV_\br\bv\le\sigma_t^2 & \text{\emph{(total risk limit)}}\\
+    & s_i v_i\ge 0\quad (\text{all }i) & \text{\emph{(permitted sides)}}\\
+    & \bb=\bB\transpose \bv & \text{\emph{(final exposures)}}\\
+    & \bc=\bC\transpose \bv & \text{\emph{(final custom exposures)}}\\
+    & \bb\transpose\bOmega_\bff \bb \le \sigma^2_f & \text{\emph{(final factor risk bound)}}\\ 
+    & \bl^b \le \bb\le \bu^b & \text{\emph{(final exposure bounds)}} \\
+    & \bl^c\le \bc \le \bu^c & \text{\emph{(final custom exposure bounds)}}  \\
+    & \sum_i s_i v_i\ge g & \text{\emph{(minimum GMV)}}
+\end{align}
+The assigned sides make $\sum_i s_iv_i$ the actual gross exposure. If the optimizer may choose either side, a positive lower bound on $\sum_i|v_i|$ is generally nonconvex.
+\subsection*{Variants} 
+As alternative formulations, allow the user to select as objective function to be one of two:
+    \begin{enumerate} 
+        \item ``distance'' from starting portfolio, defined as $\bx\transpose \bx$.
+        \item``idio tracking error'', defined as $\bx\transpose \bOmega_\epsilon \bx$.
+    \end{enumerate}   
+\section{Hedging Formulations}\label{ssc:basicoptimization}\index{Hedging}
+Let $\bw\in\R^p$ be a portfolio with $p$ usually much smaller than $n$, the universe of investable assets, with factor exposures $\bb$. The goal of hedging is to remove from the portfolio the factor return component $\bb \transpose\bff$. 
+
+We consider several alternatives. In these formulations, we will ignore transaction costs, because the focus here is on understanding the essential properties of hedging, and transaction costs can be included in the implementation phase. 
+
+\textbf{Internal Hedging}. One option is to hedge the portfolio by trading only the assets in the core portfolio itself; we call this \emph{internal hedging}\index{Hedging!Internal}. Our objective is to change the original portfolio as little as possible. Let $\bOmega\in\R^{p\times p}$ a positive-definite matrix; and let $\tilde \bB\in \R^{p\times m}$ a matrix that is the subset of rows of $\bB$ corresponding to the $p$ assets of $\bw$, We solve
+\begin{align}
+\text{INTERNAL:}\min \, & \bh\transpose \bOmega \bh &\text{\emph{(minimize size of hedge book)}}\\
+\suchthat \,& \tilde\bB\transpose(\bw+\bh)=0 &\text{\emph{(no combined factor exposure)}}
+\end{align}
+With identity weighting the objective is the squared Euclidean change in positions. With the core assets' covariance matrix it is the squared tracking-error volatility\index{tracking error}. Write $\bb=\tilde\bB\transpose\bw$. For independent factor columns in the core, the solution is
+$$
+\bh^\star=-\bOmega\inv\tilde\bB(\tilde\bB\transpose\bOmega\inv\tilde\bB)\inv\bb.
+$$
+The resulting combined portfolio $\bw+\bh$ has zero factor risk but, unless the original portfolio has zero factor exposures, it changes the individual positions of the core portfolio. When $\bOmega$ is the identity matrix, the portfolio contains the entire investment universe (i.e., we allow trading all assets in the universe, including those we don't own), and the portfolio is proportional to the alpha signals, i.e. $\bw=\balpha$, the combined portfolio is
+$$
+\bw+\bh^\star=(I- \bB(\bB\transpose \bB)\inv \bB\transpose)\balpha
+$$ 
+This is the first step in Procedure \ref{proc:sizealphas2}; in other words, $\bw+\bh^\star$ is the vector of residuals of a regression of $\bw$ on the columns of $\bB$.\\
+
+\textbf{External Hedging}. Extend the core holdings $\bw$ to the full investment universe by assigning zero to stocks outside the core. Its exposure vector is then $\bb=\bB\transpose\bw$.
+The hedging problem is one in which we want to minimize risk by trading factor-mimicking portfolios, while constraining the size of the hedge book. Since the factor-mimicking portfolios\footnote{Defined in Section \ref{ssc:factorestimation}.} (FMPs) are the columns of $\bV$, the hedge book takes the form $\bh:=\bV\bx$; $x_i$ is the number of units of the ``factor $i$ synthetic asset that we are buying for hedging purposes''. A constraint on $\bh$ takes the form $\bh\transpose D\bh \le L$, where $\bD$ is a positive-definite matrix that induces a distance in $\R^n$. If $\bD=\bOmega_\br$, then we are imposing a requirement on the volatility of the hedging portfolio; if $\bD=I$, then we are imposing a constraint on the deviation of the final portfolio $\bw+\bh$ from the initial one, $\bw$. This can be interpreted as a requirement that the original sizing positions of the portfolio be not  excessively altered by the hedge book.
+\begin{align}
+\text{EXTERNAL:}\min \, & (\bw+\bh)\transpose \COV_\br (\bw+\bh) & \text{\emph{(minimize total risk)}}\\
+\suchthat \,& \bh\transpose \bD\bh \le L & \text{\emph{(constraint on max hedge size or tracking error)}}\\
+&\bh= \bV \bx & \text{\emph{(linking hedging exposures to hedge portfolio)}}\\
+& \bx\in \R^m &\\
+& \bh\in \R^n &
+\end{align}
+It is important to minimize \emph{total risk}, and not just factor risk. Factor-mimicking portfolios contain idiosyncratic risk, and this risk should not be ignored.
+In applications, there will be a penalty for transaction costs, and additional linear constraints, e.g., of the form $|b_i+x_i|\le E_i$ on maximum individual factor exposures of the combined book. We ignore these constraints, to illustrate the properties of the optimal hedge in an ideal environment of frictionless market. We ``price out'' the inequality constraint as a penalty in the objective function and solve
+\begin{align}
+\min \, & (\bw+ \bV \bx)\transpose \COV_\br (\bw+\bV \bx) +\lambda \bx\transpose\bV\transpose \bD\bV \bx \label{eq:optimbase}	\\ 
+\suchthat\,& \bx\in \R^m \notag
+\end{align}
+Here $\lambda\ge0$ is the multiplier for the hedge-size constraint. A slack constraint gives $\lambda=0$.
+%
+%From this formulation we can derive the ``ideal'' hedging solution, i.e., the one in which we hold a portfolio $x^\star$ of factor-mimicking portfolio equal and opposite to the native exposures $\bff:=B\transpose \bw$ of the original portfolio. To see this, first set $\lambda=0$, i.e., eliminate the constraint on hedge size. secondly, define $\bOmega_\br:=B\Omega_\bff B\transpose+\bOmega_\bepsilon$, and make the assumption that $||\bV\transpose\bOmega_\bepsilon\bV||\simeq 0$; i.e., that factor-mimicking portfolios have negligible idiosyncratic variance. Then $(\bw+ \bV \bx)\transpose \COV_\br (\bw+\bV \bx)=(\bb-\bx)\transpose\Omega_\bff (\bb-\bx)+\bw\transpose \bOmega_\bepsilon\bw$, which is minimized by $\bx^\star=-\bff$. Summarizing: by solving problem \ref{eq:optimbase}, with no constraint on the hedge book size, and assuming that the factor-mimicking portfolios have low idiosyncratic variance, we find that the optimal hedging portfolio is given by exactly neutralizing the factor exposures with FMPs.
+ 
+ The first-order condition for the problem is
+\begin{align}
+	\bV\transpose (\bB\bOmega_\bff \bB\transpose+\bOmega_\bepsilon)(\bw+\bV \bx)+\lambda  \bV\transpose \bD\bV \bx =0
+\end{align}  
+For linearly independent hedge portfolios with positive-definite return covariance, the solution is
+\begin{align}
+ \bx^\star&=-(\bV\transpose\COV_\br\bV+\lambda\bV\transpose\bD\bV)\inv
+                 \bV\transpose\COV_\br\bw .\label{eq:hedgesolution}
+\end{align}
+For the inverse residual-covariance weights of Section~\ref{ssc:factorestimation}, write $A=(\bB\transpose\bOmega_\epsilon\inv\bB)\inv$. Then $\bV=\bOmega_\epsilon\inv\bB A$, so
+\[
+ \bV\transpose\bOmega_\epsilon\bV=A,\qquad
+ \bV\transpose\bOmega_\epsilon\bw=A\bb .
+\]
+The first quantity is the residual covariance of the hedge instruments. The second is their residual covariance with the core holdings. Including both gives
+\begin{equation}\label{eq:hedgesolution2}
+ \bx^\star=-(\bOmega_f+A+\lambda\bV\transpose\bD\bV)\inv(\bOmega_f+A)\bb .
+\end{equation}
+When the hedge-size constraint is slack, $\bx^\star=-\bb$ and the minimum-variance hedge cancels the core factor exposure exactly. This holds even when the hedge instruments carry substantial residual risk. As a check, consider two stocks with unit loading on a single factor, unit factor variance and independent unit residual variances. The core holds $(1,0)$ and the mimicking portfolio holds $(1/2,1/2)$. Selling one unit leaves holdings $(1/2,-1/2)$ and variance $1/2$. Selling only two-thirds of a unit leaves holdings $(2/3,-1/3)$ and variance $1/9+4/9+1/9=2/3$.
+
+A binding size limit changes the hedge. For a tight budget the multiplier grows, and
+\begin{equation}\label{eq:hedgesolution3}
+ \lim_{\lambda\to\infty}\lambda\bx^\star
+ =-(\bV\transpose\bD\bV)\inv(\bOmega_f+A)\bb .
+\end{equation}
+Thus the hedge tends to zero with the available budget. If the instruments are restricted to a different universe or their weights come from a different model, use Equation~\eqref{eq:hedgesolution} with their actual covariances.
+
+A revised version of the original problem, with transaction costs and linear constraints is below.
+%
+\begin{align}
+\text{EXTERNAL':}\min \, & (\bw+\bh)\transpose \COV_\br (\bw+\bh) & \text{\emph{(minimize total risk)}}\\
+\suchthat \,& \bh\transpose \bD\bh \le L & \text{\emph{(constraint on max hedge size or tracking error)}}\\
+&\bh= \bV \bx +\bv & \text{\emph{(linking hedging exposures to hedge portfolio)}}\\
+& TCOST(\bh-\bh_0)\le C & \text{\emph{(impact from trading $\bh-\bh_0$)}}\\
+& \bv\transpose\bv \le M & \text{\emph{(deviation from FMP hedge)}}\\
+& A\transpose (\bw+\bh) \le \bc & \text{\emph{(additional linear constraints)}}\\
+& \bx\in \R^m &\\
+& \bv\in \R^n &\\
+& \bh\in \R^n &
+\end{align}
+There are equivalent formulations, which I omit for the sake of brevity, in which we minimize market impact subject to an upper bound on total risk. The current formulation relies on three inputs, set by the decision maker:
+\begin{enumerate}
+	\item[$C$:] maximum transaction cost;
+	\item[$L$:] maximum tracking error (or 2-norm) of the hedge book;
+	\item[$M$:] upper bound on the squared Euclidean distance from a pure FMP-based hedge.
+\end{enumerate}
+If $L$ and $C$ are large enough to be non-binding, and if $M=0$, then the optimal hedging is the same as a pure FMP-based hedge. In practice, it is useful to explore the performance of the hedged portfolio varying all three parameters.
+%%
+%We use the following notation:
+%\begin{itemize}
+%	\item[$\bx^0$:]the vector of initial positions;
+%	\item[$\mathbf\alpha$:] set of expected returns for the interval during which the optimized portfolio is invested. Assets used for hedging have $\alpha=0$;
+%	\item[$v_i$:]the average daily trading volume of asset $i$;
+%	\item[$\sigma_i$:] the predicted volatility of asset $i$;
+%	\item[$\kappa$:] a positive constant, the output of the estimation of a market impact model;
+%	\item[$\gamma$:] a constant in the range $[3/2, 2]$, of the estimation of a market impact model;
+%	\item[$\mathcal J$:] a subset of factor indices on which we impose exposure constraints;
+%	\item[$M$:] maximum single-position size;
+%	\item[$L_j$:] maximum factor exposure tolerated for factors $j\in\mathcal J$;
+%	\item[$\sigma_f$:] maximum acceptable factor risk;
+%	\item[$g$:] minimum gmv.
+%\end{itemize}  
+
+ 
+\section{Optimal Event Trading}\label{sec:optimaltrading}
+Consider a single asset with price $P(t)$. We assume that the asset is infinitely divisible (we can buy arbitrarily small amounts of it) and that it can be shorted at zero cost in arbitrary amounts. The investor holds $x(t)$ dollars worth of the asset. The trading volume is varying over time. We assume it is constant: ``time'' in this section refers to ``volume time'': the total traded volume in a time interval is proportional to the interval length.\footnote{Volume time can be computed based on realized or forecasted trading volume $v(t)$. Let $V(t)=\int_0^t v(s)ds$, and define $\tau=V(t)$. The volume traded in the interval $[\tau, \tau+\delta]$ is constant. It is equal to the volume traded in the interval $[V\inv(\tau), V\inv(\tau)+(V\inv)'(\tau)\delta]$, which is 
+$$V'(V\inv(\tau))\times 	[(V\inv)'(\tau)\delta]=V'(V\inv(\tau))\times\left[\frac{\delta}{V'(V\inv(\tau))}\right]=\delta$$} Therefore, physical time intervals in which volume is high correspond to longer intervals in volume time. The return process in the interval $[0,T]$ is
+\begin{align}
+dP(t)=&P(t)[\alpha(t)dt +   \sigma dB(t)]\\
+P(0)=&1
+\end{align} 
+We make two assumptions:
+\begin{enumerate}
+	\item \emph{Alpha curve}: The function $\alpha(t)$ is known in $[0,T]$. 
+	\item \emph{Quadratic transaction costs}: The transaction costs associated to trading a dollar amount $v$ of the stock are proportional to $v^2$. We write
+\begin{align}
+	TC(v):=\frac{\kappa^2}{2} v^2
+\end{align}
+%\item {(Variance Risk Aversion)}: The investor is risk averse, and her utility has a penalty term of the form 
+%\begin{align}
+%	\frac{\rho}{2}  x^2
+%\end{align}
+%where $\rho$ is a risk tolerance constant  and $x$ the dollar amount held.
+\end{enumerate}
+The general problem is
+\begin{align}
+	\max_x \,& \int_0^T \left( \alpha(t) x(t) -\frac{\kappa^2}{2} \dot x^2 (t)  -\frac{\rho^2\sigma^2}{2} x^2(t) \right) dt  \\
+		\suchthat \; & x(0)=0 \\
+	&x(T) = 0
+\end{align}
+where
+\begin{itemize}
+	\item $\alpha x$ is the expected return;
+	\item  $({\kappa^2}/{2}) \dot x^2$ is the transaction cost;
+	\item $({\rho^2\sigma^2}/{2}) x^2$ is the risk aversion term.
+\end{itemize} 
+Before producing examples and analytical processes, we discuss the model assumptions and their limits. 
+We assume that the function $\alpha$ is known by the investor. This seems a reasonable assumption, since the investor does have a view of the stock returns over the horizon. However, we do not model two important components of the investor's information. First, the investor may have different conviction for the stock alpha at a given time. If the stock has an earning announcement, then the $\alpha$ view on that date will be stronger than for preceding days. The second assumption we make is that no new information is acquired during the investment and $\alpha$ is not updated based on the information. However, new information arrives all the time, both in the form of company-specific news and market participant information. The stock may experience a run-up, and this run-up may be interpreted as other investors acting on the same information contained in $\alpha$. In this event, we would either need to update $\alpha$, or model the investment problem in an altogether different way.
+The assumption of quadratic transaction costs is also an idealization. Transaction cost models usually include a linear term and a polynomial one, which has an exponent between 2/3 and 2. The assumption is not unrealistic because the exponent estimated from empirical data is closer to 2, and the linear term is much smaller than the polynomial one. We also make the assumption that $\kappa$ is constant. This seems acceptable, so long as market conditions do not change; typical horizons for this problem are a month or less.  
+
+\textbf{Optimal Policy}. Write the objective function as 
+ 
+\begin{align}
+\int_0^T  L(t, x, \dot x) dt, \; \text{where}\; L(t, x, \dot x)  := \alpha x-  \frac{\kappa^2}{2}\dot x^2 - \frac{\rho^2\sigma^2}{2} x^2
+\end{align}
+The Euler-Lagrange equation is
+\begin{align}
+	\partial_x L - \frac{d}{dt} \partial_{\dot x} L = 0, \;\text{i.e.,} \; \kappa^2 \ddot x = -\alpha + \rho^2\sigma^2 x
+\end{align}
+%
+%The optimal solution must satisfy
+%\begin{align}
+%	\kappa^2 \ddot x = -\alpha + \rho^2\sigma^2 x
+%\end{align}
+This is a non-homogeneous linear ordinary differential equation.
+Let us define  
+\begin{align}
+a:= &\alpha/\kappa^2\\
+b:=&\rho\sigma/\kappa\\ 
+F(t):=& \int_0^t \frac{a(\zeta)e^{b\zeta}}{2b} d\zeta\\
+G(t):=& \int_0^t \frac{a(\zeta)e^{-b\zeta}}{2b} d\zeta
+\end{align} 
+The solution is given by
+\begin{align}   
+x(t)=& e^{-bt} (F(t) + c)-e^{bt} (G(t) + c)\\ 
+c=&\frac{e^{-bT} F(T) - e^{bT} G(T)}{e^{bT}-e^{-bT}}  
+\end{align}  
+The trading rate $\dot x$ is more instructive, and is equal to
+\begin{align}
+\dot x(t)=& e^{-bt} [\dot F(t) -bF(t)-bc]-e^{bt} [\dot G(t) + bG(t)+bc] 
+\end{align}
+The formulas hold for any forecasted time-varying alpha. We are interested in the special case of \emph{event-based return}: 
+$$\alpha(t)=\alpha_0\delta(t-t_0),$$
+where $\delta(\cdot)$ is Dirac's delta\footnote{Dirac's delta $\delta(\cdot)$ is a generalized function equal to $0$ for $x\ne 0$ and such that $\int_{-\infty}^\infty \delta(x)dx=1$. An associated function is the Heaviside step function $\theta(\cdot)$, which is equal to $0$ for $x<0$ and to $1$ for $x\ge 0$.}. There is a single event, e.g. an earnings announcement. In this case
+\begin{align} 
+F(t)=& \frac{\alpha_0 e^{bt_0}}{2\sigma\rho\kappa} \theta(t - t_0) =K_F \theta(t - t_0)\\
+G(t)=& \frac{\alpha_0 e^{-bt_0}}{2\sigma\rho\kappa} \theta(t - t_0) = K_G \theta(t - t_0)\\
+c=&  \frac{e^{-bT}K_F    - e^{bT} K_G } {e^{bT}-e^{-bT}}  \\
+\dot x(t)=&  e^{-bt}\left(\frac{\alpha_0 e^{bt_0}}{2\sigma\rho\kappa} \delta(t-t_0) -bF -bc  \right) -\\
+& e^{bt}\left(\alpha_0 \frac{e^{-bt_0}}{2\sigma\rho\kappa} \delta(t-t_0) + bG+bc \right)\\
+%=& e^{-bt}\left( -bF -bc  \right) -  e^{bt}\left(  bG+bc \right)  \\
+=& -be^{-bt}\left( F +c  \right) -  be^{bt}\left(  G+c \right)  \\
+=&\begin{cases}
+	-bc(e^{-bt} +e^{bt}) & \text{if}\; t<t_0\\
+ -be^{-bt}\left( K_F +c  \right) -  be^{bt}\left(  K_G+c \right)  & \text{if}\; t > t_0
+\end{cases}
+\end{align}  
+Assume $\alpha_0>0$ and $0<t_0<T$. Then $K_F>K_G>0$, and the expression for $c$ gives $c<0$. The investor buys before the event. After the event both terms in the trading rate are negative, since
+\begin{align}
+ K_F+c>K_G+c=\frac{e^{-bT}(K_F-K_G)}{e^{bT}-e^{-bT}}>0 .
+\end{align}
+
+% [SPECIAL CASE: RISK-NEUTRAL]
+%There are two instructive special cases. 
+%
+%\textbf{Risk-Insensitive Investor}. The first one is that of the investor that does not care about risk, $\rho\rightarrow 0$,  in which case $c\rightarrow -(\alpha_0/2\sigma\rho\kappa)(1-t_0/T)$.
+%the formula simplifies:
+%\begin{align}
+%	\dot x(t) =&\begin{cases}
+%	-bc  & \text{if}\; t\le t_0\\
+%    -2bc-b \left( K_F +  K_G \right)  & \text{if}\; t\ge t_0
+%\end{cases}\\
+%=&\begin{cases}
+%	\dfrac{\alpha_0}{ 2\kappa^2}\left( 1-\dfrac{t_0}{T} \right)  & \text{if}\; t\le t_0\\
+%	$ $ & \\
+% -\dfrac{\alpha_0}{ \kappa^2}\dfrac{t_0}{T} & \text{if}\; t\ge t_0
+%\end{cases}
+%\end{align}
+%The investor builds the position at constant participation rate until event time, and then divests at constant participation rate, so that at time $T$ it is liquidated. The position size is $0$ at $t=0$, and at event date $t_0$ is
+%\begin{align}\label{eq:eventriskneutral}
+%\dfrac{\alpha_0}{ 2\kappa^2}\dfrac{(T-t_0)t_0}{T}
+%\end{align}
+% This shows that the size at event time is proportional to $\alpha_0$, inversely proportional to the transaction cost constant, and it is highest when $t_0=T/2$. The existence of a liquidation horizon $T$ is arbitrary, in the sense that there is no intrinsic requirement for it to be finite. If we had patience, since there is no risk penalty for holding the stock after $t_0$, we could liquidate the stock at an arbitrarily small rate. When $T\rightarrow\infty$, the optimal position size does not depend on $T$ any more and approaches $\alpha_0 t_0/2\kappa^2$: the further in the future the event, the larger the position and its expected profitability. This special case is intuitive but unrealistic. Holding a zero-return position after the event is undesirable, and we should assume $\rho>0$. 
+ 
+Since there is no natural liquidation horizon $T$, it is useful to consider for practical applications the case $T\rightarrow\infty$. 
+
+\textbf{Optimal Policy with Long-Horizon Liquidation}. In this limit we have $c\rightarrow -K_G$, and
+\begin{align} 
+x(t)=& e^{-bt} (F(t)-K_G)-e^{bt} (G(t) -K_G)	\\ 
+	=& \begin{cases}
+		 \dfrac{\alpha_0}{b\kappa^2} e^{-bt_0}\sinh ({bt}) &  \text{if}\;  t\le t_0\\
+		$ $ &\\
+		 \dfrac{\alpha_0 }{b\kappa^2}\sinh(bt_0) e^{-bt}&  \text{if}\;  t > t_0
+	\end{cases}
+\end{align} 
+The optimal policy is to build the position and then to liquidate it, at a fast rate right after the event, and then more and more slowly.
+The optimal position at event date $t_0$ is
+$$x(t_0)=\dfrac{\alpha_0}{2b\kappa^2} (1-e^{-2bt_0})$$
+
+The optimal trading rate is
+\begin{align}
+\dot x(t)  
+	=& \begin{cases}
+		\dfrac{\alpha_0 e^{-bt_0}}{\kappa^2} \cosh(bt)  &  \text{if}\;  t<t_0\\
+		$ $ & \\
+		-\dfrac{\alpha_0 }{\kappa^2}\sinh(bt_0)e^{-bt} &  \text{if}\;  t > t_0
+	\end{cases}
+\end{align}   
+The event changes the trading rate discontinuously. The one-sided rates are
+\begin{align}
+ \dot x(t_0^-)&=\frac{\alpha_0}{2\kappa^2}(1+e^{-2bt_0}),\\
+ \dot x(t_0^+)&=-\frac{\alpha_0}{2\kappa^2}(1-e^{-2bt_0}).
+\end{align}
+For positive event alpha the investor sells immediately after the event more slowly than she was buying just before it. The change in trading rate is $-\alpha_0/\kappa^2$.
+
+\textbf{Risk-neutral limit}. With the liquidation horizon already taken to infinity, let $\rho\to0$. Since $b=\rho\sigma/\kappa$ and $\sinh(bt)/b\to t$, the position at each fixed time satisfies
+\begin{equation}\label{eq:lineartrading}
+ x(t)\longrightarrow\frac{\alpha_0}{\kappa^2}\min(t,t_0).
+\end{equation}
+The limiting position builds at a constant rate up to the event and stays at the event position thereafter. If liquidation is required at a finite date $T$, setting $\rho=0$ instead gives
+\[
+ x(t)=\frac{\alpha_0}{\kappa^2}
+ \begin{cases}
+ (1-t_0/T)t, & 0\le t\le t_0,\\
+ t_0(1-t/T), & t_0<t\le T .
+ \end{cases}
+\]
+This position reaches zero at the deadline.
+
+% 
+%Let $p_{\text{hit}}$ be the hitting probability, defined in Section \ref{ssc:diversification}.
+%The expected PnL from a single position $w_i$ is given by 
+%$$PnL_i= (2 p_{\text{hit}}-1) |w_i|$$
+%hence the expected PnL of the portfolio is
+%$$PnL_i= (2 p_{\text{hit}} -1) \sum_i|w_i|$$ 
+%We can then define the \emph{tail-risk-to-profitability ratio} as the ratio of tail loss (VaR) of a portfolio and its expected PnL. This takes a simple form:
+%\begin{align}
+%	\text{\emph{(tail-risk-to-profitability)}}=& \frac{VaR_\xi }{2p_{\text{hit}} - 1}  \frac{\left( \sum_i|w_i| ^{\alpha-1} \right)^{1/(\alpha-1)} }{\sum_i|w_i|} \\
+%	=&\frac{VaR_\xi}{2p_{\text{hit}} - 1} \frac{||\bw||_{\alpha-1}}{||\bw||_1}
+%\end{align}
+%We do not know $VaR_\xi$ and $p_{\text{hit}}$ with any degree of accuracy, but this is not important. What matters  is that the constant $K:={VaR_\xi}/2p_{\text{hit}}$ does not depend on the portfolio composition, and is a constant for a PM with a fixed $p_{\text{hit}}$. So we can write
+%\begin{align}
+%	\text{\emph{(tail-risk-to-profitability)}}=K \frac{||\bw||_{\alpha-1}}{||\bw||_1}
+%\end{align}
+%The tail index of idiosyncratic returns is 4, as per the analysis in the previous section; if we choose this value of $\alpha$, then we obtain
+%\begin{align}
+%	\text{\emph{(tail-risk-to-profitability)}}=K \frac{||\bw||_3}{||\bw||_1}
+%\end{align}
+%\begin{itemize}
+%\item This ratio is useful to compare the tail risk of idiosyncratic returns over time for a single PM because, for a single PM, the hitting probability and the VaR-to-vol ratio do not change over time. 
+%\item The formula can also be applied to collection of PMs or of strategies, but in that case the user of the formula will have to estimate the values of $(p_{\text{hit}})_i$, $\kappa_i$, and extend the model to the case of correlated strategies
+%\end{itemize}
+
+
+\setcounter{secnumdepth}{3}
+\section{Optimal Drawdown Policies}\label{sec:optimaldrawdown}
+This section develops the continuous-time model behind the loss-management rules in Chapter~\ref{ch:lossmanagement}. It covers the frictionless theory, its interpretation as option protection, and an extension to quadratic trading costs. The frictionless results assume a continuous return process, known constant investment opportunities, and continuous rebalancing. Its Sharpe ratios use long-run averages of high-frequency excess returns. For a dynamic policy, the volatility in the denominator is the square root of the average instantaneous variance, which differs from the standard deviation of terminal log wealth divided by the square root of the horizon.
+
+% Namespaced notation for the drawdown model; the book's shared macros are unchanged.
+\newcommand{\ddFloorFrac}{\alpha}
+\newcommand{\ddMaxLoss}{L}
+\newcommand{\ddSharpe}{\theta}
+\newcommand{\ddHwm}{M}
+\newcommand{\ddWealth}{X}
+\newcommand{\ddDiscWealth}{x}
+\newcommand{\ddRiskDollars}{\phi}
+
+A hedge fund manager wants to hire a portfolio manager. The next-to-last question the portfolio manager asks the hedge fund manager is: ``what is your drawdown policy?'' Portfolio managers hate drawdowns, but hate stop-loss policies even more. In this section, I explain that stop-loss policies are necessary for the hedge fund manager, and are a good thing for the portfolio manager too. For the optimal cushion policy in the continuous, frictionless, constant-opportunity model, the long-run high-frequency arithmetic-return Sharpe ratio is reduced by at most $(2-\sqrt 3)/2\approx 13\%$, even as the drawdown limit becomes arbitrarily tight. This bound does not apply to an arbitrary stop-loss rule. I present a formal leading-order volatility adjustment rule in the presence of transaction costs, valid in the interior of the drawdown region. I show precisely how the stop-loss policy resembles a tail hedge on the portfolio.
+	Cockroaches make an appearance.
+\subsection{The case for stop-loss rules}
+
+A toddler explores the world, and comes across a lit candle. Curious, he attempts to touch the flame with his finger. He feels the sudden sting of burning, and retracts his hand. This simple act, the withdrawal response, is the result of millions of years of evolution \cite{derderianshumwaytadi2023}. The receptor sends the signal to the spinal cord, which sends a signal back to the arm to retract it, and to the other limbs to simultaneously balance the body. The entire process happens within half a second and does not wait for the brain. It is a simple rule. It has saved millions of humans from life-altering injuries over the course of human history.
+
+In his book \emph{A Demon of Our Own Design}, Richard Bookstaber mentions the cockroach as an example of a resilient species \cite{bookstaber2007}.
+\begin{quote}
+\itshape
+What is remarkable about the cockroach is not only that it has survived for so long, but that it has done so with a singularly basic and seemingly suboptimal mechanism: Its defense mechanism is limited to moving away from slight puffs of air, puffs that might signal an approaching predator. This risk-management structure is extremely coarse; it ignores a wide set of information about the environment—visual and olfactory cues, for example—that one would think an optimal risk management system would take into account. The rule the cockroach obeys is so simple that it depends only on its giant fiber nervous system; it is a reaction that does not need to be filtered through its brain, but rather goes directly from the sensory hairs that detect the puff of air to the thoracic ganglia controlling its leg motion.
+This same pattern of behavior—using coarse decision rules that ignore valuable information—appears in other species with good track records of survivability. The crayfish, another old-timer in the evolutionary tree, uses a winner-take-all escape mechanism where a stimulus triggers a set of neurons, each dictating a pattern of action, and one variant of behavior then suppresses the circuits controlling the alternative actions. That is, although a number of different stimuli are received and processed, all but one of them are ignored. 
+\end{quote}
+Simple rules might not be optimal in some narrow sense, but they can be optimal in the broader sense that they maximize the user's chances of survival. This is the point Gigerenzer makes in his work on risk literacy: a good heuristic toolbox contains rules that are simple, transparent, and work in conditions of deep uncertainty \cite{gigerenzer2014}. And this brings us to stop-loss rules and the demonic world of finance. Stop-loss rules are perhaps the simplest of all risk management processes in finance, and among the least popular among portfolio managers. The two most important parameters a portfolio manager is given are: 
+\begin{enumerate}
+	\item a ``size'' budget. This can be expressed in terms of Gross Market Value of the portfolio, Long Market Value (usually paired with a requirement that the portfolio maintain a certain beta), volatility, or some other similar quantity. 
+	\item a ``loss'' budget. This is almost always expressed as a dollar loss, which is itself a function of the size.
+\end{enumerate}  
+Portfolio managers like the freedom to make more money, and dislike the duty not to lose too much money in the process. The goal of this section is to analyze the properties of the ``loss budget'' rule. It does have some qualitative and quantitative merits.
+
+Let us begin with the qualitative ones.
+\begin{enumerate}
+	\item \emph{First-principal protection.} In the continuous, frictionless model, the loss budget caps the damage any single book can do to the firm's capital on every path. A limit on expected loss or on a loss quantile caps it only on average or with a stated probability. In live trading, price gaps and execution delays can carry losses beyond the stated budget.
+	\item \emph{Agent protection.} A pre-agreed mechanical rule also protects the portfolio manager, who would otherwise have to negotiate de-risking under duress, when judgment is at its worst.
+	\item \emph{Agent incentives.} The portfolio manager's compensation is an option on performance; an explicit loss budget bounds the value of gambling for resurrection after losses.
+\end{enumerate}
+Delegation extends beyond the firm. A portfolio manager is an agent of the hedge fund, the hedge fund is an agent of its investors, and those investors are often agents of pensioners, citizens, or institutions whose capital they steward. Over a chain this long, incentives drift. A stop-loss rule is a coarse way of keeping the delegated risk budget from becoming an open-ended promise. It does not replace judgment. It is a survival rule that is simple, transparent, and hard to negotiate away once losses have started.
+
+
+
+The quantitative merits come from the continuous-time model of Grossman and Zhou, who derive the stop-loss rule that maximizes long-run growth and compute what it costs. Their results can be stated before the derivation.
+
+\begin{enumerate}
+\item Many PMs wait to cut their portfolio until they are just at the stop-loss limit. If you want to maximize portfolio growth, subject to a maximum loss, the optimal rule is proportional: reduce risk gradually as the loss limit approaches. In dollar-volatility units, the rule is
+\[
+\text{dollar volatility}
+=
+\text{Sharpe ratio}
+\times
+\text{distance to the loss limit}
+\]
+Risk is zero at the loss limit and rises in proportion to the distance from it. Constant-proportion portfolio insurance (CPPI) has the same form, with a multiplier chosen by rule of thumb. Here the multiplier is the Kelly multiplier implied by the investment opportunity.
+
+\item The loss limit lowers the Sharpe ratio by a bounded amount. In the frictionless model, the ordinary return Sharpe ratio under the optimal stop-loss rule is never below \(\sqrt{3}/2\) of the unconstrained Sharpe ratio. However tight the limit, the Sharpe penalty is at most
+\[
+1-\frac{\sqrt{3}}{2}
+\approx 13\%
+\]
+
+\item The same rule has a tail-hedging interpretation. A stop-loss constraint can be viewed as a dynamically replicated protection strategy: hold a baseline risky position and add an overlay that becomes more short the risky asset as the portfolio draws down. A single vanilla put is not exactly the Grossman--Zhou policy, because the policy depends on the high-water mark and resets when a new high is reached. A rolling ladder of puts approximates it with traded options.
+\end{enumerate}
+
+\subsection{The Grossman--Zhou problem}\label{dd:sec:benchmark}
+Grossman and Zhou formulate ``optimal growth with avoidance of a maximum loss'' as an optimization: choose the exposure rule that maximizes long-run growth subject to a hard drawdown constraint.
+
+The original paper is Grossman and Zhou \cite{grossman1993}. Cvitanic and Karatzas \cite{cvitanic1995} extended and simplified the analysis, and Cherny and Obloj \cite{chernyobloj2013} gave the semimartingale version. The problem is a drawdown-constrained version of the Merton/Kelly problem \cite{kelly1956,merton1971}.
+
+The results are stated first. Section~\ref{dd:app:proof-sketches} contains the continuous-time derivations, first without trading costs and then with quadratic costs.
+
+\paragraph{The unconstrained benchmark.} First ignore drawdown control. A strategy is a predictable risky fraction \(w_t\): at time \(t\), the investor puts the dollar amount \(\psi_t=w_t\ddDiscWealth_t\) into the risky asset and leaves the rest in cash. With one risky asset earning excess return
+\[
+\mu\,\dd t+\sigma\,\dd W_t
+\]
+discounted wealth satisfies
+\begin{align}
+\frac{\dd\ddDiscWealth_t}{\ddDiscWealth_t}
+=w_t\bigl(\mu\,\dd t+\sigma\,\dd W_t\bigr)
+\end{align}
+If the investor uses a constant fraction \(w\), Ito's formula gives the expected log-growth rate
+\begin{align}
+\mu w-\frac12\sigma^2w^2
+\end{align}
+Maximizing this quadratic function of $w$ gives
+\begin{align}
+w^K=\frac{\mu}{\sigma^2}
+\end{align}
+This is the Kelly strategy in this section: the constant risky fraction that maximizes expected log growth in the frictionless one-stock model. With Sharpe ratio \(\ddSharpe=\mu/\sigma\), and with initial discounted wealth normalized to one, Kelly wealth therefore satisfies
+\begin{align}
+\frac{\dd \ddDiscWealth_t^{K}}{\ddDiscWealth_t^{K}}
+=\ddSharpe^2\,\dd t+\ddSharpe\,\dd W_t
+\end{align}
+Therefore
+\begin{align}
+\dd\log \ddDiscWealth_t^{K}
+=\frac12\ddSharpe^2\,\dd t+\ddSharpe\,\dd W_t
+\end{align}
+and over a horizon \(T\),
+\begin{align}
+\log \ddDiscWealth_T^{K}-\log \ddDiscWealth_0
+=\frac12\ddSharpe^2T+\ddSharpe W_T
+\end{align}
+Thus the expected log growth per unit time is
+\begin{align}
+g_K:=\frac1T\E\!\left[\log \ddDiscWealth_T^{K}-\log \ddDiscWealth_0\right]
+=\frac12\ddSharpe^2
+\end{align}
+and the log-growth volatility per square-root time is
+\begin{align}
+\sigma_{\log,K}
+:=\sqrt{\frac1T\operatorname{Var}\!\left(\log \ddDiscWealth_T^{K}-\log \ddDiscWealth_0\right)}
+=\ddSharpe
+\end{align}
+Equivalently, the volatility of the average growth rate \(T^{-1}(\log \ddDiscWealth_T^{K}-\log \ddDiscWealth_0)\) is \(\ddSharpe/\sqrt T\). The benchmark growth-to-log-volatility ratio is therefore
+\begin{yellowboxedequation}
+\frac{g_K}{\sigma_{\log,K}}=\frac{\ddSharpe}{2}
+\qquad
+\frac{g_K}{\ddSharpe\,\sigma_{\log,K}}=\frac12
+\end{yellowboxedequation}
+The drawdown problem asks how much of this benchmark remains when wealth must stay above a moving floor.
+
+\subsection{Market model}\label{dd:sec:market}
+
+The benchmark used the risky fraction \(w_t\). For the drawdown problem it is more convenient to use dollar exposure, because the optimal rule will apply Kelly leverage to the cushion rather than to total wealth. There is a single traded asset. Per dollar invested it earns
+\begin{align}
+\mu \dd t+\sigma \dd W_t
+\qquad \mu>0,\ \sigma>0
+\end{align}
+in excess of cash. Equivalently, \(\ddDiscWealth_t\) is discounted wealth: if the money-market account earns a deterministic rate \(r\), then all wealths in this section should be read after discounting by that account. This is why uninvested capital earns zero in the notation. Define the Sharpe ratio
+\begin{align}
+\ddSharpe := \frac{\mu}{\sigma}
+\end{align}
+
+Let \(\psi_t\) be the discounted dollar amount put at risk, so that \(\sigma\psi_t\) is the dollar volatility of the position. Wealth then follows
+\begin{align}
+\dd \ddDiscWealth_t = \psi_t\left(\mu \dd t+\sigma \dd W_t\right)
+\end{align}
+In terms of the volatility control \(\nu_t:=\sigma\psi_t\) this reads \(\dd\ddDiscWealth_t=\nu_t(\ddSharpe \dd t+\dd W_t)\), so the only market parameter that matters is the Sharpe ratio \(\ddSharpe\).
+
+\subsection{Drawdown constraint}
+
+Let
+\begin{align}
+\ddHwm_t := \max_{0\le s\le t} \ddDiscWealth_s
+\end{align}
+be the high-water mark of wealth. Fix a maximum tolerated drawdown \(\ddMaxLoss\in(0,1)\), and define the floor fraction
+\begin{align}
+\ddFloorFrac := 1-\ddMaxLoss
+\end{align}
+The hard drawdown constraint is
+\begin{align}
+\ddDiscWealth_t \ge \ddFloorFrac \ddHwm_t
+\qquad \text{for all } t\ge 0
+\end{align}
+Equivalently,
+\begin{align}
+\operatorname{DD}_t
+:= 1-\frac{\ddDiscWealth_t}{\ddHwm_t}
+\le \ddMaxLoss
+\end{align}
+For example, \(\ddMaxLoss=0.20\) means wealth is never allowed to fall more than \(20\%\) below its previous high.
+
+The cushion above the drawdown floor is
+\begin{align}
+C_t := \ddDiscWealth_t-\ddFloorFrac \ddHwm_t
+\end{align}
+The constraint says \(C_t\ge 0\). At the drawdown floor, \(C_t=0\). At a new high-water mark, \(\ddDiscWealth_t=\ddHwm_t\), so \(C_t=\ddMaxLoss \ddHwm_t\).
+
+\subsection{Objective}\label{dd:sec:objective}
+
+The log-growth version of the Grossman--Zhou problem is
+\begin{align}
+\sup_{\psi}
+\liminf_{T\to\infty}\frac{1}{T}\E\left[\log \ddDiscWealth_T\right]
+\end{align}
+subject to
+\begin{align}
+\ddDiscWealth_t \ge \ddFloorFrac \ddHwm_t
+\qquad\text{almost surely, for every }t\ge 0
+\end{align}
+
+The supremum is over predictable trading rules that keep wealth positive and satisfy the drawdown constraint. This section does not dwell on the technical admissibility conditions; in the Black--Scholes case, the policy displayed below is admissible and attains the value. The drawdown constraint is pathwise. It must hold on every realized path, which is a stronger requirement than a penalty on drawdowns or a limit on expected shortfall or variance.
+
+\Needspace{12\baselineskip}
+\subsection{Optimal policy}\label{dd:sec:policy}
+
+\begin{redbox}[Optimal Grossman--Zhou policy]
+At each time $t$, set the dollar exposure to the risky strategy to
+\begin{align}\label{dd:eq:optimal-policy}
+\psi_t^*
+=\frac{\mu}{\sigma^2}
+\left(\ddDiscWealth_t-\ddFloorFrac \ddHwm_t\right)
+\end{align}
+Here, $\psi_t^*$ is the optimal dollar exposure; $\mu$ is the strategy's
+expected excess return and $\sigma$ is its volatility, measured over the
+same horizon; $\ddDiscWealth_t$ is current portfolio capital; and $\ddHwm_t$ is
+its high-water mark.  The maximum permitted drawdown is $\ddMaxLoss$ (for
+example, $\ddMaxLoss=20\%$), so $\ddFloorFrac:=1-\ddMaxLoss$ and
+$\ddFloorFrac\ddHwm_t$ is the dollar stop-loss floor.  Thus
+$\ddDiscWealth_t-\ddFloorFrac\ddHwm_t$ is the remaining dollar cushion before the
+limit is reached: apply the Kelly multiplier $\mu/\sigma^2$ to that cushion,
+and hold zero risk when the cushion is zero.
+\end{redbox}
+
+Equivalently, the optimal dollar volatility is
+\begin{align}\label{dd:eq:optimal-dollar-volatility}
+\nu_t^*
+:=\sigma\psi_t^*
+=\ddSharpe\left(\ddDiscWealth_t-\ddFloorFrac\ddHwm_t\right)
+\end{align}
+
+The rule has the form of CPPI, in which exposure is a multiple of the cushion above a floor. In CPPI the multiple is chosen by the user. Here it is the log-optimal Kelly multiplier \(\mu/\sigma^2\), inherited from the unconstrained auxiliary problem of Section~\ref{dd:app:optimal-policy}.
+
+The risky fraction of current wealth is
+\begin{yellowboxedequation}
+w_t^*
+:=\frac{\psi_t^*}{\ddDiscWealth_t}
+= \frac{\mu}{\sigma^2}
+\left(1-\frac{\ddFloorFrac \ddHwm_t}{\ddDiscWealth_t}\right)
+\end{yellowboxedequation}
+If
+\begin{align}
+R_t:=\frac{\ddDiscWealth_t}{\ddHwm_t}\in[\ddFloorFrac,1]
+\end{align}
+then
+\begin{align}
+w_t^*
+=\frac{\mu}{\sigma^2}
+\left(1-\frac{\ddFloorFrac}{R_t}\right)
+\end{align}
+At the two ends of the admissible range,
+\begin{align}
+R_t=\ddFloorFrac
+&\quad\Rightarrow\quad w_t^*=0\\
+R_t=1
+&\quad\Rightarrow\quad w_t^*=\ddMaxLoss\frac{\mu}{\sigma^2}
+\end{align}
+The investor goes flat at the floor and takes at most the fraction \(\ddMaxLoss\) of the unconstrained Kelly allocation at a high-water mark. The continuous-time derivation uses the Grossman--Zhou/Azema--Yor transform and is given in Section~\ref{dd:app:proof-sketches}.
+
+Writing current drawdown as \(d_t:=1-R_t\), the normalized policy is
+\begin{align}
+\frac{w_t^*}{w^K}
+=\frac{\ddMaxLoss-d_t}{1-d_t}
+\qquad
+0\le d_t\le\ddMaxLoss
+\end{align}
+Figure~\ref{dd:fig:policy-vs-drawdown} plots this rule for \(\ddMaxLoss=20\%\).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.82\textwidth,
+height=0.42\textwidth,
+xlabel={Current drawdown \(d=1-\ddDiscWealth_t/\ddHwm_t\)},
+ylabel={Fraction of Kelly \(w^*/w^K\)},
+xticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+yticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+xmin=0,xmax=0.2,
+ymin=0,ymax=0.22,
+xtick={0,0.05,0.10,0.15,0.20},
+ytick={0,0.05,0.10,0.15,0.20},
+grid=both]
+\addplot+[line width=0.65pt,mark=none,domain=0:0.2,samples=101]
+{(0.2-x)/(1-x)};
+\end{axis}
+\end{tikzpicture}
+\caption{Optimal risky fraction as a function of current drawdown, normalized by the unconstrained Kelly fraction \(w^K=\mu/\sigma^2\). The chart uses \(\ddMaxLoss=20\%\).}
+\label{dd:fig:policy-vs-drawdown}
+\end{figure}
+
+\iffalse
+The continuous-time formula is easiest to understand by first looking at a one-step binomial model. Let dates be \(n=0,1,\ldots,N\), let the risk-free return be zero, and let the one-period excess return be
+\begin{align}
+\zeta_{n+1}
+=
+\begin{cases}
+u, & \text{with probability }p\\
+d, & \text{with probability }1-p
+\end{cases}
+\qquad
+u>0>d
+\end{align}
+If \(\psi_n\) dollars are invested in the risky asset, then
+\begin{align}
+x_{n+1}=x_n+\psi_n\zeta_{n+1}
+\end{align}
+Let \(m_n\) be the running maximum and define the discrete-time cushion
+\begin{align}
+c_n:=x_n-\ddFloorFrac m_n
+\end{align}
+The drawdown floor is \(x_n\ge\ddFloorFrac m_n\), so \(c_n\) is the amount of wealth that can absorb losses before the floor is hit.
+
+\paragraph{The pathwise constraint.}
+In the binomial model, a long risky position can violate the floor only on the down branch. To survive that branch,
+\begin{align}
+x_n+\psi_n d\ge\ddFloorFrac m_n
+\end{align}
+Equivalently,
+\begin{align}
+0\le\psi_n\le\frac{c_n}{-d}
+\end{align}
+So the natural control is not the fraction of total wealth. It is the multiple of cushion:
+\begin{align}
+\psi_n=\eta_n c_n
+\qquad
+0\le\eta_n\le-\frac1d
+\end{align}
+If the down move is one loss unit,
+\begin{align}
+d=-\frac1\ell
+\qquad
+\ell\in\mathbb N
+\end{align}
+then the admissible cushion multiplier is simply \(0\le\eta_n\le\ell\). In this section \(L\) already denotes the maximum tolerated drawdown fraction, so I write the integer loss budget as \(\ell\). In a purely discrete-time exposition one could call this integer \(L\).
+
+\paragraph{Kelly on the cushion.}
+Now optimize the next-step log of the cushion:
+\begin{align}
+\max_{0\le\eta\le-1/d}
+\left\{
+p\log(1+\eta u)
++(1-p)\log(1+\eta d)
+\right\}
+\end{align}
+This is the ordinary one-period Kelly problem, but applied to the cushion \(c_n\), not to total wealth \(x_n\). The first-order condition for the unconstrained interior solution is
+\begin{align}
+p\frac{u}{1+\eta u}
++(1-p)\frac{d}{1+\eta d}
+=0
+\end{align}
+Multiplying through gives
+\begin{align}
+pu+(1-p)d+\eta ud=0
+\end{align}
+Thus the unconstrained binomial Kelly multiplier on the cushion is
+\begin{align}
+\eta_K
+=
+-\frac{pu+(1-p)d}{ud}
+\end{align}
+After imposing the floor constraint, the exact one-step binomial rule is the clipped cushion rule
+\begin{yellowboxedequation}
+\psi_n^*
+=
+\left[
+-\frac{pu+(1-p)d}{ud}
+\right]_{0}^{-1/d}
+\left(x_n-\ddFloorFrac m_n\right)
+\end{yellowboxedequation}
+where \([a]_0^b:=\min\{\max\{a,0\},b\}\). In the integer-loss version \(d=-1/\ell\),
+\begin{align}
+\psi_n^*
+=
+\left[
+\ell\bigl(pu+(1-p)d\bigr)/u
+\right]_{0}^{\ell}
+\left(x_n-\ddFloorFrac m_n\right)
+\end{align}
+
+\paragraph{The exact tree problem.}
+The preceding calculation is local and one-period. The exact finite-horizon binomial problem is still elementary: solve backward on the tree using the drawdown ratio \(r_n=x_n/m_n\) and the scaled position \(\varphi_n=\psi_n/m_n\). If \(j_n(r)\) is the value after removing the scale term \(\log m_n\), then
+\begin{align}
+j_n(r)
+=
+\max_{0\le\varphi\le (r-\ddFloorFrac)/(-d)}
+\Bigg\{
+&p\left[
+\log\left(1\vee(r+\varphi u)\right)
++j_{n+1}\left(
+\frac{r+\varphi u}{1\vee(r+\varphi u)}
+\right)
+\right]\\
+&+(1-p)\left[
+\log(r+\varphi d)
++j_{n+1}(r+\varphi d)
+\right]
+\Bigg\}
+\end{align}
+with terminal condition \(j_N(r)=\log r\). This recursion is the honest discrete-time solution. It is useful conceptually because it shows exactly where the high-water mark enters. The simple cushion rule below is the small-step limit of this tree problem.
+
+\paragraph{Continuous-time limit.}
+Under the usual moment-matched diffusion scaling,
+\begin{align}
+pu_\Delta+(1-p)d_\Delta
+=\mu\Delta+o(\Delta)
+\qquad
+u_\Delta d_\Delta
+=-\sigma^2\Delta+o(\Delta)
+\end{align}
+so the unclipped multiplier satisfies
+\begin{align}
+\eta_K=\frac{\mu}{\sigma^2}+o(1)
+\end{align}
+The clipping bound \(-1/d_\Delta\) diverges as the time step goes to zero, so it becomes inactive for any fixed Kelly multiplier. The binomial rule therefore converges to the Grossman--Zhou continuous-time policy:
+
+\begin{redbox}[title=Optimal Grossman--Zhou policy]
+The optimal dollar position is
+\begin{align}
+%\boxed{
+\psi_t^* = \frac{\mu}{\sigma^2}
+\left(\ddDiscWealth_t-\ddFloorFrac \ddHwm_t\right)
+%}
+\end{align}
+or, as a volatility, \(\nu_t^*=\sigma\psi_t^*=\ddSharpe\left(\ddDiscWealth_t-\ddFloorFrac\ddHwm_t\right)\): the optimal dollar volatility is the Sharpe ratio times the cushion.
+\end{redbox}
+
+This is a CPPI-looking formula, but here the multiplier is not chosen by rule of thumb. It is the Kelly multiplier \(\mu/\sigma^2\), and it is applied to the only wealth that can be put at risk without violating the hard floor: the cushion \(\ddDiscWealth_t-\ddFloorFrac\ddHwm_t\). The continuous-time proof uses the Azema--Yor/Grossman--Zhou transform and is sketched in Section~\ref{dd:app:proof-sketches}.
+
+The risky fraction of current wealth is therefore
+
+\begin{yellowboxedequation}
+w_t^*
+:=\frac{\psi_t^*}{\ddDiscWealth_t}
+= \frac{\mu}{\sigma^2}
+\left(1-\frac{\ddFloorFrac \ddHwm_t}{\ddDiscWealth_t}\right)
+\end{yellowboxedequation}
+If
+\begin{align}
+R_t := \frac{\ddDiscWealth_t}{\ddHwm_t}\in[\ddFloorFrac,1]
+\end{align}
+then
+\begin{align}
+w_t^*=\frac{\mu}{\sigma^2}
+\left(1-\frac{\ddFloorFrac}{R_t}\right)
+\end{align}
+
+This has the right boundary behavior:
+\begin{align}
+R_t=\ddFloorFrac
+&\quad\Rightarrow\quad w_t^*=0 \\
+R_t=1
+&\quad\Rightarrow\quad w_t^*=\frac{\mu}{\sigma^2}\ddMaxLoss
+\end{align}
+So the investor goes flat at the floor and takes at most the fraction \(\ddMaxLoss\) of the unconstrained Kelly allocation at a high-water mark.
+
+\fi
+\subsection{Long-run growth rate}
+
+The unconstrained benchmark from Section~\ref{dd:sec:benchmark} has log-growth rate
+\begin{align}
+g_{\mathrm{Kelly}} = \frac{1}{2}\ddSharpe^2
+\end{align}
+Under the drawdown constraint, the optimal long-run log-growth rate is
+\begin{redbox}[Growth cost of the drawdown constraint]
+\begin{align}\label{dd:eq:growth}
+g^* = \ddMaxLoss\frac{\ddSharpe^2}{2}
+= \ddMaxLoss\frac{\mu^2}{2\sigma^2}
+\end{align}
+Only the fraction \(\ddMaxLoss\) of the unconstrained Kelly growth premium survives the hard drawdown constraint.
+\end{redbox}
+
+The two limiting cases are
+\begin{align}
+\ddMaxLoss=0 &\quad\Rightarrow\quad g^*=0 \\
+\ddMaxLoss=1 &\quad\Rightarrow\quad g^*=\frac{\mu^2}{2\sigma^2}
+\end{align}
+With no allowed drawdown, the investor stops trading. With no drawdown constraint, the investor recovers unconstrained Kelly.
+
+\subsection{Volatility under the optimal policy}\label{dd:sec:volatility}
+
+\begin{redbox}[Instantaneous log-volatility]
+The instantaneous log-volatility is
+\begin{align}
+\sigma_{\log,t}
+= \sigma w_t^*
+= \ddSharpe\left(1-\frac{\ddFloorFrac}{R_t}\right)
+\end{align}
+Therefore
+\begin{align}
+0\le \sigma_{\log,t}\le \ddMaxLoss\ddSharpe
+\end{align}
+The maximum instantaneous log-volatility occurs at a high-water mark.
+\end{redbox}
+
+In terms of current drawdown \(d_t=1-R_t\),
+\begin{align}
+\frac{\sigma_{\log,t}}{\ddSharpe}
+=\frac{\ddMaxLoss-d_t}{1-d_t}
+\qquad
+0\le d_t\le\ddMaxLoss
+\end{align}
+Figure~\ref{dd:fig:volatility-vs-drawdown} plots the normalized instantaneous volatility for \(\ddMaxLoss=20\%\).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.82\textwidth,
+height=0.42\textwidth,
+xlabel={Current drawdown \(d=1-\ddDiscWealth_t/\ddHwm_t\)},
+ylabel={Normalized log-volatility \(\sigma_{\log}/\ddSharpe\)},
+xticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+yticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+xmin=0,xmax=0.2,
+ymin=0,ymax=0.22,
+xtick={0,0.05,0.10,0.15,0.20},
+ytick={0,0.05,0.10,0.15,0.20},
+grid=both]
+\addplot+[line width=0.65pt,mark=none,domain=0:0.2,samples=101]
+{(0.2-x)/(1-x)};
+\end{axis}
+\end{tikzpicture}
+\caption{Instantaneous log-volatility under the optimal policy, normalized by the asset Sharpe ratio \(\ddSharpe\). The chart uses \(\ddMaxLoss=20\%\).}
+\label{dd:fig:volatility-vs-drawdown}
+\end{figure}
+
+In the constant-coefficient one-stock model, an occupation-time average can be computed explicitly. Define
+\begin{align}
+\overline{\sigma}_{\log}^2
+:= \lim_{T\to\infty}\frac{1}{T}\int_0^T \sigma_{\log,t}^2\dd t
+\end{align}
+The square root $\overline{\sigma}_{\log}$ is the root-mean-square instantaneous log-volatility. Its square determines the long-run rate of realized quadratic variation:
+\begin{yellowboxedequation}
+\overline{\sigma}_{\log}^2
+= \ddSharpe^2
+\left[
+2-\ddMaxLoss
+-\frac{2(1-\ddMaxLoss)}{\ddMaxLoss}
+\log\left(\frac{1}{1-\ddMaxLoss}\right)
+\right]
+\end{yellowboxedequation}
+For small \(\ddMaxLoss\),
+\begin{align}
+\overline{\sigma}_{\log}
+\sim \frac{\ddSharpe\ddMaxLoss}{\sqrt{3}}
+\end{align}
+The ordinary return Sharpe ratio is the arithmetic mean excess return divided by arithmetic-return volatility. As derived from the occupation calculation in Section~\ref{dd:app:occupation-time}, for \(0<\ddMaxLoss<1\),
+\begin{yellowboxedequation}\label{dd:eq:return-sharpe}
+\mathrm{SR}_{\mathrm{ret}}(\ddMaxLoss)
+=
+\ddSharpe
+\frac{
+1-\dfrac{1-\ddMaxLoss}{\ddMaxLoss}
+\log\left(\dfrac{1}{1-\ddMaxLoss}\right)
+}{
+\sqrt{
+2-\ddMaxLoss
+-\dfrac{2(1-\ddMaxLoss)}{\ddMaxLoss}
+\log\left(\dfrac{1}{1-\ddMaxLoss}\right)
+}
+}
+\end{yellowboxedequation}
+The endpoint limits are
+\begin{align}
+\lim_{\ddMaxLoss\downarrow0}
+\mathrm{SR}_{\mathrm{ret}}(\ddMaxLoss)
+=\frac{\sqrt3}{2}\ddSharpe
+\qquad
+\mathrm{SR}_{\mathrm{ret}}(1)=\ddSharpe
+\end{align}
+For the frictionless, constant-parameter model, the long-run ratio therefore satisfies
+\begin{equation}\label{dd:eq:return-sharpe-bound}
+\frac{\sqrt3}{2}
+\le \frac{\mathrm{SR}_{\mathrm{ret}}(\ddMaxLoss)}{\ddSharpe}
+\le 1,\qquad 0<\ddMaxLoss\le1.
+\end{equation}
+The lower endpoint is a limit as $\ddMaxLoss\downarrow0$; at zero allowed drawdown the portfolio is flat and its Sharpe ratio is undefined.
+
+Thus the ordinary return Sharpe is an increasing function of the allowed drawdown. A tight drawdown rule gives a normalized Sharpe near \(\sqrt3/2\), while the unconstrained Kelly limit gives \(1\). Drawdown control therefore protects the path at the cost of lower growth and of an ordinary return Sharpe below the unconstrained Kelly Sharpe.
+
+\begin{redbox}[The log-return Sharpe ratio]
+For a dynamic wealth process
+\begin{align}
+\frac{\dd\ddDiscWealth_t}{\ddDiscWealth_t}
+=b_t\,\dd t+s_t\,\dd W_t
+\end{align}
+write \(\langle f\rangle:=\lim_{T\to\infty}\frac1T\int_0^T f_t\,\dd t\) for the long-run occupation average. The ordinary return Sharpe and the log-return Sharpe are
+\begin{align}
+\mathrm{SR}_{\mathrm{ret}}
+&:=
+\frac{\left\langle b\right\rangle}
+{\sqrt{\left\langle s^2\right\rangle}}\\
+\mathrm{SR}_{\log}
+&:=
+\frac{\left\langle b-\frac12s^2\right\rangle}
+{\sqrt{\left\langle s^2\right\rangle}}
+\end{align}
+Thus, for the same policy,
+\begin{align}
+\mathrm{SR}_{\log}
+=
+\mathrm{SR}_{\mathrm{ret}}
+-\frac12\sqrt{\left\langle s^2\right\rangle}
+\end{align}
+The denominator is the same. The numerator differs because the log-return Sharpe subtracts the Ito compounding drag.
+
+For the Grossman--Zhou policy,
+\begin{align}
+\mathrm{SR}_{\log}(\ddMaxLoss)
+=
+\ddSharpe
+\frac{\ddMaxLoss/2}{
+\sqrt{
+2-\ddMaxLoss
+-\dfrac{2(1-\ddMaxLoss)}{\ddMaxLoss}
+\log\left(\dfrac{1}{1-\ddMaxLoss}\right)
+}
+}
+\end{align}
+\begin{itemize}
+\item Its numerator is the long-run log-growth rate, so it counts variance drag as a cost.
+\item For a dynamic strategy, it uses occupation averages under the policy actually followed, so it reflects the time spent near the floor and at high or low exposure.
+\item It is not invariant to leverage. Scaling up a fixed strategy leaves \(\mathrm{SR}_{\mathrm{ret}}\) unchanged but lowers \(\mathrm{SR}_{\log}\) through the term \(\frac12\sqrt{\langle s^2\rangle}\).
+\item It should not be maximized over leverage. If leverage can be freely shrunk, maximizing \(\mathrm{SR}_{\log}\) can favor nearly flat portfolios. The Kelly objective is growth \(g=\langle b-\frac12s^2\rangle\).
+\item It is suited to reporting when mandate, margin, drawdown, or risk-budget constraints already fix the scale of the strategy.
+\item It is suited to comparing drawdown control, volatility targeting, stop-out rules, and other state-dependent policies at a common risk budget.
+\end{itemize}
+\end{redbox}
+
+For the Grossman--Zhou family, the log-return Sharpe has the opposite monotonicity from the ordinary return Sharpe: it falls from \(\sqrt3\,\ddSharpe/2\) as \(\ddMaxLoss\downarrow0\) to \(\ddSharpe/2\) at \(\ddMaxLoss=1\). By the identity in the box, the two differ by the variance drag \(\frac12\sqrt{\langle s^2\rangle}\), which rises with the allowed drawdown faster than the ordinary return Sharpe does. Section~\ref{dd:app:return-vs-log-sharpe} derives both formulas, plots the declining log-return Sharpe, and checks the monotonicity by simulation.
+
+\pgfplotstableread{
+L Ratio
+0.0000 0.866025
+0.0100 0.866749
+0.0200 0.867478
+0.0300 0.868212
+0.0400 0.868950
+0.0500 0.869694
+0.0600 0.870442
+0.0700 0.871196
+0.0800 0.871955
+0.0900 0.872719
+0.1000 0.873489
+0.1100 0.874264
+0.1200 0.875044
+0.1300 0.875831
+0.1400 0.876622
+0.1500 0.877420
+0.1600 0.878224
+0.1700 0.879033
+0.1800 0.879849
+0.1900 0.880671
+0.2000 0.881500
+0.2100 0.882334
+0.2200 0.883176
+0.2300 0.884024
+0.2400 0.884878
+0.2500 0.885740
+0.2600 0.886609
+0.2700 0.887485
+0.2800 0.888368
+0.2900 0.889259
+0.3000 0.890157
+0.3100 0.891063
+0.3200 0.891977
+0.3300 0.892899
+0.3400 0.893830
+0.3500 0.894768
+0.3600 0.895716
+0.3700 0.896672
+0.3800 0.897637
+0.3900 0.898611
+0.4000 0.899595
+0.4100 0.900588
+0.4200 0.901591
+0.4300 0.902603
+0.4400 0.903627
+0.4500 0.904660
+0.4600 0.905705
+0.4700 0.906760
+0.4800 0.907827
+0.4900 0.908905
+0.5000 0.909995
+0.5100 0.911098
+0.5200 0.912212
+0.5300 0.913340
+0.5400 0.914481
+0.5500 0.915636
+0.5600 0.916804
+0.5700 0.917987
+0.5800 0.919185
+0.5900 0.920398
+0.6000 0.921627
+0.6100 0.922872
+0.6200 0.924134
+0.6300 0.925413
+0.6400 0.926711
+0.6500 0.928027
+0.6600 0.929362
+0.6700 0.930717
+0.6800 0.932092
+0.6900 0.933490
+0.7000 0.934909
+0.7100 0.936352
+0.7200 0.937820
+0.7300 0.939312
+0.7400 0.940831
+0.7500 0.942378
+0.7600 0.943953
+0.7700 0.945559
+0.7800 0.947197
+0.7900 0.948869
+0.8000 0.950576
+0.8100 0.952321
+0.8200 0.954106
+0.8300 0.955933
+0.8400 0.957805
+0.8500 0.959726
+0.8600 0.961698
+0.8700 0.963727
+0.8800 0.965815
+0.8900 0.967970
+0.9000 0.970197
+0.9100 0.972504
+0.9200 0.974899
+0.9300 0.977393
+0.9400 0.980002
+0.9500 0.982741
+0.9600 0.985636
+0.9700 0.988721
+0.9800 0.992049
+0.9900 0.995718
+1.0000 1.000000
+}\ddReturnSharpeTable
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.82\textwidth,
+height=0.42\textwidth,
+xlabel={Maximum allowed drawdown \(\ddMaxLoss\)},
+ylabel={\(\mathrm{SR}_{\mathrm{ret}}(\ddMaxLoss)/\ddSharpe\)},
+xticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+xmin=0,xmax=1,
+xtick={0,0.2,0.4,0.6,0.8,1.0},
+ymin=0.84,ymax=1.02,
+grid=both]
+\addplot+[line width=0.45pt,mark=none] table[x=L,y=Ratio] {\ddReturnSharpeTable};
+\end{axis}
+\end{tikzpicture}
+\caption{The normalized ordinary return Sharpe ratio \(\mathrm{SR}_{\mathrm{ret}}(\ddMaxLoss)/\ddSharpe\) as a function of the maximum allowed drawdown \(\ddMaxLoss\). It increases from \(\sqrt3/2\) at \(\ddMaxLoss\to0\) to \(1\) at \(\ddMaxLoss=1\), where it matches the unconstrained Kelly return Sharpe.}
+\label{dd:fig:return-sharpe-ratio}
+\end{figure}
+\subsection{Stationary Distribution Under the Optimal Policy}\label{dd:sec:stationary}
+
+The optimal policy is easier to understand if we separate the state variable from
+the allocation induced by that state. Let
+\begin{align}
+R_t:=\frac{\ddDiscWealth_t}{\ddHwm_t}
+\qquad
+Q_t:=\frac{R_t-\ddFloorFrac}{\ddMaxLoss}
+\qquad
+\ddFloorFrac=1-\ddMaxLoss
+\end{align}
+Here \(R_t\) is current wealth as a fraction of the current high-water mark, and
+\(Q_t\in(0,1]\) rescales the allowed drawdown interval to the unit interval.
+The occupation-time calculation in Section~\ref{dd:app:occupation-time} shows
+that, under the Grossman--Zhou policy,
+\[
+Q_t
+\quad\text{has stationary density}\quad
+1\text{ on }(0,1)
+\]
+Thus
+\begin{align}
+R_t=\ddFloorFrac+\ddMaxLoss Q_t
+\qquad
+D_t:=1-R_t=\ddMaxLoss(1-Q_t)
+\end{align}
+has a uniform stationary distribution on \((\ddFloorFrac,1)\) for \(R_t\), or
+equivalently on \((0,\ddMaxLoss)\) for the current percentage drawdown \(D_t\).
+The drawdown state is therefore uniform, with zero skewness. Skewness enters
+through the nonlinear map from the state to the allocation.
+
+The optimal risky fraction, measured in units of the unconstrained Kelly
+fraction, is
+\begin{align}
+A_t
+:=\frac{\text{Grossman--Zhou risky fraction}}{\text{Kelly risky fraction}}
+=1-\frac{\ddFloorFrac}{R_t}
+=\frac{\ddMaxLoss Q_t}{\ddFloorFrac+\ddMaxLoss Q_t}
+\end{align}
+The complementary term
+\begin{align}
+B_t:=1-A_t=\frac{\ddFloorFrac}{R_t}
+\end{align}
+is the ``floor pressure'' or de-risking multiplier. It vanishes in the
+unconstrained Kelly limit (\(\ddFloorFrac=0\)) and takes values in \([\ddFloorFrac,1]\) otherwise. Since
+\(Q_t\) is uniform, for \(0<\ddMaxLoss<1\)
+\begin{align}
+\mathbb P(A_t\le a)
+=\frac{\ddFloorFrac a}{\ddMaxLoss(1-a)}
+\qquad
+0\le a\le \ddMaxLoss
+\end{align}
+and therefore
+\begin{align}
+f_A(a)=\frac{\ddFloorFrac}{\ddMaxLoss(1-a)^2}
+\qquad
+0<a<\ddMaxLoss
+\end{align}
+The distribution of \(A_t\) is bounded above by \(\ddMaxLoss\), and its density
+increases toward that upper bound. The allocation multiplier is left-skewed. The
+floor pressure \(B_t=1-A_t\) is the same distribution reflected around \(1/2\),
+so it has positive skewness. The skewness is unrelated to the level of \(B_t\).
+Since \(B_t\in[1-\ddMaxLoss,1]\), a tight drawdown limit keeps floor pressure
+high throughout the state space. For example, \(\ddMaxLoss=20\%\) implies
+\(B_t\geq0.8\).
+
+The first three raw moments of \(A_t\) are
+\begin{align}
+m_1
+&=1-\frac{\ddFloorFrac}{\ddMaxLoss}\log\left(\frac{1}{\ddFloorFrac}\right)\\
+m_2
+&=2-\ddMaxLoss
+-\frac{2\ddFloorFrac}{\ddMaxLoss}
+\log\left(\frac{1}{\ddFloorFrac}\right)\\
+m_3
+&=\frac{
+1+\frac32\ddFloorFrac-3\ddFloorFrac^2+\frac12\ddFloorFrac^3
+-3\ddFloorFrac\log(1/\ddFloorFrac)
+}{\ddMaxLoss}
+\end{align}
+Equivalently, and more compactly,
+\begin{align}
+m_k
+=\frac{1}{\ddMaxLoss}
+\int_{\ddFloorFrac}^{1}
+\left(1-\frac{\ddFloorFrac}{r}\right)^k\dd r
+\end{align}
+for \(k=1,2,3\). The allocation skewness is
+\begin{align}
+\gamma_A(\ddMaxLoss)
+=
+\frac{m_3-3m_1m_2+2m_1^3}
+{(m_2-m_1^2)^{3/2}}
+\end{align}
+and the floor-pressure skewness is
+\begin{align}
+\gamma_B(\ddMaxLoss)=-\gamma_A(\ddMaxLoss)
+\end{align}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\(\ddMaxLoss\) & \(\E[A_t]\) & \(\operatorname{sd}(A_t)\) & \(\gamma_A\) & \(\gamma_B\) \\
+\midrule
+\(5\%\)  & \(0.025\) & \(0.014\) & \(-0.036\) & \(0.036\) \\
+\(10\%\) & \(0.052\) & \(0.029\) & \(-0.073\) & \(0.073\) \\
+\(20\%\) & \(0.107\) & \(0.058\) & \(-0.155\) & \(0.155\) \\
+\(40\%\) & \(0.234\) & \(0.113\) & \(-0.356\) & \(0.356\) \\
+\(60\%\) & \(0.389\) & \(0.164\) & \(-0.649\) & \(0.649\) \\
+\(80\%\) & \(0.598\) & \(0.195\) & \(-1.191\) & \(1.191\) \\
+\bottomrule
+\end{tabular}
+\caption{Stationary moments of the Grossman--Zhou allocation multiplier \(A_t\) and the floor-pressure multiplier \(B_t=1-A_t\). The drawdown state \(D_t\) is uniform on \((0,\ddMaxLoss)\), so its skewness is zero. The floor-pressure term has positive skewness; its absolute level depends on \(\ddMaxLoss\). The values are calculated from the moment formulas above.}
+\label{dd:tab:stationary-policy-moments}
+\end{table}
+
+The no-stop-loss policy is the limiting Kelly policy. There is no stationary
+wealth distribution, because wealth grows and diffuses forever. There is,
+however, a stationary drawdown ratio for the auxiliary Kelly wealth:
+\(Q_t=V_t/\overline V_t\) is again uniform on \((0,1)\), so the unconstrained
+Kelly drawdown \(1-Q_t\) is uniform on \((0,1)\). Under Grossman--Zhou the
+drawdown occupation measure keeps this uniform shape. The constraint compresses
+the admissible drawdown interval from \((0,1)\) to \((0,\ddMaxLoss)\), and then
+maps that uniform state nonlinearly into the risky allocation. Without the
+stop-loss, \(A_t\equiv1\) and \(B_t\equiv0\). With the stop-loss, \(A_t\) is
+random and left-skewed, while the risk-control term \(B_t\) is random and
+positively skewed.
+
+\subsection{Expected Time to Recover}\label{dd:sec:recovery}
+
+Fix the current high-water mark at \(M\), and suppose the current percentage
+drawdown is \(D\in(0,\ddMaxLoss)\). Thus current wealth and the cushion above the
+drawdown floor are
+\begin{align}
+\ddDiscWealth_0=(1-D)M
+\qquad
+C_0:=\ddDiscWealth_0-\ddFloorFrac M=(\ddMaxLoss-D)M.
+\end{align}
+Let
+\begin{align}
+\tau_{\rm rec}:=\inf\{t\geq0:\ddDiscWealth_t=M\}
+\end{align}
+be the first time wealth regains the existing high-water mark. Before
+\(\tau_{\rm rec}\), both the high-water mark and the floor \(\ddFloorFrac M\) are
+fixed. Under the optimal Grossman--Zhou policy,
+\begin{align}
+\psi_t^*=\frac{\mu}{\sigma^2}C_t,
+\end{align}
+so the cushion satisfies
+\begin{align}
+\frac{\dd C_t}{C_t}
+&=\ddSharpe^2\dd t+\ddSharpe\dd W_t,\\
+\dd\log C_t
+&=\frac{\ddSharpe^2}{2}\dd t+\ddSharpe\dd W_t.
+\end{align}
+Recovery occurs when the cushion rises from \((\ddMaxLoss-D)M\) to \(\ddMaxLoss M\).
+The log-cushion must therefore cross the level
+\begin{align}
+a(D,\ddMaxLoss)
+:=\log\left(\frac{\ddMaxLoss}{\ddMaxLoss-D}\right)
+=-\log\left(1-\frac{D}{\ddMaxLoss}\right).
+\end{align}
+A Brownian motion with drift \(\ddSharpe^2/2\) has mean first-passage time equal
+to the barrier divided by the drift. Hence
+\begin{redbox}[Expected time to regain the high-water mark]
+\begin{align}\label{dd:eq:recovery-time}
+\boxed{
+\E_D[\tau_{\rm rec}]
+=\frac{2}{\ddSharpe^2}
+\log\left(\frac{\ddMaxLoss}{\ddMaxLoss-D}\right)
+=-\frac{2}{\ddSharpe^2}
+\log\left(1-\frac{D}{\ddMaxLoss}\right)
+}
+\end{align}
+\end{redbox}
+If \(\ddSharpe\) is annualized, the answer is in years. The recovery time depends
+on \(D\) and \(\ddMaxLoss\) only through the fraction of the drawdown budget that
+has been used, \(D/\ddMaxLoss\). For a shallow drawdown,
+\begin{align}
+\E_D[\tau_{\rm rec}]
+\sim \frac{2D}{\ddSharpe^2\ddMaxLoss}
+\qquad\text{as }D/\ddMaxLoss\downarrow0.
+\end{align}
+It tends to zero as \(D\downarrow0\), and diverges as \(D\uparrow\ddMaxLoss\),
+because the optimal risky exposure vanishes at the drawdown floor.
+
+Consider a concrete example. A long/short equity portfolio usually has a ratio of annualized dollar volatility to GMV in the range 3\%--5\%. Consider a stop-loss policy that allows an additional dollar loss equal to a fraction $k$ of the portfolio's current dollar volatility. When that loss threshold is reached, the volatility budget is multiplied by $p\in(0,1)$, and the process repeats. Thus the pairs (dollar volatility, additional dollar loss budget) are $(\nu_0p^n,k\nu_0p^n)$. If the process can repeat indefinitely, the total dollar loss budget is
+\begin{align}
+B_{\mathrm{loss}}
+=\nu_0k\sum_{n=0}^{\infty}p^n
+=\frac{\nu_0k}{1-p}.
+\end{align}
+For $p=k=0.7$, this is $(7/3)\nu_0$. If $\nu_0/\mathrm{GMV}_0=0.04$, the total loss budget is $B_{\mathrm{loss}}/\mathrm{GMV}_0=(7/3)\times0.04\simeq9.3\%$ of initial GMV. This fraction uses GMV as its denominator; the model's drawdown fraction $\ddMaxLoss$ uses the high-water mark of discounted wealth. The two coincide only if those capital bases coincide.
+For \(\ddMaxLoss=8\%\), representative interior drawdowns give the following
+conditional expected recovery times.
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Current drawdown \(D\) & \(\ddSharpe=0.25\) & \(\ddSharpe=0.50\) & \(\ddSharpe=0.75\) & \(\ddSharpe=1.0\) \\
+\midrule
+\(1\%\) & 4.3 & 1.1 & 0.47 & 0.27 \\
+\(2\%\) & 9.2 & 2.3 & 1.0 & 0.58 \\
+\(3\%\) & 15 & 3.8 & 1.7 & 0.94 \\
+\(4\%\) & 22 & 5.5 & 2.5 & 1.4 \\
+\(5\%\) & 31 & 7.8 & 3.5 & 2.0 \\
+\bottomrule
+\end{tabular}
+\caption{Expected number of years to regain the existing high-water mark under the
+frictionless Grossman--Zhou policy, for maximum allowed drawdown
+\(\ddMaxLoss=8\%\) and annualized Sharpe ratio \(\ddSharpe=\mu/\sigma\).}
+\label{dd:tab:expected-recovery-time}
+\end{table}
+
+\subsection{Grossman--Zhou as Tail Risk Protection}\label{dd:sec:tailhedge}
+
+\begin{redbox}[A vanilla-option approximation]
+If the hedge must be implemented as a constant risky position plus bought puts, a useful single-option approximation is a rolling moderately out-of-the-money put initiated at each high-water mark. Deep out-of-the-money puts react too late, and very long-expiry puts have too little gamma. The calibration should match the Grossman--Zhou delta and gamma in the drawdown region where protection matters most. No approximation-error criterion is imposed here, so this construction is a local hedge rather than a proved best option portfolio.
+\end{redbox}
+
+Start at a high-water mark. Write
+\begin{align}
+\ddDiscWealth_0=\ddHwm_0=M
+\qquad
+F:=\ddFloorFrac M
+\qquad
+C_0:=\ddDiscWealth_0-F=\ddMaxLoss M
+\qquad
+\beta:=\frac{\mu}{\sigma^2}
+\end{align}
+While the high-water mark is fixed, the Grossman--Zhou risky dollar position is
+\begin{align}
+\psi_t^*=\beta C_t
+\qquad
+C_t:=\ddDiscWealth_t-F
+\end{align}
+If the discounted risky asset satisfies \(\dd S_t/S_t=\mu\dd t+\sigma\dd W_t\), the cushion follows
+\begin{align}
+\frac{\dd C_t}{C_t}
+=
+\beta\frac{\dd S_t}{S_t}
+\end{align}
+Therefore, over one drawdown episode,
+\begin{align}
+C_t
+=
+\ddMaxLoss M
+\left(\frac{S_t}{S_0}\right)^\beta
+\exp\left\{
+-\frac12\beta(\beta-1)\sigma^2 t
+\right\}
+\end{align}
+and the exact Grossman--Zhou share position is
+\begin{align}
+\Delta_t^{GZ}
+=\frac{\psi_t^*}{S_t}
+=\frac{\beta C_t}{S_t}
+\end{align}
+At the start of the drawdown, ignoring the deterministic Ito decay over short horizons, this is the power curve
+\begin{align}
+\Delta^{GZ}(S)
+=
+\frac{\beta C_0}{S_0}
+\left(\frac{S}{S_0}\right)^{\beta-1}
+\end{align}
+This curve is put-like only when \(\beta>1\). In that case, as \(S\) falls, the desired share position falls. If \(\beta=1\), the Grossman--Zhou exposure is already a constant share position during the drawdown episode. If \(\beta<1\), a long put has gamma of the wrong sign.
+
+Now approximate the Grossman--Zhou position by a constant share position \(q\) plus \(n\) bought European puts, each with strike \(K\) and maturity \(T_p\). In discounted Black--Scholes units, define
+\begin{align}
+d_1(S,K,T_p)
+:=
+\frac{\log(S/K)+\frac12\sigma^2T_p}{\sigma\sqrt{T_p}}
+\qquad
+d_2(S,K,T_p):=d_1(S,K,T_p)-\sigma\sqrt{T_p}
+\end{align}
+The put price is
+\begin{align}
+p(S,K,T_p)
+=
+K\Phi\!\left(-d_2(S,K,T_p)\right)
+-S\Phi\!\left(-d_1(S,K,T_p)\right)
+\end{align}
+so the approximate strategy has delta
+\begin{align}
+\Delta^{app}(S)
+=
+q-n\Phi\!\left(-d_1(S,K,T_p)\right)
+\end{align}
+
+Calibrate locally as follows. Choose the underlying asset's price drawdown \(d^\star\in(0,1)\) where the approximation should be most accurate, and write
+\begin{align}
+S^\star:=S_0(1-d^\star)
+\qquad
+z^\star:=1-d^\star
+\end{align}
+The price drawdown \(d^\star\) is distinct from the portfolio's wealth drawdown \(D\). Under the same short-horizon approximation, a price drawdown \(d^\star\) corresponds to portfolio drawdown
+\begin{align}
+D^\star=\ddMaxLoss\left[1-(1-d^\star)^\beta\right].
+\end{align}
+Thus, to calibrate at a specified portfolio drawdown \(D^\star\in(0,\ddMaxLoss)\), use \(d^\star=1-(1-D^\star/\ddMaxLoss)^{1/\beta}\).
+For a single put, center the option gamma near \(S^\star\). At a fixed target spot \(S^\star\), gamma is largest as a function of strike when \(d_1=0\), so set
+\begin{align}
+K
+=
+S^\star\exp\left\{\frac12\sigma^2T_p\right\}
+\approx S_0(1-d^\star)
+\end{align}
+A simple underlying-price calibration places \(d^\star\) between \(\ddMaxLoss/2\) and \(\ddMaxLoss\). These endpoints are a heuristic scale for price moves, not fractions of the portfolio's drawdown budget. Choosing \(d^\star\approx\ddMaxLoss\) gives a deeper out-of-the-money put and concentrates protection at larger price declines, but it misses the early Grossman--Zhou deleveraging. Choosing \(d^\star\approx\ddMaxLoss/2\) brings that response forward. Neither choice by itself guarantees the portfolio floor.
+
+The Grossman--Zhou gamma at the target point is
+\begin{align}
+\Gamma^{GZ}(S^\star)
+:=
+\frac{\partial \Delta^{GZ}}{\partial S}(S^\star)
+=
+\frac{\beta(\beta-1)C_0}{S_0^2}
+\left(z^\star\right)^{\beta-2}
+\end{align}
+while one put has gamma
+\begin{align}
+\Gamma^p(S^\star)
+=
+\frac{\varphi(d_1^\star)}
+{S^\star\sigma\sqrt{T_p}}
+\qquad
+d_1^\star:=d_1(S^\star,K,T_p)
+\end{align}
+Matching gamma gives the put notional
+\begin{align}
+n
+=
+\frac{\Gamma^{GZ}(S^\star)}{\Gamma^p(S^\star)}
+=
+\frac{\beta(\beta-1)C_0}{S_0}
+\frac{\sigma\sqrt{T_p}\left(z^\star\right)^{\beta-1}}
+{\varphi(d_1^\star)}
+\end{align}
+With the strike choice above, \(d_1^\star=0\). Finally choose the constant share position so the initial total delta equals the Grossman--Zhou delta at the high-water mark:
+\begin{align}
+q
+=
+\frac{\beta C_0}{S_0}
++n\Phi\!\left(-d_1(S_0,K,T_p)\right)
+\end{align}
+The put premium paid at the high-water mark is
+\begin{align}
+\Pi_0
+=
+n\,p(S_0,K,T_p)
+\end{align}
+and the remaining cash position is \(M-qS_0-\Pi_0\).
+
+The maturity \(T_p\) is a practical roll horizon; the Grossman--Zhou policy has no expiration date. A very short maturity gives high gamma but creates roll risk. A very long maturity gives low gamma, so matching the Grossman--Zhou slope requires excessive notional. A reasonable rule is to choose \(T_p\) so that \(\sigma\sqrt{T_p}\) is comparable to the underlying-price drawdown band being hedged. Another practical choice is the expected time between high-water-mark resets under a specified observation grid or reset threshold; continuous Brownian high-water marks do not provide separated reset dates by themselves. The position is then re-calibrated at those operational reset dates.
+
+A rolling put ladder extends the local approximation, with strikes spread across the underlying-price drawdown interval and notionals chosen to fit the Grossman--Zhou delta curve. The single-put formula above is the case of one strike.
+
+
+\subsection{Quadratic transaction costs}\label{dd:sec:quadcosts}
+
+The frictionless Grossman--Zhou rule jumps instantly to the cushion target. With quadratic transaction costs, that jump is no longer free. The current risky fraction becomes a state variable, because the investor must decide how fast to move from the current position toward the target. The formulas below are formal interior small-cost asymptotics. The tracking feedback alone does not enforce the hard floor pathwise; Section~\ref{dd:app:continuous-quadratic-cost} discusses the boundary restriction.
+
+Use a stylized, scale-free penalty on adjustments to the risky fraction, with
+\begin{align}
+\dd w_t=u_t\,\dd t
+\end{align}
+and
+\begin{align}
+\frac{\dd\ddDiscWealth_t}{\ddDiscWealth_t}
+=w_t(\mu\,\dd t+\sigma\,\dd W_t)
+-\frac{\kappa}{2}u_t^2\,\dd t
+\end{align}
+where \(w_t\) is the risky fraction and \(u_t\) is its adjustment rate. This penalizes changes in portfolio weight and is a stylized cost. In a self-financing model with costs on turnover, the risky weight would also change with asset returns when the investor does not trade. The frictionless target is
+\begin{align}
+y(r)
+:=\frac{\mu}{\sigma^2}
+\left(1-\frac{\ddFloorFrac}{r}\right)
+\qquad
+r:=\frac{\ddDiscWealth}{\ddHwm}\in[\ddFloorFrac,1]
+\end{align}
+
+For small \(\kappa\), the leading continuous-time policy is partial adjustment toward this target:
+\begin{redbox}[Quadratic costs: tracking rule]
+\begin{align}\label{dd:eq:cost-tracking-speed}
+\dd w_t
+=\lambda(R_t)\bigl(y(R_t)-w_t\bigr)\dd t
+\qquad
+\lambda(r)
+=\frac{\sigma}{\sqrt{\kappa}}
+\sqrt{\frac{r}{r-\ddFloorFrac}}
+\end{align}
+Large costs slow the adjustment; small costs make the policy track the cushion-Kelly target quickly.
+\end{redbox}
+The speed also depends on the state. The policy tracks faster near the floor, where a deviation from the target costs the most growth relative to the cost of trading (Section~\ref{dd:app:continuous-quadratic-cost}).
+
+The formal leading long-run growth loss is explicit:
+\begin{redbox}[Quadratic costs: leading growth loss]
+\begin{align}\label{dd:eq:cost-growth-loss}
+g_\kappa
+=g^*
+-\frac{\ddSharpe^4}{3\sigma}
+\ddFloorFrac\,\ddMaxLoss^{3/2}\sqrt\kappa
++o(\sqrt\kappa)
+\end{align}
+Quadratic costs reduce growth at order \(\sqrt\kappa\), not order \(\kappa\).
+\end{redbox}
+This square-root scaling is the same qualitative effect that appears in small-cost tracking and price-impact problems: as costs shrink, the optimal tracking band tightens, but the trading rate rises.
+
+For the ordinary return Sharpe, write
+\begin{align}
+A_1(\ddMaxLoss)
+&:=1-\frac{\ddFloorFrac}{\ddMaxLoss}\log\left(\frac1{\ddFloorFrac}\right)\\
+A_2(\ddMaxLoss)
+&:=2-\ddMaxLoss
+-\frac{2\ddFloorFrac}{\ddMaxLoss}\log\left(\frac1{\ddFloorFrac}\right)
+\end{align}
+The leading small-cost approximation is
+\begin{align}
+\widetilde{\mathrm{SR}}_{\mathrm{ret},\kappa}(\ddMaxLoss)
+=
+\frac{
+\ddSharpe^2A_1(\ddMaxLoss)
+-\left[B_g(\ddMaxLoss)-\frac12B_v(\ddMaxLoss)\right]\sqrt\kappa
+}{
+\sqrt{
+\ddSharpe^2A_2(\ddMaxLoss)+B_v(\ddMaxLoss)\sqrt\kappa
+}
+}
+\end{align}
+where
+\begin{align}
+B_g(\ddMaxLoss)
+&:=\frac{\ddSharpe^4}{3\sigma}\ddFloorFrac\ddMaxLoss^{3/2}\\
+B_v(\ddMaxLoss)
+&:=\frac{\ddSharpe^4}{7\sigma}\ddFloorFrac\ddMaxLoss^{5/2}
+\end{align}
+This formula is a local small-cost approximation and does not solve the two-state HJB exactly. Within the interior expansion, the envelope argument protects the growth coefficient \(B_g\) against the order-\(\sqrt\kappa\) perturbation of the occupation measure, so \(B_g\) is the formal leading term. A claim of global constrained optimality would also require an admissible boundary construction and control of its contribution. The variance correction \(B_v\sqrt\kappa\) has no such protection. It keeps the tracking-error variance but ignores the same-order shift in the occupation measure of \(R_t\), so the Sharpe approximation is heuristic even at that order. The continuous-time derivation is in Section~\ref{dd:app:continuous-quadratic-cost}; the Sharpe assembly and the plotted curves are in Section~\ref{dd:app:quadratic-cost-sharpe}.
+
+\iffalse
+The frictionless Grossman--Zhou rule resets the risky position instantly to the cushion target. With transaction costs, resetting is no longer free. A discrete-time model makes the new state variable obvious: the investor must remember the current risky fraction before deciding how far to rebalance.
+
+Use the same binomial excess return as in Section~\ref{dd:sec:policy}:
+\begin{align}
+\zeta_{n+1}
+=
+\begin{cases}
+u, & \text{with probability }p\\
+d, & \text{with probability }1-p
+\end{cases}
+\qquad
+u>0>d
+\end{align}
+Let \(r_n=x_n/m_n\) be the drawdown ratio and let \(w_n\) be the risky fraction before the rebalance at date \(n\). The investor chooses the new risky fraction \(v_n\). A scale-free quadratic trading cost is charged as a fraction of current wealth:
+\begin{align}
+K_\Delta(v_n,w_n)
+:=
+\frac{\gamma_\Delta}{2}(v_n-w_n)^2
+\end{align}
+To match the continuous-time convention in Section~\ref{dd:app:continuous-quadratic-cost}, take \(\gamma_\Delta=\kappa/\Delta\). For a purely discrete-time model, \(\gamma_\Delta\) can simply be treated as the cost parameter.
+
+\paragraph{State transition.}
+After paying the cost, the wealth ratio to the old high-water mark is
+\begin{align}
+\widetilde r_n
+:=
+r_n\exp\{-K_\Delta(v_n,w_n)\}
+\end{align}
+If the next excess return is \(z\in\{u,d\}\), then the pre-normalized post-return ratio is
+\begin{align}
+Y_z
+:=
+\widetilde r_n(1+v_n z)
+\end{align}
+The new high-water mark is \(m_{n+1}=m_n(1\vee Y_z)\), so the new drawdown ratio is
+\begin{align}
+r_{z}'
+=
+\frac{Y_z}{1\vee Y_z}
+\end{align}
+The risky fraction carried into the next date is
+\begin{align}
+w_z'
+=
+\frac{v_n(1+z)}{1+v_n z}
+\end{align}
+provided \(1+v_n z>0\).
+
+\paragraph{Admissibility.}
+The cost itself cannot push wealth through the floor, and neither return branch can push wealth through the floor. Thus the admissible set at state \((r,w)\) is
+\begin{align}
+\mathcal A_\Delta(r,w)
+:=
+\left\{
+v:
+r e^{-K_\Delta(v,w)}\ge\ddFloorFrac
+\quad
+Y_z\ge\ddFloorFrac(1\vee Y_z)
+\text{ for }z\in\{u,d\}
+\right\}
+\end{align}
+For long-only positions, add \(v\ge0\). In the simple case where only the down branch binds, this condition is the discrete analogue of ``do not lever the cushion so much that one step can breach the floor.''
+
+\paragraph{Exact binomial recursion.}
+The value function remains homogeneous in wealth:
+\begin{align}
+J_n(x,m,w)=\log m+j_n(r,w)
+\end{align}
+The exact finite-horizon recursion is
+\begin{align}
+j_n(r,w)
+=
+\max_{v\in\mathcal A_\Delta(r,w)}
+\Bigg\{
+&p\left[
+\log(1\vee Y_u)+j_{n+1}(r_u',w_u')
+\right]\\
+&+(1-p)\left[
+\log(1\vee Y_d)+j_{n+1}(r_d',w_d')
+\right]
+\Bigg\}
+\end{align}
+with terminal condition
+\begin{align}
+j_N(r,w)=\log r
+\end{align}
+This is the exact discrete-time quadratic-cost problem. Compared with the frictionless tree in Section~\ref{dd:sec:policy}, the state has gained one variable, \(w\). That is the whole economic effect of quadratic costs: the previous position matters.
+
+\paragraph{A usable local rule.}
+The exact recursion is easy to compute numerically, but it is not a closed-form policy. The local approximation is more transparent. Let
+\begin{align}
+\eta_K
+=
+-\frac{pu+(1-p)d}{ud}
+\end{align}
+be the one-step binomial Kelly multiplier on the cushion, and define the frictionless risky-fraction target
+\begin{align}
+y_\Delta(r)
+:=
+\left[\eta_K\right]_{0}^{-1/d}
+\frac{r-\ddFloorFrac}{r}
+\end{align}
+where \([a]_0^b:=\min\{\max\{a,0\},b\}\). Near this target, approximate the no-cost one-step value by a quadratic:
+\begin{align}
+\mathcal G_\Delta(r,v)
+\approx
+\mathcal G_\Delta(r,y_\Delta(r))
+-\frac12D_\Delta(r)\bigl(v-y_\Delta(r)\bigr)^2
+\end{align}
+where
+\begin{align}
+D_\Delta(r)
+:=
+-\partial_{vv}\mathcal G_\Delta(r,v)\big|_{v=y_\Delta(r)}
+\end{align}
+Adding the quadratic trading cost gives a scalar problem:
+\begin{align}
+\max_v
+\left\{
+-\frac12D_\Delta(r)\bigl(v-y_\Delta(r)\bigr)^2
+-\frac12\gamma_\Delta(v-w)^2
+\right\}
+\end{align}
+Before imposing the drawdown projection, the solution is the weighted average
+\begin{align}
+v^{\mathrm{pa}}(r,w)
+=
+\frac{D_\Delta(r)y_\Delta(r)+\gamma_\Delta w}
+{D_\Delta(r)+\gamma_\Delta}
+\end{align}
+Thus the discrete-time policy is a partial adjustment toward the clipped cushion-Kelly target:
+\begin{yellowboxedequation}
+v_n^*
+\approx
+\Pi_{\mathcal A_\Delta(r_n,w_n)}
+\left[
+\frac{D_\Delta(r_n)y_\Delta(r_n)+\gamma_\Delta w_n}
+{D_\Delta(r_n)+\gamma_\Delta}
+\right]
+\end{yellowboxedequation}
+Here \(\Pi_{\mathcal A_\Delta}\) denotes projection back to the admissible set. Large costs make \(\gamma_\Delta\) large and keep \(v_n^*\) close to the old position \(w_n\). Small costs make the rule move quickly toward the frictionless target \(y_\Delta(r_n)\). The continuous-time HJB and the small-\(\kappa\) tracking formula are given in Section~\ref{dd:app:continuous-quadratic-cost}; they are the diffusion limit of this same state-space idea.
+
+\fi
+\subsection{Numerical example}\label{dd:sec:numerical}
+
+Use the following annualized parameters:
+\begin{align}
+\mu=8\%,\qquad
+\sigma=20\%,\qquad
+\ddMaxLoss=20\%
+\end{align}
+Then
+\begin{align}
+\ddSharpe=\frac{\mu}{\sigma}=0.40
+\qquad
+\frac{\mu}{\sigma^2}=2.00
+\end{align}
+The policy invests zero at the floor and at most
+\begin{align}
+\ddMaxLoss\frac{\mu}{\sigma^2}=0.20\times 2.00=40\%
+\end{align}
+of current wealth in the risky asset. The optimal growth rate is
+\begin{align}
+g^*=0.20\times\frac{0.40^2}{2}=1.60\%
+\end{align}
+The maximum instantaneous log-volatility is
+\begin{align}
+\ddMaxLoss\ddSharpe=8.00\%
+\end{align}
+and the root-mean-square instantaneous log-volatility is
+\begin{align}
+\overline{\sigma}_{\log}
+=4.87\%
+\end{align}
+The arithmetic mean of the instantaneous log-volatility is $4.30\%$. The $4.87\%$ figure averages the instantaneous variance before taking its square root and therefore gives the long-run realized volatility.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Quantity & Formula & Value \\
+\midrule
+Floor fraction & \(\ddFloorFrac=1-\ddMaxLoss\) & \(80.00\%\) \\
+Unconstrained Kelly fraction & \(\mu/\sigma^2\) & \(200.00\%\) \\
+Max constrained risky fraction & \(\ddMaxLoss\mu/\sigma^2\) & \(40.00\%\) \\
+Unconstrained Kelly growth & \(\ddSharpe^2/2\) & \(8.00\%\) \\
+Constrained growth & \(\ddMaxLoss\ddSharpe^2/2\) & \(1.60\%\) \\
+Max instantaneous log-volatility & \(\ddMaxLoss\ddSharpe\) & \(8.00\%\) \\
+Root-mean-square instantaneous log-volatility & \(\overline{\sigma}_{\log}\) & \(4.87\%\) \\
+\bottomrule
+\end{tabular}
+\caption{Numerical values for \(\mu=8\%\), \(\sigma=20\%\), and \(\ddMaxLoss=20\%\).}
+\end{table}
+
+\iffalse
+\pgfplotstableread{
+Drawdown Weight
+0.0000 0.400000
+0.0050 0.391960
+0.0100 0.383838
+0.0150 0.375635
+0.0200 0.367347
+0.0250 0.358974
+0.0300 0.350515
+0.0350 0.341969
+0.0400 0.333333
+0.0450 0.324607
+0.0500 0.315789
+0.0550 0.306878
+0.0600 0.297872
+0.0650 0.288770
+0.0700 0.279570
+0.0750 0.270270
+0.0800 0.260870
+0.0850 0.251366
+0.0900 0.241758
+0.0950 0.232044
+0.1000 0.222222
+0.1050 0.212291
+0.1100 0.202247
+0.1150 0.192090
+0.1200 0.181818
+0.1250 0.171429
+0.1300 0.160920
+0.1350 0.150289
+0.1400 0.139535
+0.1450 0.128655
+0.1500 0.117647
+0.1550 0.106509
+0.1600 0.095238
+0.1650 0.083832
+0.1700 0.072289
+0.1750 0.060606
+0.1800 0.048780
+0.1850 0.036810
+0.1900 0.024691
+0.1950 0.012422
+0.2000 0.000000
+}\ddPolicyTable
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.82\textwidth,
+height=0.42\textwidth,
+xlabel={Drawdown from high-water mark},
+ylabel={Risky fraction \(w^*\)},
+xticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+yticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+grid=both,
+legend pos=north east]
+\addplot+[line width=0.45pt,mark=none] table[x=Drawdown,y=Weight] {\ddPolicyTable};
+\legend{\(w^*(d)=\frac{\mu}{\sigma^2}\frac{\ddMaxLoss-d}{1-d}\)}
+\end{axis}
+\end{tikzpicture}
+\caption{The optimal risky fraction declines to zero as the portfolio approaches the drawdown floor. Here \(d=1-R_t\) is the current drawdown.}
+\end{figure}
+
+\pgfplotstableread{
+L Growth AvgVol MaxVol
+0.0010 0.020080 0.000231 0.000400
+0.0077 0.020616 0.001781 0.003079
+0.0144 0.021152 0.003337 0.005758
+0.0211 0.021688 0.004897 0.008438
+0.0278 0.022223 0.006463 0.011117
+0.0345 0.022759 0.008035 0.013796
+0.0412 0.023295 0.009612 0.016475
+0.0479 0.023831 0.011194 0.019154
+0.0546 0.024367 0.012782 0.021834
+0.0613 0.024903 0.014376 0.024513
+0.0680 0.025438 0.015975 0.027192
+0.0747 0.025974 0.017580 0.029871
+0.0814 0.026510 0.019191 0.032550
+0.0881 0.027046 0.020807 0.035230
+0.0948 0.027582 0.022430 0.037909
+0.1015 0.028118 0.024058 0.040588
+0.1082 0.028653 0.025693 0.043267
+0.1149 0.029189 0.027334 0.045946
+0.1216 0.029725 0.028980 0.048626
+0.1283 0.030261 0.030633 0.051305
+0.1350 0.030797 0.032293 0.053984
+0.1417 0.031333 0.033958 0.056663
+0.1484 0.031868 0.035630 0.059342
+0.1551 0.032404 0.037309 0.062021
+0.1618 0.032940 0.038994 0.064701
+0.1684 0.033476 0.040686 0.067380
+0.1751 0.034012 0.042384 0.070059
+0.1818 0.034548 0.044090 0.072738
+0.1885 0.035083 0.045802 0.075417
+0.1952 0.035619 0.047521 0.078097
+0.2019 0.036155 0.049247 0.080776
+0.2086 0.036691 0.050981 0.083455
+0.2153 0.037227 0.052721 0.086134
+0.2220 0.037763 0.054469 0.088813
+0.2287 0.038299 0.056225 0.091493
+0.2354 0.038834 0.057987 0.094172
+0.2421 0.039370 0.059758 0.096851
+0.2488 0.039906 0.061536 0.099530
+0.2555 0.040442 0.063321 0.102209
+0.2622 0.040978 0.065115 0.104889
+0.2689 0.041514 0.066917 0.107568
+0.2756 0.042049 0.068726 0.110247
+0.2823 0.042585 0.070544 0.112926
+0.2890 0.043121 0.072370 0.115605
+0.2957 0.043657 0.074205 0.118285
+0.3024 0.044193 0.076048 0.120964
+0.3091 0.044729 0.077899 0.123643
+0.3158 0.045264 0.079760 0.126322
+0.3225 0.045800 0.081629 0.129001
+0.3292 0.046336 0.083507 0.131681
+0.3359 0.046872 0.085394 0.134360
+0.3426 0.047408 0.087290 0.137039
+0.3493 0.047944 0.089196 0.139718
+0.3560 0.048479 0.091111 0.142397
+0.3627 0.049015 0.093036 0.145077
+0.3694 0.049551 0.094971 0.147756
+0.3761 0.050087 0.096915 0.150435
+0.3828 0.050623 0.098870 0.153114
+0.3895 0.051159 0.100835 0.155793
+0.3962 0.051694 0.102810 0.158472
+0.4029 0.052230 0.104796 0.161152
+0.4096 0.052766 0.106792 0.163831
+0.4163 0.053302 0.108799 0.166510
+0.4230 0.053838 0.110818 0.169189
+0.4297 0.054374 0.112847 0.171868
+0.4364 0.054910 0.114888 0.174548
+0.4431 0.055445 0.116940 0.177227
+0.4498 0.055981 0.119004 0.179906
+0.4565 0.056517 0.121080 0.182585
+0.4632 0.057053 0.123169 0.185264
+0.4699 0.057589 0.125269 0.187944
+0.4766 0.058125 0.127382 0.190623
+0.4833 0.058660 0.129508 0.193302
+0.4900 0.059196 0.131648 0.195981
+0.4967 0.059732 0.133800 0.198660
+0.5033 0.060268 0.135966 0.201340
+0.5100 0.060804 0.138145 0.204019
+0.5167 0.061340 0.140339 0.206698
+0.5234 0.061875 0.142547 0.209377
+0.5301 0.062411 0.144769 0.212056
+0.5368 0.062947 0.147006 0.214736
+0.5435 0.063483 0.149259 0.217415
+0.5502 0.064019 0.151527 0.220094
+0.5569 0.064555 0.153810 0.222773
+0.5636 0.065090 0.156110 0.225452
+0.5703 0.065626 0.158426 0.228132
+0.5770 0.066162 0.160759 0.230811
+0.5837 0.066698 0.163109 0.233490
+0.5904 0.067234 0.165476 0.236169
+0.5971 0.067770 0.167861 0.238848
+0.6038 0.068306 0.170265 0.241528
+0.6105 0.068841 0.172687 0.244207
+0.6172 0.069377 0.175129 0.246886
+0.6239 0.069913 0.177590 0.249565
+0.6306 0.070449 0.180071 0.252244
+0.6373 0.070985 0.182572 0.254923
+0.6440 0.071521 0.185095 0.257603
+0.6507 0.072056 0.187639 0.260282
+0.6574 0.072592 0.190205 0.262961
+0.6641 0.073128 0.192794 0.265640
+0.6708 0.073664 0.195406 0.268319
+0.6775 0.074200 0.198043 0.270999
+0.6842 0.074736 0.200703 0.273678
+0.6909 0.075271 0.203390 0.276357
+0.6976 0.075807 0.206102 0.279036
+0.7043 0.076343 0.208841 0.281715
+0.7110 0.076879 0.211607 0.284395
+0.7177 0.077415 0.214402 0.287074
+0.7244 0.077951 0.217227 0.289753
+0.7311 0.078486 0.220081 0.292432
+0.7378 0.079022 0.222967 0.295111
+0.7445 0.079558 0.225885 0.297791
+0.7512 0.080094 0.228837 0.300470
+0.7579 0.080630 0.231823 0.303149
+0.7646 0.081166 0.234845 0.305828
+0.7713 0.081701 0.237905 0.308507
+0.7780 0.082237 0.241003 0.311187
+0.7847 0.082773 0.244141 0.313866
+0.7914 0.083309 0.247320 0.316545
+0.7981 0.083845 0.250544 0.319224
+0.8048 0.084381 0.253812 0.321903
+0.8115 0.084917 0.257128 0.324583
+0.8182 0.085452 0.260494 0.327262
+0.8249 0.085988 0.263911 0.329941
+0.8316 0.086524 0.267383 0.332620
+0.8382 0.087060 0.270912 0.335299
+0.8449 0.087596 0.274502 0.337979
+0.8516 0.088132 0.278155 0.340658
+0.8583 0.088667 0.281875 0.343337
+0.8650 0.089203 0.285666 0.346016
+0.8717 0.089739 0.289532 0.348695
+0.8784 0.090275 0.293480 0.351374
+0.8851 0.090811 0.297513 0.354054
+0.8918 0.091347 0.301640 0.356733
+0.8985 0.091882 0.305865 0.359412
+0.9052 0.092418 0.310199 0.362091
+0.9119 0.092954 0.314649 0.364770
+0.9186 0.093490 0.319228 0.367450
+0.9253 0.094026 0.323948 0.370129
+0.9320 0.094562 0.328825 0.372808
+0.9387 0.095097 0.333876 0.375487
+0.9454 0.095633 0.339127 0.378166
+0.9521 0.096169 0.344605 0.380846
+0.9588 0.096705 0.350349 0.383525
+0.9655 0.097241 0.356411 0.386204
+0.9722 0.097777 0.362864 0.388883
+0.9789 0.098312 0.369820 0.391562
+0.9856 0.098848 0.377468 0.394242
+0.9923 0.099384 0.386199 0.396921
+0.9990 0.099920 0.397426 0.399600
+}\ddLvTable
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.82\textwidth,
+height=0.42\textwidth,
+xlabel={Maximum allowed drawdown \(\ddMaxLoss\)},
+ylabel={Annualized rate},
+xticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+yticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+grid=both,
+legend pos=north west]
+\addplot+[line width=0.45pt,mark=none] table[x=L,y=Growth] {\ddLvTable};
+\addplot+[line width=0.45pt,mark=none,dashed] table[x=L,y=MaxVol] {\ddLvTable};
+\addplot+[line width=0.45pt,mark=none,dotted] table[x=L,y=AvgVol] {\ddLvTable};
+\legend{Growth \(g^*\), Max log-vol \(\ddMaxLoss\ddSharpe\), Average log-vol}
+\end{axis}
+\end{tikzpicture}
+\caption{Growth and volatility as functions of the maximum allowed drawdown. The growth premium scales linearly with \(\ddMaxLoss\). The root-mean-square instantaneous log-volatility is below the maximum instantaneous log-volatility.}
+\end{figure}
+
+\pgfplotstableread{
+t Wealth HighWater Floor Weight
+0.0000 1.000000 1.000000 0.800000 0.400000
+0.0833 1.007857 1.030231 0.824185 0.364479
+0.1667 1.018866 1.030231 0.824185 0.382152
+0.2500 1.015002 1.030231 0.824185 0.375993
+0.3333 1.035032 1.040350 0.832280 0.391779
+0.4167 1.083980 1.083980 0.867184 0.400000
+0.5000 1.079763 1.093639 0.874911 0.379439
+0.5833 1.063832 1.093639 0.874911 0.355170
+0.6667 1.085763 1.094945 0.875956 0.386470
+0.7500 1.073550 1.097250 0.877800 0.364677
+0.8333 1.098060 1.098060 0.878448 0.400000
+0.9167 1.104896 1.104896 0.883917 0.400000
+1.0000 1.107737 1.120048 0.896038 0.382219
+1.0833 1.098353 1.120048 0.896038 0.368396
+1.1667 1.046162 1.120048 0.896038 0.286998
+1.2500 1.052626 1.120048 0.896038 0.297518
+1.3333 1.042861 1.120048 0.896038 0.281576
+1.4167 1.034221 1.120048 0.896038 0.267221
+1.5000 1.023424 1.120048 0.896038 0.248940
+1.5833 1.046150 1.120048 0.896038 0.286979
+1.6667 1.051514 1.120048 0.896038 0.295717
+1.7500 1.036692 1.120048 0.896038 0.271352
+1.8333 1.081063 1.120048 0.896038 0.342301
+1.9167 1.078838 1.120048 0.896038 0.338883
+2.0000 1.093022 1.120048 0.896038 0.360439
+2.0833 1.091455 1.120048 0.896038 0.358084
+2.1667 1.106695 1.120048 0.896038 0.380696
+2.2500 1.115146 1.141880 0.913504 0.361642
+2.3333 1.138676 1.148514 0.918811 0.386177
+2.4167 1.150122 1.151816 0.921452 0.397644
+2.5000 1.164557 1.178327 0.942662 0.381081
+2.5833 1.196419 1.212724 0.970179 0.378195
+2.6667 1.178440 1.217105 0.973684 0.347504
+2.7500 1.196786 1.217105 0.973684 0.372836
+2.8333 1.216123 1.224346 0.979477 0.389182
+2.9167 1.159928 1.224346 0.979477 0.311143
+3.0000 1.175874 1.224346 0.979477 0.334044
+3.0833 1.157004 1.224346 0.979477 0.306874
+3.1667 1.154635 1.224346 0.979477 0.303400
+3.2500 1.151637 1.224346 0.979477 0.298984
+3.3333 1.159670 1.224346 0.979477 0.310766
+3.4167 1.178093 1.224346 0.979477 0.337183
+3.5000 1.169174 1.224346 0.979477 0.324497
+3.5833 1.151031 1.224346 0.979477 0.298088
+3.6667 1.153818 1.224346 0.979477 0.302199
+3.7500 1.196641 1.224346 0.979477 0.362956
+3.8333 1.156930 1.224346 0.979477 0.306766
+3.9167 1.173661 1.224346 0.979477 0.330903
+4.0000 1.193771 1.224346 0.979477 0.359021
+4.0833 1.162170 1.224346 0.979477 0.314400
+4.1667 1.186287 1.224346 0.979477 0.348669
+4.2500 1.170662 1.224346 0.979477 0.326628
+4.3333 1.173600 1.224346 0.979477 0.330817
+4.4167 1.222135 1.224346 0.979477 0.397105
+4.5000 1.191315 1.224346 0.979477 0.355638
+4.5833 1.186221 1.224346 0.979477 0.348576
+4.6667 1.144652 1.224346 0.979477 0.288604
+4.7500 1.186265 1.224346 0.979477 0.348638
+4.8333 1.179674 1.224346 0.979477 0.339411
+4.9167 1.214019 1.224346 0.979477 0.386389
+5.0000 1.189207 1.231882 0.985505 0.342584
+5.0833 1.237424 1.239632 0.991705 0.397146
+5.1667 1.258911 1.273797 1.019038 0.381080
+5.2500 1.259531 1.293225 1.034580 0.357197
+5.3333 1.248066 1.293225 1.034580 0.342106
+5.4167 1.284540 1.293225 1.034580 0.389182
+5.5000 1.305026 1.314735 1.051788 0.388096
+5.5833 1.283098 1.314735 1.051788 0.360549
+5.6667 1.310330 1.314735 1.051788 0.394621
+5.7500 1.270227 1.314735 1.051788 0.343937
+5.8333 1.313333 1.314735 1.051788 0.398293
+5.9167 1.364600 1.376581 1.101265 0.385952
+6.0000 1.395973 1.395973 1.116779 0.400000
+6.0833 1.402530 1.420981 1.136784 0.378951
+6.1667 1.433292 1.433292 1.146634 0.400000
+6.2500 1.438812 1.459399 1.167519 0.377107
+6.3333 1.456435 1.467873 1.174298 0.387434
+6.4167 1.456355 1.472981 1.178385 0.381735
+6.5000 1.496368 1.496368 1.197094 0.400000
+6.5833 1.505601 1.517003 1.213602 0.387884
+6.6667 1.492086 1.528004 1.222403 0.361484
+6.7500 1.524756 1.528004 1.222403 0.396591
+6.8333 1.507855 1.545149 1.236119 0.360427
+6.9167 1.559037 1.566012 1.252810 0.392842
+7.0000 1.582700 1.590922 1.272738 0.391688
+7.0833 1.663861 1.663861 1.331089 0.400000
+7.1667 1.708304 1.718152 1.374522 0.390776
+7.2500 1.697018 1.732462 1.385970 0.366582
+7.3333 1.685632 1.732462 1.385970 0.355549
+7.4167 1.708573 1.732462 1.385970 0.377629
+7.5000 1.732485 1.753453 1.402762 0.380636
+7.5833 1.694135 1.753453 1.402762 0.343978
+7.6667 1.708168 1.753453 1.402762 0.357583
+7.7500 1.762843 1.769538 1.415630 0.393923
+7.8333 1.773986 1.798749 1.438999 0.377666
+7.9167 1.779383 1.798749 1.438999 0.382587
+8.0000 1.754665 1.798749 1.438999 0.359802
+8.0833 1.779451 1.798749 1.438999 0.382649
+8.1667 1.776595 1.838548 1.470838 0.344206
+8.2500 1.781999 1.838548 1.470838 0.349226
+8.3333 1.803746 1.838548 1.470838 0.369129
+8.4167 1.822713 1.838548 1.470838 0.386100
+8.5000 1.830476 1.852738 1.482191 0.380541
+8.5833 1.793270 1.852738 1.482191 0.346941
+8.6667 1.776408 1.852738 1.482191 0.331250
+8.7500 1.749007 1.852738 1.482191 0.305106
+8.8333 1.755847 1.852738 1.482191 0.311709
+8.9167 1.725024 1.852738 1.482191 0.281542
+9.0000 1.705272 1.852738 1.482191 0.261637
+9.0833 1.705085 1.852738 1.482191 0.261447
+9.1667 1.745500 1.852738 1.482191 0.301701
+9.2500 1.766052 1.852738 1.482191 0.321464
+9.3333 1.761506 1.852738 1.482191 0.317132
+9.4167 1.727600 1.852738 1.482191 0.284105
+9.5000 1.735040 1.852738 1.482191 0.291462
+9.5833 1.702296 1.852738 1.482191 0.258598
+9.6667 1.692236 1.852738 1.482191 0.248245
+9.7500 1.677662 1.852738 1.482191 0.233028
+9.8333 1.687147 1.852738 1.482191 0.242962
+9.9167 1.708567 1.852738 1.482191 0.264989
+10.0000 1.742654 1.852738 1.482191 0.298927
+}\ddPathTable
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.82\textwidth,
+height=0.45\textwidth,
+xlabel={Years},
+ylabel={Discounted wealth},
+grid=both,
+legend pos=north west]
+\addplot+[line width=0.45pt,mark=none] table[x=t,y=Wealth] {\ddPathTable};
+\addplot+[line width=0.45pt,mark=none,dashed] table[x=t,y=HighWater] {\ddPathTable};
+\addplot+[line width=0.45pt,mark=none,dotted] table[x=t,y=Floor] {\ddPathTable};
+\legend{Wealth, High-water mark, Drawdown floor}
+\end{axis}
+\end{tikzpicture}
+\caption{One simulated wealth path under the optimal policy. The path stays above the floor \((1-\ddMaxLoss)\ddHwm_t\).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.82\textwidth,
+height=0.38\textwidth,
+xlabel={Years},
+ylabel={Risky fraction},
+yticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+grid=both]
+\addplot+[line width=0.45pt,mark=none] table[x=t,y=Weight] {\ddPathTable};
+\end{axis}
+\end{tikzpicture}
+\caption{The risky fraction is highest near a high-water mark and declines toward zero as the floor is approached.}
+\end{figure}
+
+%\subsection{The Case of a Latent Brownian Drift}
+%
+%Now make the edge nonstationary. There is still one traded asset, but per dollar invested it earns
+%\begin{align}
+%\dd Y_t=\mu_t\,\dd t+\sigma\,\dd W_t,
+%\qquad
+%\sigma>0,
+%\end{align}
+%and the drift itself is a Brownian motion:
+%\begin{align}
+%\dd\mu_t=\sigma_\mu\,\dd Z_t,
+%\qquad
+%\sigma_\mu>0.
+%\end{align}
+%The drift \(\mu_t\) is not observed. The investor starts with a Gaussian prior
+%\begin{align}
+%\mu_0\sim N(m_0,P_0),
+%\end{align}
+%where \(P_0=0\) covers the case in which the initial drift is known. Assume
+%\begin{align}
+%\dd\langle W,Z\rangle_t=0.
+%\end{align}
+%All parameters are known. The important change from the mean-reverting case is that \(\mu_t\), and therefore \(\theta_t:=\mu_t/\sigma\), has no stationary distribution. There is no constant long-run average \(\E[\theta_t^2]\) to plug into the old formulas.
+%
+%\paragraph{Information and admissibility.} Let \(\mathcal G_t\) be the filtration generated by observed returns \(Y\). Controls are \(\mathcal G_t\)-predictable, and observing returns does not depend on position size. Shorting is allowed. For finite horizons the policies below are admissible because \(\int_0^T \widehat\mu_t^{\,2}\,\dd t<\infty\) almost surely.
+%
+%\paragraph{Filtering the drift.} The sufficient statistic is the conditional mean
+%\begin{align}
+%\widehat\mu_t:=\E[\mu_t\mid\mathcal G_t],
+%\qquad
+%\widehat\theta_t:=\frac{\widehat\mu_t}{\sigma}.
+%\end{align}
+%Define the innovations process
+%\begin{align}
+%\dd I_t:=\frac{1}{\sigma}\left(\dd Y_t-\widehat\mu_t\,\dd t\right).
+%\end{align}
+%Then \(I_t\) is a Brownian motion in the observed filtration, and the observed return has the semimartingale decomposition
+%\begin{align}
+%\dd Y_t=\widehat\mu_t\,\dd t+\sigma\,\dd I_t.
+%\end{align}
+%The Kalman--Bucy filter is especially simple because the signal has no mean-reversion term:
+%\begin{align}
+%\dd\widehat\mu_t
+%=\frac{P_t}{\sigma}\,\dd I_t,
+%\qquad
+%\dot P_t
+%=\sigma_\mu^2-\frac{P_t^2}{\sigma^2},
+%\end{align}
+%where
+%\begin{align}
+%P_t:=\E\!\left[(\mu_t-\widehat\mu_t)^2\mid\mathcal G_t\right].
+%\end{align}
+%The conditional variance converges to
+%\begin{align}
+%P_\infty=\sigma\sigma_\mu.
+%\end{align}
+%The posterior mean does not settle down; asymptotically it is itself a Brownian motion in the observed filtration.
+%
+%\paragraph{Unconstrained log step.} In the observed filtration, an auxiliary wealth \(V\) with dollar position \(\psi_t^V\) satisfies
+%\begin{align}
+%\dd V_t=\psi_t^V\,\dd Y_t.
+%\end{align}
+%The conditional drift of \(\log V_t\) is
+%\begin{align}
+%\frac{\psi_t^V}{V_t}\widehat\mu_t
+%-\frac12\sigma^2\left(\frac{\psi_t^V}{V_t}\right)^2.
+%\end{align}
+%Maximizing this quadratic pointwise gives the observed-filtration Kelly policy
+%\begin{align}
+%\psi_t^{V,*}=\frac{\widehat\mu_t}{\sigma^2}V_t.
+%\end{align}
+%This is the separation principle in this problem: first filter the drift, then invest as if the filtered drift were the true drift.
+%
+%\begin{tcolorbox}[title=Optimal drawdown-constrained policy with a latent Brownian drift]
+%The optimal dollar position is filtered Kelly on the cushion:
+%\begin{align}
+%\boxed{
+%\psi_t^*
+%=\frac{\widehat\mu_t}{\sigma^2}
+%\bigl(\ddDiscWealth_t-\ddFloorFrac\ddHwm_t\bigr).
+%}
+%\end{align}
+%Equivalently, the dollar-volatility control is
+%\begin{align}
+%\nu_t^*
+%:=\sigma\psi_t^*
+%=\widehat\theta_t
+%\bigl(\ddDiscWealth_t-\ddFloorFrac\ddHwm_t\bigr).
+%\end{align}
+%\end{tcolorbox}
+%
+%This is the same Grossman--Zhou transform as before, but with the unobservable \(\mu_t\) replaced by the filter \(\widehat\mu_t\). The transform step is pathwise: the identity \(\dd\ddDiscWealth_t=F'(\overline V_t)\,\dd V_t\), \(F(v)=v^\ddMaxLoss\), does not care whether the drift is constant, mean reverting, or Brownian. Only the auxiliary Kelly input changes.
+%
+%\paragraph{Why this is not a drawdown-only rule.} The state is
+%\begin{align}
+%\bigl(\ddDiscWealth_t,\ddHwm_t,\widehat\mu_t,P_t\bigr),
+%\end{align}
+%or \((\ddDiscWealth_t,\ddHwm_t,\widehat\mu_t,t)\), since \(P_t\) is deterministic once \(P_0\) and the parameters are fixed. Two paths can have the same drawdown ratio \(R_t=\ddDiscWealth_t/\ddHwm_t\) but different posterior means \(\widehat\mu_t\). If one posterior mean is positive and the other is negative, the optimal positions have opposite signs. Therefore no policy depending only on drawdown is optimal unless the investor deliberately ignores return history or the drift is known and constant.
+%
+%\paragraph{Performance accounting.} Because the Brownian drift is not stationary, the old ergodic quantity \(\overline{\theta^2}\) must be replaced by the realized filtered operational clock
+%\begin{align}
+%\widehat A_T:=\int_0^T \widehat\theta_t^{\,2}\,\dd t
+%=\frac{1}{\sigma^2}\int_0^T \widehat\mu_t^{\,2}\,\dd t.
+%\end{align}
+%For the unconstrained auxiliary problem,
+%\begin{align}
+%\dd\log V_t^*
+%=\frac12\widehat\theta_t^{\,2}\,\dd t
+%+\widehat\theta_t\,\dd I_t.
+%\end{align}
+%Thus the realized growth is governed by \(\widehat A_T\), not by a stationary Sharpe. The drawdown transform multiplies the leading operational-clock growth by \(\ddMaxLoss\), so the drawdown-constrained policy has the same local Kelly input but only the fraction \(\ddMaxLoss\) of the auxiliary growth exposure.
+%
+%The expected size of the operational clock is explicit. Orthogonality of the Kalman error gives
+%\begin{align}
+%\E[\widehat\mu_t^{\,2}]
+%=m_0^2+P_0+\sigma_\mu^2 t-P_t.
+%\end{align}
+%Therefore
+%\begin{align}
+%\E[\widehat A_T]
+%=\frac{1}{\sigma^2}
+%\left[
+%(m_0^2+P_0)T
+%+\frac12\sigma_\mu^2T^2
+%-\int_0^T P_t\,\dd t
+%\right].
+%\end{align}
+%Since \(P_t\to P_\infty\), the average \(\E[\widehat A_T]/T\) grows linearly:
+%\begin{align}
+%\frac{1}{T}\E[\widehat A_T]
+%=
+%\frac{\sigma_\mu^2}{2\sigma^2}T
+%+O(1).
+%\end{align}
+%This is not a typo. A Brownian drift eventually wanders far from zero, the filtered drift tracks it with bounded error, and the Kelly opportunity set becomes larger rather than stationary. The price of this simplification is that the model no longer has a finite long-run growth constant.
+%
+%\paragraph{Log-volatility.} The signed log-volatility coefficient under the optimal observed policy is
+%\begin{align}
+%\lambda_{\log,t}
+%=\widehat\theta_t
+%\left(1-\frac{\ddFloorFrac}{R_t}\right),
+%\qquad
+%R_t:=\frac{\ddDiscWealth_t}{\ddHwm_t}.
+%\end{align}
+%So the instantaneous variance rate is \(\lambda_{\log,t}^2\), and
+%\begin{align}
+%|\lambda_{\log,t}|\le \ddMaxLoss|\widehat\theta_t|.
+%\end{align}
+%As in the constant-Sharpe case, the drawdown mechanism clips the risky exposure near the floor; the difference is that the clock now runs at the random rate \(\widehat\theta_t^{\,2}\).
+%
+%\paragraph{Information caveat.} The result uses the standard portfolio-choice information structure: returns are observed whether or not the investor trades. If the investor observes only her own P\&L, then observation depends on the chosen position. Setting \(\psi_t=0\) would also stop learning, and the problem becomes a coupled experimentation-and-control problem. The filtered-Kelly cushion rule is then no longer automatic.
+
+\fi
+\subsection{Takeaways}
+
+The growth-optimal policy under a hard drawdown limit is Kelly applied to the cushion over the drawdown floor:
+\begin{align}
+\psi_t^*=\frac{\mu}{\sigma^2}\left(\ddDiscWealth_t-\ddFloorFrac \ddHwm_t\right)
+\end{align}
+If the maximum allowed drawdown is \(\ddMaxLoss\), only the fraction \(\ddMaxLoss\) of the unconstrained Kelly growth premium remains. In return, instantaneous log-volatility is at most \(\ddMaxLoss\ddSharpe\) and falls to zero at the floor, and the growth-to-log-volatility ratio rises as the drawdown limit tightens.
+
+With quadratic adjustment costs the investor can no longer jump to the cushion target, and the current risky fraction becomes an additional state variable. The formal interior small-cost approximation gives a policy that tracks the Grossman--Zhou target at speed of order \(\kappa^{-1/2}\), with the following formal leading growth loss:
+\begin{align}
+g^*-g_\kappa
+\sim
+\frac{\ddSharpe^4}{3\sigma}
+\ddFloorFrac\,\ddMaxLoss^{3/2}\sqrt\kappa
+\end{align}
+This interior expansion does not establish hard-floor admissibility or the growth rate of a globally admissible policy with costs.
+
+\subsection{Continuous-time derivations}\label{dd:app:proof-sketches}
+
+This subsection gives the continuous-time derivations behind the preceding formulas. The rigorous versions use the Azema--Yor transform and the drawdown-constrained portfolio correspondence in Grossman and Zhou, Cvitanic and Karatzas, and Cherny and Obloj \cite{grossman1993,cvitanic1995,azemayor1979,chernyobloj2013}. In these derivations, the market has one discounted risky asset
+\begin{align}
+\frac{\dd S_t}{S_t}=\mu\,\dd t+\sigma\,\dd W_t
+\qquad
+\ddSharpe:=\frac{\mu}{\sigma}>0
+\end{align}
+and all wealth processes are positive and continuous.
+
+\subsubsection{The drawdown transform}\label{dd:app:drawdown-transform}
+
+Let \(V_t\) be a positive unconstrained wealth process and define its running maximum by
+\begin{align}
+\overline V_t:=\max_{0\le s\le t}V_s
+\end{align}
+For the linear drawdown floor \(\ddFloorFrac \ddHwm\), with \(\ddFloorFrac=1-\ddMaxLoss\), the Grossman--Zhou transform is generated by
+\begin{align}
+F(v)=v^{\ddMaxLoss},\qquad 0<\ddMaxLoss\le1
+\end{align}
+Define the transformed wealth
+\begin{align}
+\ddDiscWealth_t
+&=F(\overline V_t)-F'(\overline V_t)(\overline V_t-V_t)\\
+&=(1-\ddMaxLoss)\overline V_t^{\ddMaxLoss}
++\ddMaxLoss \overline V_t^{\ddMaxLoss-1}V_t
+\end{align}
+Since \(V_t\le\overline V_t\),
+\begin{align}
+\ddFloorFrac\,\overline V_t^{\ddMaxLoss}
+\le
+\ddDiscWealth_t
+\le
+\overline V_t^{\ddMaxLoss}
+\end{align}
+Moreover equality on the upper bound holds exactly when \(V_t=\overline V_t\). Hence the running maximum of the transformed process is
+\begin{align}
+\ddHwm_t=\overline V_t^{\ddMaxLoss}
+\end{align}
+and the transformed process satisfies
+\begin{align}
+\ddDiscWealth_t\ge\ddFloorFrac\ddHwm_t
+\end{align}
+Thus the transform maps an unconstrained wealth path into a path satisfying the drawdown floor.
+
+The transformed wealth has the semimartingale differential
+\begin{align}
+\dd\ddDiscWealth_t=F'(\overline V_t)\dd V_t
+\end{align}
+Indeed, applying integration by parts to
+\[
+\ddDiscWealth_t=F(\overline V_t)-F'(\overline V_t)(\overline V_t-V_t)
+\]
+gives
+\begin{align}
+\dd\ddDiscWealth_t
+=F'(\overline V_t)\dd V_t
+-F''(\overline V_t)(\overline V_t-V_t)\dd\overline V_t
+\end{align}
+The finite-variation process \(\overline V\) can increase only on the set \(\{t:V_t=\overline V_t\}\). On that set \(\overline V_t-V_t=0\), so the second term vanishes. Therefore, if \(V_t\) is generated by an unconstrained risky-dollar position \(\psi_t^V\), then the transformed wealth \(\ddDiscWealth_t\) is generated by
+\begin{align}
+\psi_t=F'(\overline V_t)\psi_t^V
+\end{align}
+
+\subsubsection{The continuous-time optimal policy}\label{dd:app:optimal-policy}
+
+In the auxiliary unconstrained problem, write the risky fraction as
+\begin{align}
+w_t^V:=\frac{\psi_t^V}{V_t}
+\end{align}
+The log-wealth drift is
+\begin{align}
+\mu w_t^V-\frac12\sigma^2(w_t^V)^2
+\end{align}
+which is strictly concave in \(w_t^V\). Its pointwise maximizer is the continuous-time Kelly/Merton fraction
+\begin{align}
+w^K=\frac{\mu}{\sigma^2}
+\end{align}
+Thus the auxiliary optimal risky-dollar position is
+\begin{align}
+\psi_t^{V,*}=\frac{\mu}{\sigma^2}V_t
+\end{align}
+Using the transform,
+\begin{align}
+\psi_t^*
+&=F'(\overline V_t)\psi_t^{V,*}\\
+&=\frac{\mu}{\sigma^2}\ddMaxLoss\overline V_t^{\ddMaxLoss-1}V_t
+\end{align}
+But the cushion of the transformed wealth above its drawdown floor is
+\begin{align}
+\ddDiscWealth_t-\ddFloorFrac\ddHwm_t
+=\ddMaxLoss\overline V_t^{\ddMaxLoss-1}V_t
+\end{align}
+Therefore
+\begin{align}
+\psi_t^*
+=\frac{\mu}{\sigma^2}
+\left(\ddDiscWealth_t-\ddFloorFrac\ddHwm_t\right)
+\end{align}
+This is the Grossman--Zhou policy. The calculation establishes the transformed strategy and its feasibility; optimality requires the long-run growth reduction supplied by the drawdown-constrained portfolio correspondence theorem \cite{grossman1993,cvitanic1995,chernyobloj2013}. Monotonicity of log utility alone does not prove that reduction. Under the theorem's admissibility and growth assumptions, the constrained problem inherits the ordinary Kelly solution in the auxiliary state.
+
+\subsubsection{The long-run growth rate}\label{dd:app:growth}
+
+Under auxiliary Kelly,
+\begin{align}
+\frac{\dd V_t}{V_t}
+=\frac{\mu}{\sigma^2}\mu\,\dd t
++\frac{\mu}{\sigma^2}\sigma\,\dd W_t
+\end{align}
+so
+\begin{align}
+\log V_T
+=\log V_0+\frac{\ddSharpe^2}{2}T+\ddSharpe W_T
+\end{align}
+Since \(W_T/T\to0\) almost surely,
+\begin{align}
+\frac{1}{T}\log V_T\longrightarrow\frac{\ddSharpe^2}{2}
+\qquad\text{a.s.}
+\end{align}
+The running maximum has the same exponential growth rate. To see this, fix \(\varepsilon>0\). Almost surely, for all sufficiently large \(t\),
+\begin{align}
+\log V_t\le \log V_0+\left(\frac{\ddSharpe^2}{2}+\varepsilon\right)t
+\end{align}
+The finitely many earlier values only contribute \(O(1)\) to the maximum, so
+\begin{align}
+\limsup_{T\to\infty}\frac{1}{T}\log\overline V_T
+\le
+\frac{\ddSharpe^2}{2}+\varepsilon
+\end{align}
+The reverse inequality follows from \(\overline V_T\ge V_T\). Letting \(\varepsilon\downarrow0\),
+\begin{align}
+\frac{1}{T}\log\overline V_T
+\longrightarrow
+\frac{\ddSharpe^2}{2}
+\qquad\text{a.s.}
+\end{align}
+For \(0<\ddMaxLoss<1\), the bounds
+\begin{align}
+\ddFloorFrac\,\overline V_T^{\ddMaxLoss}
+\le
+\ddDiscWealth_T
+\le
+\overline V_T^{\ddMaxLoss}
+\end{align}
+give
+\begin{align}
+\frac{1}{T}\log\ddDiscWealth_T
+\longrightarrow
+\ddMaxLoss\frac{\ddSharpe^2}{2}
+\end{align}
+The endpoint \(\ddMaxLoss=1\) is the unconstrained Kelly case and gives the same formula by direct substitution.
+
+The objective is stated in expectation, and the same sandwich applies there. Under auxiliary Kelly, \(\E[\log V_T]=\log V_0+\frac{\ddSharpe^2}{2}T\) exactly, while
+\begin{align}
+\E\!\left[\log\overline V_T\right]
+\le\log V_0+\frac{\ddSharpe^2}{2}T+\ddSharpe\,\E\!\left[\max_{0\le s\le T}W_s\right]
+=\log V_0+\frac{\ddSharpe^2}{2}T+\ddSharpe\sqrt{\frac{2T}{\pi}}
+\end{align}
+because \(\max_{s\le T}\{\frac{\ddSharpe^2}{2}s+\ddSharpe W_s\}\le\frac{\ddSharpe^2}{2}T+\ddSharpe\max_{s\le T}W_s\). The bounds \(\ddFloorFrac\,\overline V_T^{\ddMaxLoss}\le\ddDiscWealth_T\le\overline V_T^{\ddMaxLoss}\) then give \(\frac1T\E[\log\ddDiscWealth_T]\to\ddMaxLoss\ddSharpe^2/2\) as well. Hence
+\begin{align}
+g^*=\ddMaxLoss\frac{\ddSharpe^2}{2}
+\end{align}
+
+\subsubsection{The occupation-time calculation}\label{dd:app:occupation-time}
+
+Let
+\begin{align}
+R_t:=\frac{\ddDiscWealth_t}{\ddHwm_t}
+\qquad
+Q_t:=\frac{R_t-\ddFloorFrac}{\ddMaxLoss}
+\end{align}
+Using the transform and \(\ddHwm_t=\overline V_t^{\ddMaxLoss}\),
+\begin{align}
+R_t
+=\ddFloorFrac+\ddMaxLoss\frac{V_t}{\overline V_t}
+\qquad
+Q_t=\frac{V_t}{\overline V_t}
+\end{align}
+Thus \(Q_t\in(0,1]\). Set \(U_t:=\log Q_t=\log V_t-\log\overline V_t\le0\). Under auxiliary Kelly,
+\begin{align}
+\dd\log V_t=\frac{\ddSharpe^2}{2}\dd t+\ddSharpe\dd W_t
+\end{align}
+Let
+\begin{align}
+K_t:=\log\overline V_t-\log\overline V_0
+\end{align}
+Then \(K\) is nondecreasing and increases only when \(U_t=0\). Hence
+\begin{align}
+\dd U_t
+=\frac{\ddSharpe^2}{2}\dd t+\ddSharpe\dd W_t-\dd K_t
+\qquad
+\dd K_t\text{ is carried by }\{U_t=0\}
+\end{align}
+This is Brownian motion with positive drift, reflected downward at the upper boundary \(0\) \cite{karatzasshreve1991}.
+
+The stationary density \(p\) on \((-\infty,0]\) is obtained from the zero-flux equation for the reflected diffusion:
+\begin{align}
+\left(\frac{\ddSharpe^2}{2}\right)p(u)
+-\frac12\ddSharpe^2 p'(u)=0
+\end{align}
+Thus \(p'(u)=p(u)\), and normalization gives
+\begin{align}
+p(u)=e^u,\qquad u\le0
+\end{align}
+Consequently \(Q_t=e^{U_t}\) has uniform long-run occupation density on \((0,1)\), because \(e^u\,\dd u=\dd q\).
+
+The log-volatility coefficient of the drawdown-controlled wealth is
+\begin{align}
+\sigma_{\log,t}
+=\ddSharpe\left(1-\frac{\ddFloorFrac}{R_t}\right)
+=\ddSharpe\frac{\ddMaxLoss Q_t}{\ddFloorFrac+\ddMaxLoss Q_t}
+\end{align}
+Therefore its long-run quadratic-variation rate is
+\begin{align}
+\overline{\sigma}_{\log}^2
+&=\ddSharpe^2\int_0^1
+\left(\frac{\ddMaxLoss q}{\ddFloorFrac+\ddMaxLoss q}\right)^2\dd q
+\end{align}
+With \(r=\ddFloorFrac+\ddMaxLoss q\), \(\dd q=\dd r/\ddMaxLoss\), and \(r\in[\ddFloorFrac,1]\),
+\begin{align}
+\int_0^1
+\left(\frac{\ddMaxLoss q}{\ddFloorFrac+\ddMaxLoss q}\right)^2\dd q
+&=\frac{1}{\ddMaxLoss}\int_{\ddFloorFrac}^{1}
+\left(1-\frac{\ddFloorFrac}{r}\right)^2\dd r\\
+&=2-\ddMaxLoss
+-\frac{2\ddFloorFrac}{\ddMaxLoss}\log\left(\frac{1}{\ddFloorFrac}\right)
+\end{align}
+Substituting \(\ddFloorFrac=1-\ddMaxLoss\) gives
+\begin{align}
+\overline{\sigma}_{\log}^2
+=\ddSharpe^2
+\left[
+2-\ddMaxLoss
+-\frac{2(1-\ddMaxLoss)}{\ddMaxLoss}
+\log\left(\frac{1}{1-\ddMaxLoss}\right)
+\right]
+\end{align}
+The same density gives the average arithmetic excess return. The local arithmetic drift under the optimal policy is \(\ddSharpe^2\ddMaxLoss q/(\ddFloorFrac+\ddMaxLoss q)\), and the companion first-moment integral is
+\begin{align}
+\int_0^1\frac{\ddMaxLoss q}{\ddFloorFrac+\ddMaxLoss q}\,\dd q
+=\frac{1}{\ddMaxLoss}\int_{\ddFloorFrac}^{1}\left(1-\frac{\ddFloorFrac}{r}\right)\dd r
+=1-\frac{\ddFloorFrac}{\ddMaxLoss}\log\left(\frac{1}{\ddFloorFrac}\right)
+\end{align}
+Dividing the average drift by \(\overline{\sigma}_{\log}\) yields the earlier formula for \(\mathrm{SR}_{\mathrm{ret}}(\ddMaxLoss)\); the full assembly, together with the log-return Sharpe, is in Section~\ref{dd:app:return-vs-log-sharpe}.
+
+The same occupation calculation verifies the growth rate directly. If
+\begin{align}
+a(q):=\frac{\ddMaxLoss q}{\ddFloorFrac+\ddMaxLoss q}
+\end{align}
+then the instantaneous log-growth rate is
+\begin{align}
+\ddSharpe^2 a(q)-\frac12\ddSharpe^2 a(q)^2
+\end{align}
+Using the uniform occupation density of \(q\),
+\begin{align}
+\int_0^1
+\left[
+\ddSharpe^2 a(q)-\frac12\ddSharpe^2 a(q)^2
+\right]\dd q
+=\ddMaxLoss\frac{\ddSharpe^2}{2}
+\end{align}
+which is consistent with the pathwise growth calculation above.
+
+\subsubsection{Continuous-time quadratic costs}\label{dd:app:continuous-quadratic-cost}
+
+Use a scale-free quadratic cost, charged as a fraction of current wealth. Let
+\begin{align}
+w_t:=\frac{\psi_t}{\ddDiscWealth_t}
+\end{align}
+be the risky fraction and let \(u_t\) be its adjustment rate:
+\begin{align}
+\dd w_t=u_t\,\dd t
+\end{align}
+For a cost parameter \(\kappa>0\), wealth evolves as
+\begin{align}
+\frac{\dd\ddDiscWealth_t}{\ddDiscWealth_t}
+=w_t(\mu\,\dd t+\sigma\,\dd W_t)
+-\frac{\kappa}{2}u_t^2\,\dd t
+\end{align}
+This stylized penalty on risky-fraction adjustments preserves scale invariance. It does not model actual self-financing turnover, since returns move a portfolio's risky fraction even without trading. If costs are instead charged on dollar turnover \(\dot\psi_t\), the problem is no longer homogeneous in wealth.
+
+The frictionless drawdown-constrained risky fraction is
+\begin{align}
+y(r):=w^0(r)
+=\frac{\mu}{\sigma^2}
+\left(1-\frac{\ddFloorFrac}{r}\right)
+\qquad
+r:=\frac{\ddDiscWealth}{\ddHwm}\in[\ddFloorFrac,1]
+\end{align}
+Quadratic costs prevent the investor from jumping instantly to this target. The state must include both \(r\) and the current risky fraction \(w\). Away from the high-water boundary,
+\begin{align}
+\dd R_t
+=R_t\left(\mu w_t-\frac{\kappa}{2}u_t^2\right)\dd t
++R_t\sigma w_t\,\dd W_t
+\end{align}
+The log-growth reward rate is
+\begin{align}
+\mu w_t-\frac12\sigma^2w_t^2-\frac{\kappa}{2}u_t^2
+\end{align}
+Thus the ergodic HJB for the average growth rate \(g_\kappa\) has the form
+\begin{align}
+g_\kappa
+=
+\sup_{u}
+\Bigg\{
+&\mu w-\frac12\sigma^2w^2-\frac{\kappa}{2}u^2 \\
+&+r\left(\mu w-\frac{\kappa}{2}u^2\right)H_r
++uH_w
++\frac12\sigma^2w^2r^2H_{rr}
+\Bigg\}
+\qquad r\in(\ddFloorFrac,1)
+\end{align}
+The upper boundary \(r=1\) is the reflecting high-water boundary, with Neumann condition \(H_r(1^-)=0\). The lower boundary is the state constraint at the floor.
+
+The tracking feedback below does not establish pathwise floor admissibility. If the state reaches \(r=\ddFloorFrac\) with \(w>0\), the wealth diffusion remains nonzero and can cross the floor. Although the tracking speed diverges as \(r\downarrow\ddFloorFrac\), this alone does not prove that violations vanish or that their probability is small. Exact admissibility would require a boundary construction that forces \(w\to0\) before the floor is reached, together with a proof controlling its costs and lost growth. The leading-order analysis below applies away from the floor and does not supply that proof.
+
+In the frictionless case \(\kappa=0\), the bias function is explicit:
+\begin{align}
+H^0(r)=\ddMaxLoss\log(r-\ddFloorFrac)-\log r
+\end{align}
+up to an additive constant. It satisfies the reflecting condition, \(H^0_r(1)=\ddMaxLoss/(1-\ddFloorFrac)-1=0\), and the first-order condition of the frictionless Hamiltonian,
+\begin{align}
+w=\frac{\mu}{\sigma^2}\,\frac{1+rH^0_r}{1-r^2H^0_{rr}}
+\end{align}
+reproduces the Grossman--Zhou target \(y(r)\), since
+\begin{align}
+1+rH^0_r=\frac{\ddMaxLoss r}{r-\ddFloorFrac}
+\qquad
+1-r^2H^0_{rr}=\frac{\ddMaxLoss r^2}{(r-\ddFloorFrac)^2}
+\end{align}
+These two expressions reappear below as the trading-cost multiplier and the Hamiltonian curvature.
+
+The small-cost limit can be made explicit at leading order. It is a local tracking approximation around the frictionless target \(y(r)\), in the same spirit as linear-quadratic execution models and small-cost price-impact expansions \cite{garleanupedersen2013,moreaumuhlekarbesoner2017}. Define
+\begin{align}
+q:=\frac{r-\ddFloorFrac}{\ddMaxLoss}
+\end{align}
+Under the frictionless Grossman--Zhou policy, \(q\) has uniform long-run occupation density on \((0,1)\). Away from the high-water boundary,
+\begin{align}
+\dd R_t
+=R_t\mu y(R_t)\dd t+R_t\sigma y(R_t)\dd W_t
+\end{align}
+so the diffusion coefficient of the moving target \(y(R_t)\) is
+\begin{align}
+b_y(r)
+:=y'(r)\,r\sigma y(r)
+=\frac{\ddSharpe^2\ddFloorFrac(r-\ddFloorFrac)}{\sigma r^2}
+\end{align}
+Write \(e_t=w_t-y(R_t)\). To second order, the loss from being off target is quadratic in \(e_t\), and the cost of correcting the error is quadratic in \(u_t\). The curvature of the frictionless Hamiltonian in \(w\) is
+\begin{align}
+C(r)=\sigma^2\bigl(1-r^2H^0_{rr}\bigr)=\sigma^2\frac{\ddMaxLoss r^2}{(r-\ddFloorFrac)^2}
+\end{align}
+and, since the cost term enters the HJB as \(-\frac{\kappa}{2}u^2(1+rH_r)\), the effective multiplier on the trading cost is
+\begin{align}
+A(r)=1+rH^0_r=\frac{\ddMaxLoss r}{r-\ddFloorFrac}
+\end{align}
+Thus the local problem is
+\begin{align}
+\min_u
+\E\int
+\left[
+\frac12 C(r)e_t^2+\frac12\kappa A(r)u_t^2
+\right]\dd t
+\qquad
+\dd e_t=u_t\,\dd t-b_y(r)\dd W_t
+\end{align}
+with \(r\) frozen over the short local time scale. The scalar LQ problem gives the leading tracking rule
+\begin{yellowboxedequation}
+\dd w_t
+=\lambda(R_t)\bigl(y(R_t)-w_t\bigr)\dd t
+\qquad
+\lambda(r)
+=\sqrt{\frac{C(r)}{\kappa A(r)}}
+=\frac{\sigma}{\sqrt{\kappa}}\sqrt{\frac{r}{r-\ddFloorFrac}}
+\end{yellowboxedequation}
+The local tracking error is of order \(\kappa^{1/4}\):
+\begin{align}
+\operatorname{Var}\!\left(w_t-y(R_t)\mid R_t=r\right)
+\sim
+\frac{b_y(r)^2}{2\lambda(r)}
+\end{align}
+At the optimum, the displacement loss and trading loss are equal to leading order, so the corresponding welfare loss is of order \(\sqrt\kappa\):
+\begin{align}
+g^*-g_\kappa
+\sim
+\frac{\sqrt\kappa}{2}
+\int_0^1
+b_y(\ddFloorFrac+\ddMaxLoss q)^2
+\sqrt{A(\ddFloorFrac+\ddMaxLoss q)C(\ddFloorFrac+\ddMaxLoss q)}
+\,\dd q
+\end{align}
+Since
+\begin{align}
+\int_{\ddFloorFrac}^{1}
+\frac{(r-\ddFloorFrac)^{1/2}}{r^{5/2}}\,\dd r
+=\frac{2\ddMaxLoss^{3/2}}{3\ddFloorFrac}
+\end{align}
+we get
+\begin{yellowboxedequation}
+g_\kappa
+=g^*
+-\frac{\ddSharpe^4}{3\sigma}
+\ddFloorFrac\,\ddMaxLoss^{3/2}\sqrt\kappa
++o(\sqrt\kappa)
+\end{yellowboxedequation}
+The same calculation gives the leading mean squared tracking error:
+\begin{align}
+\overline{(w-y)^2}
+\sim
+\frac{\ddSharpe^4}{7\sigma^3}
+\ddFloorFrac\,\ddMaxLoss^{5/2}\sqrt\kappa
+\end{align}
+The coefficients used in the earlier Sharpe approximation are
+\begin{align}
+B_g(\ddMaxLoss)
+&=\frac{\ddSharpe^4}{3\sigma}\ddFloorFrac\ddMaxLoss^{3/2}\\
+B_v(\ddMaxLoss)
+&=\frac{\ddSharpe^4}{7\sigma}\ddFloorFrac\ddMaxLoss^{5/2}
+\end{align}
+
+\subsubsection{Quadratic-cost Sharpe approximation}\label{dd:app:quadratic-cost-sharpe}
+
+The plot uses the tracking approximation developed in Section~\ref{dd:app:continuous-quadratic-cost}, which freezes the frictionless occupation density of \(q\) and keeps the leading \(\sqrt\kappa\) tracking corrections. It does not solve the two-state HJB exactly, and the qualifications stated in Section~\ref{dd:sec:quadcosts} apply. The growth coefficient is the formal leading term of the interior expansion, and a global growth claim still requires control of the boundary contribution. The variance \(\langle s_\kappa^2\rangle\) ignores the shift in the occupation measure of \(R_t\) that the perturbed policy causes at order \(\sqrt\kappa\).
+
+Write
+\begin{align}
+a(q):=\frac{\ddMaxLoss q}{\ddFloorFrac+\ddMaxLoss q}
+\qquad
+q\sim\mathrm{Unif}(0,1)
+\end{align}
+and define
+\begin{align}
+A_1(\ddMaxLoss)
+&:=\int_0^1 a(q)\,\dd q
+=1-\frac{\ddFloorFrac}{\ddMaxLoss}\log\left(\frac1{\ddFloorFrac}\right)\\
+A_2(\ddMaxLoss)
+&:=\int_0^1 a(q)^2\,\dd q
+=2-\ddMaxLoss
+-\frac{2\ddFloorFrac}{\ddMaxLoss}\log\left(\frac1{\ddFloorFrac}\right)
+\end{align}
+In the frictionless case, the local return volatility is \(s(q)=\ddSharpe a(q)\), so
+\begin{align}
+\langle s^2\rangle
+=\ddSharpe^2A_2(\ddMaxLoss)
+\end{align}
+and the arithmetic mean excess return is
+\begin{align}
+\langle b\rangle
+=\ddSharpe^2A_1(\ddMaxLoss)
+\end{align}
+
+With quadratic costs, the local-tracking approximation gives
+\begin{align}
+g_\kappa
+&\approx
+\frac12\ddSharpe^2\ddMaxLoss
+-B_g(\ddMaxLoss)\sqrt\kappa\\
+\langle s_\kappa^2\rangle
+&\approx
+\ddSharpe^2A_2(\ddMaxLoss)
++B_v(\ddMaxLoss)\sqrt\kappa
+\end{align}
+where
+\begin{align}
+B_g(\ddMaxLoss)
+&:=\frac{\ddSharpe^4}{3\sigma}\ddFloorFrac\ddMaxLoss^{3/2}\\
+B_v(\ddMaxLoss)
+&:=\frac{\ddSharpe^4}{7\sigma}\ddFloorFrac\ddMaxLoss^{5/2}
+\end{align}
+The first coefficient is the growth loss derived in Section~\ref{dd:app:continuous-quadratic-cost}. The second is the contribution of the leading tracking-error variance:
+\begin{align}
+\sigma^2\,\overline{(w-y)^2}
+\sim
+\frac{\ddSharpe^4}{7\sigma}\ddFloorFrac\ddMaxLoss^{5/2}\sqrt\kappa
+\end{align}
+Since log growth equals arithmetic mean minus one half of variance,
+\begin{align}
+g_\kappa
+=m_\kappa-\frac12\langle s_\kappa^2\rangle
+\end{align}
+the cost-adjusted arithmetic mean is approximated by
+\begin{align}
+m_\kappa
+&\approx
+g_\kappa+\frac12\langle s_\kappa^2\rangle\\
+&\approx
+\ddSharpe^2A_1(\ddMaxLoss)
+-\left[B_g(\ddMaxLoss)-\frac12B_v(\ddMaxLoss)\right]\sqrt\kappa
+\end{align}
+Therefore the leading small-cost return Sharpe approximation is
+\begin{align}
+\widetilde{\mathrm{SR}}_{\mathrm{ret},\kappa}(\ddMaxLoss)
+=
+\frac{
+\ddSharpe^2A_1(\ddMaxLoss)
+-\left[B_g(\ddMaxLoss)-\frac12B_v(\ddMaxLoss)\right]\sqrt\kappa
+}{
+\sqrt{
+\ddSharpe^2A_2(\ddMaxLoss)+B_v(\ddMaxLoss)\sqrt\kappa
+}
+}
+\end{align}
+This is the formula plotted in Figure~\ref{dd:fig:quadratic-cost-sharpe-ratio}.
+
+\pgfplotstableread{
+L Kzero Kone Kfive Kten Ktwenty
+0.00 0.866025 0.866025 0.866025 0.866025 0.866025
+0.05 0.869694 0.857073 0.841610 0.830120 0.814012
+0.10 0.873489 0.856994 0.836837 0.821898 0.801007
+0.15 0.877420 0.858810 0.836101 0.819294 0.795821
+0.20 0.881500 0.861781 0.837737 0.819954 0.795134
+0.25 0.885740 0.865602 0.841053 0.822899 0.797569
+0.30 0.890157 0.870111 0.845670 0.827595 0.802371
+0.35 0.894768 0.875210 0.851354 0.833705 0.809067
+0.40 0.899595 0.880838 0.857948 0.841002 0.817333
+0.45 0.904660 0.886959 0.865339 0.849323 0.826934
+0.50 0.909995 0.893553 0.873452 0.858547 0.837695
+0.55 0.915636 0.900615 0.882232 0.868589 0.849482
+0.60 0.921627 0.908155 0.891649 0.879386 0.862194
+0.65 0.928027 0.916199 0.901692 0.890902 0.875758
+0.70 0.934909 0.924795 0.912374 0.903126 0.890130
+0.75 0.942378 0.934018 0.923739 0.916077 0.905297
+0.80 0.950576 0.943986 0.935873 0.929819 0.921291
+0.85 0.959726 0.954893 0.948937 0.944487 0.938211
+0.90 0.970197 0.967080 0.963233 0.960356 0.956295
+0.95 0.982741 0.981258 0.979427 0.978056 0.976118
+1.00 1.000000 1.000000 1.000000 1.000000 1.000000
+}\ddCostSharpeTable
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.82\textwidth,
+height=0.42\textwidth,
+xlabel={Maximum allowed drawdown \(\ddMaxLoss\)},
+ylabel={\(\widetilde{\mathrm{SR}}_{\mathrm{ret},\kappa}(\ddMaxLoss)/\ddSharpe\)},
+xticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+xmin=0,xmax=1,
+xtick={0,0.2,0.4,0.6,0.8,1.0},
+ymin=0.78,ymax=1.02,
+grid=both,
+legend style={font=\scriptsize,at={(0.03,0.97)},anchor=north west}]
+\addplot+[line width=0.45pt,mark=none] table[x=L,y=Kzero] {\ddCostSharpeTable};
+\addlegendentry{\(\kappa=0\)}
+\addplot+[line width=0.45pt,mark=none] table[x=L,y=Kone] {\ddCostSharpeTable};
+\addlegendentry{\(\kappa=0.01\)}
+\addplot+[line width=0.45pt,mark=none] table[x=L,y=Kfive] {\ddCostSharpeTable};
+\addlegendentry{\(\kappa=0.05\)}
+\addplot+[line width=0.45pt,mark=none] table[x=L,y=Kten] {\ddCostSharpeTable};
+\addlegendentry{\(\kappa=0.10\)}
+\addplot+[line width=0.45pt,mark=none] table[x=L,y=Ktwenty] {\ddCostSharpeTable};
+\addlegendentry{\(\kappa=0.20\)}
+\end{axis}
+\end{tikzpicture}
+\caption{Leading-order continuous-time quadratic-cost approximation to the normalized ordinary return Sharpe ratio, using \(\mu=8\%\), \(\sigma=20\%\), and \(\ddSharpe=0.40\). The frictionless curve is \(\kappa=0\).}
+\label{dd:fig:quadratic-cost-sharpe-ratio}
+\end{figure}
+
+\subsubsection{Sharpe calculations and the log-return Sharpe}\label{dd:app:return-vs-log-sharpe}
+
+This derivation gives the calculation behind the earlier return Sharpe formula and explains why the log-return Sharpe can move in the opposite direction. Consider any self-financing discounted wealth process whose local simple return is
+\begin{align}
+\frac{\dd\ddDiscWealth_t}{\ddDiscWealth_t}
+=b_t\,\dd t+s_t\,\dd W_t
+\end{align}
+For long-run comparisons, write occupation averages as
+\begin{align}
+\langle f\rangle
+:=\lim_{T\to\infty}\frac1T\int_0^T f_t\,\dd t
+\end{align}
+The ordinary return Sharpe is the arithmetic-return mean divided by arithmetic-return volatility:
+\begin{align}
+\mathrm{SR}_{\mathrm{ret}}
+:=\frac{\langle b\rangle}{\sqrt{\langle s^2\rangle}}
+\end{align}
+The log-return, or growth, Sharpe uses the log drift:
+\begin{align}
+\mathrm{SR}_{\log}
+:=\frac{\left\langle b-\frac12s^2\right\rangle}{\sqrt{\langle s^2\rangle}}
+\end{align}
+Thus the two ratios are linked by the Ito correction
+\begin{align}
+\mathrm{SR}_{\log}
+=\mathrm{SR}_{\mathrm{ret}}
+-\frac12\sqrt{\langle s^2\rangle}
+\end{align}
+The two ratios have the same denominator, and the numerator of the log-return Sharpe is lower by the variance drag \(\frac12\langle s^2\rangle\). A policy that reduces realized volatility can therefore improve \(\mathrm{SR}_{\log}\) even if its ordinary return Sharpe falls.
+
+For the Grossman--Zhou policy, the local volatility coefficient is
+\begin{align}
+s(q)&=\ddSharpe a(q)\\
+a(q)&:=\frac{\ddMaxLoss q}{\ddFloorFrac+\ddMaxLoss q}\\
+q&\sim\mathrm{Unif}(0,1)
+\end{align}
+and the local arithmetic drift is
+\begin{align}
+b(q)=\ddSharpe^2 a(q)
+\end{align}
+For \(0<\ddMaxLoss<1\), define
+\begin{align}
+A_1(\ddMaxLoss)
+&:=\int_0^1 a(q)\,\dd q
+=1-\frac{\ddFloorFrac}{\ddMaxLoss}\log\left(\frac1{\ddFloorFrac}\right)\\
+A_2(\ddMaxLoss)
+&:=\int_0^1 a(q)^2\,\dd q
+=2-\ddMaxLoss
+-\frac{2\ddFloorFrac}{\ddMaxLoss}\log\left(\frac1{\ddFloorFrac}\right)
+\end{align}
+Then
+\begin{align}
+\frac{\mathrm{SR}_{\mathrm{ret}}(\ddMaxLoss)}{\ddSharpe}
+&=\frac{A_1(\ddMaxLoss)}{\sqrt{A_2(\ddMaxLoss)}}\\
+\frac{\mathrm{SR}_{\log}(\ddMaxLoss)}{\ddSharpe}
+&=\frac{A_1(\ddMaxLoss)-\frac12A_2(\ddMaxLoss)}{\sqrt{A_2(\ddMaxLoss)}}
+=\frac{\ddMaxLoss}{2\sqrt{A_2(\ddMaxLoss)}}
+\end{align}
+Equivalently, the ordinary return Sharpe is
+\begin{align}
+\mathrm{SR}_{\mathrm{ret}}(\ddMaxLoss)
+=
+\ddSharpe
+\frac{
+1-\dfrac{\ddFloorFrac}{\ddMaxLoss}\log\left(\dfrac1{\ddFloorFrac}\right)
+}{
+\sqrt{
+2-\ddMaxLoss
+-\dfrac{2\ddFloorFrac}{\ddMaxLoss}\log\left(\dfrac1{\ddFloorFrac}\right)
+}
+}
+\end{align}
+These formulas explain why the ordinary return Sharpe and the log-return Sharpe move differently. As \(\ddMaxLoss\downarrow0\),
+\begin{align}
+A_1(\ddMaxLoss)\sim\frac{\ddMaxLoss}{2}
+\qquad
+A_2(\ddMaxLoss)\sim\frac{\ddMaxLoss^2}{3}
+\end{align}
+so both ratios approach
+\begin{align}
+\frac{\sqrt3}{2}
+\end{align}
+But at \(\ddMaxLoss=1\), corresponding to unconstrained Kelly,
+\begin{align}
+A_1(1)=A_2(1)=1
+\end{align}
+and therefore
+\begin{align}
+\frac{\mathrm{SR}_{\mathrm{ret}}(1)}{\ddSharpe}=1
+\qquad
+\frac{\mathrm{SR}_{\log}(1)}{\ddSharpe}=\frac12
+\end{align}
+So, as the maximum allowed drawdown \(\ddMaxLoss\) increases from \(0\) to \(1\), the ordinary return Sharpe rises from \(\sqrt3/2\) to \(1\), while the log-return Sharpe falls from \(\sqrt3/2\) to \(1/2\).
+
+\pgfplotstableread{
+L Ratio
+0.0000 0.866025
+0.0100 0.863855
+0.0200 0.861676
+0.0300 0.859486
+0.0400 0.857286
+0.0500 0.855075
+0.0600 0.852854
+0.0700 0.850623
+0.0800 0.848381
+0.0900 0.846128
+0.1000 0.843863
+0.1100 0.841587
+0.1200 0.839300
+0.1300 0.837001
+0.1400 0.834691
+0.1500 0.832368
+0.1600 0.830033
+0.1700 0.827685
+0.1800 0.825325
+0.1900 0.822952
+0.2000 0.820566
+0.2100 0.818166
+0.2200 0.815753
+0.2300 0.813326
+0.2400 0.810885
+0.2500 0.808430
+0.2600 0.805960
+0.2700 0.803475
+0.2800 0.800975
+0.2900 0.798459
+0.3000 0.795928
+0.3100 0.793380
+0.3200 0.790816
+0.3300 0.788235
+0.3400 0.785637
+0.3500 0.783022
+0.3600 0.780389
+0.3700 0.777737
+0.3800 0.775067
+0.3900 0.772377
+0.4000 0.769669
+0.4100 0.766940
+0.4200 0.764190
+0.4300 0.761420
+0.4400 0.758628
+0.4500 0.755814
+0.4600 0.752978
+0.4700 0.750118
+0.4800 0.747235
+0.4900 0.744327
+0.5000 0.741394
+0.5100 0.738435
+0.5200 0.735450
+0.5300 0.732437
+0.5400 0.729397
+0.5500 0.726327
+0.5600 0.723228
+0.5700 0.720097
+0.5800 0.716935
+0.5900 0.713740
+0.6000 0.710512
+0.6100 0.707248
+0.6200 0.703947
+0.6300 0.700609
+0.6400 0.697232
+0.6500 0.693814
+0.6600 0.690354
+0.6700 0.686850
+0.6800 0.683300
+0.6900 0.679702
+0.7000 0.676055
+0.7100 0.672355
+0.7200 0.668601
+0.7300 0.664789
+0.7400 0.660917
+0.7500 0.656982
+0.7600 0.652979
+0.7700 0.648907
+0.7800 0.644759
+0.7900 0.640531
+0.8000 0.636220
+0.8100 0.631817
+0.8200 0.627318
+0.8300 0.622715
+0.8400 0.617999
+0.8500 0.613161
+0.8600 0.608191
+0.8700 0.603075
+0.8800 0.597798
+0.8900 0.592344
+0.9000 0.586689
+0.9100 0.580808
+0.9200 0.574667
+0.9300 0.568223
+0.9400 0.561420
+0.9500 0.554180
+0.9600 0.546387
+0.9700 0.537861
+0.9800 0.528281
+0.9900 0.516926
+1.0000 0.500000
+}\ddLogSharpeTable
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.82\textwidth,
+height=0.42\textwidth,
+xlabel={Maximum allowed drawdown \(\ddMaxLoss\)},
+ylabel={\(\mathrm{SR}_{\log}(\ddMaxLoss)/\ddSharpe\)},
+xticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber[fixed,precision=0]{\pgfmathresult}\%},
+xmin=0,xmax=1,
+xtick={0,0.2,0.4,0.6,0.8,1.0},
+ymin=0.45,ymax=0.9,
+grid=both]
+\addplot+[line width=0.45pt,mark=none] table[x=L,y=Ratio] {\ddLogSharpeTable};
+\end{axis}
+\end{tikzpicture}
+\caption{The normalized log-return Sharpe ratio \(\mathrm{SR}_{\log}(\ddMaxLoss)/\ddSharpe=g^*/(\ddSharpe \overline{\sigma}_{\log})\) of the optimal drawdown-constrained policy. It decreases from \(\sqrt3/2\) at \(\ddMaxLoss\to0\) to \(\tfrac12\) at \(\ddMaxLoss=1\).}
+\label{dd:fig:log-sharpe-ratio}
+\end{figure}
+
+Table~\ref{dd:tab:relative-log-sharpe-simulation} checks both formulas with a simulation of the auxiliary Kelly wealth followed by the Grossman--Zhou transform applied pathwise. The reported ``relative'' number is
+\[
+\frac{\widehat g}{\ddSharpe\,\widehat\sigma_{\log}}
+\]
+where \(\widehat g\) is the annualized terminal log-growth estimate and \(\widehat\sigma_{\log}\) is the annualized realized log-volatility estimate. The simple Sharpe columns use arithmetic return increments instead: annualized mean simple excess return divided by annualized simple-return volatility. The reported run uses \(\ddSharpe=0.40\), 10,000 paths, 100 years per path, and daily time steps.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+Policy & \(\ddMaxLoss\) & Sim. \(g\) & Sim. \(\sigma_{\log}\) & \shortstack{Sim.\\relative} & \shortstack{Formula\\relative} & \shortstack{Sim.\\simple SR} & \shortstack{Formula\\simple SR} \\
+\midrule
+Kelly & -- & \(7.93\%\) & \(40.00\%\) & \(0.496\) & \(0.500\) & \(0.398\) & \(0.400\) \\
+G-Z & \(5.00\%\) & \(0.42\%\) & \(1.23\%\) & \(0.855\) & \(0.855\) & \(0.348\) & \(0.348\) \\
+G-Z & \(10.00\%\) & \(0.84\%\) & \(2.49\%\) & \(0.844\) & \(0.844\) & \(0.350\) & \(0.349\) \\
+G-Z & \(20.00\%\) & \(1.68\%\) & \(5.11\%\) & \(0.820\) & \(0.821\) & \(0.354\) & \(0.353\) \\
+G-Z & \(50.00\%\) & \(4.16\%\) & \(14.05\%\) & \(0.740\) & \(0.741\) & \(0.366\) & \(0.364\) \\
+\bottomrule
+\end{tabular}
+\caption{Monte Carlo check of the relative log-growth Sharpe and the simple-return Sharpe. Kelly stays near \(1/2\) on the relative log-growth metric. The Grossman--Zhou relative log-growth ratios are larger because the drawdown rule operates at lower instantaneous volatility than Kelly and therefore incurs less compounding drag, while its ordinary simple Sharpe ratios remain below the Kelly simple Sharpe.}
+\label{dd:tab:relative-log-sharpe-simulation}
+\end{table}
+
+The two ratios order the policies in opposite ways because they measure different things. The ordinary Sharpe divides the average arithmetic excess return by return volatility, and the log Sharpe divides the compounded growth rate by log-volatility. A drawdown constraint lowers exposure relative to Kelly and makes it vary with the state. The variation in exposure lowers the ordinary Sharpe, while the lower quadratic-variation rate reduces the variance drag in log growth.
+
+\paragraph{Uses of the log-return Sharpe.}
+
+The numerator of the log-return Sharpe is the long-run compounded growth rate. Log wealth is additive through time:
+\begin{align}
+\log\ddDiscWealth_T-\log\ddDiscWealth_0
+=\int_0^T\left(b_t-\frac12s_t^2\right)\dd t
++\int_0^T s_t\,\dd W_t
+\end{align}
+so the numerator of \(\mathrm{SR}_{\log}\) is the ergodic drift of log wealth. The correction \(-\frac12s_t^2\) is the variance drag from compounding. A strategy with high arithmetic returns compounds poorly if it spends much of its time at high variance.
+
+For a dynamic strategy, the quantities \(\langle b\rangle\) and \(\langle s^2\rangle\) are occupation averages under the actual policy. Drawdown rules, volatility targeting, stop-out rules, and other state-dependent strategies can use the same underlying asset and face the same instantaneous opportunity set, yet generate different long-run distributions of exposure. The occupation averages, and hence the log-return Sharpe, reflect those differences.
+
+The log-return Sharpe also penalizes overbetting. If a base strategy is levered by a scalar \(c>0\), so that
+\begin{align}
+\frac{\dd\ddDiscWealth_t^{(c)}}{\ddDiscWealth_t^{(c)}}
+=c b_t\,\dd t+c s_t\,\dd W_t
+\end{align}
+then
+\begin{align}
+\mathrm{SR}_{\mathrm{ret}}(c)
+=\frac{\langle b\rangle}{\sqrt{\langle s^2\rangle}}
+\end{align}
+is unchanged by leverage, while
+\begin{align}
+\mathrm{SR}_{\log}(c)
+=\frac{c\langle b\rangle-\frac12c^2\langle s^2\rangle}
+{c\sqrt{\langle s^2\rangle}}
+=\mathrm{SR}_{\mathrm{ret}}-\frac12c\sqrt{\langle s^2\rangle}
+\end{align}
+falls as leverage rises.
+
+For the same reason, the log-return Sharpe should not be maximized on its own when leverage or exposure can be scaled continuously. In the scaling example above, \(\mathrm{SR}_{\log}(c)\) is maximized by sending \(c\downarrow0\), a nearly flat position whose ratio is high only because its variance drag is negligible. If leverage is the free decision variable, the growth-optimal choice maximizes the numerator
+\begin{align}
+c\langle b\rangle-\frac12c^2\langle s^2\rangle
+\end{align}
+which gives
+\begin{align}
+c^*=\frac{\langle b\rangle}{\langle s^2\rangle}
+\end{align}
+
+The log-return Sharpe is therefore a reporting statistic for strategies whose scale is already fixed by mandate, margin, drawdown, risk, or portfolio-construction constraints. It can be maximized once a nondegenerate risk budget is imposed, for example \(\sqrt{\langle s^2\rangle}=\bar\sigma\), because with the denominator fixed, maximizing \(\mathrm{SR}_{\log}\) is the same as maximizing long-run growth. It also serves to compare policy shapes at a common leverage scale, such as drawdown control and Kelly, volatility targeting and constant exposure, or different state-dependent allocation rules.
+
+In practice, an investor whose primitive objective is long-run wealth should maximize expected log growth \(g\), subject to any hard constraints, and report \(\mathrm{SR}_{\log}\) as a risk-adjusted measure of how efficiently a fixed-scale policy compounds wealth. For an investor who cares about arithmetic mark-to-market performance over short horizons, funding constraints, or benchmark-relative returns, the ordinary return Sharpe may be the more relevant statistic. A report should show both.
+\setcounter{secnumdepth}{2}

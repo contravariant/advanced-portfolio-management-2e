@@ -1,0 +1,6 @@
+# apm-polish - style only. 2 turns.
+# The tighten role cuts clutter and machine mannerisms. It adds no content and
+# leaves the mathematics, the argument and your "% keep" lines alone.
+# Each line:  agent  role  [--blind]  [| focus for this turn]
+gemini   tighten
+you      read

@@ -1,10 +1,6 @@
 \chapter{Understand Your Performance}\label{ch:performance} 
 \chaptermark{Performance}
-% \begin{figure} 
-%  \includegraphics[width=\linewidth]{figures/drake_meme}
-%    \caption{Performance attribution: if Drake is OK with this, you should too.}
-%  \label{fig:performanceattribution_meme}
-%\end{figure}
+\chapternotice
 \begin{introboxenv} 
 \begin{itemize}
 \item\emph{What will you learn here}. How to understand your realized performance. What you are good at, and what you can improve upon.
@@ -14,6 +10,7 @@
 \item\emph{When will you need this}. On a monthly or quarterly basis.
 \end{itemize}
 \end{introboxenv}
+\section{Deconfusing Performance Management}
 \section{Factor}
 The Earth rotates around the Sun at a speed of 67,000mph. When I go out for my occasional run, my own speed is in the tens of thousands of miles per hour. Should I take credit for this amazing performance? I wouldn't be completely lying if I bragged about this with friends (which I do); but it would be more transparent if I mentioned that my speed record is in \emph{the frame reference of the Sun}. In this frame of reference, my speed is indistinguishable from Usain Bolt's. This factoid obscures the vast difference in skill between the two of us. To really understand the difference, \emph{we need to change the frame of reference}. Another way to interpret the decomposition of returns is a method to change the frame of reference in investing. Total returns -- and a portfolio's total PnL -- live in the Sun's frame of reference. It is easy to fool ourselves with the belief that we beat birds, airplanes and supermen at their own game. Idiosyncratic returns and PnL live in the Earth's frame of reference. If we want to compare our performance to that of our peers, or to our very own past performance, we need to move to this frame. Factor-based performance attribution makes it  possible.  
 \subsection{Performance Attribution}
@@ -56,14 +53,14 @@ The average factor exposures and percentage variance of the portfolio are shown 
 \centering
 \caption{\label{tab:factorexposures}Portfolio Factor exposures.}{
 \begin{tabular}{rrr}
-  \hline
+  \toprule
   Factor  & Exposure (\$mm)& \%Factor Variance   \\ 
-  \hline
+  \midrule
 \emph{Momentum} & 124  & 30\\ 
 \emph{Value} & -15   & 9\\ 
 \emph{Liquidity} & 48  & 7.3\\ 
  \ldots & \ldots  & \ldots\\ 
-  \hline
+  \bottomrule
 \end{tabular} 
 }{} 
 \end{table}
@@ -200,17 +197,17 @@ Selection is about being directionally right; sizing is about being right about 
 \begin{table}[ht]
 \centering
 \caption{\label{tab:date_ticker_nmv_tall}A list of position/dates/NMV.}
-{ \begin{tabular}{llr}  \hlineDate & Ticker & NMV (\$M) \\   \hline2018-01-04 & CVX & 137 \\   2018-01-04 & MRO & -75 \\   2018-01-04 & OXY & -12 \\   2018-01-04 & WMB & 11 \\   2018-01-04 & XOM & 52 \\   2018-01-05 & CVX & -122 \\   2018-01-05 & MRO & -176 \\   2018-01-05 & OXY & -64 \\   2018-01-05 & WMB & -40 \\   2018-01-05 & XOM & 51 \\    \hline\end{tabular}
+{ \begin{tabular}{llr}  \topruleDate & Ticker & NMV (\$M) \\   \midrule2018-01-04 & CVX & 137 \\   2018-01-04 & MRO & -75 \\   2018-01-04 & OXY & -12 \\   2018-01-04 & WMB & 11 \\   2018-01-04 & XOM & 52 \\   2018-01-05 & CVX & -122 \\   2018-01-05 & MRO & -176 \\   2018-01-05 & OXY & -64 \\   2018-01-05 & WMB & -40 \\   2018-01-05 & XOM & 51 \\    \bottomrule\end{tabular}
 }{}\end{table} 
 \begin{table}[ht]
 \centering
-\caption{\label{tab:date_ticker_nmv_wide}A list of position/dates/NMV, rearranged in matrix form.}{\begin{tabular}{lrrr}  \hlineTicker & 2018-01-04 & 2018-01-05 &  \\   \hline  CVX & 137 & -122 \\   MRO & -75 & 176 \\   OXY & -12 & -64 \\   WMB & -6 & -40 \\   XOM & -42 & 51 \\    \hline\end{tabular}
+\caption{\label{tab:date_ticker_nmv_wide}A list of position/dates/NMV, rearranged in matrix form.}{\begin{tabular}{lrrr}  \topruleTicker & 2018-01-04 & 2018-01-05 &  \\   \midrule  CVX & 137 & -122 \\   MRO & -75 & 176 \\   OXY & -12 & -64 \\   WMB & -6 & -40 \\   XOM & -42 & 51 \\    \bottomrule\end{tabular}
 }{}\end{table} 
 The reason for this rearrangement is that it makes it easier to reason about our investment choices. We can perform a ``what if'' analysis, by changing the values in our past allocation, and then compute the impact on performance. A natural transformation is to make the \emph{size} of the investment equal within each date, while keeping the \emph{side} unchanged. CVX was a \$137M long, which is over-size within the portfolio: we reduce it so that it is equal in GMV to WMB, which was a mere \$6M short. We make the equalization so that the GMV of the entire portfolio is unchanged on 1/4/2018. We repeat the procedure for date 1/5/2018. The result is shown in Table \ref{tab:date_ticker_dateequalnmv_wide}. We now have a different strategy, termed \emph{cross-sectional-equalized} (XSE)\index{Portfolio!Cross-Sectional-Equalized (XSE)}, one in which we have removed sizing from the equation. We can compute the PnL and the Sharpe Ratio of this equal-sized strategy over, say, the course of 2018. Before we delve into it, there are a few things to keep in mind:
 %%
 \begin{table}[ht]
 \centering
-\caption{\label{tab:date_ticker_dateequalnmv_wide}A list of position / dates / nmv, rearranged in matrix form with equalized net market values within each date.}{\begin{tabular}{lrrr}  \hlineTicker & 2018-01-04 & 2018-01-05 &  \\   \hline  CVX & 54.4 & -90.6 \\   MRO & -54.4 & 90.6 \\   OXY & -54.4 & -90.6 \\   WMB & -54.4 & -90.6 \\   XOM & -54.4 & 90.6 \\    \hline\end{tabular} 
+\caption{\label{tab:date_ticker_dateequalnmv_wide}A list of position / dates / nmv, rearranged in matrix form with equalized net market values within each date.}{\begin{tabular}{lrrr}  \topruleTicker & 2018-01-04 & 2018-01-05 &  \\   \midrule  CVX & 54.4 & -90.6 \\   MRO & -54.4 & 90.6 \\   OXY & -54.4 & -90.6 \\   WMB & -54.4 & -90.6 \\   XOM & -54.4 & 90.6 \\    \bottomrule\end{tabular} 
 }{}\end{table}
 %
 %%
@@ -242,7 +239,7 @@ Top: Idiosyncratic performance of equal-sized vs actual-sized portfolios. Short 
 \end{figure} 
 \begin{table}[h!tbp] 
 \centering{
-\begin{tabular}{llr}  \hlinePortfolio & Type & Sharpe Ratio\\   \hlinelong & raw portfolio & 2.9 \\   long & equal-sized portfolio & 3.4 \\   long \& short & raw portfolio & 3.2 \\   long \& short & equal-sized portfolio & 3.4 \\   short & raw portfolio & 1.9 \\   short & equal-sized portfolio & 1.5 \\    \hline\end{tabular}
+\begin{tabular}{llr}  \toprulePortfolio & Type & Sharpe Ratio\\   \midrulelong & raw portfolio & 2.9 \\   long & equal-sized portfolio & 3.4 \\   long \& short & raw portfolio & 3.2 \\   long \& short & equal-sized portfolio & 3.4 \\   short & raw portfolio & 1.9 \\   short & equal-sized portfolio & 1.5 \\    \bottomrule\end{tabular}
 }{}   \end{table}	 
 
 The results of this simulation are shown in the top panel of Figure \ref{tab:equalsizedperformanceattribution}. From the charts and the table we can see that the performance of the overall book benefits from more equal sizing. The return is actually lower for the equal-sized book vs actual book, but the Sharpe Ratio is slightly higher. A lower return for the long/short book should hardly come as a surprise. The equal-sized portfolio is more diversified, and therefore has lower volatility; however, \emph{a higher Sharpe means that we can scale up the GMV and with the same risk budget, achieve a higher PnL} (as discussed in Section \ref{sec:sharperatio} and Chapter \ref{sec:leverage}).
@@ -267,7 +264,7 @@ Intuitively, having ``timing'' skill means to be able to profit from a stock's r
  
 The core idea behind sizing analysis was to compare the performance of the live portfolio to that of a portfolio in which sizing information was eliminated for each date. We generalize this approach, and equalize non-zero positions for each stock \emph{and} across all dates. In Table \ref{tab:date_ticker_equalnmv_widetime} I go back to our toy portfolio example:
 %
-\begin{table}[ht]\centering\caption{\label{tab:date_ticker_equalnmv_widetime}A list of position/date/nmv, rearranged in matrix form.}{\centering\begin{tabular}{lrrr}  \hlineticker & 2018-01-04 & 2018-01-05 &  \\   \hline  CVX & 73 & -73 \\   MRO & -73 & 73 \\   OXY & -73 & -73 \\   WMB & -73 & -73 \\   XOM & -73 & 73 \\    \hline
+\begin{table}[ht]\centering\caption{\label{tab:date_ticker_equalnmv_widetime}A list of position/date/nmv, rearranged in matrix form.}{\centering\begin{tabular}{lrrr}  \topruleticker & 2018-01-04 & 2018-01-05 &  \\   \midrule  CVX & 73 & -73 \\   MRO & -73 & 73 \\   OXY & -73 & -73 \\   WMB & -73 & -73 \\   XOM & -73 & 73 \\    \bottomrule
  \end{tabular}
  }{}\end{table}	  
 positions are equal-sized across assets and time. We could then compute the performance of the equalized strategy. The cross-sectional time-size-equalized (XSTSE)\index{Portfolio!Cross-Sectional-Time-Series-Equalized (XSTSE)} strategy differs from the XSE strategy in one aspect only: in XSTSE, the GMV is identical across dates, in XSE it can differ.
@@ -375,12 +372,63 @@ These are open-ended, difficult questions, and the honest answers to most of the
  	\item We evaluate the usefulness of the additional characteristics	 by estimating their power to predict the residual returns of the model, i.e., the return component that has not been explained by risk factors.
 	\item If the predictive power is sufficiently high, then the characteristics are incorporated in the investment process.
 \end{enumerate}
-This does not come for free. To succeed, cooperation between data scientist and investment analyst is essential. The data scientist contributes technological and statistical know-how, while the investment analyst provides essential domain knowledge and more specifically in the following two sub-process. First, raw data must be screened for their potential contributions to performance metrics that the PM considers relevant. In a few cases, the decision is trivial: for internet merchants in developed markets, the number of quarterly orders or the number and size of credit card transactions are tracking revenues fairly well. In other cases, the data are a piece of a wider puzzle. For example, say that, through a FOIA request, the data scientist can infer government procurement data with large industrial companies. This is useful information to estimate revenues, but it must be combined with preexisting estimates for non-government entities. Secondly, raw data must be converted into meaningful features. In some cases, z-scored levels matter (many factors in risk models are defined this way); in others, linear or multiplicative growth rates are more informative. The number of transformations is large, and I list a few of them in Appendix \ref{sec:customfactors}. And even more important, \emph{composition} of information matters: some data are only sector-, industry- or country-specific. There are so many choices that generating all possible features from alternative data would be a recipe for confusion and data mining.
+This does not come for free. To succeed, cooperation between data scientist and investment analyst is essential. The data scientist contributes technological and statistical know-how, while the investment analyst provides essential domain knowledge and more specifically in the following two sub-process. First, raw data must be screened for their potential contributions to performance metrics that the PM considers relevant.
+\begin{examplenev}{Which revenues do the data cover?}
+For internet merchants in developed markets, the number of quarterly orders or the number and size of credit card transactions are tracking revenues fairly well. In other cases, the data are a piece of a wider puzzle. For example, say that, through a FOIA request, the data scientist can infer government procurement data with large industrial companies. This is useful information to estimate revenues, but it must be combined with preexisting estimates for non-government entities.
+\end{examplenev}
+Secondly, raw data must be converted into meaningful features. In some cases, z-scored levels matter (many factors in risk models are defined this way); in others, linear or multiplicative growth rates are more informative. The number of transformations is large, and I list a few of them in Appendix \ref{sec:customfactors}. And even more important, \emph{composition} of information matters: some data are only sector-, industry- or country-specific. There are so many choices that generating all possible features from alternative data would be a recipe for confusion and data mining.
 In addition to the proviso that there is no free lunch when using alternative data, please keep in mind that this is only one approach to using it, namely, understanding its value in the cross-section of returns. There are many other ways to use alternative data to your advantage, which I cannot even begin to enumerate, lest the scope of this book spiral out of control. However, this approach is probably more useful than the common approach consisting of offering to PMs easy access to ``clean'' data, without much analytical guidance. You may think that cross-sectional prediction is not enough, and that we should attempt to predict the time-series of returns of a stock based on alternative data. Cross-sectional and time-series prediction are however very closely related, and time-series excess performance can be largely explained by timing the market (see, e.g., \citep{goyal2018}). And, as you will see after performing a timing decomposition as in Section \ref{sec:selectionsizingtiming}\index{Market Timing}, \emph{Timing is Hard}.
 
 We described the process in broad strokes. A formal description of the process (for quantitative analysts implementing it) is in \ref{sec:customfactors}. A detailed flow-chart of the process is shown in Figure \ref{fig:customfactorprocess}.
  \begin{figure} 
-  \centerline{\includegraphics[width=\linewidth]{figures/custom_factor_process}}
+\centering
+\begin{apmflowchart}
+\node[apm data, text width=3.25cm, minimum height=14mm] (alternative) at (-6.9,1.6)
+  {Alternative Data};
+\node[apm data, text width=3.25cm, minimum height=14mm] (production) at (-6.9,-1.6)
+  {Production Data};
+\node[apm process, text width=3.55cm, minimum height=61.5mm] (generation) at (-2.32,0)
+  {\textbf{Feature Generation}\\[10pt]
+   {\itshape (normalize by\\
+   Market Cap/\\
+   Enterprise Value/\ldots\\[8pt]
+   interaction with\\
+   production data, e.g.\\
+   Sectors\ldots)}};
+\node[apm data, text width=3.45cm, minimum height=14mm] (features) at (2.32,.42)
+  {Features};
+\node[apm process, text width=3.55cm, minimum height=61.5mm] (transformation) at (6.9,0)
+  {\textbf{Feature\\Transformation}\\[10pt]
+   {\itshape (differencing, term\\
+   structure,\\
+   monotonic\\
+   transformations\ldots)}};
+
+\node[apm data, text width=3.45cm, minimum height=14mm] (transformed) at (6.9,-4.5)
+  {Transformed\\Features};
+\node[apm process, text width=3.45cm, minimum height=14mm] (orthogonalize) at (2.32,-4.5)
+  {Orthogonalization\\to Factors};
+\node[apm data, text width=3.45cm, minimum height=14mm] (loadings) at (-2.32,-4.5)
+  {Alternative\\Loadings};
+
+\node[apm process, text width=3.45cm, minimum height=14mm] (regression) at (-2.32,-6.65)
+  {Cross-Sectional\\Regression};
+\node[apm data, text width=3.45cm, minimum height=14mm] (returns) at (2.32,-6.65)
+  {Returns};
+\node[apm outcome, text width=3.45cm, minimum height=14mm] (metrics) at (6.9,-6.65)
+  {Performance\\Metrics};
+
+\draw[apm arrow] (alternative.east) -- (generation.west |- alternative.east);
+\draw[apm arrow] (production.east) -- (generation.west |- production.east);
+\draw[apm arrow] (generation.east |- features.west) -- (features.west);
+\draw[apm arrow] (features.east) -- (transformation.west |- features.east);
+\draw[apm arrow] (transformation.south) -- (transformed.north);
+\draw[apm arrow] (transformed.west) -- (orthogonalize.east);
+\draw[apm arrow] (orthogonalize.west) -- (loadings.east);
+\draw[apm arrow] (loadings.south) -- (regression.north);
+\draw[apm arrow] (regression.east) -- (returns.west);
+\draw[apm arrow] (returns.east) -- (metrics.west);
+\end{apmflowchart}
     \caption{Flowchart describing the process connecting alternative data to stock characteristics with potential alpha.}
   \label{fig:customfactorprocess}\index{Alternative Data!Estimation process}
 \end{figure} 

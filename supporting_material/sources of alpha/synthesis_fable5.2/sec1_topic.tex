@@ -1,0 +1,269 @@
+% ===========================================================================
+\section{Topic description}
+\label{sec:topic}
+
+\subsection{Motivation}
+An analyst spends six months on a manufacturer, concludes that it is worth \$80 against a
+price of \$55, is proved right about revenues, margins and cash flow, and watches the stock
+fall to \$42 \CH[\S1]. A forecasting system predicts how far a company's reported KPIs will
+land from the sell-side consensus with a correlation near $0.4$; a model fed the realized
+KPIs explains the announcement return with a correlation of $0.44$; the same model fed the
+forecasts explains it with a correlation of $0.016$ \KS[\S\S4.1--4.2]. Both are failures of
+\emph{transfer}. Knowledge about the business did not become a return, and the two failures
+occupy different links of the same chain: the second analyst knew something the price
+already contained, the first knew something the price did not come to reflect while she
+could hold.
+
+The practitioner's vocabulary for this subject is a list. Alpha is said to come from a
+non-consensus view, from the beauty contest, from positioning and from flows; a second
+list classifies edges as behavioral, analytical, informational and technical
+\citep{mauboussin2019who,mauboussin2026who}. The five essays synthesized here start from
+one or both lists and conclude that the entries are not separate return streams. Between them they offer three master equations. The equations look different, use the same Greek letters for different objects, and are never compared: no essay cites another. The two research notes arrive from the opposite direction, with a forecasting
+system whose accuracy did not become return and a measurement theory of why. This survey
+does the comparison. Its purpose is to give a doctoral reader one model, one notation and
+one map of the evidence in which each claim of the sources can be located, compared and criticized.
+
+\subsection{The corpus}
+\label{sec:corpus}
+The corpus is the set of \LaTeX{} documents in the folder \texttt{sources of alpha}, listed
+in Table~\ref{tab:corpus}. None names an author. Five are essays or chapter drafts that
+answer the same commission, an introduction to the sources of alpha for a book on fundamental
+investing; two are research notes about a forecasting system for earnings events. All seven
+are included. \Fone{} is an earlier draft of \Ftwo. One difference between them matters
+below: \Fone{} has a unit mass of identical investors and an equal-weighted average
+expectation, and the capacity weights of Section~\ref{sec:market} are \Ftwo's.
+
+Two facts of provenance bear on how the sources should be weighed. \Fone{} and \Ftwo{} were
+drafted with the same system that prepared this survey, and \Ftwo{} was revised after that
+system had read \Asix{} and \Asixtwo. Agreement between \Ftwo{} and those two essays is
+therefore not independent confirmation, and the survey's adoption of the market model of
+\Ftwo{} should be read with that in mind. \CH, \KS{} and \KP{} were first read for this
+survey.
+
+The other material in the folder is not part of the corpus: two wrapper
+files,\footnote{Excluded as wrappers with no content of their own: \fname{fable2/main.tex}
+and \fname{fable2v2/main.tex}, each a preamble and an \texttt{\textbackslash include} of the
+chapter file.} the macro library,\footnote{Excluded as a macro library rather than a
+research source: \fname{kpi-alpha-synthesis-source/newcommands.tex}. It is the macro file
+used, unchanged, to typeset this survey (SHA-256 beginning \texttt{59d7b59a}).} derived
+artifacts,\footnote{Excluded as derived artifacts: the five compiled PDFs
+(\fname{carbon_high/sources_of_alpha.pdf}, \fname{fable2/sources_of_alpha.pdf},
+\fname{fable2v2/sources_of_alpha.pdf},
+\fname{kpi-alpha-synthesis-source/kpi-alpha-synthesis.pdf} and
+\fname{kpi-alpha-synthesis-source/forecast-protocol-focus.pdf}); the slide deck
+\fname{fable2/sources_of_alpha_presentation.html};
+\fname{kpi-alpha-synthesis-source/README.txt}; the editor build directories named
+\fname{.texpadtmp}; and \fname{kpi-alpha-synthesis-source/residual-correlations.png}, the
+score-level chart of the team note, which \KS{} reproduces and whose labels were read as part
+of \KS. The two \fname{.bib} files beside \Fone{} and \Ftwo{} were read as part of those
+documents.} and other syntheses of the same corpus.\footnote{Excluded as parallel outputs,
+not sources: the folder \fname{synthesis_astra}, a complete synthesis with root file
+\fname{syntesis_astra.tex}; the empty folder \fname{synthesis_carbon}; and the files found
+in \fname{synthesis_fable5.2} before this survey was saved there, a partial copy of the
+first (\fname{syntesis_astra.tex} with \fname{sections/}, \fname{working/} and \fname{figures/}, and a second copy of the macro file). None of the syntheses was read, so that this survey is independent of them.}
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l L{0.27\textwidth} Y@{}}
+\toprule
+Label & File and title & Form and role in the synthesis \\
+\midrule
+\Asix & \fname{astra6/Astra6_alpha.tex}, ``Sources of Alpha in Fundamental Investing'' &
+Unsectioned essay, six numbered equations, 17 references. Supplies the definition of
+forecast net alpha, the valuation-gap identity, and the most careful statements of what
+cannot be identified or assumed. \\
+\Asixtwo & \fname{astra6.2/astra6.2_alpha.tex}, ``Where Fundamental Alpha Comes From'' &
+Essay in five named sections, 24 references. Supplies worked examples (Callaway and
+Coastcast, the permit, the retailer), the one-period clearing price, and the split of a
+forecast into odds and payoff. \\
+\Fone, \Ftwo & \fname{fable2/} and \fname{fable2v2/sources_of_alpha.tex}, ``Sources of
+Alpha in Fundamental Investing'' & Chapter drafts, 48 and 71 references. \Ftwo{} supplies the
+multi-period pricing identity and a quantitative model for each source of alpha. \\
+\CH & \fname{carbon_high/sources_of_alpha.tex}, ``Fundamental Investing: The Anatomy of
+Alpha'' & Book introduction followed by an annotated literature dossier in five ``pillars.''
+Supplies the widest literature map, the fundamental law, the Morris--Shin model,
+reflexivity, fragility and the inelastic-markets equation. \\
+\KS & \fname{kpi-alpha-synthesis-source/kpi-alpha-synthesis.tex}, ``When Better KPI
+Forecasts Do Not Produce Better Earnings Alpha'' & Synthesis of two internal notes that are
+not in the folder. Supplies the transfer identity, the whisper model, and the only
+original data in the corpus. \\
+\KP & \fname{kpi-alpha-synthesis-source/forecast-protocol-focus.tex}, ``What a Forecast
+Protocol Should Optimize'' & Companion to \KS. Supplies the transfer ratio, a graded review of
+the earnings-announcement literature, and a validation protocol. \\
+\bottomrule
+\end{tabularx}
+\caption{The corpus. Labels are used throughout; a second argument, as in \Asix[eq.~(5)]
+or \CH[\S4], gives the location in the source. Sections of \CH{} are numbered as in its
+compiled introduction; sections of \Asixtwo{} and \Ftwo{} are cited by title.}
+\label{tab:corpus}
+\end{table}
+
+Two access gaps limit what follows. First, \KS{} synthesizes two internal notes, Anderson's
+``KPI Reactions and the Buy-Side Whisper'' and the team note ``Swordfish $\times$ Oracle,''
+which are not in the folder; \KS{} itself reports that the team note's appendices, event-level
+data, code and trading results were not supplied to it. Everything said here about those
+notes is as reported by \KS{} and \KP. Second, the essays cite roughly a hundred published
+papers, and \KP{} cites twenty more. This survey did not re-read that literature. It checked
+the claims on which the sources disagree, and others chosen for their weight in the
+argument, against publishers' abstracts or full texts; Section~\ref{sec:evidence} states for
+each finding whether and how it was checked. One cited paper was read more closely because a
+result here depends on its content: Sections I.D and I.E of \citet{morris2002social}, for
+Section~\ref{sec:beauty}.
+
+\subsection{Common themes and the organizing claim}
+Four themes run through the corpus. (i) A return depends on price as well as on the
+business, so the object of analysis is the difference between a forecast and what the price
+implies. (ii) ``Consensus'' is ambiguous, and the published number is not what is priced.
+(iii) A correct view pays only if something closes the gap within the holding period.
+(iv) Demand unrelated to value moves prices, creates the gaps and can widen them. The essays
+state all four. The KPI notes develop the first three for one event, the earnings release,
+and do not treat the fourth.
+
+The synthesis is organized around a claim that no single source makes and that is this
+survey's own. \emph{Alpha is what survives a chain of transfers.} An analyst's knowledge of
+the payoff pays to the extent that it is (1) knowledge the price does not already contain,
+(2) recognized by the market, or paid in cash, before she must sell, and (3) visible in the
+return of her holding period against price moves that are not news. Each of the three is
+measured by a variance share between zero and one: the information share $\kappa$, the
+recognition share $\rec_h$, and the news share $\nu_h$ of the horizon return. When the noise
+in each link is unrelated to what the analyst knows, the squared information coefficient of
+her view over the horizon is their product (Proposition~\ref{prop:chain}),
+\[
+\IC_h^{2}=\kappa\cdot\rec_h\cdot\nu_h .
+\]
+Two further factors stand at the ends of the chain, and they are not variance shares.
+Upstream, accuracy measured against the published consensus is not $\kappa$. For an
+analyst who knows the market's expectation it becomes $\kappa$ when multiplied by the
+transfer ratio $\tau$ of the KPI notes; for one who does not, the product is a loading that
+overstates $\kappa$ (Section~\ref{sec:pricing}). Downstream, the transfer coefficient scales the information
+ratio of the whole book for the positions she cannot build, hold or exit
+(Section~\ref{sec:implementation}). On this reading
+the four entries of the practitioner's list are not parallel. A non-consensus view of
+fundamentals is the first link. The beauty contest, flows and positioning are knowledge
+about the \emph{transmission}: about the next public signal, the next forced trade, the
+holders' constraints. They enter as correlations between the analyst's information and the
+noise of a later link, and they are the cases in which the product rule fails in her favor.
+The KPI notes document the opposite case, in which it fails against her, and they measure by
+how much.
+
+Three supporting results carry the claim. The master equations of \Ftwo, \CH{} and \Asix{} are
+one identity (Proposition~\ref{prop:anatomy}). Belief terms in that identity are zero-sum
+among fundamental investors, and pressure terms are premia (Corollary~\ref{cor:zerosum}).
+And the parameter each source leaves free, how fast a gap closes, is the market's own $R^{2}$ on the public information that arrives within the horizon, for one public signal and under two stated conditions (Proposition~\ref{prop:recognition}).
+
+\paragraph{Provenance labels.} Propositions, corollaries, remarks and the titled paragraphs of Sections~\ref{sec:problems} to~\ref{sec:evidence} carry a tag; numerical examples are this survey's unless they name a source. \src{} marks a result stated in a corpus document or in the literature it cites;
+\recon{} marks a derivation rewritten here for teaching, with the same content as the source;
+\deduc{} marks a result that is this survey's own inference from the sources' assumptions.
+A display without a tag inherits the tag of the passage it stands in, and where a passage
+that reports a source turns to this survey's inference the turn is marked in the sentence.
+Deductions are not findings of the corpus and have had no review beyond the one this survey
+received. Those that a computation can check were checked numerically;
+Section~\ref{sec:checks} lists them, and lists the ones that are verbal arguments.
+
+\subsection{Route and prerequisites}
+Section~\ref{sec:problems} states the problems the sources pose and the common model in
+which they can be compared. Section~\ref{sec:solutions} solves them in dependency order:
+the pricing identity first, since every later result is a statement about one of its terms;
+then the stages through which information travels (knowledge, pricing, recognition, pressure, implementation); then the chain itself and the points on which the
+sources disagree. Section~\ref{sec:evidence} separates what the corpus observed from what it
+reports at second hand and from the calculations made here.
+
+The reader is assumed to know conditional expectation and linear projection, Bayesian
+updating for Gaussian variables, mean--variance demand, and the idea of a factor benchmark.
+Three passages use more and say so where they occur: the constant-gain filter of Section~\ref{sec:recognition}, which is stated there with its gain; the instrumental-variables
+reading of the transfer ratio in Section~\ref{sec:p3}; and Remark~\ref{rem:kelly}, which
+uses mutual information and can be skipped. No stochastic calculus or measure theory is
+used. The law of iterated expectations is abbreviated LIE, and ``precision'' is inverse variance.
+
+\subsection{Notation}
+The sources use $\kappa$ for four different quantities, $\lambda$ for three, $\gamma$ for
+three and $r$ for three. Table~\ref{tab:notation} fixes the symbols of this survey and
+Table~\ref{tab:translation} translates each source into them. Where a source's symbol
+would collide with one of ours it carries the source's label as a subscript in the text
+($\lCH$, $\DCH$, $\kCH{h}$, $\kAsix$); Table~\ref{tab:translation} shows the symbols as the
+sources print them. Risk capacity $a_i$ always carries the index of an investor; the
+unindexed letters $a,b,r,q$ are the correlation legs of \KS, and a numeral subscript, as in
+$a_0$ or $r_1$, marks one of the forecasters of Proposition~\ref{prop:forecasters}. The
+letter $n$ indexes views, except in the position $n_{i,t}$.
+
+\begin{table}[p]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{0.21\textwidth} Y@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Market and prices}}\\
+$t,\ T,\ h,\ k$ & Date, terminal date, holding horizon in periods, trading rounds left before the payoff is known ($k=T-t$). \\
+$v,\ p_t$ & Terminal payoff per share; price. Returns are price changes unless stated. In Sections~\ref{sec:p3} and~\ref{sec:pricing}, $v$ is a number the company reports and the return is the stock's reaction to it. \\
+$\nbar,\ u_t,\ n_{i,t}$ & Shares outstanding; position, in shares, of holders whose demand does not depend on value; position of fundamental investor $i$. \\
+$a_i,\ w_i,\ \lambda,\ \pi$ & Risk capacity of fundamental investor $i$; weight $w_i=\lambda a_i$; price impact $\lambda=(\sum_i a_i)^{-1}$ of one share of non-fundamental demand; premium per period $\pi=\lambda\nbar$. \\
+$\E_{i,t},\ \E^A_t,\ \Ebar_t$ & Expectation of investor $i$, of the analyst $A$, and the capacity-weighted average $\Ebar_t[X]=\sum_i w_i\E_{i,t}[X]$. \\
+$\Dis^A_t[X]$ & Disagreement $\E^A_t[X]-\Ebar_t[X]$. \\
+$\Ebar^{(k)}_t[v]$ & Iterated average expectation $\Ebar_t\Ebar_{t+1}\cdots\Ebar_{t+k-1}[v]$. \\
+$B_t,\ \Psi_t,\ g_t$ & Beauty-contest wedge $\Ebar^{(T-t)}_t[v]-\Ebar_t[v]$; priced pressure; valuation gap. \\
+$\alpha^A_t,\ \alpha^A_{t,h}$ & Analyst's alpha over one period and over $h$ periods. \\
+\multicolumn{2}{@{}l}{\emph{Knowledge and pricing}}\\
+$m,\ \tau_m,\ m^{\pub}$ & Mean and precision of the market's belief about $v$ (the consensus in the price); published consensus. \\
+$s,\ \tau_a,\ \kappa,\ x$ & Analyst's signal and its precision; information share $\tau_a/(\tau_m+\tau_a)$; view $x=\kappa(s-m)$. \\
+$K,\ J$ & Research budget, the total signal precision produced in a year; number of names over which it is spread. \\
+$S,\ W,\ N$ & Surprise $v-m^{\pub}$; whisper gap $m-m^{\pub}$; innovation $v-m$; $S=W+N$. \\
+$F,\ Y,\ \psi,\ \omega$ & Forecast of $S$; announcement return $Y=\psi N+\eps$; priced share $\Var(W)/\Var(S)$. \\
+$a,\ b,\ r,\ q,\ \Delta,\ \tau$ & $\corr(F,S)$, $\corr(S,Y)$, $\corr(F,Y)$; partial correlation of $F,Y$ given $S$; residual $r-ab$; transfer ratio $r/(ab)$. At score level $F,S$ are replaced by $X,O$. \\
+$\gamma_W,\ \gamma_N,\ \bar\gamma$ & Loadings of a forecast on the whisper gap, on the innovation, and on the surprise as a whole. \\
+\multicolumn{2}{@{}l}{\emph{Recognition and realization}}\\
+$y,\ \tau_y,\ \tau_x,\ \mu$ & Public signal and its precision; precision of private signals; weight $\mu=\tau_x/(\tau_x+\tau_y)$ of the average belief on the truth. \\
+$\rec_h,\ \rec_{(j)},\ \bar\rec,\ \iota$ & Recognition share over horizon $h$; share of what remains of the market's error corrected by the $j$-th public signal, and its value when constant; public precision arriving per period. \\
+$\xi$ & Weight on the average target in the Morris--Shin best response (beauty-contest intensity); read as a resale probability in Section~\ref{sec:beauty}. \\
+$V^A_t,\ V_t$ & Analyst's anchor $\E^A_t[v]-(T-t)\pi$; fair value when there is no terminal date. \\
+$\theta_r,\ \theta_c,\ \delta_t,\ \mu_V$ & Rate at which a discount is re-rated; cash payout rate; percentage discount of price to fair value; growth rate of fair value. \\
+\multicolumn{2}{@{}l}{\emph{Pressure and implementation}}\\
+$\phi,\ \Lambda,\ M$ & Persistence of $u_t$; price impact $\lambda/(1-\phi)$ of a persistent share; multiplier, the percentage price change per percent of shares bought. \\
+$c,\ H,\ z,\ \ell$ & Fraction of a constrained position sold per unit of price decline; shares held by constrained holders; initial shock; total price decline. \\
+$\chi,\ G$ & Feedback from price to fundamental value; fragility $\bh\transpose\bOmega\,\bh$. \\
+$\nu_h$ & News share: fraction of the variance of the horizon return that comes from revisions of the market's belief about the payoff. \\
+$Q,\ \vol,\ \sigma,\ C$ & Order size, volume and volatility over the trading interval; constant of the square-root impact law. \\
+$\IC,\ \IR,\ \TCo,\ \BR$ & Information coefficient, information ratio, transfer coefficient, breadth. \\
+\bottomrule
+\end{tabularx}
+\caption{Notation of this survey.}
+\label{tab:notation}
+\end{table}
+
+\begin{table}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{0.155\textwidth} Y Y Y Y Y@{}}
+\toprule
+Survey & \Asix & \Asixtwo & \Fone, \Ftwo & \CH & \KS, \KP \\
+\midrule
+Alpha $\alpha^A_{t,h}$ & $\widehat\alpha^I_t(H)$, a return net of benchmark $b_t$ and cost $c_t$ & $\widehat\alpha_{i,H}$, net of factor return and cost & $\alpha^A_t$, a price change net of $\pi$ & regression intercept $\alpha_p$; $\E^{\mathbb P}[\alpha^{\text{fund}}]$ & none; correlations with the return target \\
+Payoff $v$; shares $\nbar$; concentration $\HHI$ & $P_T$, $D_{t,T}$; --- ; --- & payoff by the exit date; --- ; --- & $v$; $S$; $H$ & $\theta$; --- ; --- & reported KPI; --- ; --- \\
+Position $n_{i,t}$ & --- & --- & $x_{i,t}$ & --- & --- \\
+Horizon $h$ & $H$, with $T=t+H$ & $H$ & one period; $n$ & $h$ & event window \\
+Analyst's and market's beliefs & $\E^I_t$; in words & $\E^A_t$; $p_s$ against $q_s$ & $E^A_t$; $\Ebar_t$, $m$; $\omega^A_s$ against $\omega^M_s$ & $\E^{(k)}_t$; $\E^{(m)}_t$, $\bar v$ & $F$; the whisper \\
+Market precision $\tau_m$ & --- & --- & $\tau_m$; also $\tau_0$ & --- & --- \\
+View $x$, raw $s-m$ & in words & $(p_s-q_s)$ & $D^A_t[\cdot]$; $\kappa(s-m)$; $d$ & $\Delta^{(k)}_{i,t}$; $v^{(k)}-\bar v$ & part of $F$ loading on $N$ \\
+Information share $\kappa$ & --- & --- & $\kappa$, $\kappa_\rho$ & skill $\lambda\in[-1,1]$ & --- ; $\gamma$ is $\kappa$ only if $m$ is known \\
+Recognition share $\rec_h$ & $1-e^{-\kappa H}$ & $25\%$ (permit) & $\beta$ & $\kappa_h$ & $\omega$ in part (Sec.~\ref{sec:pricing}) \\
+Rates $\theta_r$, $\theta_c$; growth $\mu_V$ & $\kappa$; --- ; --- & --- & $\theta$, $q$; $g$ & --- & --- \\
+Gap $g_t$, discount $\delta_t$ & $g_t=V_t-P_t$ & --- & $\delta_t$ & $v^{(k)}-p$ in logs & --- \\
+Iterated expectation $\Ebar^{(k)}_t$ & $\Ebar_t[\Ebar_{t+1}(X)]$ & in words & $\Ebar_t\cdots\Ebar_{T-1}[v]$; $\mu^k$ & chain of $\bar{\E}$; weights with $\alpha,\beta,r$ & --- \\
+Truth weight $\mu$; $\tau_y,\tau_x$ & --- & --- & $\mu$; $a,b$ & $\beta/(\alpha+\beta)$; $\alpha,\beta$ & --- \\
+Strategic weight $\xi$ & --- & --- & --- & intensity $r$ & --- \\
+Wedge $B_t$ & --- & --- & implicit in $\Ebar^{(k)}$ & $\mathcal B_t(r)$ & --- \\
+Impact $\lambda$, $\Lambda$, $M$; constant $C$ & --- & $1/(G\sum_j a_j)$ & $\lambda$, $\Lambda$, $M$ & $1/\zeta=\mathcal M$; $Y$ & --- \\
+Pressure $u_t$, $\Psi_t$ & in words & supply $S$, sale $\Delta S$ & $u_t$, $f_t$; sum in eq.\ for $p_t$ & $\Phi_t/\zeta$, $f_t$ & --- \\
+Amplification $c,H,\ell$; $G$ & in words & in words & $c,h$, decline $\Delta$ & $G=\mathbf p^{\top}\Omega\,\mathbf p$ & --- \\
+Feedback $\chi$ & --- & --- & --- & $\gamma$ & --- \\
+Legs $a,b,r,q,\Delta$; $\tau$ & --- & --- & --- & $\TCo$, $\IC$ & $a,b,r,q,\Delta$ (team: $\delta$); $\tau$ \\
+Reaction $\psi$ & --- & --- & --- & --- & $\lambda$ \\
+Loadings $\gamma_W,\gamma_N$ & --- & --- & --- & --- & $\alpha,\gamma$ \\
+\bottomrule
+\end{tabularx}
+\caption{Translation of the sources' symbols into this survey's. A dash means the source
+has no symbol for the object; entries separated by semicolons follow the order of the first column. The collisions are visible by column: $\kappa$ is a share of precision in \Ftwo, a convergence rate in \Asix, and in \CH{} both a recognized fraction and the weight on the public signal in the Morris--Shin game; $\lambda$
+is a price impact in \Ftwo, a skill in \CH{} and a reaction coefficient in \KS; $\gamma$ is a
+risk aversion in \Ftwo, a feedback coefficient in \CH{} and a forecast loading in \KP; $r$ is
+a strategic weight in \CH, a correlation in \KS{} and a return elsewhere.}
+\label{tab:translation}
+\end{table}

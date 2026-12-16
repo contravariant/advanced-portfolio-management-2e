@@ -1,0 +1,331 @@
+% ===========================================================================
+\section{Simulations or empirical analysis}
+\label{sec:evidence}
+
+\subsection{What kind of evidence the corpus contains}
+\label{sec:inventory}
+No source reports a simulation. No source reports an original empirical analysis of the
+questions the essays address: the pricing identity, recognition, pressure. The only
+original data in the corpus concern the pricing link, and they reach us as a handful of
+correlations. Table~\ref{tab:inventory} lists what each document contains. This survey ran
+no empirical analysis of market data. It made two kinds of calculation, both labeled where
+they appear: algebraic implications of the reported correlations
+(Section~\ref{sec:swordfish}), and numerical checks of its own derivations
+(Section~\ref{sec:checks}). Neither is evidence about markets.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+Source & Original evidence & Evidence at second hand \\
+\midrule
+\Asix & None. One hypothetical example (the \$80 share). & 17 references, cited for direction, not magnitude. \\
+\Asixtwo & None. Two constructed examples (permit; one-period clearing). & 24 references; one case study (Callaway and Coastcast) and about ten magnitudes. \\
+\Fone, \Ftwo & None. Numerical illustrations of each formula. & 48 and 71 references with magnitudes; bibliographic details checked against Crossref by the source. \\
+\CH & None. Numerical illustrations of each formula. & About 60 references with magnitudes; a dossier of one-paragraph summaries. \\
+\KS & Reported moments of a proprietary sample: three score-level correlations on 8{,}692 observations and six rows of KPI-level correlations; one chart. An analytic calibration (Anderson). No event-level data. & None. \\
+\KP & Transfer ratios and rough standard errors computed from the moments in \KS. & A literature search of 24 primary sources; each statement carries one of three verification grades. \\
+\bottomrule
+\end{tabularx}
+\caption{Inventory of evidence in the corpus.}
+\label{tab:inventory}
+\end{table}
+
+\subsection{The one data set: the Swordfish moments}
+\label{sec:swordfish}
+\paragraph{Reported \src{} \KS[\S4].} The team note, as reported by \KS, scores earnings
+events with one fitted model fed in two ways. Against the team's return target, AlphaZ,
+the Oracle score (realized KPIs) has $b=0.440$ and the live score (forecast KPIs) has
+$r=0.016$; the two scores have correlation $a=0.435$. The note reports the product
+$0.191$, a residual contribution of $-0.176$ and a partial correlation of $-0.217$; its
+chart labels $8{,}692$ observations, a slope of $-1.283$ in the plotted residual units, a
+Pearson partial correlation of $-0.217$ and a Spearman of $-0.226$. \KS{} also lists two
+score-error moments, $v_D=0.834$ and $c_D=-0.745$, which it reads as the variance of the
+score difference $D=X-O$ and its covariance with $O$, each divided by the variance of $O$.
+The appendix that defines them was not supplied to it; the reading reproduces $a=0.435$.
+At the level of single KPIs the six reported cells (revenue, diluted EPS and EBITDA for the
+current and the next quarter) have $\corr(F,S)$ between $0.295$ and $0.473$, $\corr(S,Y)$
+between $0.087$ and $0.166$, and $\corr(F,Y)$ between $-0.005$ and $0.011$. The pooled row,
+of about $48{,}000$ KPI observations that \KS{} warns need not be the sample of the
+$8{,}692$ events, prints $0.38$, $0.13$ and $0.008$.
+
+Four diagnostics are reported, without standard errors \KS[\S4.3]. Feeding the model
+missing values in place of forecasts does about as well as feeding it the forecasts, or
+slightly better. Controlling for the pre-release price drift leaves the negative partial
+correlation unchanged. The shortfall splits about evenly between current-quarter and
+next-quarter inputs, no block of inputs accounts for more than a fifth of it, and the six
+correlations between a KPI's forecast error and the difference between the two scores lie
+between $0.203$ and $0.372$. And the relation between excess optimism and the reaction is
+negative in all six cells, at roughly $0.1$ to $0.6$ points of reaction $z$-score per $0.1$
+unit of excess optimism.
+
+\paragraph{Reconciled by the sources \src{} \KS, \KP.} \KS{} recomputes the identity \eqref{eq:transfer}
+from the rounded legs: $ab=0.1914$, $\Delta=-0.1754$, $q=-0.2169$, consistent with the
+reported figures; cancellation would be exact at $q=-0.237$. It notes that the pooled KPI
+row is not internally consistent ($0.008-0.38\times0.13=-0.041$ against a printed residual
+of $-0.037$). \KP[Table~1] computes the transfer ratio \eqref{eq:tau}: $\tau=0.08$ at score
+level with a rough standard error of $0.06$, and $0.16$ $(0.22)$ on the pooled row; the six
+cells range from $-0.13$ to $0.25$ and none differs from zero or from another. Full
+transfer, $\tau=1$, is sixteen of those standard errors away. The standard errors use the reciprocal of the square root of the number of observations, for the numerator only, and ignore dependence across events.
+
+\paragraph{What the moments do not establish \src{} \KS.} The sources are explicit, and we repeat the
+limits because the numbers are easy to over-read. There are no event-level data, no
+standard errors from the team, no out-of-sample split, and no trading result. The
+observation counts are not effective sample sizes, since earnings dates cluster. The
+return target is not defined in the material supplied. The scores are outputs of a
+nonlinear model, so the whisper representation \eqref{eq:whisper}, which is linear in a
+scalar surprise, applies to them by analogy. And the negative partial correlation is what a
+whisper would produce, but also what distribution shift, a missing interaction or
+simultaneous guidance would produce \KS[\S4.3].
+
+\paragraph{Illustrative implications \deduc.} Remark~\ref{rem:sufficient} converts the
+moments into the units of the essays under one assumption that the data cannot check: that
+the whisper model \eqref{eq:whisper} describes the two scores, with the Oracle score in the
+place of the surprise and the errors of the live score unrelated to the return noise $\eps$.
+Nothing need be assumed about the scale or the calibration of the live score, because the
+three implications are stated in correlations.
+
+First, the live score's information about the unpriced innovation. By
+Remark~\ref{rem:sufficient}, $r=\corr(X,N)\,\corr(N,Y)$, and $\corr(N,Y)=b/\sqrt{1-\omega}$.
+Hence
+\[
+\corr(X,N)=\frac{r}{b}\sqrt{1-\omega}\;\le\;\frac{r}{b}=0.036\quad(\text{s.e. }0.024).
+\]
+The score's $R^{2}$ about the innovation is at most $0.13\%$ whatever the priced share,
+and it is not distinguishable from zero.
+
+Second, a bound on what is priced. Since $\Cov(X,O)=\Cov(X,W)+\Cov(X,N)$,
+\[
+\corr(X,W)=\frac{a-(r/b)(1-\omega)}{\sqrt{\omega}} ,
+\]
+and the squared correlations of $X$ with $W$ and with $N$, which are uncorrelated, cannot sum to more than one. That requires $\omega\ge0.16$: at least 16\% of the variance of the Oracle score was already in the price. At the other end,
+$\corr(N,Y)\le1$ requires $\omega\le1-b^{2}=0.81$.
+
+Third, what subtracting the whisper could recover. Removing from the live score its
+projection on $W$ leaves its covariance with the return unchanged and multiplies its
+variance by $1-\corr(X,W)^{2}$, so the return correlation becomes
+$r/\sqrt{1-\corr(X,W)^{2}}$. The answer depends on $\omega$, which the moments do not
+identify. It is between $0.018$ and $0.024$ if three-tenths or more of the Oracle score's
+variance is priced, and $0.038$ if a fifth is. It is $0.061$ at $\omega=0.176$, the value
+at which the live score has the proportions of the Bayesian plug-in forecaster of
+Proposition~\ref{prop:forecasters}(b), and it rises toward $\corr(N,Y)=0.48$ as $\omega$
+falls to its lower bound, where the live score is almost a function of the whisper alone.
+The reported moments therefore cannot say whether removing the priced part from this score
+would recover a little or a great deal. That gain turns on one number, the correlation of
+the live score with what was priced, which a measured proxy for the whisper would estimate.
+A forecast rebuilt to target the innovation, the aim of the layered benchmarks of \KP, is a
+different object, about which the moments say less still.
+
+Loadings, unlike correlations, need the scale of the scores. The two score-error moments
+give $\Var(X)/\Var(O)=1+v_D+2c_D=0.344$ and $\bar\gamma=\Cov(X,O)/\Var(O)=1+c_D=0.255$. The
+live score is therefore not a calibrated forecast of the Oracle score, for which the two
+numbers would be equal: the slope of $O$ on $X$ is $0.74$. The loading that \KP{} defines,
+$\Cov(X,Y)/\Cov(O,Y)$, is $(r/b)\sqrt{0.344}=0.021$ (s.e.\ $0.014$) in the scores' units, and
+$\tau\cdot a^{2}=0.016$ is the same loading after a linear recalibration of the live score.
+The second would be the information share $\kappa$ of Proposition~\ref{prop:forecasters}
+only for a Bayesian forecaster who knows the whisper; the first is a loading in the scores'
+units and not a share.
+
+Two scale checks use the fundamental law \eqref{eq:flam}. They need the number of
+independent events in a year, which the corpus does not give. \KP[\S3] takes $2{,}500$
+events for one quarter in a power calculation, or $10{,}000$ a year, and earnings dates
+cluster, so the number of independent bets is smaller by an unknown factor. Take a range from $500$ to $10{,}000$. The product benchmark of $0.191$
+would then be an information ratio between $4$ and $19$ before costs. That is implausible at the upper end, but implausibility does not show that the product
+was out of reach. \KP[\S2] gives a reason to think it was: the Oracle's $R^{2}$ of $0.19$ is
+larger than every explanatory figure in its own review of the literature, a comparison it
+calls loose, and it suggests that part of the Oracle's power comes from inputs nobody holds
+at the release, which no pre-release score could use. And $0.016$, were it real, would be an information
+ratio between $0.4$ and $1.6$, before costs and the transfer coefficient. The transfer
+failed by a factor of twelve, and what survived may still be worth having. With a standard
+error of $0.011$ the data cannot say: a $t$-statistic of three, the hurdle that \KP[\S3]
+takes from \citet{harvey2016cross}, would need a correlation of $0.032$ at this sample
+size. \KP{} points to the way out, which is to compare candidate scores in pairs. For two
+scores with correlation $\rho_{12}$ the standard error of the difference in their
+correlations with the return is about $\sqrt{2(1-\rho_{12})/8692}$, or $0.005$ at $\rho_{12}=0.9$.
+
+\subsection{Published evidence, by link}
+\label{sec:published}
+Table~\ref{tab:published} arranges the principal published findings on which the sources
+rely by the link of the chain they bear on. Magnitudes of published findings are collected here, and Section~\ref{sec:solutions} refers to the table for them. The last column records how far each
+finding was checked, in four grades. \emph{Checked} means compared, for this survey, with
+the publisher's abstract or text. \emph{Checked earlier} means verified when \Ftwo{} was
+drafted and not again; since \Ftwo{} was drafted by the system that prepared this survey,
+that is a source's check on itself. The grades \textsf{v}, \textsf{c} and \textsf{a} are
+those of \KP: three independent adversarial checks against the source, one check against
+the full text, abstract only. \emph{As reported} means the statement is taken from the
+source and was not checked. Findings from different papers are not comparable in
+magnitude: samples, periods, return windows and benchmarks differ, and most are gross of
+costs.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{0.58\textwidth} L{0.17\textwidth} L{0.19\textwidth}@{}}
+\caption{Principal published findings as reported in the corpus, by link of the chain.}\label{tab:published}\\
+\toprule
+Finding & Reported by & Status \\
+\midrule
+\endfirsthead
+\toprule
+Finding & Reported by & Status \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Knowledge: consensus errors are systematic}}\\*
+Stocks in the most optimistic decile of analysts' long-term growth forecasts returned about 3\% in the following year, the most pessimistic about 15\%, 1981--2015 \citep{bordalo2019diagnostic}. & \Ftwo; \Asixtwo{} and \CH{} for direction; \Asix{} via \citet{laporta1996expectations} & Direction checked (abstract); the two figures checked earlier \\
+News about a firm's customers predicts the supplier's return; a long-short strategy earned more than 150 basis points a month \citep{cohen2008economic}. & \Ftwo, \Asixtwo & Checked; the Coastcast figures are as reported by \Asixtwo \\
+Across 97 anomalies, returns are six times higher on earnings-announcement days and 50\% higher on news days \citep{engelberg2018anomalies}. & \Ftwo{} for the first figure; the second is from the published abstract; \CH{} with other figures & Checked; see Table~\ref{tab:audit} \\
+At the firm level the variance of cash-flow news is more than twice that of expected-return news \citep{vuolteenaho2002drives}. & \Ftwo, \CH & As reported \\
+Survey expectations of cash-flow growth account for at least 93\% of the variation in the S\&P~500 price--dividend ratio \citep{delao2021subjective}. & \Ftwo; \CH{} with other figures & Checked; see Table~\ref{tab:audit} \\
+Returns of 97 predictors were 26\% lower out of sample and 58\% lower after publication \citep{mclean2016does}. & \Ftwo & Checked \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Pricing: accuracy against the published consensus is largely priced}}\\*
+The gap between a crowdsourced and the sell-side consensus predicts the beat (79.1\% against 66.6\%) and has no relation to the announcement return; 48{,}586 firm-quarters, 2012--2020 \citep{schafhautle2024crowdsourced}. & \KP, \Asixtwo, \Ftwo & \KP{} \textsf{v}; abstract checked \\
+A long-short on an independent earnings forecast minus consensus earns 6.6\%, 3.9\% and 0.2\% a year by size tercile; the independent forecast is less accurate than the consensus \citep{so2013new}. & \KP; \Ftwo{} for direction & \KP{} \textsf{c} \\
+Forecast pessimism scored from twelve quarters of history earns 74 basis points over days 0 to $+2$; the prior quarter's surprise raises the probability of a beat and lowers the announcement return by 25 basis points \citep{veenman2018investors}. & \KP & \KP{} \textsf{v} \\
+Firms with strong incentives to manage expectations underperform by about 50 basis points in the month before the announcement and outperform at the release; the announcement-month spread is 64 basis points equal-weighted and 80 value-weighted, 1985--2015 \citep{johnson2020expectations}. & \KP & \KP{} \textsf{v} \\
+Alternative data pays at the release while it is scarce: 3.40\% and 4.76\% event spreads for retailers \citep{froot2017what,katona2025capital}; the share of the earnings-window return arriving at the announcement falls after a data vendor covers a firm, with sell-side errors unchanged \citep{bonelli2023displaced}. & \KP & \KP{} \textsf{c} \\
+Cheap short-horizon data made analysts' short-term forecasts more informative and their long-term forecasts less \citep{dessaint2024alternative}. & \Ftwo & As reported \\
+A quarterly announcement carries one to two percent of a year's price-relevant information \citep{ball2008how}. & \KP & \KP{} \textsf{a} \\
+The sell-side EPS surprise explains 2.8\% of three-day announcement returns and 34 surprises explain 7.7\% \citep{hand2022explaining}; a language-model score of the call transcript explains 10.9\% of the rank of the one-day return \citep{koijen2026assessing}. & \KP & \KP{} \textsf{v}; contemporaneous fits \\
+Since 2006 the earnings surprise has not predicted returns over days 2 to 60 outside microcaps \citep{martineau2022rest}; \Ftwo{} adds that later papers dispute the claim. & \KP, \Ftwo & \KP{} \textsf{c} \\
+In the fifty S\&P~500 stocks with the most after-hours volume, trading the just-released EPS surprise at quoted prices earned 1.23\% a trade in 2008--2015 and 0.01\% in 2016--2020 \citep{christensen2025warp}. & \KP & \KP{} \textsf{c} \\
+Stocks that mutual funds recently bought outperform those they recently sold at the next earnings announcement \citep{baker2010can}. & \Ftwo, \Asixtwo & Abstract checked; see Table~\ref{tab:audit} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Recognition and realization}}\\*
+Higher-order beliefs lead survey respondents to take positions that conflict with their own view of value \citep{schmidtengelbertz2025speculating}. & \Ftwo, \Asixtwo & Abstract checked; see Table~\ref{tab:audit} \\
+In 82 situations in which a parent traded below the value of its stake in a listed subsidiary (a negative stub), the link between the two was severed before convergence in 30\% \citep{mitchell2002limited}. & \Asixtwo, \Ftwo & Checked \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Pressure}}\\*
+The price multiplier of a flow is about 1 for individual stocks, with index-inclusion studies between 0.7 and 2.5, and about 5 for the aggregate market \citep{gabaix2021search}; 1.9 at the market level from predictable dividend reinvestment \citep{hartzmark2025marketwide}. & \Ftwo, \CH; \Asix{} for the model & Aggregate figure checked (working-paper abstract); stock-level figures checked earlier; the last as reported \\
+Passive growth made individual-stock demand 11\% more inelastic over twenty years \citep{haddad2025competitive}. & \Ftwo, \CH & Checked \\
+The abnormal return to joining the S\&P~500 fell from 7.4\% in the 1990s to less than 1\% in the past decade \citep{greenwood2025disappearing}. & \Ftwo; \Asixtwo{} with another figure & Checked; see Table~\ref{tab:audit} \\
+Funds with extreme flows move the prices of stocks they hold in common \citep{coval2007asset}; expected flow-induced trading predicts continuation, then reversal \citep{lou2012flow}; a standard outflow-pressure measure is mechanically related to the stock's own return, and with a corrected measure the price decline is negligible and does not reverse \citep{wardlaw2020measuring}. & \Asix, \Asixtwo, \Ftwo, \CH & First two as reported; the third checked \\
+Fragility predicts volatility \citep{greenwood2011stock}. & \Asix, \Asixtwo, \Ftwo, \CH & As reported \\
+Portfolios sorted on a crowdedness measure built from hedge-fund holdings differ sizably in average return, with variation distinct from traditional risk factors; funds more exposed to crowded stocks have larger drawdowns when the industry is in distress \citep{brown2022crowded}. & \Ftwo & Checked \\
+When a measure of crowding among momentum stocks is low, momentum profits persist; when it is high, they revert \citep{lou2022comomentum}. & \Ftwo, \CH & Checked \\
+The stocks Robinhood users bought most heavily on a day returned an abnormal $-4.7\%$ over the next 20 days \citep{barber2022attention}. & \Ftwo & Checked earlier \\
+Latent demand accounts for 81\% of the cross-sectional variance of returns in an estimated demand system \citep{koijen2019demand}. & \CH & Checked in a working-paper version; see Table~\ref{tab:audit} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Implementation and skill}}\\*
+Institutional managers show skill in buying; their sales underperform random sales of their own holdings \citep{akepanidtaworn2023selling}. & \CH & Abstract checked; the magnitudes in \CH{} are as reported \\
+Long-short equity funds open positions with skill and close them early, forgoing about a third of the potential profit \citep{vonbeschwitz2022fundamental}. & \Ftwo & Checked \\
+Managers' highest-conviction holdings outperform by 2.8\% to 4.5\% a year \citep{anton2021best}; the average fund extracts about \$3.2 million a year \citep{berk2015measuring}. & \Ftwo & Checked earlier \\
+Activists achieve all or part of their aims in two-thirds of campaigns; the announcement return of about 7\% does not reverse \citep{brav2008hedge}. & \Ftwo & Checked \\
+Active US equity mutual funds in aggregate hold close to the market portfolio, and few have enough skill to cover their costs \citep{fama2010luck}. & \Ftwo & As reported \\
+\end{longtable}
+}
+
+\subsection{Discrepancies of fact}
+\label{sec:audit}
+Where two sources report one finding differently, or a source reports a figure that the
+published record does not support, Table~\ref{tab:audit} records it. The checks found no
+discrepancy in the statements of \Asix, \Fone, \Ftwo, \KS{} or \KP{} that were examined, apart from the page range noted in the last row. That is not a certification of the
+statements that were not examined, and for \Fone{} and \Ftwo{} it is not an independent
+finding, since their references were first checked by the system that prepared this survey.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{0.14\textwidth} L{0.37\textwidth} L{0.43\textwidth}@{}}
+\caption{Discrepancies between the sources, or between a source and the published record.}\label{tab:audit}\\
+\toprule
+Item & As stated in the source & Checked record \\
+\midrule
+\endfirsthead
+\toprule
+Item & As stated in the source & Checked record \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Anomalies and news & \CH: anomaly returns are 7 times higher on earnings days and 2 times higher on news days. & The published abstract says six times and 50\% higher; the figures in \CH{} are those of the 2015 working paper. \Ftwo{} gives the published figure. \\
+\addlinespace
+Subjective expectations & \CH: subjective cash-flow growth expectations explain ``between 63\% and 93\%'' of valuation-ratio movements, in a paragraph about individual equities. & The published abstract: at least 93\% of the variation in the price--dividend ratio and 63\% of the price--earnings ratio, for the S\&P~500. It is an aggregate result. \\
+\addlinespace
+Index effect & \Asixtwo: from 7.4\% in the 1990s to 0.3\% in the 2010s. & The published abstract says ``less than 1\%'' over the past decade, with which the figure is consistent. Table~1 of the working paper of March 2024 gives, for additions in the 2010s, an announcement return of $1.02\%$, an effective-date return of $0.26\%$ and a total of $0.83\%$; $0.3$ appears there as a net demand shock and as a multiplier. The published tables were not read, so the $0.3\%$ is unconfirmed and not contradicted. \\
+\addlinespace
+Higher-order beliefs & \Asixtwo: a timing strategy on respondents' average short-term forecasts ``performed poorly.'' & Not in the published abstract; not confirmed. \\
+\addlinespace
+Fund trades at earnings & \Asixtwo: recent buys beat recent sells by ``about ten basis points'' over three days. & The abstract confirms the direction only. \\
+\addlinespace
+Fire sales & \CH: affected stocks fall ``8\%--10\% below fundamental value,'' with ``full mean-reversion over the subsequent 12 to 24 months.'' & Not checked. \Asix{} and \Ftwo{} report the later finding that the standard pressure measure mechanically contains the stock's own return; the abstract of \citet{wardlaw2020measuring} adds that a corrected measure shows a negligible decline and no reversal. \\
+\addlinespace
+Latent demand & \CH: observable shares and characteristics explain ``$\sim$12\%'' of cross-sectional return variance, while ``shifts in AUM, characteristic loadings, and above all unobserved latent demand shocks (flows, sentiment, and institutional tilts orthogonal to characteristics)'' account for ``$\sim$81\%.'' & A working-paper version of the article attributes 2.1\% to shares outstanding, 9.7\% to characteristics, 0.4\% to dividend yield, 2.3\% to assets under management, 4.7\% to coefficients on characteristics, and 23.3\% plus 57.5\% to latent demand at the extensive and intensive margins. Latent demand alone is 80.8\%; the three items that \CH{} groups sum to 87.8\%, and its two figures do not sum to 100\%. Its gloss is not the authors' definition: latent demand is demand that the observed characteristics do not explain, and it includes investors' beliefs about cash flows. \\
+\addlinespace
+Required skill & \CH: an information ratio of 0.80 on 15 to 36 decisions needs ``IC $\approx$ 0.15 to 0.25'' and a transfer coefficient near 1. & $0.8/\sqrt{\BR}$ is 0.13 to 0.21 at a transfer coefficient of 1. No single coefficient reproduces the printed range: its lower end corresponds to a coefficient near 0.9 and its upper end to 0.8. \\
+\addlinespace
+Bibliographic details & \CH: ``Who Is On the Other Side?'' (2019) by Mauboussin and Callahan at Morgan Stanley; \citet{asness2024less} at pages 15--30; Goldstein, Ozdenoren and Yuan (2013) in the \emph{Journal of Economic Theory}. \KP: \citet{vanderweele2013surrogate} at pages 561--569. & A copy of the 2019 report dated 12 February carries the imprint of BlueMountain Investment Research, as \Ftwo{} cites it; the Morgan Stanley report by both authors is the 2026 update. Crossref: pages 68--89; \emph{Journal of Financial Economics} 109(2), 566--582 \citep{goldstein2013trading}; pages 561--565. \\
+\end{longtable}
+}
+
+The entry on latent demand bears on the substance. \CH{} uses the 81\% to argue that
+flows, not fundamentals, drive most of the cross-section of returns, and three sections
+earlier cites the finding that firm-level returns are mostly cash-flow news. Both
+decompositions can be right because they use different bases: news about cash flows
+against news about expected returns in one, observed characteristics against a residual in
+the other. In the pricing equation \eqref{eq:pricing}, a change in beliefs that is not
+spanned by a few characteristics and a change in $u_t$ are both ``latent demand.'' This is
+the identification problem of Section~\ref{sec:pricing} in an empirical setting. The
+demand-system literature addresses it with instruments, not with the variance
+decomposition.
+
+\subsection{Numerical checks of the deductions}
+\label{sec:checks}
+The deductions of Section~\ref{sec:solutions} that a computation can check were checked
+against an independent computation: exact enumeration on a tree, a linear solve, numerical
+optimization, or Monte Carlo with a fixed seed. Table~\ref{tab:checks} gives the
+comparison. The script and its output accompany the survey as working material. These are
+checks of algebra and carry no empirical weight. The remaining deductions are verbal
+arguments or collations and were not checked in this way: Remarks~\ref{rem:campbell},
+\ref{rem:skill} and~\ref{rem:taurange}; equation~\eqref{eq:product}; the mapping of fragility
+to the variance of flows; the paragraphs on levels and alphas, on the clocks in the
+identity, on identification and on the practitioner's list; the reading of the two manager
+studies in Section~\ref{sec:implementation}; and the arguments, as distinct from the
+formulas, in the paragraphs on ownership and on the resale reading of the intensity.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{0.16\textwidth} L{0.37\textwidth} L{0.41\textwidth}@{}}
+\caption{Numerical checks of this survey's deductions. Monte Carlo differences are within
+sampling error.}\label{tab:checks}\\
+\toprule
+Result & Independent computation & Closed form against computed \\
+\midrule
+\endfirsthead
+\toprule
+Result & Independent computation & Closed form against computed \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Prop.~\ref{prop:anatomy}, Cor.~\ref{cor:zerosum} & Five-period binomial tree, six investors and an analyst with randomly drawn heterogeneous priors, random payoffs and positions; prices by backward induction. The announcement example by direct evaluation. & Parts (a)--(d), the position identity, the cancellation of active positions and the zero-sum identity hold at every node to $3\times10^{-13}$. Announcement example: $0.5$ in pressure, $0$ in the flows term of \eqref{eq:f2identity}. \\
+Prop.~\ref{prop:kappa} & Monte Carlo, $2\times10^{6}$ draws, $\tau_m=4$, $\tau_a=0.25$; sign of $\kappa_\rho-\kappa$ for both orderings of the two precisions. & $\sqrt\kappa=0.2425$ against $0.2413$; $\kappa_\rho$ at $\rho_{e\eps}=0.6$: $-0.1148$ against $-0.1148$; $\kappa_\rho-\kappa=\mp0.0725$ at $\rho_{e\eps}=0.3$. \\
+Prop.~\ref{prop:forecasters} & Monte Carlo, $4\times10^{6}$ draws, Anderson's calibration, $\sigma_a^{2}=3$; ordering on a $40\times60$ grid of $(\omega,\sigma_a^{2}/\sigma_S^{2})$. & $(a,r)$: blind $0.500,0.200$ against $0.501,0.200$; plug-in $0.632,0.126$ against $0.633,0.127$; stripped $r=0.207$ against $0.207$. Ordering holds everywhere. Loadings on $N$: $0.250$, $0.200$, $0.200$; blind forecaster's $R^{2}$ about $N$: $0.1875$. \\
+Remark~\ref{rem:sufficient}, eq.~\eqref{eq:mos} & Closed-form moments of $F=W+0.2N$ and of the forecasters of Table~\ref{tab:forecasters}. & $\corr(F,N)\corr(N,Y)=0.3273\times0.4619=0.1512=r$. Penalties: $0.1406$ (whisper only), $0.0562$ (plug-in), $0$ (blind). \\
+Prop.~\ref{prop:recognition} & Exact enumeration of the binary case for three combinations of market prior, analyst prior and signal accuracy; the three-outcome case of the text. & Recognized share equals the market's $R^{2}$ to five decimals: $0.35065$, $0.08671$, $0.53222$; permit example $0.2500$. Three-outcome case: view $-0.3333$, expected price change $+0.0715$. \\
+Recognition profiles; eq.~\eqref{eq:wedge} & Product of per-signal shares against \eqref{eq:hyperbolic}; Riccati iteration for the constant gain at $q=0.25$; the wedge in the calibration of \CH. & The product equals $\iota h/(\tau_m+\iota h)$ exactly. Gain $0.3904$ in both. Wedge coefficient $0.4359$. \\
+Prop.~\ref{prop:geometric} and the resale reading & Iteration of best responses in the Morris--Shin game, $\tau_y=1$, $\tau_x=2$, $\xi=0.85$; fixed point of the resale chain. & Weight on the truth $0.230769$ against $0.230769$. Resale chain: $0.2308$ when forecasts ignore the price, $0.6667$ when the holder knows that the next price equals today's. \\
+Prop.~\ref{prop:realization} & Finite-difference evaluation of the terms of \eqref{eq:a6identity} for three parameter sets. & $0.01000$, $0.13500$, $0.10769$ in both. \\
+Prop.~\ref{prop:reflexive}; mean under one-sided amplification & Iteration of the loop of forced sales and feedback, $\Lambda cH=0.4$; Monte Carlo of the price change with symmetric shocks, $2\times10^{6}$ draws. & Multipliers $1.667$, $2.333$, $9.000$ at $\chi=0$, $0.3$, $0.55$ in both; divergence at $\chi=0.65$. Mean $-0.264\,\sigma_z$ against $-0.266\,\sigma_z$ for normal shocks; $-0.237$ against $-0.236$ from $\E|z|/2$ for Laplace shocks of unit variance. \\
+Prop.~\ref{prop:cube} & Numerical maximization of profit under square-root impact; expected value over $J$ names. & $Q^{*}$ and $\Pi^{*}$ agree to seven digits; share of gross kept $0.3333$; value at $J=16$ is $0.268$ of the value at $J=1$ ($J^{-1/2}=0.25$). \\
+Prop.~\ref{prop:chain}, Example~\ref{ex:chaincost} & Monte Carlo, $4\times10^{6}$ draws; a second analyst whose signal is a noisy preview of the public signal. & $\kappa\rec_h\nu_h=0.00565$ against $0.00560$, residual $q=-0.001$. Preview analyst: product of legs $0.133$, correlation $0.356$, $\Delta=+0.222$. Example: $0.775$, $0.055$, $0.300$; KPI case $0.2066$. \\
+Remark~\ref{rem:horizon} & $\rec_h\nu_h$ and $\rec_h\nu_h/h$ on a grid of horizons under \eqref{eq:hyperbolic} and \eqref{eq:horizon}. & Half-life 1, $\phi=0.9$, pressure cap $2/\tau_m$: $\rec_h\nu_h=0.357$, $0.435$, $0.374$, $0.335$ at $h=1,3,10,20$. Half-life 10, cap $0.5/\tau_m$: $\rec_h\nu_h/h$ peaks at $h=1$ for $\phi=0.9$ and at $h=5$ for $\phi=0.5$. Thresholds for a rising news share, $2/|\ln\phi|$ in continuous time and $2\phi/(1-\phi)$ in whole periods, confirmed on five cases; in $2\times10^{4}$ random draws the maximizer of $\rec_h\nu_h/h$ never exceeds the half-life. \\
+Section~\ref{sec:swordfish} & Closed forms in the reported correlations; Monte Carlo, $4\times10^{6}$ draws, of the member of the family with $\omega=0.30$. & Bound $\omega\ge0.1639$. Whisper removed: $0.0843$, $0.0610$, $0.0381$, $0.0241$, $0.0198$, $0.0182$ at $\omega=0.17$, $0.176$, $0.2$, $0.3$, $0.5$, $0.8$; Monte Carlo at $0.30$: $0.0241$. Loading $0.0213$ in the scores' units, $0.0158$ recalibrated. \\
+Remark~\ref{rem:kelly} & Monte Carlo of the growth gain from sizing on a signal with $\IC=0.1$, in the quadratic approximation to log growth. & Gain $0.00503$ (closed form of the approximation, $\IC^{2}/(2(1-\IC^{2}))=0.00505$); $\half\IC^{2}=0.00500$; mutual information $0.00503$ nats. The three agree to first order. \\
+Eq.~\eqref{eq:horizon} & Simulated stationary pressure and random-walk news, $2\times10^{4}$ paths. & Variance at $h=5$: $1.651$ against $1.663$; at $h=100$: $25.98$ against $25.89$. \\
+\end{longtable}
+}
+
+\subsection{What would test the synthesis}
+\label{sec:agenda}
+The claims of Section~\ref{sec:solutions} that go beyond the sources are algebra under
+stated assumptions. Four measurements would test whether the assumptions describe markets,
+and none has been made in the corpus. (i) The transfer ratio by stratum of attention and
+of positioning. \KP[\S5] proposes the first; Table~\ref{tab:disagree} argues for the second.
+The prediction is that $\tau$ is lowest where attention is highest, and that the reaction
+coefficient varies with who holds the stock. (ii) The three clocks: the return of a dated
+forecast from its timestamp to the eve of the release, at the release, and after the first
+executable quote \KP[\S\S3--5]. (iii) The shape of recognition for gaps that can be dated, such
+as negative stubs or announced transactions: concave in time if the market is learning
+from news, convex if holders are waiting each other out. (iv) Joint data on beliefs and
+holdings for the same stocks, which the decomposition of Proposition~\ref{prop:anatomy}(a) needs if it is to be estimated and not assumed.

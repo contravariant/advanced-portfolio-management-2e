@@ -1,0 +1,25 @@
+\section{Performance Analysis: Separate Skill from Luck}\label{sec:singlefactorperformance}
+Suppose that at the end of 2017 you thought Coca-Cola would outperform Bank of America. You bought \$1M of KO and sold short \$1M of BAC. At each close you reset the long to \$1M and the short to \$1M. Over the 503 trading days of 2018 and 2019, you made just \$4,300 before trading costs and stock-borrow fees. How much did you earn on your stock idea?
+
+In the previous example all the stocks had a beta of one. Here the two dollar amounts cancel, but BAC is more sensitive to the market than KO. At the start of 2018, the most recent annual beta estimates in Table~\ref{tab:BACestimates2} were 0.13 for KO and 1.85 for BAC. So you began the year with about $-\$1.72$M of dollar beta, the \$130,000 exposure on the long less the \$1.85M exposure you sold short.
+
+On January~2, 2018, the Axioma US market factor rose 0.776\%. Multiply that return by the opening dollar beta and you get a market loss of \$13,347. KO fell 0.76\% and BAC rose 1.27\%, both measured in excess of cash. You lost money on both legs, \$20,283 in all. The remaining \$6,936 was a stock-specific, or idiosyncratic, loss.\footnote{The dollar amounts use unrounded betas and returns. The cash return cancels because the long and short have equal dollar value.}
+
+I repeated this calculation each day, using the 2017 betas throughout 2018 and the 2018 betas throughout 2019. Adding the daily dollar contributions gives the following PnL, in thousands of dollars.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Period & Market PnL & Stock-specific PnL & Total PnL \\
+\midrule
+2018 & $+73.8$ & $+135.0$ & $+208.8$ \\
+2019 & $-156.9$ & $-47.6$ & $-204.5$ \\
+\midrule
+Both years & $-83.1$ & $+87.4$ & $+4.3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If your thesis concerned the two companies, the \$87,400 gain after allowing for the market is the figure to investigate. Some of it could have come from consumer staples outperforming banks. I would want to see how your other stock calls fared after allowing for industry moves, too. In Chapter~\ref{ch:performance} I will use equal-sized positions like these to ask how much a manager added by putting more money behind some ideas or by changing exposure over time.
+
+Performance analysis and risk management go hand in hand. Before the trade you can use dollar beta to size a market hedge. After the trade you can use it to calculate what leaving that exposure open earned or cost you. The goal of portfolio management is to separate skill from luck, increase the former and reduce the latter, using first-principles thinking and rigorous empirical analysis.
+

@@ -1,0 +1,48 @@
+% Run latexmk -pdf passive_buyer_price_impact.tex in this directory.
+% The adjacent file section_14_2_6_opening.tex contains the book passage.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.04in,top=.94in,bottom=.88in,headheight=14pt]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath,microtype,booktabs}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\usepackage[round,authoryear]{natbib}
+\definecolor{accent}{HTML}{24635D}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Who buys before the index fund?}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small Advanced Portfolio Management}
+\fancyhead[R]{\sffamily\small Appendix \S14.2.6}
+\fancyfoot[R]{\sffamily\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setcounter{secnumdepth}{0}
+\titleformat{\paragraph}[block]{\sffamily\bfseries\large\color{accent}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{10pt}{1pt}
+\AddToHook{cmd/paragraph/before}{\Needspace{8\baselineskip}}
+\raggedbottom
+\renewcommand{\theequation}{14.\arabic{equation}}
+\setcounter{equation}{50}
+\begin{document}
+{\sffamily\bfseries\LARGE Who buys before the index fund?\par}
+\medskip
+\input{section_14_2_6_opening}
+
+\bigskip
+{\small
+\textit{Source.} \emph{Fundamental Alpha as a Chain of Transfers} gives the
+clearing rule in \S2.2, equation~(4), pp.~8--9, and an example of forecasting
+an index announcement before the fund trades in \S3.1, p.~14.
+The two auctions and their numerical calibration illustrate those ideas.
+The stock-level multiplier is discussed in \S2.7, p.~12, \S3.5, p.~27,
+and Table~9, p.~41.\par}
+\renewcommand{\refname}{Reference}
+\renewcommand{\bibsection}{}
+\begin{thebibliography}{1}\small
+\bibitem[Gabaix and Koijen(2021)]{gabaix2021search}
+Gabaix, X. and R.~S.~J. Koijen (2021).
+\href{https://www.nber.org/system/files/working_papers/w28967/w28967.pdf}{In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis}.
+NBER Working Paper 28967, \S2.4 and Table~1.
+\end{thebibliography}
+\end{document}

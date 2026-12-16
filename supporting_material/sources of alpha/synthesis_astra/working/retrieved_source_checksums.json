@@ -1,0 +1,67 @@
+[
+  {
+    "file": "forecast_martineau_accepted.pdf",
+    "bytes": 688551,
+    "sha256": "11982c1859d4beeb3bc25e3fc7dad011402bd6a98f04c9192780e37ac13ffba3"
+  },
+  {
+    "file": "forecast_marzban_2005.pdf",
+    "bytes": 144997,
+    "sha256": "db7aaa27d34db31159391575b4a2222f03a428ab58bf0c6e7bfb063d98fba34d"
+  },
+  {
+    "file": "forecast_schafhautle_veenman_2024.pdf",
+    "bytes": 1850057,
+    "sha256": "53efbcaea9aeb9d7742b9cf29ba848f1de1a1843fad962a4398f1240310e541b"
+  },
+  {
+    "file": "market_gabaix2021.pdf",
+    "bytes": 992119,
+    "sha256": "b8cec9d1ec0c7dc2dc10dd22f60c8d8e0b4e15f07c67aeb16b859612f17b20b1"
+  },
+  {
+    "file": "market_greenwood2023.pdf",
+    "bytes": 2165718,
+    "sha256": "e5c0f545041e13a8a5ae59ab5fc229e591e0381d074063d51f8b90448fe9775c"
+  },
+  {
+    "file": "market_haddad2025.pdf",
+    "bytes": 3788114,
+    "sha256": "427bbc5da072a55a772570d5411319d1e254d3388ba26de4d9c5494023319116"
+  },
+  {
+    "file": "market_haddad_appendix.pdf",
+    "bytes": 562936,
+    "sha256": "4b6a5e78d3cc8f522bc0857ba09e95ddffc735f752688cb805c6269a7e98f559"
+  },
+  {
+    "file": "market_sammonshim2024.pdf",
+    "bytes": 3820591,
+    "sha256": "2ab54a23d46a38ca4d2abcd853cbd4b642c48160d60735847bd637f343cd7309"
+  },
+  {
+    "file": "scoring_gneiting_raftery_2007.pdf",
+    "bytes": 556804,
+    "sha256": "d31a0c5f0ae8fec1a0a6544db5d056645b2d7296d71b44a2e8efb293c7d87ba2"
+  },
+  {
+    "file": "theory_allen_morris_shin_2006.pdf",
+    "bytes": 245117,
+    "sha256": "df83162c42462b04a23d31ddb841a7bf4b67cbe216dc566d553587051974feaf"
+  },
+  {
+    "file": "theory_grossman_stiglitz_1980.pdf",
+    "bytes": 450199,
+    "sha256": "b18e82748110f7a1aadd93612eadfe8b08eeaa16415e07ba95f0c10d090061b0"
+  },
+  {
+    "file": "theory_morris_shin_2002.pdf",
+    "bytes": 384991,
+    "sha256": "b3c0a92fe88b294789abc6465bb8370ecd602316b7c31a698be838db36fa0f46"
+  },
+  {
+    "file": "theory_shleifer_vishny_1997.pdf",
+    "bytes": 401532,
+    "sha256": "809429ec663f73334cba9428f90e7b92fb65894c94a6b523f669314b52a98518"
+  }
+]

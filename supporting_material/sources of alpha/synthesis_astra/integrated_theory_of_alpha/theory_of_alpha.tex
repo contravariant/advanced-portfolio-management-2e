@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xparse,environ,xcolor}
+\usepackage{graphicx,booktabs,tabularx,array,microtype}
+\usepackage[round]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\input{newcommands.tex}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\avE}{\overline{\mathbb E}}
+\newcommand{\sE}{\mathbb E}
+\newcommand{\sVar}{\operatorname{Var}}
+\newcommand{\sCov}{\operatorname{Cov}}
+\newcommand{\sCorr}{\operatorname{Corr}}
+\newcommand{\sIC}{\mathrm{IC}}
+\newcommand{\sIR}{\mathrm{IR}}
+\newcommand{\sTC}{\mathrm{TC}}
+\newcommand{\sTrans}{^{\mathsf T}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\title{A Theory of Realizable Alpha}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Alpha is the expected benchmark-adjusted payoff of an executable decision. A valuation gap becomes alpha only to the extent that the gap reflects an advantage, that a mechanism delivers the advantage within the holding period, and that implementation preserves its value. Market clearing explains how beliefs and limited risk-bearing capacity enter prices. A Gaussian specialization then separates horizon returns into recognition of unpriced fundamentals, noise in public news, decay of existing price pressure, and new pressure. These are independent components only under stated assumptions. The framework connects valuation, forecast quality, catalysts, positioning, portfolio construction, and funding survival. It also yields a useful deduction: information that separates fundamental disagreement from price pressure is most valuable when the two imply different expected rates of return. The chapter develops the economic argument in words; the appendix provides definitions, proofs, boundary cases, and reproducible numerical checks. The illustrations validate arithmetic, not the model's empirical applicability.
+\end{abstract}
+\input{sections/chapter}
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+\input{sections/appendix}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

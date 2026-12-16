@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xparse,environ,xcolor}
+\usepackage{graphicx,booktabs,longtable,tabularx,array}
+\usepackage{enumitem}
+\usepackage[round]{natbib}
+\usepackage{xurl}
+\input{newcommands.tex}
+\usepackage[hidelinks]{hyperref}
+
+% Local domain notation (collision-free with newcommands.tex)
+\newcommand{\Ebar}{\overline{\E}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\IC}{\mathrm{IC}}
+\newcommand{\IR}{\mathrm{IR}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\BR}{\mathrm{BR}}
+\newcommand{\Ipre}{\mathcal{I}_-}
+\newcommand{\Ipost}{\mathcal{I}_+}
+\newcommand{\Ipub}{\mathcal{I}^{\mathrm{pub}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.22}
+
+\title{Expectations, Market Clearing, and the Realization of Fundamental Alpha}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Active fundamental investing seeks expected returns above systematic risk compensation and implementation costs by analyzing corporate cash-generating capacity. Across seven supplied manuscripts and the underlying asset-pricing, accounting, and statistical-learning literatures, excess returns depend on how fundamental payoff expectations interact with higher-order beliefs over resale prices, balance-sheet positioning, inelastic order flows, and cash or governance realization. Combining heterogeneous-agent market clearing with linear-projection forecast diagnostics explains why accurate forecasts of corporate key performance indicators relative to published sell-side consensus frequently fail to earn announcement-window returns: once marginal investors price predictable consensus biases into a latent market whisper, forecast accuracy driven by the priced component cancels out at the release unless the signal isolates unpriced innovations or trades ahead of price discovery. Cross-corpus extensions establish that: (i) inelastic flow noise contaminates pre-announcement price-drift controls and leaves residual forecast-return partial correlations negative, while rising passive ownership lowers pre-earnings price anticipation alongside market elasticity; (ii) realized-input return models act as privileged-information teachers whose direct test-time plug-in (trained on realized outcomes rather than served forecasts) inflates prediction variance unless replaced by served-forecast or decision-focused estimation; (iii) asymmetric corporate share issuance and stock-based compensation supply greater market depth against passive buying than against forced selling, linking corporate reflexivity to crash skewness; and (iv) under quadratic trading costs and stochastic funding termination, slow-decaying cash-yield and valuation-convergence signals withstand rising market inelasticity better than high-turnover flow anticipation. Empirical studies document concentrated skill in high-conviction holdings and around news releases, substantial return erosion from fund scale and premature exits, and severe backtest inflation from pre-cutoff language-model memorization.
+\end{abstract}
+
+\input{sections/01_topic}
+\input{sections/02_problems}
+\input{sections/03_solutions}
+\input{sections/04_evidence}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

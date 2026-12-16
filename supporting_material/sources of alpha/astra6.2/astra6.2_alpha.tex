@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,booktabs,microtype}
+\usepackage[paperwidth=8in,paperheight=10.2in,left=.91in,right=.91in,top=.84in,bottom=.87in,headheight=14pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,hyperref}
+\definecolor{ink}{HTML}{20272B}
+\definecolor{accent}{HTML}{365964}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Where Fundamental Alpha Comes From},pdfsubject={Fundamental investing, expectations, positioning, and flows}}
+\urlstyle{same}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2.5pt}
+\linespread{1.055}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Where Fundamental Alpha Comes From}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\Large\normalfont\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 3pt}{6pt}
+\newcommand{\src}[1]{\textsuperscript{\normalfont\cite{#1}}}
+\newcommand{\E}{\mathbb{E}}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\raggedright\color{ink}\fontsize{29}{33}\selectfont\bfseries Where Fundamental Alpha\linebreak Comes From\par}
+\vspace{12pt}
+\noindent On June 8, 2001, Callaway Golf cut its quarterly sales forecast from \$300 million to \$250 million. By that evening its shares had fallen 30 percent in two days. Coastcast, a manufacturer of golf-club heads, depended on Callaway for half its sales. Yet its shares barely moved, and the analysts following it left their annual earnings estimates in place. On July 19, Coastcast reported a quarterly loss of four cents a share. Lauren Cohen and Andrea Frazzini calculate that an investor who shorted the supplier after its customer's warning would have earned about 20 percent over two months, before costs. Their broader study found that customer returns helped predict supplier returns.\src{cohen}
+
+The news was public. What traveled slowly was its implication. An analyst could read the same press release as everyone else, open Coastcast's filings, and ask how many fewer club heads Callaway might order. To justify a short, she still had to establish that the supplier's price allowed too little for that loss, that the consequence would become visible during her holding period, and that she could borrow the shares. Estimating the order cuts belongs to the study of businesses. The others belong just as much to fundamental investing.
+
+Michael Steinhardt called a well-founded disagreement with the market a \emph{variant perception}. Howard Marks asks what a security will be worth under both the investor's view and the prevailing view. These ideas turn a familiar question---what will this company earn?---into a more demanding one. Given the price I can trade at, what will I earn if my assessment is right, what will I lose if it is wrong, and why is the opportunity available to me?\src{steinhardt,marks}
+
+\section*{What counts as alpha}
+Consider a long position held from today to a specified horizon \(H\). Write \(R_{i,H}\) for the stock's total return, including distributions, \(r_{f,H}\) for the risk-free return and \(F_H\) for returns on a set of excess-return factors. If \(\beta_i\) denotes the stock's exposures, a useful definition of expected net stock-selection alpha is
+\[
+  \widehat\alpha_{i,H}
+  =\E_t^{A}\!\left[R_{i,H}-r_{f,H}-\beta_i^{\mathsf T}F_H\right]-c_{i,H}.
+\]
+Here \(\E_t^{A}\) is the analyst's expectation given what she knows today, and \(c_{i,H}\) is her expected cost of implementing the position and its hedge, expressed as a return. If the entire forecast gain on a homebuilder comes from a housing recovery, a broad equity benchmark may credit her with alpha. A hedge made of comparable homebuilders may absorb most of the forecast gain. Her call on housing could be excellent. The second benchmark asks what she knows about \emph{this} builder.
+
+A \emph{non-consensus return} is best understood as the difference between two forecasts of return. Grinold and Kahn call the departure from a baseline forecast an \emph{exceptional expected return}. It can include a view on the whole market. For stock selection, hold the outlook for common factors fixed and ask what expected return the company's evidence adds. A consensus earnings estimate is measured in dollars per share. Alpha is measured in return per dollar invested over a horizon. A valuation and a model of what happens by the exit date are required to get from one to the other. A single profitable outcome, however large, gives little precision about the original expected return.\src{grinold}
+
+\section*{What the price already pays for}
+The word \emph{consensus} can refer to the mean sell-side estimate, to what investors privately expect, or to the assumptions that make a valuation reproduce the quoted price. All three can differ. Schafh\"autle and Veenman compared analyst forecasts with crowdsourced estimates of earnings and revenue. In their 2012--2020 sample of covered companies, the difference between the two forecasts predicted whether a company would beat the Street. It had no detectable association with announcement returns. Much of the information that helped predict a beat was apparently already in the stock.\src{crowd}
+
+Mauboussin and Rappaport suggest starting a valuation with the price and working backward. Imagine a retailer whose price can be justified if new stores earn a healthy premium over their cost of capital and existing stores retain their margins. An analyst visiting stores might discover that sales at the new locations look strong because customers migrated from nearby branches. Her observation changes the economics of the entire rollout. The current openings add less profit than their sales suggest, and the many openings still in the plan may have little value. The relevant model compares incremental profit across the chain with the capital needed to open each store. A more accurate estimate of next quarter's reported sales could miss the point entirely.\src{expectations}
+
+Reading expectations out of a price is an inverse problem. The same price can accommodate strong margins and a short period of profitable growth, or modest margins sustained for longer. A higher required return can offset better cash-flow prospects. An analyst can ask how many years of profitable expansion the price requires at her chosen cost of capital and reinvestment rate. She can then ask which competitor could plausibly bring that period to an end early. A single quote cannot identify the assumptions of every shareholder. Campbell's present-value decomposition makes a related distinction. Under a log-linear approximation, an unexpected return reflects revisions to expected future cash flows less revisions to expected future returns. A rise in required returns lowers today's price, all else equal. This identity organizes possible explanations for a price change. Measuring the two revisions requires additional evidence, and earning alpha requires anticipating the change at a price that leaves room for profit.\src{campbell}
+
+One reason expectations can go astray is extrapolation. Bordalo and coauthors document that stocks with the most optimistic long-term earnings-growth forecasts subsequently earned lower returns than stocks with the most pessimistic forecasts. Their explanation is that people treat recent growth as unusually informative about a company's long-run prospects. For the retailer, a comparable-store sales history built in markets with few competitors may be a poor guide to the next hundred locations. A base rate drawn from earlier expansions can be more informative than another decimal place in the sales forecast.\src{bordalo}
+
+There is evidence of a modest forecasting advantage in actual investment decisions. Baker and coauthors compared stocks whose weights mutual funds had increased with stocks whose weights they had reduced. The first group outperformed the second by about ten basis points over the three trading days around the next quarterly earnings announcement. That is a difference in returns precisely when company information arrives. The fund's net return also depends on how much it traded, the price at which it traded, and what happened during the rest of the holding period.\src{baker}
+
+\section*{The next buyer}
+Keynes imagined a newspaper contest in which contestants won by choosing the faces that other readers would choose. A portfolio manager who must sell next quarter faces a version of that problem. Her buyer will value the cash the business can produce and may also care what a subsequent buyer will pay. The manager consequently needs a view of other people's future beliefs. Allen, Morris and Shin show how this can arise among rational, short-lived investors with dispersed information and noisy prices. One investor's forecasts obey the law of iterated expectations. Averaging across different investors between the two forecasting dates changes the result. Public guidance can move a stock even when several analysts had privately reached the same conclusion. Each now knows that the others have heard it too.\src{keynes,ams}
+
+A simple example puts a price on that distinction. A company is selling its last division and will distribute the proceeds in one year. Shareholders will receive \$120 per share if a permit is granted and \$80 under a fallback sale if it is denied. Take interest rates, systematic risk compensation, and trading costs to be zero. At \$100 the break-even probability of approval is 50 percent. An analyst who assigns a 65 percent chance to approval values the claim at \$106. Her 15-percentage-point disagreement is worth \(0.15\times(120-80)=\$6\) per share, or a 6 percent expected return if she holds through payment. With priced permit risk, the break-even probability would also reflect the compensation investors require to bear that risk.
+
+Now give the analyst a three-month holding period. At that date the agency will publish a preliminary finding that points the right way 75 percent of the time in each state. Suppose buyers start at 50 percent, know the reliability of the finding, and update by Bayes' rule. The stock will trade at \$110 after a favorable finding and \$90 after an unfavorable one. The analyst assigns probability \(0.65(0.75)+0.35(0.25)=0.575\) to a favorable finding. Her expected sale price is therefore
+\[
+             0.575\,(\$110)+0.425\,(\$90)=\$101.50 .
+\]
+Only \$1.50 of her \$6 valuation advantage is expected to show up by her exit. The remaining \$4.50 is the expected difference, under her beliefs, between the eventual cash payment and the three-month sale price. Had she assumed that buyers would instantly reach her \$106 valuation, she would have overstated her expected quarterly gain fourfold.
+
+The same arithmetic applies to many outcomes. Let \(q_s\) and \(p_s\) be the probabilities of event \(s\) in an explicit reference scenario and in the analyst's scenario. Let \(B_s\) and \(A_s\) be their respective forecasts of the total dollar payoff by the exit date, including any distributions. At a common entry price \(P_0\), their difference in forecast return is exactly
+\[
+ \frac{1}{P_0}\left[
+   \underbrace{\sum_s (p_s-q_s)B_s}_{\text{different odds}}
+   +\underbrace{\sum_s p_s(A_s-B_s)}_{\text{different payoff given the news}}
+ \right].
+\]
+In the permit example the second term is zero. Both sides agree on the two three-month prices and differ on how often each will occur. An analyst can equally well agree on the odds and think buyers will react much more strongly to an adverse finding. The reference scenario makes that disagreement explicit. Today's stock price alone cannot identify all its probabilities and payoffs.
+
+The example gives the analyst two forecasts that can be scored separately. How often do events to which she assigns a 65 percent probability actually occur? How well do her conditional price estimates anticipate the reaction? These are different skills. The second is easy to overestimate. Schmidt-Engelbertz and Vasudevan found that respondents to a long-running U.S. market survey often advised holding equities even when they considered the market overvalued, or the reverse. A timing strategy based on the respondents' average short-term forecasts performed poorly. The distinction is worth keeping when evaluating an analyst. Ask for a history of the price reactions she forecast before the releases, including the times she got the business result right and lost money on the stock.\src{higher}
+
+\section*{Who holds the shares}
+An investor can earn an attractive return even when both sides of a trade agree about the business. Consider a manager facing redemptions. She may sell her favorite stock because it is liquid enough to raise cash by Friday. Her counterparty can wait and asks for a lower price to assume the inventory. The seller buys immediacy. The buyer supplies it and bears the risk that more shares arrive on Monday. Pedersen describes liquidity provision as one of the services for which active investors can be paid. Some of the spread may compensate a systematic exposure to bad times, and the rest may disappear in trading costs.\src{pedersen}
+
+A one-period model shows how beliefs and ownership meet in a price. Investor \(j\) expects the share to pay \(\mu_j\) dollars. She demands \(x_j=a_j(\mu_j-GP)\) shares at today's price \(P\), where \(G\) is the gross risk-free return and \(a_j>0\) measures how much risk she can absorb per dollar of expected excess payoff. This is the demand obtained from mean--variance preferences for a single risky asset. Let \(S\) be the number of shares these investors must collectively hold after accounting for price-insensitive owners. Equating total demand with \(S\) gives
+\[
+  GP=\frac{\sum_j a_j\mu_j}{\sum_j a_j}
+          -\frac{S}{\sum_j a_j}.
+\]
+The first term weights each forecast by its owner's willingness to act on a dollar of perceived advantage. The second is the concession needed to place the shares. If an index fund must sell another \(\Delta S\) shares, the clearing price falls by \(\Delta S/(G\sum_j a_j)\), holding beliefs and risk-bearing capacities fixed. The same order moves the price further when potential buyers have exhausted much of their risk budget. An announced sale may have moved the price well before its execution.
+
+\emph{Positioning} describes the holdings investors carry into an event. \emph{Flows} measure purchases and sales by an identifiable group over an interval. Subscriptions and redemptions are flows of cash into and out of a fund. Only the portion that the manager passes through to the stock becomes a securities order. Every share sold is bought by someone. A useful flow forecast therefore identifies the group likely to trade, the trigger, the amount, and the liquidity available on the other side. Consider two companies with the same percentage of shares held by hedge funds. One has owners with different mandates and ample cash. The other's owners run leveraged versions of the same strategy. In a drawdown the latter may all need the same exit. This predicts a larger response \emph{if a shock occurs}. A directional call also requires a view on the likelihood and timing of the shock, and on how much pressure the price already discounts. Greenwood and Thesmar find that fragility measured from mutual-fund ownership and exposure to correlated liquidity shocks predicts volatility.\src{fragility}
+
+Evidence on flows illustrates why the timing matters. Coval and Stafford document price pressure in stocks held in common by funds facing extreme flows. In Lou's study, expected flow-induced buying predicted higher returns over the following year and subsequent reversals. If a forced seller has a month of inventory left, buying today means standing in front of next week's orders. Buying as the final block clears gives the same business thesis a different entry price and risk. Even a reliable forecast of the order can lose its value as more capital prepares to take the other side. Greenwood and Sammon find that the average abnormal return associated with S\&P 500 additions fell from 7.4 percent in the 1990s to 0.3 percent in the 2010s, while the share of assets linked to the index increased.\src{coval,lou,index}
+
+In present-value terms, a temporary concession with unchanged cash flows raises the return available to the buyer from the depressed price. Counting the concession again as a separate source of discount-rate news would count the same move twice.
+
+A forced seller can also be informed. Redemptions determine how much cash a fund must raise while often leaving the manager free to choose which names to sell. Huang, Ringgenberg and Zhang find that these discretionary sales contain information about future returns. A falling price and a redeeming shareholder are therefore insufficient evidence for buying the dip. The fundamental investor who can distinguish a temporary inventory problem from a deteriorating business has something to contribute on both sides of the trade.\src{huang}
+
+\section*{How value reaches the shareholder}
+A catalyst is an event that can bring a price closer to the value an investor sees. Some catalysts deliver evidence whose interpretation remains open. Others deliver cash or a contractual claim. Warren Buffett recalled a particularly literal case. In 1954 Rockwood offered to exchange 80 pounds of cocoa beans for each share it repurchased. Buffett bought the shares, sold the beans, and took stock certificates to a trust company to obtain warehouse receipts. His exit depended on his ability to complete an exchange at the quoted terms. It required no change of opinion among Rockwood's other shareholders.\src{buffett}
+
+A durable business can also pay its owners gradually, through distributions or through productive reinvestment that increases future distributions per share. A date on the calendar matters less to a long-term owner who can collect those payments. It matters intensely to a manager who might have to liquidate first. Shleifer and Vishny explain how delegated managers can lose capital after interim losses, when an apparent discrepancy has become larger. Sometimes the route to convergence disappears altogether. Mitchell, Pulvino and Stafford studied 82 cases in which a parent's market value fell below the market value of its subsidiary stake. In 30 percent of the cases, the ownership link was severed before the discrepancy closed. A patient mandate helps only when the economic claim survives.\src{limits,mitchell}
+
+The investor can occasionally change the payoff itself. An owner with influence might replace a board, stop an acquisition, or redirect cash from a low-return project. The relevant valuation compares what shareholders are likely to receive under intervention with what they would have received otherwise, allowing for the probability of success, the expense of the campaign, and any premium paid to assemble the stake. Brav, Jiang and Kim document improvements in plant-level productivity at typical activist targets in the three years after intervention. A follower buying the same class of shares after the campaign becomes public pays a new price for the same per-share payoff. The activist bore the cost of assembling the stake and organizing the campaign.\src{activism}
+
+Why should any opportunity survive competition? Grossman and Stiglitz supply one answer. If prices revealed everything costly research could discover, nobody would have reason to pay for that research. In their model, prices reveal enough to reward investors who learn from trades while leaving some advantage to those who acquire information. A research operation can therefore create gross value and still earn an ordinary return on the salaries, data, and trading capital it consumes.\src{grossman}
+
+What, then, are the sources of fundamental alpha? An analyst can uncover cash flows others have missed, interpret a shared fact more accurately, anticipate what another buyer will pay when new evidence becomes public, or supply scarce capital to someone who needs to trade. An influential owner can improve what the business ultimately pays. Practitioners also classify edges by the capability behind them---better information, better analysis, fewer behavioral errors, or the ability to exploit a market constraint. These classifications overlap. A redemption creates an attractive entry only for a buyer who understands the company and can afford to hold it.\src{sources}
+
+Return to Coastcast. One number in a filing---half of sales---told an analyst where to look. It did not tell her how large the order cuts would be, whether Coastcast could offset them, or what the stock price already allowed for. A defensible thesis would have recorded those estimates before the supplier reported, along with the evidence that would change them. Had the shares fallen immediately with Callaway's, the analyst might have reached the same conclusion about the company and walked away from the trade. That last decision is as much a product of fundamental research as the short itself.
+
+\clearpage
+\begingroup
+\footnotesize
+\renewcommand{\refname}{Sources and further reading}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt plus .5pt minus .5pt}
+\setlength{\parskip}{0pt}
+\bibitem{cohen} Cohen, Lauren, and Andrea Frazzini (2008). \href{https://doi.org/10.1111/j.1540-6261.2008.01379.x}{Economic Links and Predictable Returns}. \emph{Journal of Finance} 63, 1977--2011.
+\bibitem{steinhardt} Steinhardt, Michael (1995). \href{https://www.washingtonpost.com/archive/business/1995/10/15/variant-perceptions-and-other-market-wisdom-from-steinhardt/c9fb385b-9ab5-4fea-aa54-49428317f546/}{Variant Perceptions and Other Market Wisdom from Steinhardt}. Interview with Brett D. Fromson, \emph{The Washington Post}, October 15.
+\bibitem{marks} Marks, Howard (2022). \href{https://www.oaktreecapital.com/insights/memo/i-beg-to-differ}{I Beg to Differ}. Oaktree Capital Management.
+\bibitem{grinold} Grinold, Richard C., and Ronald N. Kahn (1999). \href{https://www.mheducation.com/highered/mhp/product/active-portfolio-management-quantitative-approach-producing-superior-returns-selecting-superior-returns-controlling-risk.html}{\emph{Active Portfolio Management}}, 2nd ed., chs.~4 and 10. McGraw-Hill.
+\bibitem{crowd} Schafh\"autle, Sandra G., and David Veenman (2024). \href{https://doi.org/10.2308/TAR-2021-0055}{Crowdsourced Forecasts and the Market Reaction to Earnings Announcement News}. \emph{The Accounting Review} 99, 421--456.
+\bibitem{expectations} Mauboussin, Michael J., and Alfred Rappaport (2021). \href{https://cup.columbia.edu/book/expectations-investing/9780231554848/}{\emph{Expectations Investing: Reading Stock Prices for Better Returns}}, revised ed. Columbia University Press.
+\bibitem{campbell} Campbell, John Y. (1991). \href{https://doi.org/10.2307/2233809}{A Variance Decomposition for Stock Returns}. \emph{Economic Journal} 101, 157--179.
+\bibitem{bordalo} Bordalo, Pedro, Nicola Gennaioli, Rafael La Porta, and Andrei Shleifer (2019). \href{https://doi.org/10.1111/jofi.12833}{Diagnostic Expectations and Stock Returns}. \emph{Journal of Finance} 74, 2839--2874.
+\bibitem{baker} Baker, Malcolm, Lubomir Litov, Jessica A. Wachter, and Jeffrey Wurgler (2010). \href{https://doi.org/10.1017/S0022109010000426}{Can Mutual Fund Managers Pick Stocks? Evidence from Their Trades Prior to Earnings Announcements}. \emph{Journal of Financial and Quantitative Analysis} 45, 1111--1131.
+\bibitem{keynes} Keynes, John Maynard (1936). \href{https://gutenberg.net.au/ebooks03/0300071h/chap12.html}{The State of Long-Term Expectation}. Ch.~12 of \emph{The General Theory of Employment, Interest and Money}. Macmillan.
+\bibitem{ams} Allen, Franklin, Stephen Morris, and Hyun Song Shin (2006). \href{https://doi.org/10.1093/rfs/hhj036}{Beauty Contests and Iterated Expectations in Asset Markets}. \emph{Review of Financial Studies} 19, 719--752.
+\bibitem{higher} Schmidt-Engelbertz, Paul, and Kaushik Vasudevan (2025). \href{https://doi.org/10.1093/rfs/hhaf019}{Speculating on Higher-Order Beliefs}. \emph{Review of Financial Studies} 38, 2434--2466.
+\bibitem{pedersen} Pedersen, Lasse Heje (2015). \href{https://assets.press.princeton.edu/chapters/i10441.pdf}{\emph{Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined}}. Princeton University Press, introduction.
+\bibitem{fragility} Greenwood, Robin, and David Thesmar (2011). \href{https://doi.org/10.1016/j.jfineco.2011.06.003}{Stock Price Fragility}. \emph{Journal of Financial Economics} 102, 471--490.
+\bibitem{coval} Coval, Joshua, and Erik Stafford (2007). \href{https://doi.org/10.1016/j.jfineco.2006.09.007}{Asset Fire Sales (and Purchases) in Equity Markets}. \emph{Journal of Financial Economics} 86, 479--512.
+\bibitem{lou} Lou, Dong (2012). \href{https://doi.org/10.1093/rfs/hhs103}{A Flow-Based Explanation for Return Predictability}. \emph{Review of Financial Studies} 25, 3457--3489.
+\bibitem{index} Greenwood, Robin, and Marco Sammon (2025). \href{https://doi.org/10.1111/jofi.13410}{The Disappearing Index Effect}. \emph{Journal of Finance} 80, 657--698.
+\bibitem{huang} Huang, Sheng, Matthew C. Ringgenberg, and Zhe Zhang (2023). \href{https://doi.org/10.1287/mnsc.2022.4585}{The Information in Asset Fire Sales}. \emph{Management Science} 69, 5066--5086.
+\bibitem{buffett} Buffett, Warren E. (1988). \href{https://www.berkshirehathaway.com/letters/1988.html}{Chairman's Letter to Berkshire Hathaway Shareholders}. Section on arbitrage, 1988 annual report.
+\bibitem{limits} Shleifer, Andrei, and Robert W. Vishny (1997). \href{https://doi.org/10.1111/j.1540-6261.1997.tb03807.x}{The Limits of Arbitrage}. \emph{Journal of Finance} 52, 35--55.
+\bibitem{mitchell} Mitchell, Mark, Todd Pulvino, and Erik Stafford (2002). \href{https://doi.org/10.1111/1540-6261.00434}{Limited Arbitrage in Equity Markets}. \emph{Journal of Finance} 57, 551--584.
+\bibitem{activism} Brav, Alon, Wei Jiang, and Hyunseob Kim (2015). \href{https://doi.org/10.1093/rfs/hhv037}{The Real Effects of Hedge Fund Activism: Productivity, Asset Allocation, and Labor Outcomes}. \emph{Review of Financial Studies} 28, 2723--2769.
+\bibitem{grossman} Grossman, Sanford J., and Joseph E. Stiglitz (1980). \href{https://www.jstor.org/stable/1805228}{On the Impossibility of Informationally Efficient Markets}. \emph{American Economic Review} 70, 393--408.
+\bibitem{sources} Mauboussin, Michael J., and Dan Callahan (2026). \href{https://www.morganstanley.com/im/publication/insights/articles/article_whoisontheotherside.pdf}{Who Is On the Other Side? A Framework for Understanding Market (In)Efficiency}. Counterpoint Global, January 21.
+\end{thebibliography}
+\endgroup
+\end{document}

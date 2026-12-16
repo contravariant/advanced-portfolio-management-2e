@@ -1,0 +1,41 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-flowcharts}
+\RequirePackage{tikz,adjustbox}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{apmDiagramText}{HTML}{202B32}
+\definecolor{apmDiagramLine}{HTML}{46545F}
+\definecolor{apmDiagramData}{HTML}{F3F5F7}
+\definecolor{apmDiagramProcess}{HTML}{EAF2FA}
+\definecolor{apmDiagramBranch}{HTML}{FFF4DD}
+\definecolor{apmDiagramOutcome}{HTML}{EAF5EF}
+\definecolor{apmDiagramAlert}{HTML}{FAECE8}
+\definecolor{apmDiagramAccent}{HTML}{294C72}
+
+\tikzset{
+  apm box/.style={
+    draw=apmDiagramLine, text=apmDiagramText, line width=.65pt,
+    rounded corners=3pt, align=center, font={\normalfont\rmfamily\small},
+    inner xsep=8pt, inner ysep=6pt, outer sep=auto, minimum height=11mm
+  },
+  apm data/.style={fill=apmDiagramData},
+  apm process/.style={fill=apmDiagramProcess},
+  apm branch/.style={fill=apmDiagramBranch},
+  apm outcome/.style={fill=apmDiagramOutcome},
+  apm alert/.style={fill=apmDiagramAlert},
+  apm connector/.style={
+    draw=apmDiagramLine, line width=.65pt, line cap=round, rounded corners=2pt
+  },
+  apm arrow/.style={
+    apm connector, -{Latex[length=2.4mm,width=1.55mm]}, shorten >=.5pt
+  }
+}
+
+% Keep diagrams at their native size on the book page and fit narrower layouts.
+\newenvironment{apmflowchart}{%
+  \begin{adjustbox}{max width=\linewidth}%
+  \begin{tikzpicture}[every node/.style={apm box}]%
+}{%
+  \end{tikzpicture}%
+  \end{adjustbox}%
+}

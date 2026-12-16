@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xparse,environ,xcolor}
+\usepackage{graphicx,booktabs,array,microtype}
+\usepackage[round,authoryear]{natbib}
+\input{newcommands.tex}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\newcommand{\sE}{\mathbb E}
+\newcommand{\sP}{\mathbb P}
+\DeclareMathOperator{\sVar}{Var}
+\DeclareMathOperator{\sCov}{Cov}
+\DeclareMathOperator{\sCorr}{Corr}
+\newcommand{\info}{\mathcal I}
+\newcommand{\market}{\mathcal G}
+\newcommand{\avE}{\overline{\mathbb E}}
+\newcommand{\trans}{^{\mathsf T}}
+\newtheorem{result}{Proposition}[section]
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\title{A Theory of Investable Alpha}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\input{chapter/body}
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+\input{chapter/technical_appendix}
+\bibliographystyle{plainnat}
+\bibliography{chapter_references}
+\end{document}

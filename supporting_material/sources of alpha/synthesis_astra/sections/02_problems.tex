@@ -1,0 +1,70 @@
+\section{Overview of problem statements}
+\label{sec:problems}
+\subsection{Alpha requires a benchmark, a clock, and an information set}
+For a share bought at $P_t>0$ and sold at $P_H$, define
+\begin{equation}
+ R_{t,H}=\frac{P_H+D_{t,H}-P_t}{P_t},\qquad
+ Y_{t,H}=R_{t,H}-r_{f,t,H}-\beta_t\trans F_{t,H}.
+ \label{eq:return}
+\end{equation}
+Here $D_{t,H}$ includes distributions valued at the exit date, $r_f$ is the risk-free return over the same interval, and $F_{t,H}$ is a vector of excess-return factors. The exposure vector $\beta_t$ is fixed or estimated using information available at entry. A stock-selection forecast is
+\begin{equation}
+ \widehat\alpha_{t,H}^A=\sE^A[Y_{t,H}\mid\info_t]-c_{t,H},
+ \label{eq:alpha}
+\end{equation}
+where $c_{t,H}$ includes the expected costs of implementing the position and its hedge in return units. A borrow fee applies to an actual short position, not automatically to the negative of a long return forecast. Financing, impact, and hedge costs depend on the chosen strategy.
+
+This is a definition of a forecast, not a guarantee about its calibration. A positive subjective expectation can be wrong. Likewise, the residual from a particular factor model is not proof that a strategy earns compensation unrelated to risk. Changing the benchmark changes the question. A market-relative bank trade can be a sector bet; a bank-peer-relative trade asks a narrower stock-selection question. The supplied A6.2 and F2 drafts stress this distinction. It remains essential when one later substitutes a model-specific risk premium for a factor hedge.
+
+The familiar arithmetic of active management is an accounting restriction for specified holdings, fees, and benchmarks. It does not imply that every successful trade has a mistaken counterparty. A seller can rationally purchase liquidity, reduce a liability mismatch, or satisfy a mandate. Nor does it imply that successful intervention merely transfers a fixed pie: investment or governance can change future payoffs. The useful research question is why this investor is paid for a service or information advantage, and why competition has not already removed the payment.
+
+\subsection{Valuation and its inverse are different problems}
+A valuation maps a distribution of future cash flows and a pricing rule into a present value. In a general stochastic-discount-factor notation, a finite-horizon claim satisfies
+\begin{equation}
+ P_t=\sE_t[m_{t,H}(P_H+D_{t,H})],
+ \label{eq:sdf}
+\end{equation}
+under the chosen pricing probability and discount factor $m_{t,H}$. An analyst's physical expectation of future cash is not enough to determine the right price; its covariance with priced risks also matters. For teaching examples below we deliberately eliminate discounting and risk compensation, or make them explicit.
+
+The inverse problem starts with $P_t$ and asks which beliefs could justify it. One observed price usually cannot identify a vector of margins, growth rates, reinvestment, terminal values, risk premia, and demand pressure. A reverse valuation is a conditional statement: \emph{given these other assumptions}, the price implies this growth path. It is not a measurement of a unique market belief. Sell-side consensus, a risk-capacity-weighted expectation, and a reverse-valuation scenario must therefore remain distinct.
+
+A6.2 makes this inverse-problem qualification especially clearly. C's broad decomposition is useful as a checklist, but its labels cannot by themselves identify separately additive pricing wedges. A change in discount rates can already be the valuation representation of the same demand shock called a flow effect. Double counting is avoided by choosing one accounting model and deriving the terms inside it.
+
+\subsection{A terminal-value forecast and an exit-price forecast}
+If a share liquidates at $T$, then $P_T=V$. An investor selling at $H<T$ receives $P_H$, which may depend on buyers' expectations of still later resale prices. The relevant objects are thus $\sE_t^A[V]$ and $\sE_t^A[P_H+D_{t,H}]$, and they need not move one-for-one.
+
+Three realization mechanisms should be separated. An \emph{informational catalyst} changes beliefs through an earnings release, guidance, regulatory ruling, or other observation. A \emph{contractual realization} pays cash or exchanges the claim, subject to legal and execution conditions. A \emph{productive or governance intervention} changes the payoff distribution itself. A scheduled date is not enough: an earnings release can be uninformative, an acquisition can fail, and a long-run valuation can become obsolete before it is paid.
+
+The local sources also distinguish who has the right to wait. A manager's nominal investment horizon can exceed the horizon imposed by withdrawals, collateral requirements, borrow recalls, or a risk limit. A complete problem statement specifies both the stopping rule and what happens if an exit occurs before the thesis resolves. Waiting is not a substitute for a mechanism of realization.
+
+\subsection{Forecasting a KPI, forecasting news, and forecasting a return}
+Fix an event and a forecast timestamp before it. Let $K$ be the realized KPI, $C$ a timestamp-matched published consensus, and $M$ a latent market expectation immediately before the event. Define
+\begin{equation}
+ S=K-C,\quad W=M-C,\quad N=K-M,\quad S=W+N.
+ \label{eq:whisperdef}
+\end{equation}
+An analyst forecasts $F=\widehat K-C$. Forecast accuracy against $S$ can arise from learning $W$, which the market already knows, or from predicting part of $N$, which the market has not incorporated. The identity $S=W+N$ requires consistent units and timing; the interpretation of $M$ remains a modeling assumption.
+
+K and P consider a fitted reaction map $g$ taking KPI surprises and predetermined controls $Z$ to a return score. Its realized-input score is $O=g(S,Z)$, and its forecast-fed score is $X=g(F,Z)$. With multiple KPIs these arguments are vectors. The map is estimated on training data and then fixed for evaluation. Replacing actual inputs by forecasts changes the joint input distribution, and can therefore fail even if individual forecasts are fairly accurate.
+
+There are two distinct questions. First, does the score fed with forecasts resemble the score fed with actuals? Second, does either score align with the executable return? A high-quality approximation to the wrong return target can fail the second question. An Oracle label is especially misleading here: $O$ may use next-quarter actuals not available at the current release, and may capture a price gap unavailable after the release. It is a realized-input benchmark, not an attainable upper bound.
+
+The pre-event trade, the immediate announcement response, and the trade entered after a feasible delay are different experiments. A negative coefficient on a forecast after controlling for the actual print can mean that the forecast measures a higher hurdle. It does not establish that the same forecast is a profitable short signal before the print.
+
+\subsection{Demand, ownership, and counterparty supply}
+Positioning is a stock of holdings; flow is a change in those holdings. A cash subscription to a fund is not automatically an order for a particular share: the manager can use cash buffers, derivatives, portfolio reweighting, or offsetting trades. And every executed purchase has a seller. A useful demand forecast identifies a group, its desired change in holdings, the price sensitivity of its counterparties, and the possible response of share supply.
+
+Ownership concentration can expose a stock to correlated liquidation without predicting the sign of its unconditional mean return. Direction requires a trigger and its probability, together with what the entry price already anticipates. A short-lived buyer also needs to distinguish continuing pressure from subsequent reversal. The same underlying valuation thesis can imply different trades before, during, and after a forced sale.
+
+The fixed-share-supply approximation is useful locally. Over longer horizons, issuance, repurchases, and corporate transactions can change the quantity investors must absorb. Recent primary research on passive trading makes this extension particularly relevant. It changes both the interpretation of an observed flow and the prediction that would be tested.
+
+\subsection{The decision problem}
+The research target is the incremental value of information to an implementable decision. For a vector of holdings $w$, a useful explicitly limited objective is
+\begin{equation}
+ \max_{w\in\mathcal W_t}\left\{w\trans\mu_t
+ -\frac{\gamma}{2}w\trans\Sigma_t w-C_t(w-w_{t-1})\right\},
+ \label{eq:decision}
+\end{equation}
+where $\mu_t$ is expected benchmark-adjusted return, $\Sigma_t$ is conditional return covariance, $\gamma>0$ is risk aversion, $C_t$ is expected trading and carrying cost, and $\mathcal W_t$ encodes feasible positions. This is a conditional mean--variance objective, not a general theorem about preferences.
+
+A new dataset can improve a KPI score yet leave this objective unchanged. It can forecast information already in price, reproduce an existing signal, operate at the wrong horizon, or require uneconomic turnover. Conversely, a modest return forecast can have value if it improves an existing portfolio's diversification or avoids a crowded exposure. Section~\ref{sec:solutions} makes these statements precise in models simple enough to audit.

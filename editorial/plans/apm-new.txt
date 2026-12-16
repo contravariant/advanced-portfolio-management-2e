@@ -1,0 +1,14 @@
+# apm-new - a chapter or section that is still a stub. 9 turns.
+# One writer drafts from your brief, three critics from three other families
+# read the draft against the whole book, you rule, the writer revises, a
+# different family checks, a third does the style pass, you read.
+# Each line:  agent  role  [--blind]  [| focus for this turn]
+claude   draft
+codex    critic-math
+gemini   critic-reader    --blind
+grok     critic-skeptic   --blind
+you      decide
+claude   revise
+codex    verify
+gemini   tighten
+you      read

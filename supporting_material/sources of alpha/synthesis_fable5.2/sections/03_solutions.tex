@@ -1,0 +1,353 @@
+\section{Proposed solutions}
+\label{sec:solutions}
+\subsection{Start from a clearing equation, not an additive list of stories}
+\label{sec:clearing}
+The broad drafts suggest that fundamentals, beliefs, positioning, and flows explain returns. To determine when these objects are additive, specify a market. Consider one risky share and dates $t=0,\ldots,T$, with zero interest, no interim distributions, and $P_T=V$. Investor $j$ chooses $x_{j,t}$ shares to maximize
+\[
+ x_{j,t}\bigl(\sE_{j,t}[P_{t+1}]-P_t\bigr)
+ -\frac{\gamma_j}{2}x_{j,t}^2\sigma_{j,t}^2.
+\]
+The variance $\sigma_{j,t}^2>0$ is the investor's perceived variance of the next price. The first-order condition gives
+\begin{equation}
+ x_{j,t}=a_{j,t}\bigl(\sE_{j,t}[P_{t+1}]-P_t\bigr),
+ \qquad a_{j,t}=\frac{1}{\gamma_j\sigma_{j,t}^2}>0.
+ \label{eq:demand}
+\end{equation}
+This is a particular linear, unconstrained demand system. Wealth effects, heterogeneous hedging motives, shorts constraints, or nonlinear preferences can change it. Calling its implication an identity does not remove those assumptions.
+
+Let $S_t$ be shares outstanding and $u_t$ the shares held by a separately identified group whose holdings are treated as given in this local equilibrium. Put
+\[
+ A_t=\sum_j a_{j,t},\quad \lambda_t=A_t^{-1},\quad
+ \avE_t[Z]=\sum_j\frac{a_{j,t}}{A_t}\sE_{j,t}[Z],\quad
+ \pi_t=\lambda_t S_t.
+\]
+Market clearing, $\sum_jx_{j,t}=S_t-u_t$, implies
+\begin{equation}
+ P_t=\avE_t[P_{t+1}]-\pi_t+\lambda_tu_t.
+ \label{eq:clearing}
+\end{equation}
+Risk capacity supplies the weights in this model's consensus. It is neither the equal-weighted analyst forecast nor a universal definition of the market's expectation. Moreover, $\pi_t$ is a dollar premium associated with the \emph{entire} share supply. With $u_t$ shares removed from that supply, the remaining investors' weighted expected price gain is $\pi_t-\lambda_tu_t$. This distinction prevents interpreting every pressure term as risk-adjusted alpha.
+
+For comparison with F1 and F2, define $D_t^A[Z]=\sE_t^A[Z]-\avE_t[Z]$ and the model-specific dollar quantity
+\begin{equation}
+ \widetilde\alpha_t^A=\sE_t^A[P_{t+1}]-P_t-\pi_t
+ =D_t^A[P_{t+1}]-\lambda_tu_t.
+ \label{eq:localalpha}
+\end{equation}
+For $t+1<T$, substitution of the next clearing equation yields
+\begin{align}
+ \widetilde\alpha_t^A={}&D_t^A[\avE_{t+1}[P_{t+2}]]
+ -D_t^A[\pi_{t+1}] \notag\\
+ &+D_t^A[\lambda_{t+1}u_{t+1}]-\lambda_tu_t.
+ \label{eq:channels}
+\end{align}
+This reconstruction retains F2's useful organization while narrowing its interpretation. The first term is a disagreement about future valuations or resale beliefs. The second concerns future risk compensation and supply. The third concerns future price pressure, including its covariance with depth. The last records pressure already paid at entry. These are not independently observable alpha streams, and the first term need not be exclusively cash-flow news.
+
+At $t=T-1$, use $P_T=V$ directly in \eqref{eq:localalpha}; do not apply the nonterminal recursion beyond liquidation. A positive $u_t$ lowers the long investor's premium-adjusted gain in this normalization. A trader supplying liquidity by shorting the pressure has the opposite exposure, plus short-specific costs and risk. Neither sign licenses a trade without a forecast of persistence and exit conditions.
+
+Equation~\eqref{eq:channels} differs from a log-linear present-value return decomposition. The latter organizes unexpected returns into revisions to expected cash flows and expected future returns, subject to its approximation and terminal conditions. A structural demand shock can operate through the expected-return term of that decomposition. The two accounts are complementary descriptions, not extra terms to sum. In particular, changing a demand slope and changing a required return can describe the same equilibrium adjustment.
+
+\subsection{Higher-order beliefs: why the next buyer matters}
+\label{sec:higher}
+For constants $\pi,\lambda$ and fixed capacity weights, iterating \eqref{eq:clearing} gives
+\begin{equation}
+ P_t=\avE_t\avE_{t+1}\cdots\avE_{T-1}[V]
+ -(T-t)\pi+
+ \lambda\sum_{j=t}^{T-1}\avE_t\cdots\avE_{j-1}[u_j],
+ \label{eq:iteration}
+\end{equation}
+with the empty product at $j=t$ equal to the identity. The tower property belongs to conditional expectations for one coherent probability model and nested information sets. An average across investors followed by another average across investors is generally not such an operator. Thus the first term need not equal $\avE_t[V]$.
+
+\citet{allen2006} develop the rational asset-market version of this insight: dispersed information, noisy prices, and short horizons can cause prices to depend on higher-order expectations. \citet{morris2002} study a related coordination problem in which agents care both about an underlying state and about others' actions. Their coordination actions are not automatically stock prices. The distinction corrects a conflation in C: public information can receive a coordination weight without that coefficient being a general market-clearing price coefficient.
+
+Here is the simple coordination derivation. Suppose agent $i$ chooses $z_i$ to minimize expected loss
+\[
+ (1-\rho)(z_i-v)^2+\rho(z_i-\bar z)^2,
+ \qquad 0\le\rho<1.
+\]
+The first-order condition is $z_i=(1-\rho)\sE_i[v]+\rho\sE_i[\bar z]$. With common public signal $y=v+e_y$ of precision $\tau_y$ and independent private signals $s_i=v+e_i$ of precision $\tau_s$, a diffuse-prior linear solution takes the form $z_i=k s_i+(1-k)y$. A continuum with mean-zero private errors has $\bar z=kv+(1-k)y$. Substitution gives
+\begin{equation}
+ k=\frac{(1-\rho)\tau_s}{\tau_y+(1-\rho)\tau_s}.
+ \label{eq:coordination}
+\end{equation}
+Without coordination, private information receives Bayesian weight $\tau_s/(\tau_y+\tau_s)$. Increasing $\rho$ reduces that weight. This is a reconstruction of a coordination mechanism, not a stock-return formula or a claim that public announcements universally cause overreaction.
+
+Two cautions follow. First, superior knowledge of $V$ does not imply superior knowledge of near-term $P_H$. Second, the fact that other investors attend to a public signal does not ensure that the signal is new. A public release can coordinate beliefs, confirm a widely anticipated fact, or reveal a genuine innovation. These cases require different return forecasts.
+
+The local practitioner vocabulary becomes more precise in this setting. A variant perception is a disagreement about a specified probability or conditional payoff. A catalyst is a mechanism that may translate that disagreement into an exit price. Positioning describes who can act on the new information. None of these is a substitute for the others.
+
+\subsection{Novel information, competition, and research breadth}
+The information that matters is incremental to the market's information. A simple statistical reconstruction makes this concrete. Suppose two unbiased noisy estimates of a fixed payoff are $m=V+e_m$ and $s=V+e_s$, with error variances $v_m,v_s$ and covariance $c$. Among unbiased linear combinations $\widehat V=m+k(s-m)$, error variance is
+\[
+ (1-k)^2v_m+k^2v_s+2k(1-k)c.
+\]
+If $v_m+v_s-2c>0$, differentiation gives
+\begin{equation}
+ k^*=\frac{v_m-c}{v_m+v_s-2c}.
+ \label{eq:correlated}
+\end{equation}
+This is a minimum-variance unbiased linear estimate; it is a Gaussian posterior formula only with the corresponding prior assumptions. Its weight can be negative, so information combination is not always a convex average. If $v_m=v_s=c$, the two estimates have the same error almost surely and their difference contains no information; the displayed ratio is then undefined. Very accurate signals can be redundant. Conversely, a noisier signal can be useful when its errors differ from those already represented in the price.
+
+The economic question is why useful information remains uncompeted. In \citet[pp.393--401]{grossman1980}, costly information, noisy supply, and endogenous entry into informed trading jointly determine price informativeness. At an interior equilibrium, informed and uninformed investors have equal expected utility after the information expense. This is a conditional equilibrium mechanism for compensating information acquisition, not a universal claim that every market's inefficiency equals every analyst's research budget.
+
+Behavioral explanations in the supplied corpus supply a different mechanism: investors can extrapolate, attend selectively, or update slowly. These hypotheses need not be equivalent to rational costly-information models. They can generate different predictions for what happens after dissemination, during stress, or when arbitrage capital enters. A forecast protocol should specify which friction is expected to persist and what observation would contradict it, rather than treat every residual return as evidence for the same story.
+
+The local breadth discussion also deserves a qualified reading. In an illustrative independent-bet model, let every name have market precision $\tau_m$, allocate total research precision $K$ equally over $n$ names, and suppose per-name squared IC is $(K/n)/(\tau_m+K/n)$. If squared information ratio is $n$ times this IC, then
+\[
+ \mathrm{IR}^2=\frac{K}{\tau_m+K/n}.
+\]
+It increases with $n$ and approaches $K/\tau_m$. This example establishes diminishing gains from breadth under a fixed precision budget; it does not prove that concentration is better. Coverage setup costs, correlated opportunities, uneven information access, and portfolio constraints can reverse the ranking, but require explicit additional assumptions. A high count of forecasts is not a count of independent bets.
+
+Finally, research skill, dollar value added, and a fund investor's net alpha are different quantities. Fees, limited capacity, and the amount of capital allocated can absorb a manager's gross advantage. The supplied F2 discussion raises this distinction without supplying fund-level data. Consequently, the present survey does not infer persistent manager skill from a forecast correlation or from a simulated decision-value improvement.
+
+\subsection{Measure disagreement in odds and in conditional payoffs}
+Let a finite set of event states be indexed by $s$. A reference scenario assigns probabilities $q_s$ and conditional exit payoffs $B_s$; the analyst assigns $p_s$ and conditional exit payoffs $A_s$. At a common entry price $P_t$, their difference in forecast return is exactly
+\begin{equation}
+ \frac{1}{P_t}\left[\sum_s(p_s-q_s)B_s+
+ \sum_s p_s(A_s-B_s)\right].
+ \label{eq:odds}
+\end{equation}
+This is the decomposition in A6.2 and F2: disagreement about the likelihood of news is distinct from disagreement about its price consequence. The reference probabilities need not be inferred uniquely from today's price. They are a declared scenario against which the analyst can be evaluated.
+
+The decomposition suggests two forecast records. Record event probabilities before the event; separately record the conditional price or return predicted for each outcome. Scoring only the realized return confounds the two skills. Scoring only the business outcome ignores the investment mechanism. The state partition should include combinations that matter, such as an earnings beat accompanied by weak guidance, rather than a binary beat/miss label that hides important information.
+
+For probabilistic outcome forecasts, proper scoring rules reward honest distributions under their stated objective \citep[Sections 1--3]{gneiting2007}. For a binary outcome $\theta$, the conditional expected Brier loss for forecast $p$ is
+\[
+ \sE[(p-\theta)^2\mid\info_t]
+ =(p-p^*)^2+p^*(1-p^*),\qquad p^*=\sP(\theta=1\mid\info_t).
+\]
+This algebra shows why the conditional probability minimizes the score. It does not imply that the Brier-optimal research project maximizes investment value. Two events can offer identical probability improvement but very different payoff spreads, realization, costs, and hedgeability.
+
+\subsection{A catalyst converts only part of a valuation edge}
+\label{sec:capture}
+The Gaussian catalyst in F2 makes the basic point. Suppose the reference market prior for a terminal cash payoff is normal with mean $m$ and precision $\tau_0>0$. Before exit, a public signal $Z=V+e$ arrives, with independent zero-mean noise of precision $\tau_Z>0$. With zero interest, zero risk compensation, and price equal to the reference posterior mean,
+\[
+ P_0=m,\qquad P_H=m+k(Z-m),\qquad
+ k=\frac{\tau_Z}{\tau_0+\tau_Z}.
+\]
+An analyst who uses the same signal mechanism and has $\sE^A[V]=m+d$ expects a gain $kd$. This model assumes the analyst's private information has not already been inferred from trading or other observations. It supplies a conditional mechanism for realization, not a full asymmetric-information trading equilibrium.
+
+The permit example in A6.2 admits a more general characterization that does not require a Gaussian signal.
+
+\begin{deduction}[Binary catalyst capture]
+\label{prop:capture}
+Let the terminal payoff be $V=L+B\theta$, with $B>0$ and $\theta\in\{0,1\}$. The reference market probability is $q_0\in(0,1)$ and the analyst's probability is $p\in[0,1]$. They agree on the conditional distribution of a public signal $Z$ given $\theta$. Assume zero discounting, risk compensation, distributions, and costs, entry price $P_0=L+Bq_0$, and exit price $P_H=L+BQ$, where $Q=\sP_{q_0}(\theta=1\mid Z)$. Then
+\begin{equation}
+ \sE_p[P_H]-P_0=\chi B(p-q_0),\qquad
+ \chi=\frac{\sVar_{q_0}(Q)}{q_0(1-q_0)}\in[0,1].
+ \label{eq:capture}
+\end{equation}
+\end{deduction}
+\begin{proof}
+Write $h_j=\sE[Q\mid\theta=j]$. The shared likelihood assumption makes these conditional means the same for the analyst and the reference market. Hence
+\[
+ \sE_p[Q]-\sE_{q_0}[Q]=(p-q_0)(h_1-h_0).
+\]
+Bayesian calibration gives $\sE_{q_0}[Q]=q_0$ and
+\[
+ \sCov_{q_0}(Q,\theta)=\sCov_{q_0}(Q,\sE_{q_0}[\theta\mid Z])
+ =\sVar_{q_0}(Q).
+\]
+Direct evaluation for a binary $\theta$ also gives
+$\sCov_{q_0}(Q,\theta)=q_0(1-q_0)(h_1-h_0)$.
+Combining the equalities proves \eqref{eq:capture}. Finally, the law of total variance implies $0\le\sVar_{q_0}(Q)\le\sVar_{q_0}(\theta)=q_0(1-q_0)$.
+\end{proof}
+
+The coefficient $\chi$ is the fraction of reference uncertainty resolved in posterior means by exit. It is zero for an uninformative signal and one for complete revelation. It is not an empirically identified property of an earnings release without a specified state, reference prior, likelihood, and exit-price rule. It also need not remain between zero and one if buyers overreact, if risk premia change, or if analyst and market disagree on the signal's likelihood.
+
+With $q_0=1/2$ and a binary signal correct with probability $a_Z\in[1/2,1]$ in either state, the posterior probabilities are $a_Z$ and $1-a_Z$, each occurring with reference probability $1/2$. Therefore
+\begin{equation}
+ \chi=(2a_Z-1)^2.
+ \label{eq:binarycapture}
+\end{equation}
+For payoffs $80$ and $120$, a price of $100$, analyst probability $p=.65$, and signal accuracy $.75$, the terminal valuation advantage is $6$ dollars. The expected exit advantage is $1.50$, because $\chi=.25$. Calling the release ``75 percent accurate'' and expecting it to realize 75 percent of the valuation edge would be incorrect. The share realized depends on how much posterior beliefs vary, not directly on classification accuracy.
+
+This yields an operational distinction between \emph{finding} an undervalued claim and \emph{choosing} the observation that makes its value tradable. In the simple model, the payoff spread $B$, probability edge $p-q_0$, and revelation coefficient $\chi$ enter multiplicatively. Forecasting an outcome more precisely can be less valuable than selecting a horizon at which that outcome matters more to price. This is an implication of the assumed pricing rule, not a universal investment law.
+
+\subsection{Public learning can both reveal and remove an opportunity}
+The preceding coefficient measures revelation after entry. The same type of information arriving \emph{before} entry can instead eliminate the edge. To make the timing distinction precise, condition on current public information in a Gaussian model. Let its remaining payoff precision be $\tau_m>0$ and let the analyst observe an additional independent private signal of precision $\tau_a>0$. Define
+$d=\sE[V\mid\market,\text{private signal}]-\sE[V\mid\market]$.
+The law of total variance gives
+\begin{equation}
+ \sE[d^2\mid\market]=\frac{1}{\tau_m}-\frac{1}{\tau_m+\tau_a}
+ =\frac{\tau_a}{\tau_m(\tau_m+\tau_a)}.
+ \label{eq:privatevariance}
+\end{equation}
+If an independent public signal with precision $\tau_h$ arrives after entry and the market does not infer the analyst's private signal, the analyst's conditional expected dollar gain is $kd$, with $k=\tau_h/(\tau_m+\tau_h)$. Its ex ante squared magnitude is
+\begin{equation}
+ \sE[(kd)^2\mid\market]=
+ \left(\frac{\tau_h}{\tau_m+\tau_h}\right)^2
+ \frac{\tau_a}{\tau_m(\tau_m+\tau_a)}.
+ \label{eq:timingopportunity}
+\end{equation}
+For fixed positive $\tau_a,\tau_h$, this expression falls as pre-entry public precision $\tau_m$ rises. It rises as post-entry revelation precision $\tau_h$ rises. These are comparative statics for a forecast's squared dollar opportunity, not expected portfolio profit or a full equilibrium with endogenous information acquisition. Their value is to expose the two clocks: faster public learning can reduce the edge available to acquire while increasing the realization of any edge already held.
+
+The implication for research is sharper than ``use better data.'' Timestamp the part of a dataset that becomes known before the purchase, and the part expected to become public during the holding period. A dataset that accurately reconstructs yesterday's private market consensus can improve KPI error without creating an entry-price advantage. A later public confirmation may be a useful exit mechanism only for someone who acquired the position earlier.
+
+\subsection{Funding survival and payoff realization}
+\label{sec:survival}
+The catalyst model presumes the position survives to the event. The local realization and crowding discussions suggest an extension. Let $\tau_c$ be time to complete realization of a constant dollar advantage $d>0$, and $\tau_f$ time to forced liquidation. In an illustrative model, let them be independent exponential times with intensities $\nu>0$ and $h\ge0$. Assume a forced exit realizes no part of $d$, realization pays exactly $d$, and discount at $r_d\ge0$. Then
+\begin{equation}
+ \sE[e^{-r_d\tau_c}d\,1\{\tau_c<\tau_f\}]
+ =d\int_0^\infty \nu e^{-(\nu+h+r_d)t}\,dt
+ =d\frac{\nu}{\nu+h+r_d}.
+ \label{eq:survival}
+\end{equation}
+This elementary competing-risks deduction is not a calibration of actual redemption behavior. It states exactly how the assumption that an investor can wait enters value. Lowering the funding hazard can be worth as much as finding a larger valuation discrepancy in this model.
+
+In stressed markets, liquidation and revelation are not independent: adverse interim news can cause losses, withdrawals, and a change in the thesis itself. A product of average survival and average opportunity then omits their covariance. One must evaluate the joint payoff at the actual stopping time. This is consistent with the mechanism in \citet{shleifer1997}; the simple hazard formula is our reconstruction, not their result.
+
+Contractual distributions require equally careful accounting. A continuing shareholder receives a cash dividend directly. A repurchase affects cash balances and shares outstanding; it is not the same per-share cash payment to an investor who does not tender. If $E$ is total equity value and $n$ shares are outstanding, retiring $b$ shares at transaction price $p_b$ changes per-share value, before other effects, to
+\[
+ \frac{E-bp_b}{n-b},\qquad
+ \frac{E-bp_b}{n-b}-\frac{E}{n}
+ =\frac{b(E/n-p_b)}{n-b}.
+\]
+Value per continuing share rises only if the shares are repurchased below the stipulated value $E/n$. The equation already subtracts the cash used. Adding the same repurchase again as a dividend yield would double count it.
+
+For an activist, an equally explicit calculation compares the distributions under intervention and under no intervention, subtracts campaign and stake-acquisition costs, and allows for failure and endogenous entry price. This is an economically different source of gain from correctly predicting a fixed payoff. F2 and A6.2 introduce this distinction; broad claims about typical causal performance require separate identification beyond a before-and-after comparison of targets.
+
+\subsection{Flow impact depends on the state of counterparties}
+\label{sec:flow}
+Equation~\eqref{eq:clearing} fixes current supply. Suppose instead that, near a reference price $P^*$, the share supply available to the other investors is
+$S(P)=S_0+s(P-P^*)$, with $s\ge0$ shares per dollar. With a fixed expected payoff $\mu$ and aggregate demand slope $A$, clearing requires
+\[
+ A(\mu-P)+u=S_0+s(P-P^*).
+\]
+Consequently, a local change in the given group's desired holdings has impact
+\begin{equation}
+ \frac{\partial P}{\partial u}=\frac{1}{A+s}.
+ \label{eq:elasticity}
+\end{equation}
+This extension shows how corporate supply response attenuates a fixed-supply multiplier. It does not identify $s$ from an observed shares-outstanding regression, which also depends on horizons, units, instruments, and simultaneity. The distinction matters in light of the evidence of \citet{sammon2024}, discussed below.
+
+Even when supply is fixed, pricing a random future flow with average depth is generally incorrect. If the incremental impact is approximated by $\lambda_H Q_H$ dollars for an order of $Q_H$ shares, then, conditional on current information,
+\begin{equation}
+ \sE_t[\lambda_H Q_H]
+ =\sE_t[\lambda_H]\sE_t[Q_H]+\sCov_t(\lambda_H,Q_H).
+ \label{eq:impactcov}
+\end{equation}
+Positive flow means buying. If selling occurs when depth collapses, $Q_H$ is particularly negative when $\lambda_H$ is high, and the covariance term is negative. Average predicted selling times average impact understates the expected adverse move. This is an accounting deduction under the local impact approximation, not a new empirically estimated factor.
+
+Crowding introduces feedback as well. Let a fundamental price decline be $z\ge0$ dollars per share. If each additional dollar decline causes $bh$ shares of forced sales and each share moves price by $\Lambda$ dollars, the local total decline $d_P$ solves
+\[
+ d_P=z+\Lambda b h\,d_P,
+ \qquad d_P=\frac{z}{1-\Lambda b h},\quad 0\le\Lambda b h<1.
+\]
+The coefficient $b$ has units inverse dollars, and $h$ is shares exposed to the liquidation rule. At or above one, the linear feedback does not deliver a stable local solution; it does not predict a literally infinite market loss. Nonlinear constraints, new buyers, supply changes, and defaults must then enter the model. Nor does a high multiplier forecast a negative mean return without a probability distribution for the initiating shock.
+
+Expected persistence also matters. With constant $\lambda$ and an expected holdings process $\sE_t[u_{t+k}]=\phi^k u_t$ for $0\le\phi<1$, the pressure contribution with $n$ periods remaining in \eqref{eq:iteration} is
+\begin{equation}
+ \Lambda_nu_t=\lambda\frac{1-\phi^n}{1-\phi}u_t.
+ \label{eq:persistence}
+\end{equation}
+For fixed $n$, its limit as $\phi\to1$ is $n\lambda u_t$. The infinite-horizon stationary expression $\lambda/(1-\phi)$ is not a license to use infinite impact at finite maturity. All these formulas assume the same expectations mechanism and fixed slopes; they are distinct from an empirically estimated aggregate market multiplier.
+
+\subsection{Forecast transfer is an identity with a missing covariance term}
+\label{sec:transfer}
+Return now to the forecast-fed score $X$, realized-input score $O$, and realized return $Y$. On one common evaluation population, center and standardize them to $x,o,y$. Let
+\[
+ a=\sCorr(X,O),\qquad b=\sCorr(O,Y),\qquad r=\sCorr(X,Y).
+\]
+The linear projections on $o$ have residuals $u=x-ao$ and $v=y-bo$. Since $u,v$ are orthogonal to $o$,
+\begin{equation}
+ r=ab+\sCov(u,v)
+ =ab+\underbrace{\sqrt{(1-a^2)(1-b^2)}q}_{\Delta},
+ \quad q=\sCorr(u,v).
+ \label{eq:transfer}
+\end{equation}
+Finite nonzero variances and $|a|,|b|<1$ define $q$; when a residual variance is zero, the covariance remainder is zero but its correlation is undefined. The identity is valid for nonlinear $g$ because it projects the resulting scores. It is not a conditional-independence theorem.
+
+The attractive approximation $r\approx ab$ assumes that the residual pieces are orthogonal. A positive forecasting leg $a$ and a positive reaction leg $b$ therefore need not produce positive $r$. Feasibility only gives
+\begin{equation}
+ ab-\sqrt{(1-a^2)(1-b^2)}\le r\le
+ ab+\sqrt{(1-a^2)(1-b^2)}.
+ \label{eq:bounds}
+\end{equation}
+These are correlation-matrix bounds, not sampling confidence limits. For $a=.5,b=.4$, $ab=.2$ but the feasible interval is approximately $[-.594,.994]$. Exact cancellation is feasible when $a^2+b^2\le1$.
+
+All correlations must use the same cohort, weights, transformations, and target. Mean per-date ICs, pooled event correlations, rank correlations, and regressions with different controls cannot be interchanged in the identity. If ranks are used, apply the algebra to consistently ranked variables; do not combine a Pearson first leg with a rank-based second leg. Residualizing all variables on the same controls produces a different but internally consistent estimand.
+
+\paragraph{A fully explicit cancellation.}
+Adopt the scalar reconstruction in K: $S=W+N$, $Y=\ell N+\varepsilon$, and $F=W$, where $W,N,\varepsilon$ are centered, mutually independent, with positive variances, and $\ell>0$. The best linear realized-input score is $O=\beta S$, where
+\[
+ \beta=\frac{\ell\sVar(N)}{\sVar(W)+\sVar(N)},\qquad X=\beta F.
+\]
+Thus $F$ predicts $S$ because it captures the market's correction to published consensus. But $\sCov(F,Y)=0$. More strongly, independence implies that no square-integrable function of $F$ predicts $Y$ in this construction. The two positive correlations are offset exactly by
+\[
+ \beta\sCov(F,S)+\sCov(F,Y-\beta S)
+ =\beta\sVar(W)-\beta\sVar(W)=0.
+\]
+This is the economic meaning of the missing covariance term: the apparent forecast accuracy can select the very part of the realized-input score that has no news content for returns.
+
+If instead $F=\alpha_W W+\alpha_N N+\eta$, with $\eta$ orthogonal to all three drivers, then
+\begin{equation}
+ \sCov(F,S)=\alpha_W\sigma_W^2+\alpha_N\sigma_N^2,
+ \qquad \sCov(F,Y)=\ell\alpha_N\sigma_N^2.
+ \label{eq:newsloading}
+\end{equation}
+The appearance of $N$ is an ex post covariance representation of a genuinely pre-event signal, not permission to feed the realized news into a live model. Forecast improvement that mainly raises the $W$ loading can improve KPI prediction without improving return covariance. Negative partial correlation can also coexist with useful return predictability: it is a diagnostic, not a mandate to make $q$ zero.
+
+\paragraph{Interpret the transfer ratio conditionally.}
+For $ab\ne0$, P proposes $\tau=r/(ab)$. It is a descriptive ratio for general scores, can be negative or exceed one, and becomes unstable near a zero denominator. In the scalar orthogonal model alone, direct cancellation of standard deviations gives
+\begin{equation}
+ \tau=\frac{\alpha_N}{\alpha_W\omega+\alpha_N(1-\omega)},
+ \qquad \omega=\frac{\sigma_W^2}{\sigma_W^2+\sigma_N^2}.
+ \label{eq:ratio}
+\end{equation}
+The news contribution to KPI covariance is then $\tau(1-\omega)$. Treating that as a share between zero and one additionally requires sign and nonzero-denominator restrictions, for example nonnegative loadings with positive total covariance. It is not a generic fraction of useful information in a nonlinear score. Return noise correlated with $W$ or $\eta$, changing reaction coefficients, or measurement error in consensus breaks the structural interpretation.
+
+Likewise, correlating model errors is not sufficient to identify causality. A whisper mechanism, a change in input distribution, an omitted guidance variable, and common selection into the coverage universe can all create an adverse $\Delta$. The appropriate response is an intervention that distinguishes them, not an automatic reinterpretation of every negative residual correlation as already-priced information.
+
+\subsection{The attainable target is conditional expected return}
+\label{sec:attainable}
+The Oracle benchmark encourages a misleading question: how much of its performance can a forecast recover? The attainable object is instead $m(\info)=\sE[Y\mid\info]$, with $\info$ restricted to information available at the actual decision time.
+
+\begin{deduction}[Attainable correlation]
+Suppose $Y$ has positive finite variance and all candidate scores are square-integrable and measurable with respect to $\info$. If $\sVar(m(\info))>0$, then
+\begin{equation}
+ \sup_f\sCorr(f(\info),Y)^2
+ =\frac{\sVar(\sE[Y\mid\info])}{\sVar(Y)}.
+ \label{eq:attainable}
+\end{equation}
+The supremum is attained by a nonzero affine transformation of $m(\info)$. If $m$ is constant, all nondegenerate feasible scores have zero correlation with $Y$.
+\end{deduction}
+\begin{proof}
+Write $Y=m+e$, where $\sE[e\mid\info]=0$. For every feasible $f$, $\sCov(f,Y)=\sCov(f,m)$. Cauchy--Schwarz gives $\sCov(f,m)^2\le\sVar(f)\sVar(m)$. Divide by $\sVar(f)\sVar(Y)$ and use $f=m$ for equality.
+\end{proof}
+
+This is a standard projection argument used here to clarify the objective. It is a population limit under known conditional expectations, not an empirical estimate available from a small sample. It does not incorporate trading cost or portfolio interactions. In particular, a fitted realized-input $O$ can lie above or below the performance of the best feasible signal. It is neither the conditional expectation on $\info$ nor a bound on it.
+
+The theorem also gives a precise test of a KPI-only architecture. If its stored representation is $T(\info)$, no downstream model can recover information discarded by $T$. To lose no conditional-mean predictability, one needs
+\[
+ \sE[Y\mid\info]=\sE[Y\mid T(\info)]\quad\text{almost surely}.
+\]
+An accurate estimate of $\sE[K\mid\info]$ need not satisfy this condition. A market-expectation proxy, a guidance forecast, a reaction coefficient, or funding state may contain additional return information. This justifies a direct-return challenger and an enriched forecast model, evaluated on the same timestamps and test set.
+
+\subsection{Value research by incremental decisions}
+Consider nested information sets $\info_0\subseteq\info_1$. For one zero-cost-return target $Y$, let $m_j=\sE[Y\mid\info_j]$. In a deliberately simple objective, a position $w$ maximizes
+$wm_j-(k/2)w^2$ with the same constant penalty $k>0$ for both information sets. The optimizer is $w_j=m_j/k$ and the conditional optimized objective is $m_j^2/(2k)$. Therefore
+\begin{equation}
+ \sE[J_1^*-J_0^*]
+ =\frac{\sE[(m_1-m_0)^2]}{2k}.
+ \label{eq:infovalue}
+\end{equation}
+Indeed, $\sE[m_1\mid\info_0]=m_0$, so the cross term in $\sE[m_1^2]$ is zero. This deduction prices \emph{incremental return information} under a fixed quadratic penalty. The right side is not proportional to improvement in a KPI's mean squared error.
+
+The same argument with a constant positive-definite penalty matrix $K$ yields $\tfrac12\sE[(\mu_1-\mu_0)\trans K^{-1}(\mu_1-\mu_0)]$. This weights incremental signals by their portfolio relevance. It requires identical feasible decisions and penalty conventions; a new signal changing the conditional covariance matrix changes the optimization problem. Additional data and operational costs must still be subtracted. If a dataset also becomes public and changes the entry price, it changes the target return itself, so the fixed-environment comparison in \eqref{eq:infovalue} no longer applies.
+
+With a linear trading cost $c|w|$ and no initial holding, the scalar optimizer becomes
+\[
+ w^*=\frac{\operatorname{sign}(m)(|m|-c)_+}{k},
+ \qquad J^*=\frac{(|m|-c)_+^2}{2k}.
+\]
+Thus an improvement in prediction inside the no-trade region can have zero immediate decision value. An improvement that moves a signal across the cost threshold can matter disproportionately. Real portfolios add constraints, cross-impact, financing, and uncertain parameter estimates; the point is to evaluate those consequences explicitly rather than assume that IC transfers one-for-one into profit.
+
+\subsection{A coherent research architecture}
+The preceding models support a sequence of competing, auditable designs. Begin with a timestamped no-forecast baseline using only predetermined controls and prices. Compare a direct-return model with a model based on KPI forecasts, and with a model that adds proxies for market expectations, guidance, and state-dependent price responses. Freeze the candidate recipes before evaluation. A forecast-integrated design can use training residuals to integrate the nonlinear reaction function over a conditional distribution of possible outcomes,
+\[
+ \widehat m(\info_t)=\int g(s,Z_t)\,d\widehat F(s\mid\info_t),
+\]
+instead of merely inserting a point forecast into $g$. In general $g(\sE[S\mid\info])\ne\sE[g(S)\mid\info]$. This is a Jensen and interaction issue, separate from the whisper mechanism. The integral helps only if the conditional outcome distribution and reaction function are well estimated and appropriately timed.
+
+Score probabilities and KPI errors as diagnostic endpoints. Score executable returns and the incremental portfolio objective as decision endpoints. Preserve the original and revised forecasts so that a later change in the market hurdle is not mistaken for initial forecasting skill. Record counterparty demand and supply assumptions explicitly for flow-based ideas. Finally, allow the outcome ``useful business forecast, no demonstrated trading edge.'' That conclusion identifies a bottleneck in the investment process without declaring the underlying economic analysis worthless.

@@ -1,0 +1,263 @@
+\chapter{Manage Your Losses}\label{ch:lossmanagement}
+\chaptermark{Loss Management}
+\chapternotice
+\begin{introboxenv}
+\begin{itemize}
+\item\emph{What will you learn here}. Why a loss policy is necessary, what protection costs, and how to turn the remaining loss allowance into a practical risk budget.
+\item\emph{Why do you need it}. A sound investment thesis can run out of capital before it runs out of time. Survival requires deciding in advance how much you can lose and what you will do as you approach that limit.
+\item\emph{When will you need this}. Agree on the policy when capital is allocated, and revisit its terms when the mandate changes. Monitor it throughout the life of the portfolio; how often it binds depends on the strategy and the allowance.
+\end{itemize}
+\end{introboxenv}
+
+To many readers of this book, loss management is the only form of risk management that matters. ``Factors'', ``alpha'', ``optimization'', ``risk limits'': these are modeling constructs; PnL, on the other hand, is tangible. A large loss threatens the survival of a fund. A simple evasive strategy is to fly from the threat: liquidate stock holdings into cash. This is often called a \emph{stop-loss policy}. At some threshold, a partial or total liquidation occurs. The rule is easy to state, does not require a complex model merely to observe the loss, and resonates with human behavior. Yet there is little agreement about how to implement it.
+
+Much of the conversation between a PM, a risk manager, and the person who allocates capital is tactical. Should we cut today? Can we wait for earnings? Should we add because the stock is cheaper? These questions become easier when the PM has a policy of her own. A good policy connects the risk she runs today to the losses she can still afford. It leaves room for investment judgment while settling the question of total size before judgment comes under pressure.
+
+We begin with the reasons for stop-loss rules and the performance costs of simple threshold policies. We then develop a policy based on remaining loss capacity, distinguish a final loss floor from an intermediate intervention trigger, and discuss execution, recovery, and research during a drawdown. Section~\ref{sec:optimaldrawdown} in the Appendix gives the mathematical model and derivations behind the continuous policy.
+
+\section{How Stop-Loss Works}
+A Portfolio Manager is hired by a hedge fund. The first thing she agrees upon is her budget: how much capital, or how much dollar volatility, she can deploy. The second is the loss policy. After the onion of ``recommendations'' and ``portfolio reviews'' is peeled, what is left is the maximum tolerable loss, after which the portfolio is liquidated. The PM is also usually liquidated, but sometimes is given a second chance. In its simplest form, a stop-loss policy is just this: how much you can lose before it is over.
+
+This hides several details. From which starting point are losses measured? Common choices are the strategy's high watermark, the start of the calendar year, and a rolling twelve-month window. Throughout this chapter, I use the high watermark. We must also distinguish a \emph{review or reduction trigger}, at which the PM continues trading with a smaller budget, from the \emph{final loss floor}, below which the firm will not authorize further losses. A rule that leaves the PM at 80\% of her original risk at a trigger has not specified what happens at the final floor.
+
+Besides a single-threshold rule, there is a popular two-threshold variant. At the first loss threshold the portfolio is reduced in size, commonly by 50\%; if losses continue to the second threshold, it is liquidated. A prudent PM would reduce risk before reaching liquidation anyway. The additional threshold enforces that discipline.
+
+There is also a continuous version. In the model of \citet{grossman1993}, the objective is to maximize long-run expected \emph{logarithmic} growth while keeping wealth above a fixed fraction of its running maximum. With constant investment opportunities and frictionless continuous trading, the optimal dollar exposure is exactly proportional to the remaining dollar cushion above that floor. The risky fraction of current wealth is not exactly proportional to percentage drawdown, because current wealth also changes. Section~\ref{dd:sec:policy} of the Appendix states the rule precisely. Translating exposure into GMV requires a stable portfolio composition; GMV, wealth, and dollar volatility are different quantities. In the ideal continuous model, a strategy starting above the floor approaches it without reaching it in finite time. A live portfolio, with gaps and delayed execution, does not have that guarantee.
+
+Stop-loss procedures can be further classified into two types:
+\begin{itemize}
+\item \textbf{Stop-and-Shutdown}. At the final threshold the portfolio is liquidated and the strategy is shut down permanently.
+\item \textbf{Stop-and-Restart}. The portfolio is liquidated, but paper positions and pro forma performance are still monitored. Once a specified recovery hurdle and review have been satisfied, the firm may capitalize the strategy again.
+\end{itemize}
+There is no hard organizational separation between these procedures. A PM with a long track record may be restarted, while a new PM is not given the benefit of the doubt. Restarting requires a new allocation decision: a portfolio held entirely in cash does not generate the trading profits needed to earn its way back.
+
+\section{Why a Stop-Loss Policy?}
+\subsection{Agree Before the Losses}
+There is the stop-loss that you have, and the one you do not know you have. The difference between a firm with a stop-loss policy and one without is that you find out about the latter's policy when it is too late. It may be discretionary, PM-specific, inscrutable, or impossible to replicate, but capital providers have a point beyond which they will not continue. The issue is whether that point should be transparent. My experience is that almost all PMs favor transparency and almost all hedge fund managers resist it, even while insisting that they do not really have a stop-loss and that \emph{this is good for you}. As a rule of wisdom, do not trust a hedge fund manager who tells you that something is good for you, unless that hedge fund manager is your mother.\footnote{Correction: except when your mother asks you to sign a contract. Then do not trust her.}
+
+A policy is an agreement with the calmer version of yourself. After a loss, sunk costs, frustration, and the desire to be proved right can alter a decision that would have been easy a month earlier. A correct thesis may take longer to work than the firm can finance. The firm also has obligations to its other PMs and investors. Agreeing on reductions beforehand prevents every adverse mark from becoming a negotiation about whether this particular loss deserves an exception.
+
+The benefits extend to the firm's capital base. Investors respond to paths, not just eventual returns; a deep drawdown can cause redemptions and reduce the capital available for the next opportunity. That response can become more severe as losses deepen, although its shape depends on the investors and their terms. Giving a PM discretion over security selection does not require giving her an unlimited loss allowance. A smaller aggregate budget can leave substantial freedom over what to own.
+
+\subsection{Incentives and Insurance}
+A stop-loss is a partial hedge for the PM's call option. If the PM is paid for performance in full each year, without deferred compensation or clawbacks,\footnote{Clawbacks are provisions that reduce or recover compensation after subsequent losses, subject to the terms of the contract.} she holds something like a call on the value of her strategy. The strike exceeds the initial portfolio value because she must recover operating costs. The payoff is a percentage of profits, sometimes with kickers for high absolute or risk-adjusted performance. In this simplified contract, increasing volatility raises the option's value. Career concerns, deferred pay, and other constraints also matter, but the incentive to gamble for resurrection is real. A loss policy limits the risk that can be taken with the firm's remaining capital and hence limits this option.
+
+Stop-losses can also be interpreted as a form of portfolio insurance. Consider buying an out-of-the-money put on the portfolio, with a notional corresponding to the exposure to be insured. Its delta can be approximated by holding a changing combination of the portfolio and cash. This produces an exposure profile resembling a drawdown rule. The resemblance is useful; the policies are not identical. A fixed-strike put protects at its expiry and costs a premium, whereas a drawdown rule responds to a moving high watermark and must be executed along the path.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/stoploss}
+\caption{Illustrative exposure profiles for a Grossman--Zhou drawdown rule, portfolio insurance with daily underlying volatilities of 1\% and 3\%, and a two-threshold policy. The insurance curves depend on the option's maturity and calibration.}
+\label{fig:stoploss}
+\end{figure}
+
+Figure~\ref{fig:stoploss} compares these profiles. The continuous cushion rule starts reducing immediately. In the illustrated put profiles, the more volatile underlying induces an earlier, smoother reduction and leaves some delta exposure beyond the nominal threshold; the less volatile one produces a later, sharper adjustment. A two-threshold rule gives a coarse approximation to a smooth reduction schedule.
+
+It is worth being precise about the option analogy. If $S$ is the price of one unit of the underlying and $V(S)$ the value of a put, one underlying unit plus the put has share delta $1+V'(S)$ and \emph{dollar} delta $S[1+V'(S)]$. Adding $S$ to $V'(S)$ would mix dollars and shares. A long vanilla put has positive gamma: its value is convex in $S$. The expression ``negative gamma'' is sometimes used loosely to describe the experience of selling after losses and buying back after a recovery. It does not establish the sign of an option's second derivative. Section~\ref{dd:sec:tailhedge} in the Appendix derives the share-exposure curve of the continuous policy and shows when a bought-put approximation has the right local shape. It also explains why a rolling ladder of puts can be a useful approximation without constituting an exact, costless replication of a drawdown floor.
+
+\subsection{The Price of Protection}
+Transaction costs can be significant. De-grossing and re-grossing require trades even if the investment thesis has not changed. Suppose a PM normally turns over 12 times a year, measured as dollars traded divided by the original GMV. She cuts GMV by 50\%, runs at half size for one month, and then restores it. Turnover becomes
+\[
+11+0.5+1=12.5,
+\]
+where the final unit is the combined reduction and restoration. This is about a 4.2\% increase over 12. The increase in trading costs can be larger because liquidation trades are larger than routine trades and market impact is nonlinear. Interventions need not occur every year for their average implementation cost to matter. It should be assessed, for example, by simulation using realistic execution assumptions.
+
+The opportunity cost can be larger still. After reducing risk, the PM participates less in a recovery. Some models make stopping profitable in its own right: if losses predict further losses, reducing exposure can improve expected performance. That conclusion depends on the predictability assumption and does not provide a general empirical justification for stopping. The primary purpose is survival. We need to understand the price of that protection and avoid overpaying for it.
+
+\section{The Costs and Benefits of Stop-Loss}\label{sec:loss-simulation}
+A shallow threshold sacrifices earning capacity; a distant threshold may provide too little protection. Is there a region where the trade-off is attractive? The following simulation illustrates how the answer depends on the PM's underlying Sharpe Ratio and the investment horizon.
+
+Consider PMs with a fixed native Sharpe Ratio and a baseline allocation of annual dollar volatility, denoted $V_0$. For each policy, measure average annual PnL over the \emph{entire} horizon, including zero trading PnL after a permanent shutdown, and divide by $V_0$. This is \emph{PnL per unit of allocated risk}, not the realized Sharpe Ratio. Using the volatility actually deployed would change the denominator after a reduction or shutdown and answer a different question. Dividing this allocated-risk measure once more by the native Sharpe gives the \emph{efficiency} of the rule: the fraction of expected no-stop PnL retained in this experiment.
+
+The second parameter is the final dollar loss allowance divided by $V_0$. This is the familiar convention of a ``two sigma'' loss, meaning a loss equal to twice the annual dollar volatility allocation. Both quantities must use the same currency and volatility horizon.
+
+The simulation uses five- and ten-year operating horizons, a range of positive native Sharpe Ratios, and Student returns with six degrees of freedom to allow for heavier tails than a Gaussian distribution. It compares a single final stop at $x\%$ loss with a two-threshold rule that halves size at $(x/2)\%$ and liquidates at $x\%$. Figure~\ref{fig:stoploss_simulation} reports the results of this illustration.
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{figures/stoploss_facet}
+\caption{Threshold stop-loss policies over five- and ten-year horizons. The axis labelled ``efficiency'' reports PnL per unit of baseline allocated risk; Figure~\ref{fig:stoploss_efficiency} divides this measure by the native Sharpe. The dotted reference lines show the native Sharpe Ratios.}
+\label{fig:stoploss_simulation}
+\end{figure}
+
+There is a great deal of useful information in these charts.
+\begin{itemize}
+\item In this experiment, PnL per unit of allocated risk lies below the native Sharpe Ratio. Time spent at reduced size or shut down sacrifices expected PnL.
+\item The ten-year horizon shows a larger cost than the five-year horizon. Stopping a profitable PM early forgoes more future profits over the longer interval.
+\item Lower-Sharpe PMs pay a larger fractional price for protection because they are more likely to reach the loss threshold. Higher-Sharpe PMs are stopped less often.
+\item The single- and two-threshold results are close. Here, the main benefit of the extra threshold is discipline in reducing the portfolio. This is a result of this experiment, not a theorem about all return processes or intervention rules.
+\end{itemize}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{figures/stoploss_efficiency}
+\caption{Efficiency of a single-threshold stop-loss over five years: expected PnL retained relative to the strategy without the stop.}
+\label{fig:stoploss_efficiency}
+\end{figure}
+
+Figure~\ref{fig:stoploss_efficiency} focuses on a five-year horizon and a single threshold. Five years is a relevant managerial horizon, and a PM's underlying Sharpe should in any event be reassessed over periods such as three to five years. The vertical axis is efficiency as defined above; the horizontal axis is the loss allowance divided by baseline dollar volatility. The cost of a tighter stop is nonlinear and depends strongly on the native Sharpe Ratio.
+
+\begin{table}[htbp]
+\centering
+\caption{Efficiency of the single-threshold policy over five years, by native PM Sharpe Ratio and loss allowance relative to annual dollar volatility.}
+\label{tab:stoploss_efficiency}
+\begin{tabular}{rrrrrrr}
+\toprule
+& \multicolumn{6}{c}{Loss allowance / annual dollar volatility}\\
+\cmidrule(lr){2-7}
+Native Sharpe & 1.0 & 1.2 & 1.4 & 1.6 & 1.8 & 2.0\\
+\midrule
+0.50 & 0.33 & 0.47 & 0.58 & 0.69 & 0.76 & 0.83\\
+1.00 & 0.47 & 0.62 & 0.75 & 0.85 & 0.90 & 0.93\\
+1.50 & 0.64 & 0.79 & 0.88 & 0.93 & 0.97 & 0.98\\
+2.00 & 0.78 & 0.88 & 0.96 & 0.98 & 0.99 & 1.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At a normalized loss allowance of 1.4, Table~\ref{tab:stoploss_efficiency} gives 96\% efficiency for a two-Sharpe PM but only 58\% for a half-Sharpe PM. The high-Sharpe curve can be steep at very tight thresholds while already being nearly flat in the more generous region. For illustrative allowances of 1.5 to 2.5 times annual dollar volatility, the high-Sharpe PM is less affected; the low-Sharpe PM can still lose a substantial fraction of earning capacity. These are calibration guides, not a universal mandate.
+
+A one-Sharpe PM with an allowance of 1.5 times annual dollar volatility retains approximately 80\% of baseline PnL in this illustration. Consider four independent, equally sized books of this kind. Without stopping, their aggregate Sharpe would be two. If each retains 80\% of expected PnL, their aggregate PnL divided by the \emph{original aggregate volatility}, $\sqrt{4}V_0=2V_0$, is approximately $4(0.8V_0)/(2V_0)=1.6$. Calling 1.6 the realized Sharpe would be incorrect: that requires the volatility and covariances actually realized under the stopping policies. This distinction will matter when we compare these simulations with the continuous-policy result below.
+
+\section{Scale Risk with Remaining Loss Capacity}\label{sec:loss-cushion}
+Volatility and drawdown answer different questions. Volatility measures fluctuations per unit of time. Drawdown records losses along the path from a previous peak. A constant-volatility rule does not impose a cumulative loss floor. In a constant-parameter diffusion model, maintaining a fixed positive dollar volatility indefinitely eventually crosses any fixed dollar drawdown threshold almost surely. This is an infinite-horizon statement, not a forecast of when a PM will be stopped. With positive geometric wealth, percentage drawdown cannot exceed 100\%, but it can approach any specified fraction below that limit. Nor does a low recent volatility estimate mean that a portfolio has much loss capacity left.
+
+Consider a slow drawdown from factor crowding, a weakening thesis, or many small adverse moves. If estimated volatility falls, a constant-volatility rule can call for more gross exposure while the portfolio is losing money. A cushion rule instead responds to the losses already incurred. Computing the cushion requires marks and a high watermark, without choosing a volatility look-back window. Implementing a target \emph{dollar volatility} still requires covariance estimates, reliable marks, and judgment about exposures that those estimates miss. The rule does not make the risk model unnecessary, and volatility targeting does not require every manager to believe that Sharpe is constant across regimes.
+
+\subsection{What the Continuous Model Establishes}
+Let $x_t$ be wealth discounted by the cash account and $M_t$ its running high watermark. Suppose the final permissible drawdown is a fraction $L$ of that peak, with $0<L<1$. The floor is $(1-L)M_t$ and the remaining dollar cushion is
+\begin{equation}
+C_t=x_t-(1-L)M_t.\label{eq:loss-cushion}
+\end{equation}
+For a single risky opportunity with constant excess return $\mu>0$ and volatility $\sigma$, write $\theta=\mu/\sigma$. The growth-optimal policy is
+\begin{equation}
+\text{risky dollar exposure}=\frac{\mu}{\sigma^2}C_t,
+\qquad
+\text{dollar volatility}=\theta C_t.\label{eq:loss-risk-policy}
+\end{equation}
+Equations~\eqref{dd:eq:optimal-policy} and~\eqref{dd:eq:optimal-dollar-volatility} in the Appendix derive this rule; Section~\ref{dd:app:proof-sketches} gives the growth-optimality argument. At a fixed peak, dollar risk falls in exact proportion to remaining loss capacity. If $d_t=(M_t-x_t)/M_t$, the risky fraction of current wealth is the unconstrained Kelly fraction $\mu/\sigma^2$ multiplied by $(L-d_t)/(1-d_t)$. At the peak this multiplier is $L$; it tends to zero at the floor.
+
+The objective is long-run expected logarithmic growth, under constant known opportunities, continuous prices, continuous self-financing trading, and no transaction costs or additional leverage constraints. It is not a claim that every PM should run this precise exposure or that the rule maximizes arithmetic PnL. In particular, scaling an arbitrary initial budget proportionally gives the same \emph{shape}, but makes it growth-optimal in this model only if the initial dollar volatility is $\theta L M_t$.
+
+The model separates the price of the loss constraint from the quality of its implementation. Its optimal growth rate is
+\begin{equation}
+g^*(L)=\frac{L\theta^2}{2},\label{eq:loss-growth}
+\end{equation}
+as shown in Appendix equation~\eqref{dd:eq:growth}. Tightening the final allowance reduces attainable compounded growth in direct proportion to $L$. A poor policy does not repeal that cost. If the resulting earning capacity is inadequate, the discussion concerns the loss allowance, investment opportunity, or capital allocation.
+
+The effect on ordinary return Sharpe is much smaller. Under the stationary, finely sampled, long-run return measure in Section~\ref{dd:sec:volatility},
+\begin{equation}
+\frac{\sqrt{3}}{2}
+\leq \frac{\mathrm{SR}_{\mathrm{ret}}}{\theta}\leq 1.
+\label{eq:loss-sharpe-bound}
+\end{equation}
+The lower endpoint is a limit as $L$ tends to zero through positive values: at $L=0$ the strategy is cash and the ratio is undefined. Thus the frictionless optimal policy loses at most about 13.4\% of its ordinary return Sharpe while its growth can become arbitrarily small. Appendix equations~\eqref{dd:eq:return-sharpe}--\eqref{dd:eq:return-sharpe-bound} and the occupation calculation in Section~\ref{dd:app:occupation-time} give the result. It is not a bound on finite-horizon PnL retention after shutdown, on transaction costs, or on the performance of an arbitrary practical reduction schedule. It therefore does not contradict the larger efficiency losses in Section~\ref{sec:loss-simulation}.
+
+A related diagnostic divides log growth by the root-mean-square instantaneous return volatility. This ratio can improve as the drawdown allowance tightens, even though growth falls. Its denominator is the realized quadratic-variation scale, not generally the standard deviation of terminal log wealth divided by the square root of time. Section~\ref{dd:app:return-vs-log-sharpe} distinguishes the two Sharpe measures and explains why maximizing a ratio by making the portfolio nearly flat is not a substitute for maximizing growth.
+
+\subsection{A Dollar Example}
+A PM does not need the full stochastic-control argument to use the cushion calculation. Suppose the portfolio has a high watermark of \$100 million, an 8\% final loss allowance, and a full annual dollar-volatility budget of \$10 million. The floor is \$92 million and the initial dollar allowance is \$8 million. Dollar volatility is the estimated standard deviation of PnL over the stated horizon; it is neither GMV nor a worst-case loss.
+
+While that peak remains unchanged, a simple proportional schedule is
+\begin{equation}
+V_t^{\mathrm{target}}=\$10\text{ million}\times
+\frac{\max(\$8\text{ million}-\text{loss from peak},0)}{\$8\text{ million}}.
+\label{eq:loss-dollar-schedule}
+\end{equation}
+The maximum with zero prevents a breach from mechanically reversing the portfolio. It does not undo the breach. Table~\ref{tab:loss-cushion-schedule} shows the schedule. The starting \$10 million budget is an assumption to be agreed using opportunities, loss capacity, and execution constraints; adopting proportional reductions does not by itself prove that this starting point is optimal.
+
+\begin{table}[htbp]
+\centering
+\caption{A proportional risk schedule with an \$8 million final loss allowance and a \$10 million annual dollar-volatility budget at the peak. Percentages are rounded.}
+\label{tab:loss-cushion-schedule}
+\begin{tabular}{rrrr}
+\toprule
+\shortstack{Loss from peak\\(\$ million)} & \shortstack{Remaining cushion\\(\$ million)} & \shortstack{Risk budget\\(\% of full)} & \shortstack{Dollar volatility\\(\$ million)}\\
+\midrule
+0 & 8 & 100 & 10.00\\
+1 & 7 & 88 & 8.75\\
+2 & 6 & 75 & 7.50\\
+3 & 5 & 63 & 6.25\\
+4 & 4 & 50 & 5.00\\
+5 & 3 & 38 & 3.75\\
+6 & 2 & 25 & 2.50\\
+7 & 1 & 13 & 1.25\\
+8 & 0 & 0 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At a \$5 million loss, the remaining cushion is \$3 million, and target dollar volatility is \$3.75 million. Relative to current capital of \$95 million, this is approximately 3.95\% annual volatility, compared with 10\% at the peak. Percentage risk and dollar risk do not fall in exactly the same proportion because capital has also changed.
+
+A loss allowance can instead be quoted as a multiple of dollar volatility. For example, 70\% of a \$70 million annual dollar-volatility allocation is a \$49 million loss trigger. If that dollar volatility equals 4\% of GMV, the trigger equals 2.8\% of GMV. Neither number is automatically a percentage of wealth. Appendix Section~\ref{dd:sec:recovery} also explains how successive reductions can imply a total loss allowance: if each trigger permits an additional $\kappa$ times the then-current dollar volatility and leaves a fraction $p<1$ of that volatility, the idealized total is $\kappa V_0/(1-p)$. The ultimate allowance concerns the whole sequence, not just its first trigger.
+
+\section{A Practical Schedule Before Intervention}\label{sec:loss-intervention}
+Many PMs operate inside an authorized risk band and face a review well before the final floor. Constantly running at 80\% leaves earning capacity unused when the portfolio is healthy and opportunities are good. Constantly running at 120\% leaves little room for maneuver. More risk is not always better for compounded growth, either.
+
+Here is one practical schedule. It governs the approach to an \emph{intervention trigger}; it does not claim to enforce the final floor.
+\begin{enumerate}
+\item Near the high watermark, run around 115\% of the reference dollar-volatility budget when opportunities justify it. The five-percentage-point buffer below a 120\% ceiling avoids trading every small fluctuation.
+\item Start reducing after a meaningful part of the trigger allowance has been used, for example 30\%. With a \$4 million trigger, this means a \$1.2 million loss, not a loss of 30\% of capital. Start earlier if liquidity or upcoming events require it.
+\item Reduce progressively toward 80\% as the trigger approaches. Do not automatically increase losing positions merely because their prices are lower. Trim positions whose theses have weakened and bring the aggregate portfolio within its budget.
+\item Restore risk as the cushion recovers and opportunities warrant, using the agreed schedule in both directions.
+\end{enumerate}
+
+Let $f$ be the fraction of the intervention allowance already used, and let $V_0$ be the reference risk budget. One explicit interpolation of this schedule is
+\begin{equation}
+\frac{V^{\mathrm{target}}}{V_0}=
+\begin{cases}
+1.15, & 0\leq f\leq 0.30,\\
+1.15-0.35\dfrac{f-0.30}{0.70}, & 0.30<f\leq1.
+\end{cases}\label{eq:loss-band-schedule}
+\end{equation}
+At $f=1$, the agreed intervention occurs. The firm must separately specify subsequent reductions and the final stop. This illustrative band rule is not the continuous growth optimum of equation~\eqref{eq:loss-risk-policy}.
+
+A simpler dashboard can use a different schedule: reduce linearly from 120\% to 80\% from the first dollar of loss. If $q=1-f$ is the remaining fraction of the \emph{same intervention allowance}, then
+\begin{equation}
+V^{\mathrm{target}}=V_0[1.2q+0.8(1-q)]=V_0(0.8+0.4q),
+\qquad 0\leq q\leq1.\label{eq:loss-dashboard}
+\end{equation}
+This is an alternative to the 115\% plateau, not another expression for it. Beyond the trigger, the intervention terms govern; extrapolating the line is not a policy.
+
+For either schedule, an indicative position multiplier is target dollar volatility divided by current dollar volatility. A move from \$40 million to \$44 million gives a multiplier of 1.1, or a 10\% increase if the portfolio is scaled uniformly and the covariance model is unchanged. Selective trades change the portfolio's risk composition, so their effect must be recalculated. If current risk is zero, this ratio is undefined: rebuilding is a new sizing decision.
+
+\subsection{What to Sell, What to Keep}
+A portfolio rule is not an automatic stop on every stock. Exit a broken thesis. Give a strong thesis a larger share of a smaller budget when the evidence warrants it. If a cheaper price creates a better opportunity, an addition can be financed by reducing something else. The aggregate budget is a ceiling, not an obligation to fill it with weak ideas.
+
+Diagnose the losses by company, subsector, and theme, and work with the risk team to distinguish stock-specific news from market, growth, momentum, or crowding exposures. These are overlapping explanations, not additive buckets unless the attribution method makes them so. A sector loss and the factor exposure behind it should not be counted twice.
+
+Separate risk trades from changes in conviction. A proportional 5\% reduction in the book need not mean a 5\% decline in confidence in every company. Conversely, if research has changed your view, ask why you waited for a risk trigger and why the appropriate sale is only 5\%. A genuine thesis revision may call for selling a third, a half, or all of a position. Otherwise, the risk process can become an excuse for preserving yesterday's portfolio.
+
+\subsection{Execution and Event Risk}
+Do not trade on every tiny change in the mark. Agreed tolerances and measured execution can reduce spread and impact costs. But the less cushion remains, the less time is available to wait. Set the monitoring frequency and escalation rules beforehand, with earlier action for large losses, deteriorating liquidity, or concentrated event exposure. Selling only the easiest names can leave a smaller book that is more concentrated and harder to exit. An index hedge can reduce market exposure; it does not neutralize a company's earnings surprise or a short squeeze.
+
+The Appendix develops a quadratic-cost tracking approximation in Section~\ref{dd:sec:quadcosts}; equation~\eqref{dd:eq:cost-tracking-speed} relates adjustment speed to cost and distance from the floor. Its particular cost convention charges the speed of adjustment of the risky \emph{fraction}, rather than all actual trading in shares. The calculation is a formal interior approximation, not a proof that gradual trading respects a hard floor. The boundary issue and the growth-cost expansion in equation~\eqref{dd:eq:cost-growth-loss} are discussed in Section~\ref{dd:app:continuous-quadratic-cost}. In practice, leave an execution buffer and make the loss of flexibility near the floor part of the policy.
+
+Events can consume that buffer before the next routine review. A Federal Reserve decision and earnings from companies such as Microsoft and Meta can expose several positions to the same rates, capital-expenditure, or growth surprise. Map combined adverse scenarios against the remaining allowance. If a plausible joint outcome would exhaust it, reduce or hedge beforehand. Selling before an announcement is not always necessary; waiting for clarity is not always affordable. Neither choice guarantees a bound on losses when prices can gap. Progressive reductions preserve choices before the final decision is forced upon the PM.
+
+\section{Recovery and Restart}\label{sec:loss-recovery}
+The cushion rule works in both directions. In Table~\ref{tab:loss-cushion-schedule}, recovering from a \$5 million loss to a \$3 million loss raises the permitted risk from approximately 38\% to 63\% of the full budget. If wealth later reaches a new peak of \$110 million, an 8\% allowance becomes \$8.8 million and the new floor is \$101.2 million. A full-risk convention of 10\% of peak capital would then give an \$11 million dollar-volatility budget. The peak remains in force during the next drawdown. The calendar does not silently reset it. External cash flows must be treated consistently so that subscriptions are not mistaken for investment profits and withdrawals for trading losses.
+
+Reduced risk slows the recovery. In the continuous model, starting a fraction $D<L$ below a fixed peak, the expected time to regain that peak is
+\begin{equation}
+\mathbb{E}[\tau]=\frac{2}{\theta^2}\log\!\left(\frac{L}{L-D}\right).
+\label{eq:loss-recovery-time}
+\end{equation}
+The derivation and numerical examples are in Appendix Section~\ref{dd:sec:recovery}, equation~\eqref{dd:eq:recovery-time}. With annualized $\theta$, time is measured in years. Recovery becomes arbitrarily slow as the starting point approaches the floor. The result assumes the investment opportunity remains unchanged; a renewed research conviction is not evidence that its parameters have improved by enough to justify more risk.
+
+Above the floor, the ideal policy retains positive exposure. At the floor it holds no risky exposure and cannot finance its own recovery. A live portfolio can reach or breach that point through gaps, costs, or delayed trading. A restart therefore needs explicit terms: fresh loss capacity, a revised allocation, and whatever evidence or paper-trading hurdle the firm requires. It must not be achieved by quietly erasing the loss record.
+
+A research reset is different. Make today ``Day 1'' for the work, not for the high watermark. Ask what you would own now, at current prices, with current information. Give analysts concrete questions, revisit mistakes without spending the day seeking vindication, and look for new ideas. Earnings season creates new information about demand, margins, management plans, and valuation even when the portfolio avoids the announcement itself. Avoiding the print does not justify ignoring what it taught you. Renewing attention can improve the opportunity set; it does not grant a new risk budget.
+
+\Needspace{30\baselineskip}
+\section{Takeaway Messages}
+\begin{takeawayenv}
+\begin{enumerate}
+\item Explicit or implicit, loss limits are part of managing outside capital. Agree on the measurement convention, intervention triggers, final floor, and restart terms before the losses occur.
+\item Stop-loss policies constrain the PM's compensation option and can provide a form of tail insurance. They also impose transaction costs and sacrifice participation in recoveries. In the threshold simulations, forgone profits are the central performance cost, and adding a second threshold changes results little.
+\item Judge those simulations using PnL retained per unit of original risk allocation. Do not confuse that measure with realized Sharpe or with the long-run return Sharpe of a continuously scaled strategy.
+\item Remaining loss capacity is a useful basis for today's risk budget. The continuous growth-optimal rule makes dollar exposure proportional to the cushion, under the assumptions stated in the Appendix. Its modest Sharpe haircut does not mean that a tight loss allowance has a modest effect on growth.
+\item A practical reduction band preserves discretion over security selection. It needs an explicit continuation beyond the first trigger, realistic execution buffers, and a schedule for restoring risk during recovery.
+\item Reset the research effort when necessary. Do not reset the loss record. Choose the allowance and implementation together, using the strategy's opportunities, liquidity, and the cost of protection.
+\end{enumerate}
+\end{takeawayenv}

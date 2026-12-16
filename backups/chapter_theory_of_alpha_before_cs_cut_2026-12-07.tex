@@ -1,0 +1,219 @@
+\chapter{Understand (Some) Alpha}\label{ch:idioreturns}
+\chaptermark{Fundamental Alpha}
+\chapternotice
+
+You can forecast a company's earnings correctly and lose money on its stock. Other investors may already have paid for those earnings, or you may have to sell before the company pays out any cash. To estimate fundamental alpha, start with the price at which you can buy, the distributions you expect to collect, and the price at which you can sell. Section~\ref{sec:alpha-appendix} gives the valuation and market-clearing arguments used below.
+
+\emph{Alpha} is the return you expect in residual space. We do not consider trading costs and other implementation costs part of alpha, since they depend on the specifics of the implementation of a portfolio: its size, its execution efficiency, its implementation costs (e.g., cost of leverage, borrow costs).
+\section{Cash Flows and the Market-Clearing Price}
+\label{sec:backbone}
+
+A discounted-cash-flow (DCF) valuation starts with the cash a company will distribute and the return investors require to hold its equity \citep{gordon1956,bogle1991}. The forecast describes the business. To understand the price, you also need to know who will hold its shares and how long they can wait for a distribution.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{Gordon--Bogle return decomposition.} A shareholder receives distributions and a change in the share price. The latter reflects both growth in earnings per share and a change in the price investors pay for a dollar of earnings. This identity holds for any path of prices.
+  \filbreak
+  \item \textbf{Market clearing.} The investors who take the other side of an order have a limited capacity to bear risk.
+
+\begin{examplenev}{Selling an Index}
+  Suppose investors expect a stock to pay \$110 in one year. At a price of \$100, its expected return is 10\%.
+  Now suppose an index fund has to sell. Other investors must absorb those shares, and they have limits on how much risk they can take.
+  If enough buyers step in only when the price falls to \$98, the same \$110 expected payoff now offers a \emph{12.2\% expected return}.
+  That extra return is what induces buyers to hold the shares. A forced purchase works in the opposite direction.
+\end{examplenev}
+  Here, \emph{market clearing} means the price adjusts until buyers are willing to hold all the shares.
+  The \emph{factor cost of equity} is the expected return implied by the stock's exposure to risks such as the overall market.
+  The \emph{expected-return path} is the sequence of discount rates in the DCF.
+  Buying or selling pressure can move those rates away from the factor cost of equity.
+  \item \textbf{Persistent order flow.} An index addition can create demand that lasts as long as the stock stays in the index. An anticipated year-end purchase that reverses in January has a different effect on today's valuation.
+  \item \textbf{Resale.} If you plan to sell long before the company distributes its cash, your valuation depends partly on what the next buyer will pay. A public forecast can influence that bid even when your own research is more informative.
+  \item \textbf{Crowding.} Two desks using the same data may arrive at the same bid. If both also cut positions after a loss, the first desk's sale can depress the price at which the second must sell.
+\end{itemize}
+
+With a fixed supply of shares, if passive investors hold the market in capitalization weights, active investors collectively hold it in the same weights. Their capital-weighted return therefore equals the market return before costs \citep{sharpe1991arithmetic}. Issuance, repurchases, and index changes require passive portfolios to trade. Active investors can then earn a gross return for taking the other side \citep{pedersen2018sharpening,sammon2026rebalancing}.
+
+\paragraph{The earnings multiple.}
+Resale value is the price the next buyer pays for your share after you collect the dividend. Suppose next year's earnings are \$1 per share and the dividend is \$0.50. At an exit P/E of 20, you can sell for \$20, bringing your total payoff to \$20.50. At the same earnings, a 1\% higher exit P/E adds \$0.20 to that payoff, or about 0.98\%. The sensitivity is the fraction of the payoff you receive on sale. At a baseline P/E of $q$ and a payout of $\kappa$ per dollar of earnings, that fraction is $\rho=q/(q+\kappa)$. The dividend accounts for the remaining $1-\rho$. Appendix equation~\eqref{eq:app-bogle-lin} (p.~\pageref{eq:app-bogle-lin}) derives this weight from the return decomposition \citep{gordon1956,bogle1991,campbell1988a}.
+
+The next buyer also looks ahead to a resale price. Applying the same weight at each future sale gives weights of $1,\rho,\rho^2,\ldots$ on expected log earnings growth in successive periods. Their sum, $D_G=1/(1-\rho)$, is the Gordon duration. In this approximation, a one-basis-point increase in expected log earnings growth in every period raises today's log P/E by $D_G$ basis points. The same increase in the required log return lowers it by that amount, all else equal. Appendix equations~\eqref{eq:app-recursive}--\eqref{eq:app-eff-gordon} (pp.~\pageref{eq:app-recursive}--\pageref{eq:app-eff-gordon}) give the calculation.
+
+In the market-clearing model, active investors differ in their forecasts and in the size of the position they can carry. They overweight the stock when their expected return exceeds the factor cost of equity. An index purchase leaves fewer shares for these investors to hold. Their average expected return, weighted by risk-bearing capacity, falls below that required return by an amount proportional to the extra demand.
+
+Applying this clearing condition at each future sale date gives the following approximation to the log earnings multiple (Section~\ref{app:clearing}).
+\begin{equation}
+  \emph{(log Multiple)}  = 
+  \underbrace{\emph{(DCF Anchor)}}_{\substack{\text{consensus growth,}\\\text{factor required return}}}
+  + \underbrace{\emph{(Beauty-Contest Wedge)}}_{\substack{\text{higher-order beliefs}\\\text{resale weight }\rho}}
+  + \underbrace{\emph{(Inelastic Flow Wedge)}}_{\substack{\text{present value of}\\\text{clearing concessions}}}
+  \label{eq:body-clearing-dcf}
+\end{equation}
+The DCF anchor values earnings using investors' average growth forecast and the factor-implied required return. The second term measures how expectations of the next buyer's growth forecast change the multiple relative to valuing it on current consensus alone. The third is the present value of the return concessions associated with current and anticipated orders. Investors who rely on the same forecasts or face the same pressure to sell may affect both terms.
+
+\paragraph{Where does alpha come from?}
+In the log-linear valuation model, the analyst's expected log return above the factor hurdle approximates one-period alpha. Its components are
+\begin{equation}
+  \begin{aligned}
+    \emph{(Alpha)}  \simeq 
+    &\underbrace{\emph{(Unpriced Earnings)}}_{\text{(1) Near-term news}}\\
+     & +  \rho\,\underbrace{\emph{(DCF State Revisions)}}_{\text{(2) Growth, factor rate}} \\
+     & + \rho \underbrace{\emph{(Beauty-Contest Shift)}}_{\text{(3) Narrative / catalyst}}\\
+     & + \rho\,\underbrace{\emph{(Future Flow News)}}_{\text{(4) Anticipated flow}}\\
+     & - \underbrace{\emph{(Positioning Carry)}}_{\text{(5) Current concession}}
+  \end{aligned}
+  \label{eq:body-four-channel}
+\end{equation}
+A single earnings release can change several terms in \eqref{eq:body-four-channel} \citep{campbell1991}. Suppose unexpectedly strong sales also lead investors to raise their forecast of next year's earnings. The first term records the current earnings news, and the second records the revision to future earnings. If you already use the full announcement return in your forecast, adding a separate estimate of the multiple expansion from that same release counts part of the move twice.
+
+Working backward from the share price gives a range of possible market assumptions \citep{rappaport2021expectations}. For example, stronger growth and a higher required return can support the same multiple. Margins, the time until growth slows, and demand for the shares introduce further possibilities. In practice, it helps to say which observation you are calling \emph{consensus}.
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{Published consensus.} The mean or median sell-side forecast is observable. Some estimates are old, and analysts may lower forecasts ahead of the release.
+  \item \textbf{Active investors' forecasts.} The model weights each investor's fundamental estimate by her capacity to bear risk. This average is unobservable.
+  \item \textbf{The clearing price.} The price at which shares trade reflects those forecasts, expected resale prices, and demand from investors who trade for other reasons (equation~\eqref{eq:body-clearing-dcf}).
+\end{enumerate}
+
+\section{Earnings Forecasts and the Market Whisper}
+\label{sec:variant}
+
+\citet{vuolteenaho2002} finds that cash-flow news accounts for much of the variation in individual stock returns. \citet{engelberg2018anomalies} find that many anomaly returns concentrate around earnings announcements. For an analyst trading those announcements, the relevant comparison is between her forecast and what investors had priced before the release. Section~\ref{app:variant} derives the results used here.
+
+\paragraph{How much weight to give your forecast.}
+Suppose consensus and your research each give a noisy estimate of fundamental value. With independent Gaussian errors and a flat prior, weight each estimate by its precision (the inverse of its error variance). If your forecast error has twice the standard deviation of the market's, your estimate gets one-fifth of the weight. A valuation \$5 above consensus then justifies moving the estimate of fair value up by \$1.
+
+Under independence, the correlation of your estimated correction with the market's valuation error is the square root of your share of total precision. Even a $1\%$ share gives an information coefficient ($\IC$) of $0.10$. Some reward for acquiring costly information is consistent with an informative market price \citep{grossman1980impossibility}. Shared sources reduce the value of disagreement. In the example above, an error correlation of $0.5$ reduces the weight on your estimate to zero. Above that threshold your disagreement predicts a correction in the other direction.
+
+Averaging forecasts reduces errors that are independent across analysts. It does less for a mistake they make together, such as extrapolating too much from recent earnings \citep{bordalo2019diagnostic}. In the model, a positive common error correlation leaves a floor under consensus error variance even with many analysts. Giving a few investors most of the weight also limits diversification.
+%
+%\paragraph{The cost of covering another stock.}
+%The Fundamental Law of Active Management relates the information ratio to the transfer coefficient, forecast skill, and breadth ($\IR\approx\TC\cdot\IC\cdot\sqrt{\BR}$, \citealp{grinold1989fundamental,clarke2002portfolio}). With a fixed research budget, adding independent names increases breadth but leaves less time to learn each business. Even if initiating coverage is free, the information ratio approaches a finite ceiling in the equal-budget model. If each company takes a minimum investment of research time, spreading the team too thin eventually reduces the information ratio \citep{vannieuwerburgh2010information}. In a holdings-based study, \citet{anton2021best} find that managers' highest-conviction positions outperform, with annual abnormal returns of $2.8\%$ to $4.5\%$ in their primary tests.
+
+\paragraph{Earnings news already in the price.}
+Suppose you forecast a sales beat using card data. You can score your forecast against the published sell-side estimate, but buyers can also have seen the card data. In their study of crowdsourced forecasts, \citet{schafhautle2024crowdsourced} find that investors use them to discount biases in analyst estimates.
+
+Define the \emph{whisper} as the part of the surprise relative to published consensus that investors already anticipate. The remaining innovation is uncorrelated with the whisper when the whisper is the conditional expectation of the surprise given pre-release information. Then
+\begin{equation}
+  \emph{(Published Surprise)}  =  \underbrace{\emph{(Priced Whisper)}}_{\text{already in pre-print price}}  +  \underbrace{\emph{(Unpriced Innovation)}}_{\text{moves return at release}}
+  \label{eq:body-whisper}
+\end{equation}
+One source of a predictable beat is a published estimate that analysts have walked down before earnings \citep{so2013new}. Suppose half the variance of the published surprise comes from the whisper and half from independent news. A forecast that recovers the whisper perfectly has a correlation of about $0.71$ with the published surprise. If the stock responds only to the news, the forecast has zero correlation with the announcement return. This is an example of the \emph{surrogate paradox} \citep{vanderweele2013surrogate}. The earnings surprise is related to both the forecast and the return, but the forecast predicts the part of the surprise that investors already know.
+
+The appendix defines a \emph{transfer ratio} that compares the forecast's loading on unpriced earnings news with its loading on the published surprise. The announcement return can serve as an instrument for the surprise if it responds to the unpriced component and other news in that return is uncorrelated with the forecast. A ratio near zero means little of the measured forecasting skill carries through to the trade. A pre-release price rise can reflect both earnings expectations and an unrelated order. If some of the unrelated order pressure persists through the release, controlling for the price move and the reported surprise can still leave a negative residual correlation between the forecast and the event return (Proposition~\ref{prop:app-whisper}, Part~1).
+
+\paragraph{Using the forecast available on the trade date.}
+A regression of announcement returns on reported earnings measures the market reaction to the release. Applying its slope to a pre-release earnings forecast gives the part investors already anticipated the same weight as fresh news. Weather forecasters use \emph{model output statistics} to calibrate predictions against observations. The same approach lets a trading desk estimate a return slope for the earnings forecast it can actually use \citep{marzban2006mos}.
+
+For example, regress historical announcement returns on the forecasts saved before each release. Realized earnings can still help in training. In learning using privileged information, a model with access to the eventual release supplies training targets for a model that will use only pre-release inputs \citep{vapnik2009new,lopezpaz2016unifying}. Another approach fits the trading decision to the portfolio objective after costs \citep{elmachtoub2022smart}. For a signal built with a pretrained language model, the model's training cutoff is part of the information set. Tests on later releases help distinguish forecast skill from recall of historical earnings calls or prices \citep{lopezlira2025memorization,gao2026detecting}.
+
+\section{Duration, Beauty Contests, and Corporate Reflexivity}
+\label{sec:beliefs}
+
+If you expect to sell a stock before it pays out most of its cash, it pays to know what the next buyer will believe. Keynes called this a beauty contest \citep{keynes1936general}. The influence of that buyer on today's price depends on how much of your payoff will come from resale.
+
+\paragraph{The resale weight.}
+For a single investor, today's expectation of tomorrow's forecast agrees, on average, with today's forecast. Averaging across investors with different information changes that result \citep{allen2006beauty}. Everyone sees the public earnings guidance. Each analyst also has a private estimate, but she cannot tell how far other analysts will revise theirs. In forecasting the next bid, the guidance gets more weight than it would in her own estimate of earnings.
+
+In the model of Section~\ref{app:beliefs}, the fraction of the valuation tied to resale after $H$ periods is $\rho^H$. With no explicit incentive to imitate peers, this is the coordination weight in the sense of \citet{morris2002social}. Proposition~\ref{prop:app-ms-dcf} shows how it affects bids.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \emph{Duration.} Consider a growth stock with a discount rate about two percentage points above its growth rate, a Gordon duration near 50, and $\rho=0.98$. For a one-year holder, the resale weight is $0.98$. The weight the clearing price puts on public guidance also depends on signal precision. With equally precise public and private signals, the model gives public guidance a weight of $1/(1+0.02)$, about $98\%$, compared with $50\%$ in the average investor's own earnings forecast.
+  \item \emph{Payouts and holding period.} A larger payout reduces the share of the payoff left for the next buyer. Holding the same stock longer also reduces the resale weight. For any $\rho<1$, $\rho^H$ falls toward zero as $H$ grows.
+  \item \emph{Peer incentives.} An incentive to match peers' valuations gives public signals still more weight \citep{morris2002social}. If the public signal is noisy, the growth forecast embedded in the price can become less accurate. A symmetric penalty for holding a different portfolio from one's peers has a different effect. With equal risk costs, the pressure it puts on one investor to buy is offset by pressure on another to sell, so the aggregate clearing condition is unchanged.
+\end{itemize}
+Even traders who agree that a stock is overpriced may hold it if they expect others to keep buying. Their difficulty is coordinating when to get out \citep{abreu2003bubbles}.
+
+\paragraph{Corporate reflexivity.}
+For a company that needs financing, the share price can change the cash flows themselves \citep{bond2012real}. A high valuation lets the company issue fewer shares to retire distressed debt or finance an acquisition. A falling share price can cost a leveraged financial firm collateral or counterparties. Before shorting a company on valuation, consider what it can do with the capital it raises while its shares are expensive.
+
+\paragraph{Trading a public announcement.}
+A scheduled announcement gives investors something they can all observe. A precise report can settle a disagreement about sales. An ambiguous report leaves more room to disagree about what the next buyer will pay. An event trade can earn an expected return because you assign different odds to the possible announcements or because you expect a different price reaction to a given announcement.
+
+\subsection{Trading an Earnings Announcement}\label{sec:simple-model-of-catalyst}
+\begingroup
+\def\finiteModelFigurePrefix{fig:catalyst}
+\input{finite_model_of_alpha}
+\endgroup
+
+\section{Order Flow and Crowded Positions}
+\label{sec:flows}
+
+Consider an index fund buying a stock whose earnings prospects have barely changed. How far must the price rise before other holders are willing to sell? Investment mandates, including requirements to track an index, limit their ability to switch into other stocks \citep{koijen2019demand}. \citet{gabaix2021search} estimate that an inflow equal to $1\%$ of aggregate equity market value raises that value by roughly $5\%$. The individual-stock estimates they report vary by setting. One index-inclusion study gives a range of $0.7$ to $2.5$ dollars of market value per dollar of demand. Section~\ref{app:flows} shows how the persistence of demand affects the multiple.
+
+\paragraph{How long the order lasts.}
+In equation~\eqref{eq:body-clearing-dcf}, the price today reflects the return concessions investors expect over the life of the order. Compare the effect of a one-year purchase with that of a permanent increase in index holdings. Take a stock with Gordon duration 35 and suppose the purchase lowers the annual required return by 15 basis points for as long as the extra shares are held.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item If the shares come back to market after a year, the log multiple rises by $0.0015$, about a $0.15\%$ price increase at fixed earnings. The equivalent change in a \emph{constant} discount rate is only $1/35$ of the one-year concession.
+  \item If the index keeps the shares indefinitely, the same concession applies in every future year. The log multiple rises by $35 \times 0.0015=0.0525$, about a $5.4\%$ price increase. The initial gain comes from the higher multiple. Buyers at that higher price subsequently earn a lower expected return.
+\end{itemize}
+Buying a stock after a forced sale in anticipation of a rebound calls for a view on when the selling pressure will end and who will hold the shares afterward.
+
+\paragraph{Passive ownership and the cost of trading.}
+When some investors become less responsive to price, others have an incentive to trade more aggressively. \citet{haddad2025competitive} estimate that this response offsets about two-thirds of the initial change in demand elasticity. In their estimates the growth of passive ownership still made demand for individual stocks less sensitive to price.
+
+\citet{sammon2025passive} finds less price anticipation of earnings at stocks with greater passive ownership. If more earnings news arrives at the release, a forecast of that news can earn more before costs. But a desk that trades into less elastic demand also pays more to establish its position. In Proposition~\ref{prop:app-whisper}, Part~2, the gain per unit of signal increases at fixed forecasting skill, while the execution cost increases with the square of the quantity traded. The same improvement in gross alpha can pay for a small trade and fail to cover the cost of a larger one.
+
+\paragraph{What happens when holders sell together.}
+An earnings model can look sound stock by stock and still miss a risk shared by several positions.
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.2em]
+  \item \emph{Market depth.} A stock's price alone reveals little about how many leveraged funds have the same momentum or thematic trade \citep{stein2009}. A loss can turn some of those funds into forced sellers just as the market needs buyers \citep{brunnermeier2009market}. Firms supply shares when index funds buy, much of it through employee equity compensation \citep{sammon2026clears}. They need not buy back as much when funds sell. With less depth on the downside, a sale moves the price farther than an equal purchase. For symmetric orders of varying size, the model gives a negative average price displacement and negative skewness (Proposition~\ref{prop:app-asymmetric} in Section~\ref{app:flows}). Issuance also changes value per existing share if the value the firm retains per new share differs from the old share's intrinsic value \citep{sammon2026rebalancing}.
+  \item \emph{Shared research.} If several holders use the same data and the same valuation assumptions, their forecasts may already be reflected in the price. A late buyer who copies the position can have little informational advantage and substantial exposure to the others' exits.
+  \item \emph{Common owners.} A fund facing redemptions may sell shares in two companies whose businesses have little in common \citep{greenwood2011stock}. Concentrated ownership and correlated fund outflows increase that exposure. The seller's discretion matters. A fund cutting every position proportionately gives a buyer a different signal from a fund that singles out this stock to sell \citep{huang2023information}.
+\end{enumerate}
+
+\section{Payouts, Trading Costs, and the Holding Period}
+\label{sec:realization}
+
+A share worth \$100 trades at \$80. If the company pays no dividend and the discount stays at $20\%$, you can hold the shares for years without collecting any of the \$20 gap. Section~\ref{app:realization} values the dividends and sale proceeds a shareholder can actually receive.
+
+\paragraph{Earning a return on a discount.}
+Suppose fair value grows at a constant rate after distributions. Measure the payout yield as annual cash distributed divided by fair equity value. Let the discount to fair value close at a constant fractional rate, the \emph{re-rating speed}. Assume cash and the stock's factor exposures account for the return at fair value (growth plus payout yield). Buying at a discount then gives the investor the following stock-specific return.
+\begin{equation}
+  \text{Instantaneous Alpha}  =  (\text{Fair-Value Payout Yield}  +  \text{Re-Rating Speed}) \times \text{Valuation Upside},
+  \label{eq:body-realization}
+\end{equation}
+where valuation upside is the gain from the purchase price to fair value. Spending the same cash on repurchases at the discounted price gives a continuing shareholder the same instantaneous excess return as a dividend, assuming the same paths for aggregate equity value and the discount, with no taxes or trading costs. The gain then comes through higher value per remaining share.
+
+On the \$80 share, a \$4 annual dividend yields $5\%$ on the price you pay and $4\%$ on fair value. You earn one percentage point of annual excess return even if other investors never revise the multiple \citep{treynor1976long}. If instead the discount halves in roughly 17 months, the initial annualized excess return rises to $13.5\%$ and declines as the discount closes. A higher payout also leaves less of the payoff dependent on resale (Section~\ref{sec:beliefs}). An activist may try to change the payout policy or improve operations. A campaign is worth financing if the value created on the stake the activist can acquire before the price adjusts exceeds the campaign cost \citep{brav2008hedge}.
+
+\paragraph{Holding period and execution costs.}
+Suppose quarterly cash-flow news has a permanent effect on log value and is independent across quarters. The variance of its cumulative effect grows with the holding period. A stationary order imbalance moves the price temporarily, so its contribution to the variance of a price change stays bounded. With quarterly fundamental volatility of $6\%$, a temporary price displacement with standard deviation $10\%$, and quarterly persistence $0.75$, order flow accounts for $58\%$ of one-quarter variance, $31\%$ over three years, and $22\%$ over five. The dollar cost of having to sell into a dislocation can still be substantial.
+
+The speed at which a desk can build a position matters too. Under quadratic trading costs, a signal that decays as fast as the desk can adjust gets half the target weight it would receive without trading costs. Its contribution to the objective, net of risk and execution costs, falls to one-quarter of its frictionless value. A slow-moving signal keeps nearly its full weight. For very fast signals, the target weight falls inversely with the decay rate and the value falls with the inverse square of that rate (Proposition~\ref{prop:app-survival}, Part~1, following \citealp{garleanupedersen2013}).
+
+\paragraph{The risk of having to sell early.}
+A client redemption, a higher margin requirement, or a desk closure can force a sale before a discount closes \citep{shleifer1997limits}. Suppose funding ends at a random time, independently of the share price, with a constant probability per unit time while the position remains open. Proposition~\ref{prop:app-survival}, Part~2, discounts the dividends and net sale proceeds back to the purchase date. The result is an expected lifetime gain per dollar invested.
+
+With no forced-sale cost, an exit rate equal to half the sum of payout yield and re-rating speed costs the investor one-third of the initial upside in expectation. Now take the \$80 stock again. Allow $5\%$ slippage on a forced sale and keep the $4\%$ fair-value payout yield. The expected gain depends on how long the investor can fund the position.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \emph{Twenty years of funding on average.} With a constant discount the expected discounted gain is $8.3\%$ of the purchase price. At an annual re-rating speed of $25\%$ the gain is $18.0\%$.
+  \item \emph{Two years of funding on average.} With a constant discount the expected discounted loss is $2.8\%$. The break-even re-rating speed is about $7.8\%$ per year. At a $25\%$ re-rating speed the expected gain is $4.2\%$.
+\end{itemize}
+Actual exits are often tied to portfolio losses. In hedge-fund transaction data, \citet{vonbeschwitz2022fundamental} estimate that early exits cost managers about a third of their trades' potential profit. Among high-active-share mutual funds, \citet{cremers2016patient} find outperformance among those holding stocks for at least two years on average. \citet{akepanidtaworn2023selling} compare institutional managers' sales with randomly selected sales from their holdings and find that the managers' choices cost them roughly $50$--$100$ basis points per year. Waiting also has a cost if other investors learn the signal. Across the predictors studied by \citet{mclean2016does}, average returns fell by more than half after publication.
+
+\clearpage
+\section{Takeaway Messages}
+Table~\ref{tab:synthesis} traces a proposed trade from the valuation estimate to the price at which the position can be closed.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}
+  >{\raggedright\arraybackslash}p{2.25cm}
+  >{\raggedright\arraybackslash}p{3.35cm}
+  *{2}{>{\raggedright\arraybackslash}X}
+  >{\raggedright\arraybackslash}p{2.85cm}@{}}
+\toprule
+\textbf{Source} & \textbf{What changes in the valuation} & \textbf{Where the return appears} & \textbf{What to check} & \textbf{What can go wrong} \\
+\midrule
+\textbf{Cash flows} & Earnings, payouts, and the required return & Cash received, earnings news, and changes in the multiple & Which growth and discount rates fit today's price? & The forecast counts the same earnings news twice. \\
+\addlinespace[0.35em]
+\textbf{Earnings forecasts} & The part of the earnings surprise buyers have yet to price & The reaction to new earnings information & Does the forecast predict announcement returns after costs? & The forecast tracks the whisper. \\
+\addlinespace[0.35em]
+\textbf{Resale} & The price the next buyer expects to receive & A change in the multiple before any payout & How much of the payoff depends on the exit bid? & Public guidance can move the stock against you before your forecast pays off. \\
+\addlinespace[0.35em]
+\textbf{Order flow} & The return required to absorb a purchase or sale & A price move today and a change in expected carry & Will the shares come back to market? Who can buy them? & A forced sale reaches other stocks held by the same funds. \\
+\addlinespace[0.35em]
+\textbf{Realization} & Cash distributions and the speed at which a discount closes & Payouts and price appreciation, net of trading costs & How long can you fund the position? & A forced exit consumes the expected gain. \\
+\bottomrule
+\end{tabularx}
+\caption{Sources of expected stock returns and the assumptions a portfolio manager can check before trading.}
+\label{tab:synthesis}
+\end{table}

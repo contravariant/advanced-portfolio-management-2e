@@ -1,0 +1,106 @@
+\section{Overview of problem statements}
+\label{sec:problems}
+
+The corpus addresses how to define stock-selection alpha net of factor exposures and trading frictions \citep{corpus_astra6,corpus_astra62,corpus_carbon_high}, how heterogeneous beliefs and non-fundamental demand clear security prices over time \citep{corpus_fable2,corpus_fable2v2}, why accurate pre-announcement KPI forecasts fail to transfer into announcement-window returns \citep{corpus_kpi_synthesis,corpus_forecast_protocol}, and how valuation discounts reach shareholders when resale prices remain distorted \citep{corpus_astra6,corpus_astra62,corpus_fable2v2}. Formulating these problems on a shared filtered probability space makes their structural dependencies explicit.
+
+\subsection{Benchmark-relative net alpha and decision clocks}
+
+Fix a filtered probability space $(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \ge 0}, \Prob)$ governing fundamental cash flows, public disclosures, institutional flows, and security prices across $N$ equities. At decision time $t$, public market participants observe $\Ipub_t \subseteq \mathcal{F}_t$ (including historical prices $P_{i,s}$ for $s \le t$ and published financial statements), while an active analyst $A$ observes $\mathcal{I}_{A,t} \supseteq \Ipub_t$. Consider holding security $i$ from $t$ to $T = t + H$, collecting cumulative cash distributions (dividends, cash mergers, or share-repurchase proceeds) $D_{i,t,T}$ valued at $T$. The gross simple holding-period return is $1 + R_{i,t\to T} = (P_{i,T} + D_{i,t,T})/P_{i,t}$.
+
+Following \citet{corpus_astra6} and \citet{corpus_astra62}, an excess return is defined relative to a benchmark return $B_{i,t\to T} = R_{f,t\to T} + \bbeta_{i,t}^\top \bF_{t\to T}$, where $\bF_{t\to T} \in \R^M$ is a vector of tradeable excess-return factors---such as the market, size, value, profitability, quality, or a narrow industry peer basket \citep{fama1991efficient,asness2019quality}---with expected required return $b_{i,t}(H) \equiv \E_t^A[B_{i,t\to T}]$, alongside an implementation-cost drag $c_{i,t}(H) \ge 0$ capturing bid-ask spreads, market impact, financing spreads, and equity borrow fees.
+
+\begin{definition}[Subjective forecast alpha versus objective ex-ante alpha]
+\label{def:alpha}
+Given benchmark exposure $\bbeta_{i,t}$ and implementation cost $c_{i,t}(H)$, analyst $A$'s \emph{subjective forecast net alpha} at decision clock $t$ over horizon $H$ is
+\begin{equation}
+  \widehat{\alpha}_{i,t}^A(H) \;\equiv\; \E_t^A\!\left[R_{i,t\to T} - R_{f,t\to T} - \bbeta_{i,t}^\top \bF_{t\to T}\right] - c_{i,t}(H) \;=\; \E_t^A[R_{i,t\to T}] - b_{i,t}(H) - c_{i,t}(H),
+  \label{eq:subj-alpha}
+\end{equation}
+whereas the \emph{objective conditional net alpha} of the trade given $\mathcal{I}_{A,t}$ is
+\begin{equation}
+  \alpha_{i,t}^{\Prob}(H \mid \mathcal{I}_{A,t}) \;\equiv\; \E^{\Prob}\!\left[R_{i,t\to T} - R_{f,t\to T} - \bbeta_{i,t}^\top \bF_{t\to T} \;\middle|\; \mathcal{I}_{A,t}\right] - c_{i,t}(H).
+  \label{eq:obj-alpha}
+\end{equation}
+\end{definition}
+
+Definition~\ref{def:alpha} separates subjective valuation, benchmark specification, counterparty arithmetic, and information timing:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.3em]
+  \item \textbf{Subjective optimism versus objective alpha:} Any misspecified or optimistic valuation model can generate $\widehat{\alpha}_{i,t}^A(H) > 0$ in \eqref{eq:subj-alpha} while $\alpha_{i,t}^{\Prob}(H \mid \mathcal{I}_{A,t}) \le 0$ in \eqref{eq:obj-alpha} \citep{corpus_astra6,corpus_fable2v2}. Positive ex-ante alpha requires conditions on $\mathcal{I}_{A,t}$ and counterparty demand under which $\alpha_{i,t}^{\Prob}(H \mid \mathcal{I}_{A,t}) > 0$. In a static cap-weighted market, \citet{sharpe1991arithmetic} shows that before costs active holdings sum to the market portfolio, making active alpha strictly zero-sum; \citet{pedersen2018sharpening} qualifies that arithmetic by showing that share issuance, repurchases, and index reconstitutions force passive benchmarks to trade, allowing active managers as a group to extract positive gross returns from corporate issuers and index trackers \citep{corpus_fable2v2,sammon2026rebalancing}.
+  \item \textbf{Benchmark relativity and joint testing:} By \citet{fama1991efficient}, any empirical estimate of abnormal returns jointly tests market efficiency and the specification of $\bbeta_{i,t}^\top \bF_{t\to T}$. As \citet{corpus_astra62} illustrates, a long thesis on a homebuilder motivated by a macroeconomic housing recovery carries positive alpha relative to the S\&P~500 ($M=1$) yet zero stock-selection alpha relative to an equal-beta basket of peer homebuilders; similarly, \citet{frazzini2018buffett} show that much of Berkshire Hathaway's historical excess return reflects systematic exposure to safe, high-quality, cheap equities magnified by $1.6\text{-to-}1$ non-callable insurance-float leverage.
+  \item \textbf{Decision-clock measurability:} Around corporate disclosures such as quarterly earnings releases, \citet{corpus_kpi_synthesis} and \citet{corpus_forecast_protocol} partition time into a pre-release decision clock $\Ipre$ (prior to the last executable pre-announcement quote) and a post-release clock $\Ipost$ (after receipt, parsing, and first executable post-announcement liquidity, since roughly $80\%$ of announcement-day price discovery occurs in thin after-hours trading; \citealp{christensen2025warp}). A trading rule evaluated on $R_{i,t_-\to t_+}$ must be $\Ipre$-measurable; conditioning on contemporaneous guidance or subsequent actuals defines an offline diagnostic benchmark rather than an attainable pre-release return.
+\end{enumerate}
+
+At the portfolio level, an active manager combining forecasts across $N$ securities seeks weights $\bw_t \in \R^N$ subject to risk, leverage, and benchmark tracking-error constraints. Under \citet{grinold1989fundamental} and \citet{clarke2002portfolio}, cross-sectional performance satisfies $\IR \approx \TC \cdot \IC \cdot \sqrt{\BR}$, where $\IC$ is the cross-sectional correlation between forecasts and realized residual returns, $\BR$ is the effective number of independent bets per year, and $\TC \in [0,1]$ is the Transfer Coefficient measuring correlation between constrained active weights and unconstrained mean-variance weights. Because concentrated fundamental portfolios operate at low breadth ($\BR \approx 15$--$40$), they require high per-bet $\IC$ and minimal attrition in $\TC$.
+
+\subsection{Inverse expectations extraction versus forward valuation}
+
+Fundamental analysis produces forward forecasts of operating drivers---revenue growth, operating margins, incremental return on invested capital, reinvestment runway, and terminal fade rates---collected in a parameter vector $\bpsi_i \in \Psi$, alongside a discount-rate schedule $k_i \in \mathcal{K}$, where $d_\psi \equiv \dim(\Psi \times \mathcal{K}) > 1$. Let $\mathcal{V}(\bpsi_i, k_i)$ denote a smooth present-value operator mapping those primitives to a model share value $V_{i,t} = \mathcal{V}(\bpsi_{i,t}, k_{i,t})$.
+
+As \citet{rappaport2021expectations}, \citet{corpus_astra6}, \citet{corpus_astra62}, and \citet{corpus_fable2v2} emphasize, comparing $V_{i,t}$ to $P_{i,t}$ poses an \emph{underdetermined inverse problem}. At any regular value $P_{i,t} \in \R_+$ where $\nabla\mathcal{V} \neq \bzero$, observing a scalar market price defines only a $(d_\psi - 1)$-dimensional manifold of price-consistent assumptions:
+\begin{equation}
+  \mathcal{M}(P_{i,t}) \;\equiv\; \bigl\{ (\bpsi, k) \in \Psi \times \mathcal{K} \;:\; \mathcal{V}(\bpsi, k) = P_{i,t} \bigr\}.
+  \label{eq:inverse-manifold}
+\end{equation}
+Because $d_\psi \gg 1$, $P_{i,t}$ does not uniquely identify market beliefs about individual components of $\bpsi$: high near-term margins paired with rapid competitive fade yield the same $P_{i,t}$ as moderate margins paired with a twenty-year moat, or optimistic cash flows paired with an elevated risk premium $k$.
+
+Moreover, ``consensus'' refers to three distinct objects across the corpus:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+  \item \textbf{Published sell-side consensus ($m_{0,t}$):} The arithmetic mean or median of sell-side analysts' reported KPI estimates (e.g., I/B/E/S EPS or revenue), observable at $t$ but subject to staleness, career incentives, and walk-down bias \citep{so2013new,veenman2018investors,johnson2020expectations}.
+  \item \textbf{Cross-sectional belief consensus ($\Ebar_t[v]$):} The latent risk-capacity-weighted average of active market participants' subjective expectations \citep{corpus_astra62,corpus_fable2v2}.
+  \item \textbf{Market-clearing price ($P_t$):} The transaction price, which embeds $\Ebar_t$ iterated across future trading dates alongside risk premia and price concessions from non-fundamental demand $u_t$ \citep{allen2006beauty,gabaix2021search,corpus_fable2v2}.
+\end{enumerate}
+
+At the return-accounting level, \citet{campbell1988dividend} and \citet{campbell1991variance} log-linearize the present-value budget constraint around the mean log dividend-price ratio (with $\Delta d_{i,t+1} \equiv \ln D_{i,t+1} - \ln D_{i,t}$, constant $\rho \in (0,1)$ near $0.96$ annually, and a no-rational-bubble transversality condition) to decompose unexpected log returns under any expectation operator $\widetilde{\E}_t$ obeying the Law of Iterated Expectations into cash-flow news minus discount-rate news:
+\begin{equation}
+  r_{i,t+1} - \widetilde{\E}_t[r_{i,t+1}] \;\simeq\; \underbrace{(\widetilde{\E}_{t+1} - \widetilde{\E}_t)\sum_{j=0}^{\infty} \rho^j \Delta d_{i,t+1+j}}_{N_{i,t+1}^{\mathrm{CF}}} \;-\; \underbrace{(\widetilde{\E}_{t+1} - \widetilde{\E}_t)\sum_{j=1}^{\infty} \rho^j r_{i,t+1+j}}_{N_{i,t+1}^{\mathrm{DR}}}.
+  \label{eq:campbell-shiller}
+\end{equation}
+Note that \eqref{eq:campbell-shiller} holds under the objective measure $\E_t^{\Prob}$ or an individual rational filtration $\E_{i,t}$, whereas Section~\ref{subsec:beauty-reflexivity} shows that the cross-sectional average operator $\Ebar_t$ violates iterated expectations when information is dispersed. As \citet{corpus_astra6} and \citet{corpus_fable2v2} note, \eqref{eq:campbell-shiller} is a dynamic accounting identity rather than a structural partition into independent alpha sources: a single corporate announcement can simultaneously revise cash-flow forecasts ($N^{\mathrm{CF}}$), coordinate higher-order beliefs, attract performance-chasing fund inflows, and force levered short covering (compressing future required returns $N^{\mathrm{DR}}$). Treating fundamental, beauty-contest, and flow narratives as additive return forecasts on the same price move double-counts one event.
+
+\subsection{Dynamic market clearing with finite horizons and inelastic demand}
+
+To separate these channels without double counting, \citet{corpus_fable2} and \citet{corpus_fable2v2} (building on \citealp{grossman1980impossibility}, \citealp{delong1990noise}, and \citealp{allen2006beauty}) formulate a discrete-time market-clearing problem over dates $t = 0, 1, \dots, T$. A security with share supply $S_t$ pays liquidating value $v$ at terminal date $T$ ($p_T = v$, where $p_t$ denotes share price in levels under CARA/mean-variance linear demand). Two classes of participants hold the asset at date $t$:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.3em]
+  \item \textbf{Active fundamental and speculative investors ($i \in \mathcal{I}_{\mathrm{act}}$):} Each investor $i$ maximizes one-period mean-variance utility with absolute risk aversion $\gamma_i > 0$ and perceived next-period price variance $\sigma_{i,t}^2 > 0$, demanding
+  \begin{equation}
+    x_{i,t} = a_{i,t}\bigl(\E_{i,t}[p_{t+1}] - p_t\bigr), \qquad a_{i,t} \equiv \frac{1}{\gamma_i \sigma_{i,t}^2},
+    \label{eq:mv-demand}
+  \end{equation}
+  where $a_{i,t}$ is investor $i$'s dollar-per-share \emph{risk capacity} (normalizing the risk-free rate to zero, or defining $p_t$ in forward-discounted units as in \citealp{corpus_astra62}, where $G = 1 + R_f$ scales $p_t$).
+  \item \textbf{Price-insensitive and constrained traders ($u_t$):} Index funds executing passive inflows or reconstitutions, mutual funds meeting redemptions, retail attention waves, corporate share repurchasers or issuers, and levered funds forced to trade by risk limits hold an aggregate net position of $u_t$ shares unrelated to current fundamental valuation, with net flow $f_{t+1} = u_{t+1} - u_t$.
+\end{itemize}
+
+Imposing market clearing $\sum_{i \in \mathcal{I}_{\mathrm{act}}} x_{i,t} + u_t = S_t$ yields the recursive pricing equation of \citet[eqs.~(1.2)--(1.3)]{corpus_fable2v2}:
+\begin{equation}
+  p_t = \Ebar_t[p_{t+1}] - \pi_t + \lambda_t u_t, \qquad \text{where}\quad A_t = \sum_{i} a_{i,t},\quad \lambda_t = \frac{1}{A_t},\quad \pi_t = \lambda_t S_t,
+  \label{eq:recursive-price}
+\end{equation}
+and $\Ebar_t[X] \equiv \sum_i (a_{i,t}/A_t)\E_{i,t}[X]$. Iterating \eqref{eq:recursive-price} forward to $T$ under constant supply $S_t \equiv S$ and constant capacity $A_t \equiv A$ ($\lambda_t \equiv \lambda, \pi_t \equiv \pi$) produces
+\begin{equation}
+  p_t = \Ebar_t \Ebar_{t+1} \cdots \Ebar_{T-1}[v] - (T - t)\pi + \lambda u_t + \lambda \sum_{j=t+1}^{T-1} \Ebar_t \cdots \Ebar_{j-1}[u_j].
+  \label{eq:iterated-price}
+\end{equation}
+In log-linear macroeconomic and institutional demand systems \citep{koijen2019demand,gabaix2021search,haddad2025competitive,corpus_carbon_high}, proportional price changes satisfy $\Delta P_{i,t}/P_{i,t} = \eps_{i,t}^{\mathrm{fund}} + \zeta_i^{-1} (f_{i,t}/S_{i,t})$, where $\eps_{i,t}^{\mathrm{fund}}$ denotes fundamental news and $\zeta_i$ is the percentage price elasticity of demand, linked to \eqref{eq:recursive-price} via $\mathcal{M}_i = \zeta_i^{-1} \leftrightarrow \Lambda (S_i / P_i)$ once flow persistence is incorporated.
+
+Equations~\eqref{eq:recursive-price}--\eqref{eq:iterated-price} pose the central questions of the dynamic pricing model: (i) when analyst $A$'s one-step expected excess return $\alpha_t^A \equiv \E_t^A[p_{t+1}] - p_t - \pi_t$ is positive under rational learning and correlated errors; (ii) how the iterated operator $\Ebar_t \cdots \Ebar_{T-1}[v]$ tilts prices toward public signals when $T - t > 1$; and (iii) how state-dependent risk capacity $a_{i,t}$, forced sales $u_t(p_t)$, and endogenous corporate supply $S_t(p_t)$ alter market stability and return skewness.
+
+\subsection{The pre-announcement KPI-to-return surrogate transfer problem}
+
+Whereas \eqref{eq:recursive-price} represents fundamental beliefs abstractly, \citet{corpus_kpi_synthesis} and \citet{corpus_forecast_protocol} examine the econometric problem that arises when fundamental or quantitative teams build intermediate KPI forecasts to trade earnings announcements.
+
+For each corporate earnings event (indexed once per issuer-release pair), let $\bK \in \R^d$ denote a vector of realized consensus-relative KPI surprises (e.g., current-quarter and next-quarter revenue, EBITDA, and diluted EPS surprises relative to sell-side consensus $m_{0,t}$), $\widehat{\bK} \in \Ipre$ a pre-announcement forecast vector, $\bC \in \Ipre$ a vector of point-in-time pre-release controls, and $Y$ the announcement-window abnormal return (measured in \citealp{swordfish2026team} by \texttt{AlphaZ}, a volatility-standardized residual event return). Suppose an offline \emph{Oracle model} $O = g(\bK, \bC)$ has been trained to predict $Y$ from \emph{realized} KPIs $\bK$, attaining correlation $\rho_{OY} = \Corr(O, Y) > 0$ ($0.440$ in \citealp{swordfish2026team}). At pre-announcement decision time $\Ipre$, $\bK$ is unobserved, so substituting $\widehat{\bK}$ into the frozen Oracle interface produces the live score $X = g(\widehat{\bK}, \bC)$ with score transfer correlation $\rho_{XO} = \Corr(X, O) > 0$ ($0.435$).
+
+If return predictability factored multiplicatively through the Oracle, the live return correlation would equal $\rho_{XO}\rho_{OY} = 0.191$; in the Swordfish evaluation, however, $\rho_{XY} = \Corr(X, Y) = 0.016$. \citet{corpus_kpi_synthesis} and \citet{corpus_forecast_protocol} formalize the resulting transfer problem along two dimensions:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.3em]
+  \item Characterizing the geometric and economic conditions under which $\rho_{XY}$ diverges from $\rho_{XO}\rho_{OY}$---an instance of the statistical \emph{surrogate paradox} \citep{vanderweele2013surrogate} in which $\Corr(X,O) > 0$ and $\Corr(O,Y) > 0$ coexist with $\Corr(X,Y) \approx 0$ or $\Corr(X,Y) < 0$.
+  \item Given the decomposition of $\bK$ into a latent component $W$ already embedded in pre-announcement prices and an unpriced innovation $N$ revealed at the release, identifying each forecast's loading on $N$ versus $W$, selecting the appropriate trading clock (pre-release anticipation from forecast timestamp to pre-release close, announcement reaction at the print, or post-announcement drift after the first executable quote), and estimating return mappings without Perfect-Prog plug-in loss \citep{marzban2006mos} or pre-cutoff language-model memorization \citep{lopezlira2025memorization,gao2026detecting}.
+\end{enumerate}
+
+\subsection{Multi-horizon realization, funding survival, and payoff modification}
+
+Ongoing equities rarely liquidate at a fixed terminal date $T$ as in \eqref{eq:iterated-price}. For a continuing enterprise $i$ with analyst fair value $V_{i,t}$ trading at $P_{i,t} = V_{i,t} - g_{i,t} = (1 - \delta_{i,t})V_{i,t}$, where $g_{i,t}$ is the dollar valuation gap \citep{corpus_astra6} and $\delta_{i,t} \in (-\infty, 1)$ is the proportional valuation discount \citep{corpus_fable2v2}, substituting $P_{i,t} = V_{i,t} - g_{i,t}$ into \eqref{eq:subj-alpha} gives the finite-horizon valuation-gap accounting identity of \citet[eq.~(5)]{corpus_astra6}:
+\begin{equation}
+  \widehat{\alpha}_{i,t}^A(H) \;=\; \frac{\E_t^A[V_{i,T} - V_{i,t} + D_{i,t,T}]}{P_{i,t}} \;+\; \frac{g_{i,t} - \E_t^A[g_{i,T}]}{P_{i,t}} \;-\; b_{i,t}(H) \;-\; c_{i,t}(H).
+  \label{eq:astra6-gap}
+\end{equation}
+Equation~\eqref{eq:astra6-gap} frames the \emph{realization problem}: determining when an investor earns positive excess returns if a proportional discount $\delta_{i,t} > 0$ persists without narrowing ($g_{i,T}/V_{i,T} = \delta_{i,t}$) while the firm retains earnings internally ($D_{i,t,T} = 0$) or dissipates them through weak governance, and quantifying how performance-sensitive redemptions \citep{shleifer1997limits}, premature contract or corporate-link termination \citep{mitchell2002limited}, dynamic market-impact costs \citep{garleanu2013dynamic}, and shareholder activism \citep{brav2008hedge,brav2015real} alter attainable alpha across investment horizons.
