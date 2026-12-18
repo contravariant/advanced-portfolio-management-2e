@@ -1,4 +1,4 @@
-# Reader & Teaching Critique — Chapter 4 (`chapter_factorintro_wiley.tex`)
+ a# Reader & Teaching Critique — Chapter 4 (`chapter_factorintro_wiley.tex`)
 
 Reviewed as the target reader specified in `AGENTS.md` (equity fundamental analyst/PM with one introductory course in statistics, reading Chapters 1–3 and then Chapter 4 in order) and against `editorial/multifactor/brief.md` and the downstream chapters (Chapters 5–13 and the Appendix).
 
