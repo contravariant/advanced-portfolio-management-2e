@@ -1,4 +1,4 @@
-Turn 5 (revise) is done. I revised `chapter_factorintro_wiley.tex` on the rulings of turn 4 and appended `## Turn 5 - revise` to the changelog, with one line for each of the 67 items (39 done, 28 not done: 25 rejected, 3 left blank). The book builds with no errors; the only new warnings are three undefined citations (`daniel1997`, `rohe2023`, `merton1980`), whose BibTeX entries are in the changelog.
+Turn 5 (revise) is done. I revised `chapter_factorintro_wiley.tex` on the rulings of turn 4 and appended `## Turn 5 - revise` to the changelog, with one line for each of the 67 items (47 done, 20 not done: 17 rejected, 3 left blank). The book builds with no errors; the only new warnings are three undefined citations (`daniel1997`, `rohe2023`, `merton1980`), whose BibTeX entries are in the changelog.
 
 The chapter now has a ten-stock, three-factor example in six episodes, new sections on loadings/exposures and on rotations, the Machinery section unstarred and ahead of the FAQ, and a double-starred appendix. All previous labels and index entries are kept. It is 40 pages, over the 25-35 target; the changelog names the cut I would make.
 
