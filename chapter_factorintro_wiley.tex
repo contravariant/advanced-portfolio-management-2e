@@ -1,7 +1,7 @@
 \chapter{An Introduction to Multi-Factor Models}\label{ch:multifactor}
 \chaptermark{Multi-Factor Models}
 \chapternotice
-\begin{introboxenv} 
+\begin{introboxenv}
 \begin{itemize}
 \item\emph{What will you learn here}. What are multi-factor risk models; how many different types of models are there; and how are they estimated. Most importantly, how do they allow you to separate two worlds: the world of factors from that of company-specific returns.
 \item\emph{Why does this matter}. Because it is the skeleton that supports the whole thing. Even if you do not see it, it is there and it is essential.
@@ -9,27 +9,30 @@
 \end{itemize}
 \end{introboxenv}
 \section{From One Factor to Many}
-We have seen that alphas do not come from straightforward regressions. What about betas? Is the market beta the beta to end all betas? It turns out that this is just the beginning of the story. The single-beta factor model was proposed independently by Lintner and Mossin, and Sharpe, who gave it the now-standard name Capital Asset Pricing Model (CAPM)\index{Capital Asset Pricing Model (CAPM)}, in the mid-60s. It was immediately put to the test. Initial empirical studies confirmed the model \citep{black1972a, fama1973}. In the mid-70s, three separate contributions by young researchers set the stage for a second revolution. First, Stephen Ross, then an assistant professor at Yale, extended the CAPM\index{Capital Asset Pricing Model (CAPM)}. His starting point is to assume that there is a small number of factors, compared to the number of assets, which act on the returns, not unlike the CAPM. Compare Figure \ref{fig:multi_factor_flowchart} to Figure \ref{fig:single_factor_flowchart}.
+In the single-factor model of Chapter \ref{ch:risktour}, the market is the only factor, and everything else that stocks have in common is left in the residuals. Insight \ref{ins:singlefactorresiduals} warned that the residuals of two stocks in the same industry almost always move together. A multi-factor model names the other things that stocks have in common and gives each of them its own return.
+
+%TODO: Check who coined the name ``Capital Asset Pricing Model'', the academic appointments and dates in this section, the list of companies founded by Rosenberg (in particular Barclays Global Investors), and the citation comparison (date, database, works counted, stadium size). The shared bibliography keys lintner1965 and mossin1966 both list W. F. Sharpe as author, so they are not cited here.
+We have seen that alphas do not come from straightforward regressions. What about betas? Is the market beta the beta to end all betas? It turns out that this is just the beginning of the story. The single-beta factor model was proposed independently by Lintner and Mossin, and Sharpe, who gave it the now-standard name Capital Asset Pricing Model (CAPM)\index{Capital Asset Pricing Model (CAPM)}, in the mid-60s \citep{sharpe1964}. It was immediately put to the test. Initial empirical studies confirmed the model \citep{black1972a, fama1973}. Between the mid-70s and the early 80s, three separate contributions by young researchers set the stage for a second revolution. First, Stephen Ross, then a professor at the University of Pennsylvania, extended the CAPM\index{Capital Asset Pricing Model (CAPM)} with his Arbitrage Pricing Theory\index{Arbitrage Pricing Theory (APT)} \citep{ross1976}. His starting point is to assume that there is a small number of factors, compared to the number of assets, which act on the returns, not unlike the CAPM. He then shows that, if there are no arbitrage opportunities, the expected return of a stock is determined by its sensitivities to these factors. Compare Figure \ref{fig:multi_factor_flowchart} to Figure \ref{fig:single_factor_flowchart}.
 \begin{figure}[!htbp]
 \centering
 \begin{apmflowchart}
 \node[apm data, text width=3.85cm, minimum height=17mm] (bac-idio) at (-5.45,0)
-  {Idiosyncratic return\\$\epsilon_{\mathrm{BAC}}$};
+  {Zero-mean residual\\$\epsilon_{\mathrm{BAC}}$};
 \node[apm data, text width=4.9cm, minimum height=17mm] (factors) at (0,0)
   {\textbf{Shared factor returns}\\Market return $f_1$\\Value return $f_2$};
 \node[apm data, text width=3.85cm, minimum height=17mm] (ko-idio) at (5.45,0)
-  {Idiosyncratic return\\$\epsilon_{\mathrm{KO}}$};
+  {Zero-mean residual\\$\epsilon_{\mathrm{KO}}$};
 
 \node[apm outcome, text width=6.4cm, minimum height=17mm] (bac) at (-3.95,-3.1)
   {\textbf{Bank of America (BAC)}\\[2pt]
    $r_{\mathrm{BAC}} = \alpha_{\mathrm{BAC}} +
-    \textcolor{apmDiagramAccent}{\beta_{\mathrm{BAC}}^1 f_1} +
-    \textcolor{apmDiagramAccent}{\beta_{\mathrm{BAC}}^2 f_2} + \epsilon_{\mathrm{BAC}}$};
+    \textcolor{apmDiagramAccent}{\beta_{\mathrm{BAC},1} f_1} +
+    \textcolor{apmDiagramAccent}{\beta_{\mathrm{BAC},2} f_2} + \epsilon_{\mathrm{BAC}}$};
 \node[apm outcome, text width=6.4cm, minimum height=17mm] (ko) at (3.95,-3.1)
   {\textbf{Coca-Cola (KO)}\\[2pt]
    $r_{\mathrm{KO}} = \alpha_{\mathrm{KO}} +
-    \textcolor{apmDiagramAccent}{\beta_{\mathrm{KO}}^1 f_1} +
-    \textcolor{apmDiagramAccent}{\beta_{\mathrm{KO}}^2 f_2} + \epsilon_{\mathrm{KO}}$};
+    \textcolor{apmDiagramAccent}{\beta_{\mathrm{KO},1} f_1} +
+    \textcolor{apmDiagramAccent}{\beta_{\mathrm{KO},2} f_2} + \epsilon_{\mathrm{KO}}$};
 
 \draw[apm connector] (factors.south) -- (0,-1.5) coordinate (split);
 \draw[apm arrow] (split) -| ([xshift=20mm]bac.north);
@@ -38,111 +41,297 @@ We have seen that alphas do not come from straightforward regressions. What abou
 \draw[apm arrow] (ko-idio.south) -- (ko-idio.south |- ko.north);
 \end{apmflowchart}
 \caption{Both stocks share the market return $f_1$ and the value factor return $f_2$.
-Each stock adds its intercept and idiosyncratic return to its two weighted factor contributions.}
+Each stock adds its alpha and its zero-mean residual to its two weighted factor contributions. As in Chapter \ref{ch:risktour}, its stock-specific return is the sum of its alpha and its residual.}
 \label{fig:multi_factor_flowchart}
 \end{figure}
 \begin{align}
-    r=  \alpha + \beta^1 \times  f_1 + \ldots +  \beta^m \times f_m +   \epsilon & \label{eq:alphabeta2} 
+    r_i=  \alpha_i + \beta_{i,1} \times  f_1 + \ldots +  \beta_{i,m} \times f_m +   \epsilon_i & \label{eq:alphabeta2}
 \end{align}
-The betas in the Eq. (\ref{eq:alphabeta2}) are termed \emph{loadings}\index{Loadings} of a specific stock to a factor; this term is borrowed from the statistics literature on factor models.
-That same year, Barr Rosenberg (then an associate professor at Berkeley) and Vinay Marathe \citep{rosenberg1976} proposed that loadings be \emph{characteristics}\index{Risk Model!Characteristic|textbf} of a stock. For example, we could create a financial ratio like cash flow to price (a profitability measure) for each company, and use it as a factor loading. The interpretation of the ``cash flow to price'' return then is similar to that of the market: when this return is positive, companies with high ratios have, everything else being equal, higher expected returns than companies with low ratios. There is one important difference, though: in the case of the CAPM, we could observe the market factor. Not so for the profitability factor. It is not a macroeconomic time series, nor a portfolio. No one ``sees'' this factor. However, there is a way around this problem. The basic idea is simple and powerful. We can build a ``profitability'' portfolio; i.e., a portfolio whose returns are very similar to the true profitability return. We will revisit this idea in this book, because it has applications for fundamental investors too.
+Here $r_i$ is the return of stock $i$ in excess of cash, as in Chapter \ref{ch:risktour}; there are $m$ factors, and $f_1,\ldots,f_m$ are their returns, which are the same for every stock; $\beta_{i,j}$ is the sensitivity of stock $i$ to factor $j$ ($i$ indexes the stock and $j$ the factor). Alpha and the residual keep the meaning they had in Equation (\ref{eq:alphabeta}): the residual $\epsilon_i$ has mean zero, and the \emph{stock-specific}, or \emph{idiosyncratic}, return is the sum $\alpha_i+\epsilon_i$. With a single factor, the market, we are back to that equation. With more than one, each sensitivity measures the effect of its factor when the other factors do not move; for this reason the first one need not equal the market beta of Chapter \ref{ch:risktour}.
+The betas in Equation (\ref{eq:alphabeta2}) are termed \emph{loadings}\index{Loadings} of a specific stock to a factor; this term is borrowed from the statistics literature on factor models.
+In the same year, 1976, Barr Rosenberg (then an associate professor at Berkeley) and Vinay Marathe \citep{rosenberg1976} proposed that loadings be \emph{characteristics}\index{Risk Model!Characteristic|textbf} of a stock. For example, we could create a financial ratio like cash flow to price (a valuation measure) for each company, and use it as a factor loading. The interpretation of the ``cash flow to price'' return then is similar to that of the market: when this return is positive, companies with high ratios have, everything else being equal, higher returns in that period than companies with low ratios. They also have higher \emph{expected} returns only if the factor return is positive on average. There is one important difference, though: in the case of the CAPM, we could observe the market factor. Not so for the value factor. It is not a macroeconomic time series, nor a portfolio. No one ``sees'' this factor. However, there is a way around this problem. The basic idea is simple and powerful. We can build a ``value'' portfolio; i.e., a portfolio whose returns are very similar to the true value return. We will revisit this idea in this book, because it has applications for fundamental investors too.
 
-The last leg of the multi-factor stool came from Chicago. A Swiss assistant professor, Rolf Banz, then just starting at Northwestern, published part of his thesis \citep{banz1981}. This time, the challenge to the CAPM was empirical: there was evidence that small caps\index{Factor!Size} stocks outperformed large - cap stocks; i.e., stocks exhibited different expected returns based on an attribute different than the market beta: market capitalization. Instead of one factor, we have at least two: a market-based one and a market-cap-based one. The formula giving the return of a stock now looks like this.
+The last leg of the multi-factor stool came from Chicago. A Swiss assistant professor, Rolf Banz, then just starting at Northwestern, published part of his thesis in 1981 \citep{banz1981}. This time, the challenge to the CAPM was empirical: there was evidence that small-cap\index{Factor!Size} stocks outperformed large-cap stocks; i.e., stocks exhibited different expected returns based on an attribute different from the market beta: market capitalization. Instead of one factor, we have at least two: a market-based one and a market-cap-based one. The formula giving the return of a stock now looks like this.
 %
 \begin{align*}%\label{eq:multifactor}
-    r=\alpha +  \beta^{M} r^M + \beta^{BMS} r^{BMS} + \epsilon 
+    r=\alpha +  \beta_{M} f_{M} + \beta_{BMS} f_{BMS} + \epsilon
 \end{align*}
 %
-where ``M'' stands for ''Market'' and ``BMS'' stands for ``Big Minus Small''\index{Big Minus Small}.
-The study was exceptionally influential.\footnote{In an interesting development, this original challenge was itself challenged! Today, the original ``size effect'' is not considered a real effect. A survey is \citep{alquist2018}} The papers of Ross and Banz together have more academic citations than there are seats in an average soccer stadium. Barr's papers are not nearly as cited, but that is because Rosenberg soon left academia to start a number of successful companies: Barra (now MSCI), Barclays Global Investors (now part of Blackrock), and AXA Rosenberg. Ross and Banz had successful investment careers as well.
-The commercial factor models sold by Barra introduced conceptual innovations, but also broke a technological barrier. In 1980, there were approximately 5,000 listed companies in the US; a covariance matrix of these assets has approximately $(5000 \times 5000)/2$ distinct estimates.\footnote{The matrix is symmetric, so you only need the top-right half of the matrix.} That is 12.5M numbers; or about 50MB of data after compression. Even if the matrix had been generated once a month (daily models are an invention of the new millennium), that would have been a lot of data to transfer at a rate of a few KB/sec. Alternatively, you would have had to send a large pizza tape, or \emph{a lot} of floppy disks to your clients. But with a reasonable model, say of 50 factors, the data size of the model would have been 50x smaller: by far the large piece of data would have been the stocks characteristics, many of which are 0/1 numbers. Commercialization became possible.  
+where ``M'' stands for ``Market'' and ``BMS'' stands for ``Big Minus Small''\index{Big Minus Small}: $f_{BMS}$ is the return of a portfolio that is long large-cap stocks and short small-cap stocks. This is Equation (\ref{eq:alphabeta2}) with two factors, which here carry names instead of numbers. If small caps outperform, the Big-Minus-Small return is negative on average.
+%TODO: Source the citation comparison below and the list of companies founded by Rosenberg (see the TODO at the beginning of this section).
+The study was exceptionally influential.\footnote{In an interesting development, this original challenge was itself challenged! The survey \citep{alquist2018} finds only weak evidence of a size effect on its own, and stronger evidence once one controls for the quality of the companies. A weak premium would not make size useless in a risk model, though: small stocks can move together even if they do not earn more on average.} The papers of Ross and Banz together have more academic citations than there are seats in an average soccer stadium. Barr's papers are not nearly as cited, but that is because Rosenberg soon left academia to start a number of successful companies: Barra (now MSCI), Barclays Global Investors (now part of Blackrock), and AXA Rosenberg. Ross and Banz had successful investment careers as well.
+The commercial factor models sold by Barra introduced conceptual innovations, but also broke a technological barrier. In 1980, there were approximately 5,000 listed companies in the US; a covariance matrix of these assets has approximately $(5000 \times 5000)/2$ distinct estimates.\footnote{The matrix is symmetric, so you only need the top-right half of the matrix.} That is 12.5M numbers; or about 50MB of data after compression. Even if the matrix had been generated once a month (daily models are an invention of the new millennium), that would have been a lot of data to transfer at a rate of a few KB/sec. Alternatively, you would have had to send a large pizza tape, or \emph{a lot} of floppy disks to your clients. But with a reasonable model, say of 50 factors, the data size of the model would have been 50x smaller: by far the largest piece of data would have been the stock characteristics, many of which are 0/1 numbers. Commercialization became possible.
+
+The second barrier is statistical, and cheap storage has not removed it. A \emph{covariance matrix}\index{Covariance Matrix} is a table with one row and one column for each stock. On its diagonal are the variances of the stocks; off the diagonal are the covariances of each pair of stocks, the same quantity that entered the two-stock calculation of Section \ref{sec:measuringrisk}. With it, you can compute the volatility of any portfolio. But each of those 12.5M numbers has to be estimated from data, and there are not enough data. Five years of daily returns for 5,000 stocks give $1{,}260 \times 5{,}000 = 6.3$M observations: fewer observations than numbers to estimate. A factor model needs far fewer estimates: the covariances among 50 factors, and one volatility for the residual of each stock. If the factors capture what stocks have in common, the residuals of different stocks are (nearly) uncorrelated, and we do not need to estimate their covariances.
 
 Since 1981, there has been an explosion of factors explaining equity returns. Moreover, the factor approach has been applied successfully to other asset classes like government bonds and corporate credit. How are the factors discovered? And where do the betas come from? There are broadly three ways to attack this problem and we already saw two of them:
 \begin{enumerate}
-    \item \emph{The time-series approach}.\index{Risk Model!Time-series} We are surrounded by time-series data. Macroeconomic indicators, inflation, interest rates, economic growth, employment data, business cycle indicators.  Economic sentiment data, like consumer confidence. Then, there are detailed economic activity data: same-store sales; purchasing manager indices; or international vs. domestic activity. Commodity prices (esp. oil) also affect economic activity. All of these data are factor candidates. You estimate the sensitivity (or beta) of a stock to these factors by performing a time-series regression of the stock return to the time series. The factor returns (the time series) are known; the betas are derived using asset and factor returns.
+    \item \emph{The time-series approach}.\index{Risk Model!Time-series} We are surrounded by time-series data. Macroeconomic indicators, inflation, interest rates, economic growth, employment data, business cycle indicators.  Economic sentiment data, like consumer confidence. Then, there are detailed economic activity data: same-store sales; purchasing manager indices; or international vs. domestic activity. Commodity prices (esp. oil) also affect economic activity. All of these data are factor candidates. The model uses the \emph{change} or surprise in the indicator over the period, not its level: a stock return responds to news about inflation. The return of a portfolio, like the market in Chapter \ref{ch:risktour}, is a time series too. You estimate the sensitivity (or beta) of a stock to these factors by performing a time-series regression of the stock return to the time series. The factor returns (the time series) are known; the betas are derived using asset and factor returns.
     \item \emph{The fundamental approach}.\index{Risk Model!Characteristic} This is the method pioneered by Barr Rosenberg. Each stock has characteristics. These characteristics describe the company and its returns. We have to identify the relevant characteristics, which serve as the betas of the model. We then need to populate these fields for every stock, every characteristic, and every period. In this model, the betas are the primitive information, the factor returns are derived: given the betas and the asset returns, you can estimate the factor returns.
     \item \emph{The statistical approach}.\index{Risk Model!Statistical} In this method, you are only given the time series of asset returns. Both the beta and the factor returns are estimated using the asset returns alone. This may seem magical. Don't we need one or the other? The approach side-steps the problem by choosing betas and returns so as to describe most of the variation in the asset returns.
 \end{enumerate}
-Each of these approaches has its merits and drawbacks, so that none of them dominates all of the other. In fact, risk models often use a mix of two or even three of them. The characteristic model has the benefit of being interpretable by the managers. The industry to which a company belongs is more like a simple yes/no flag than a time-series beta to an ``industry return''. These models can be extended with new characteristics and perform quite well in practical applications. Because of these two decisive advantages the fundamental (or characteristic) method is by far the most used model by fundamental managers. Yet, the time series model is necessary whenever the data are in the form of time series. In this case, we estimate time series betas. Time-series-based models are more popular in the academic literature than in the real world, both because of interpretability and performance concern. Time-series betas are however used as additional characteristics in fundamental models. Finally, statistical models have the least data requirement of all; and they have comparable performance for volatility prediction. 
- However, beyond the first factor (or, at most, the second one), they are difficult to interpret. In equity models, factors have hardly any meaning, aside from the first one, which can be viewed as a market factor. And yet, statistical models occasionally find applications for fundamental managers too. They are used as ``second opinions'', and also to check whether the base model (which is almost always a fundamental one) is missing some systematic source of risk. We summarize the pros and cons of the three approaches in Table \ref{tab:modelcomparison}.
+The three approaches differ in what you are given besides the asset returns: the factor returns in the first, the loadings in the second, neither in the third. Each of these approaches has its merits and drawbacks, so that none of them dominates all of the others. In fact, risk models often use a mix of two or even three of them. The characteristic model has the benefit of being interpretable by the managers. The industry to which a company belongs is more like a simple yes/no flag than a time-series beta to an ``industry return''. These models can be extended with new characteristics and perform quite well in practical applications. Because of these two decisive advantages the fundamental (or characteristic) method is by far the most used model by fundamental managers. Yet, the time series model is the natural choice whenever you observe the factor return itself: the surprise in a macroeconomic indicator, or the return of a portfolio. In this case, we estimate time series betas. Time-series-based models are more popular in the academic literature than in the real world, both because of interpretability and performance concerns. By performance I mean how accurately the model predicts portfolio volatility. Time-series betas are however used as additional characteristics in fundamental models. Finally, statistical models have the least data requirement of all; and they have comparable performance for volatility prediction.
+ However, beyond the first factor (or, at most, the second one), they are difficult to interpret. In equity models, the first factor can be viewed as a market factor; the factors after it are not uniquely ordered or signed, and it is hard to give them a meaning (Section \ref{sec:rotations}). And yet, statistical models occasionally find applications for fundamental managers too. They are used as ``second opinions'', and also to check whether the base model (which is almost always a fundamental one) is missing some systematic source of risk. We summarize the pros and cons of the three approaches in Table \ref{tab:modelcomparison}.
 \begin{table}[!htbp]
 \centering
-\caption{\label{tab:modelcomparison}Comparison of different approaches to modeling risk.}{
+\caption{\label{tab:modelcomparison}Comparison of different approaches to modeling risk. ``Performance'' is the accuracy of the model's volatility predictions. The time-series row refers to models whose factors are macroeconomic time series; models whose factors are the returns of portfolios sorted on characteristics, like those of \citet{fama1993a}, are not rated here.}{
 \begin{tabular}{rrrr}
 %
   \toprule
-  Model  & Data Needs & Performance  & Interpretability \\ 
+  Model  & Data Needs & Performance  & Interpretability \\
   \midrule
-\emph{Time Series} & Medium & Low & Medium-High\\ 
-\emph{Fundamental} & High  & High & High\\ 
-\emph{Statistical} & Low & High & Low\\ 
+\emph{Time Series} & Medium & Low & Medium-High\\
+\emph{Fundamental} & High  & High & High\\
+\emph{Statistical} & Low & High & Low\\
   \bottomrule
 \end{tabular}
 }{}
 \end{table}
 %%
-In the remainder of this chapter, I will focus on fundamental models, since they matter to you the most. And of their many aspects (estimation, performance, and historical development) I will cover just two, but, in my opinion, the most important for you: 
+In a factor model, the expected return of a stock is its alpha plus the sum of its loadings times the expected factor returns. A model whose loadings are characteristics therefore says that characteristics describe expected returns as well as risk. \citet{daniel1997} find that a stock's characteristics (size and book-to-price), rather than how its returns move with factor portfolios, explain differences in average returns across stocks. \citet{daniel2020} show that portfolios sorted on characteristics also carry risk that earns no return, which can be removed. And commercial models have used characteristics as loadings from the start \citep{rosenberg1976}. Which factors have non-zero expected returns, and why, is a question for the next chapter. The alphas are your job (Chapter \ref{ch:risktour}).
+
+In the remainder of this chapter, I will focus on fundamental models, since they matter to you the most. And of their many aspects (estimation, performance, and historical development) I will cover just three, but, in my opinion, the most important for you:
 \begin{itemize}
-    \item First, I provide a list of the most important factors; their interpretation, and why they matter to you. On each of these factors, tens of papers have been written, with explanations, variants and tests. I will skim the surface, and point to a few books that contain a more thorough discussion.
-    \item Second, I believe it's useful to peek inside the black box of model estimation. As a fundamental investor, you will never estimate a model in your life; as a human, you will never paint a Van Gogh, or design a turbine, either, but you will appreciate them more by understanding the design principles that guided their creation. You already know that the inputs to the model are the stock characteristics (for each stock) and the asset returns. The output are many: factor returns, idiosyncratic returns, idiosyncratic volatilities, factor covariances... what are these things, and where do they come from is the subject of the next section.
+    \item First, Section \ref{sec:loadings} defines loadings and shows how to go from stock loadings to the exposures, PnL attribution and risk of your portfolio, the numbers you look at every day.
+    \item Second, I believe it's useful to peek inside the black box of model estimation. As a fundamental investor, you will never estimate a model in your life; as a human, you will never paint a Van Gogh, or design a turbine, either, but you will appreciate them more by understanding the design principles that guided their creation. You already know that the inputs to the model are the stock characteristics (for each stock) and the asset returns. The outputs are many: factor returns, idiosyncratic returns, idiosyncratic volatilities, factor covariances... what these things are, and where they come from, is the subject of Section \ref{se:characteristic models}.
+    \item Third, Section \ref{sec:rotations} asks whether all factors are created equal. Writing the same model with different factors, called a \emph{rotation}, leaves the total risk of your portfolio unchanged while changing what you read about the individual factors.
 \end{itemize}
+Chapter \ref{ch:factordetails} lists the most important factors, their interpretation, and why they matter to you; tens of papers have been written on each, with explanations, variants and tests, and I will skim the surface there and point to a few books for a fuller discussion. This chapter closes with frequently asked questions about risk (Section \ref{sec:riskfaq}) and an appendix of formulas (Section \ref{sec:multifactorappendix}).
 %
-\section{\starsection Frequently Asked Questions About Risk}\label{sec:riskfaq}
-In this section I answer common questions about risk models and their practical use. These questions really do come up all the time. You can skip it on a first reading, but whenever you have a practical question or doubt, please check this section first.
+\section{Loadings, Exposures, and What You Do With Them}\label{sec:loadings}
+In Chapter \ref{ch:risktour} a stock had one beta. Now it has a row of them, one for each factor: its loadings. A commercial model for a single country has between 50 and 100 factors, so the row is long, but the loadings are of two kinds.
 \begin{itemize}
-	\item[Q:] \emph{How can two models with different versions of the factors (e.g., z-scored vs raw) be different for specific factors and equivalent in the aggregate?}\index{Risk Model!Equivalent}
- 	\item[A:] On an intuitive level, the characteristics in the two models contain the same information, so it makes sense that operationally they are equivalent. On a more rigorous level, try the following experiment in excel: perform a univariate linear regression (i.e., one dependent variable, one independent variable, and the intercept). Take note of the R squared of the regression. Now, replace the first variable by its centered version and repeat the regression. You will see that the regression coefficients have changed, but the R squared hasn't. The predictive power of the regression doesn't change if you mix and match the variables. The same principle is at work in a factor model.
- 	 \item[Q:] \emph{What is the unit of measure of the loadings? Of the exposures? Of the portfolio volatility?}
- 	\item[A:] Loadings are pure, dimensionless numbers. Exposures are numbers times positions in local currency, so they are in currency units. Volatility is in currency \emph{or} in percentages. A \$10m annualized volatility means that the annual range of variation of the portfolio is \$10m; this number is independent of the Gross Market Value of the portfolio. An annualized volatility of 10\% for a portfolio with a gross market value of \$1b means that the annual range of variation is 10\% $\times$ \$1b, or \$100m.
- %
- \item[Q:] \emph{How do I convert the annualized volatility of a portfolio into a weekly or a monthly volatility?}\index{Volatility!Change of Horizon}
- 		\item[A:] Recall that the variance of independent random variable sum up. The annual variance of a portfolio is the sum of the weekly variances: variance(yearly) = variance(week 1) + variance(week 2) + \ldots + variance(week 52) =  52 $\times$ variance(weekly). The volatility is the square root of the variance, therefore 
- 		$$\text{\emph{(yearly volatility)}}=\sqrt{52}\times \text{\emph{(weekly volatility)}}$$
- 		The weekly volatility is the annual volatility divided by $\sqrt{52}$. There are approximately 252 trading days in a year; by a similar reasoning, the daily volatility is the annual volatility divided by $\sqrt{252}$. Formulas for monthly, quarterly or multi-year vol are derived similarly.
- %
-  	\item[Q:] \emph{Is the daily volatility equal to the average absolute daily return?}\index{Volatility!vs. absolute deviation}
-  	\item[A:] No. If we assume that a return  $r$ is normally distributed with standard deviation $\sigma$ and mean zero, the absolute return follows the distribution of a \emph{folded normal distribution}\index{Folded Normal Distribution}. The expected value is given by \citep{leone1961} by
-  	\begin{align*}
-  	\text{\emph{(average absolute daily return)}}=&\sqrt{\frac{2}{\pi}}	\times \text{\emph{(daily volatility)}}\\
-  	\simeq & 0.8 \times \text{\emph{(daily volatility)}}
-  	\end{align*}
-  	so it is slightly smaller than the daily volatility. In practice, since we saw that both factor returns and idiosyncratic returns are heavy-tailed, the average absolute daily return is smaller than 80\% of the daily volatility.		
-  	%
-  	\item[Q:] \emph{Why can't I estimate expected returns from historical returns using some law of large numbers? If I use hourly returns instead of daily returns to increase the size of my dataset, can I get a more accurate estimate?}\index{Returns!Means from Historical Data}
-  	\item[A:] You can't hope to increase the accuracy of your historical estimates from historical data. Say that the returns of a stock are normally distributed, have expected annualized returns $\alpha$ and annualized volatility equal to $\sigma$. If you split one year in $n$ intervals (252 for daily returns; 1640 for hourly returns; 9800 for 10-minute returns), then the expected return in one period is $\alpha/n$ and the volatility is $\sigma/\sqrt{n}$ (as we have seen from the previous question about volatility scaling). When you take the average of the $n$ returns, the expected value of the per-period return is $\alpha/n$; the standard error of the estimate is equal to the standard error of the return around the mean (i.e., $\sigma/\sqrt{n}$) divided by the square root of the number of observations, as you may recall from introductory statistics. Hence the estimation error is 
-  	$$(\sigma/\sqrt{n})/\sqrt{n}=\sigma/n$$
-  	So our 95\% confidence interval for the expected return is
-  	$$\frac{\alpha}{n}  \pm 1.96\frac{\sigma}{n}=\frac{1}{n}(\alpha \pm 1.96\sigma)$$
-  	The greater the value of $n$, the smaller the value, as expected. But the relative size of the error doesn't depend on $n$! The signal-to-noise ratio, defined as the ratio of the expected value of the estimate to its standard error, is $\alpha/\sigma$; and it is reasonable to expect $\alpha$ to be much smaller than $\sigma$. Even if we have a very large number of observations, the accuracy does not improve. The problem is that, as we increase the number of observations $n$, we have to estimate a fainter signal: not $\alpha$, but $\alpha/n$.
-  	%
-   	\item[Q:] \emph{Your model predicts a volatility that is 50\% my current realized volatility. But I have been given by my hedge fund a risk budget based on predicted volatility. It is very difficult for me to make money!}
- 	\item[A:] Usually this is occurring in the aftermath of a large volatility event: think September 2008, November 2016, or March 2020. Volatility models still rely on recent history; and if history shows a big spike in returns, it takes at least three to six months for a model suited for fundamental investors to return to normal levels. If the underestimation occurs in ``normal'' times, then there could be issues with the model specification.
- 	\item[Q:] \emph{Your model predicts the wrong market beta.}\index{Beta!To the Market}
- 	\item[A:] There could be several reasons for this. First, the predicted beta might not be to your regional benchmark, but to a custom benchmark based on the estimation universe of the risk model. Sometimes this is not made sufficiently clear. My preference is to enable to PM with her favorite benchmark, provided that it satisfies a few requirements: it has to be sufficiently broad and representative of the market; and it has to be sufficiently liquid, via an ETF or a future, or both. 
- 	Secondly, the beta is estimated with respect to a risk model, which in turn may not be adequate for the purpose. For example, using a global model (i.e., representing all tradable world assets) to estimate the beta of a European portfolio to the STOXX50 is not advisable. Better choose a European model.
- 	\item[Q:] \emph{Your model predicts a beta that is different from the Bloomberg beta.}\index{Beta!Historical vs. Predicted}
- 	\item[A:] The Bloomberg beta (\emph{BETA $\langle GO\rangle$}) is a historical beta. It is estimated by performing a linear univariate regression of an asset returns against the benchmark returns. All the observations are equal weighted. The model beta is estimated based on the model's factor covariance matrix and is a \emph{predicted beta}. The factor covariance matrix and the idiosyncratic volatilities are estimated using more sophisticated methods than equal weighting. The historical beta is a less accurate measure of forward-looking sensitivity for several reasons. First, while the risk model is also based on historical data, it weights past observations using a weighting scheme that discounts observations further in the past, and is optimal for the forecast horizon of interest (e.g.) two months out. Historical betas are equal-weighted, with no horizon optimization. Second, both factor and idio volatilities are estimated separately, with different weighting schemes. Third, modelers apply several advanced adjustments for the estimates that capture time-series dependencies and changes in volatility regimes. Taken together, these methods make a difference.	
- 	%TODO: zero idio vol
- 	\item[Q:] \emph{In Section \ref{sec:measuringrisk} (Table \ref{tab:portfoliocomparison}) you say that the idiosyncratic volatility of the benchmark is essentially zero. But why?}
- 	\item[A:] Let us consider the easy part first: the beta of the benchmark is by definition, one, because the beta is computed with respect to the benchmark itself. Now, for the idiosyncratic volatility. The sum of the weights of the constituents is one. By Pythagoras's Theorem (again, in Section \ref{sec:measuringrisk}), the squared volatility of the portfolio is the sum of the squared volatilities of its constituents:
- 	\begin{align*}
-\text{\emph{(weight stock 1)}}^2\times \text{\emph{(idio vol stock 1)}}^2 +\ldots + 
-\text{\emph{(weight stock n)}}^2\times \text{\emph{(idio vol stock n)}}^2
- 	\end{align*}
- 	Now, take the largest idiosyncratic volatility among the constituents, and denote it $\sigma_{\max}$. The sum above is smaller than
- 	\begin{align*}
-[ \text{\emph{(weight stock 1)}}^2  +\ldots + 
-\text{\emph{(weight stock n)}}^2 ] \sigma_{\max}^2
- 	\end{align*}
-If sum of the weights is one, then the sum of the squared weights is much smaller than one. For example, if the weights are all equal to $1/n$, then the idiosyncratic variance is equal to $(1/n^2+\ldots +1/n^2) \sigma_{\max}^2= \sigma_{\max}^2/n$. The idiosyncratic volatility is   is $\sigma_{\max}/\sqrt{n}$. Since $n$ is usually at least equal to 50, and can be as large as several thousands, then the idiosyncratic vol is small. In practice, on one side the weights are not all identical, and this makes diversification worse; but on the other, stocks with the largest weights are the large-caps companies, with lower idiosyncratic risk, and therefore their contribution to the sum is damped.
- 	\item[Q:] \emph{I know linear algebra and statistics and want to learn more about the details of the estimation process. Can you recommend a reference?}
- 	\item[A:] The short survey paper  \citep{connor2010a} (also available online) is a good starting point. The book by the same authors  \citep{connor2010} is suitable for self-study and as a reference. The collections \citep{jurczenko2015, litterman2003} are also useful.  
+	\item \emph{Membership loadings}\index{Loadings!Membership}. These are yes/no flags: the loading is one if the stock belongs to a group, zero otherwise. The simplest group is the whole market. Every stock has a loading of one on the \emph{country} factor\index{Factor!Country}, also called the \emph{intercept} factor (Section \ref{se:characteristic models}). Industries work the same way: a bank has a loading of one on ``Banks'' and zero on every other industry factor.
+	\item \emph{Style loadings}\index{Loadings!Style}. These measure how much of a characteristic a stock has relative to other stocks: how large the company is, how cheap, how volatile, how sensitive to the market.
 \end{itemize}
-\section{\starsection The Machinery of Risk Models}\label{se:characteristic models}
-As we mentioned, the distinctive feature of characteristic models is that they use stock features (or characteristics) as primitives. Characteristics are numerical values: each stock, at each date, and for each characteristic type (the ``factor''), has one specific value. For each date, each factor has an associated return. For example, consider the market beta of a stock as its characteristic. The associated factor is the ``market'', proxied by a weighted portfolio of the traded stocks; and the market return is just the return of that portfolio. For the size factor, the characteristic is the order of magnitude of the market capitalization (e.g., the logarithm of the market cap) of a stock; and so on. Characteristics are intuitive; factor models less so. The goal of this section is to give an intuitive explanation of how factor models are constructed and estimated. 
+Each raw characteristic has its own unit. Market capitalization is in dollars, book-to-price is a ratio, a historical beta is a regression slope. You cannot compare a book-to-price of 0.9 to a market capitalization of \$8 billion. Model builders therefore \emph{standardize} style loadings by \emph{z-scoring}\index{Z-scoring} them: from the average and standard deviation of the raw characteristic across a reference set of stocks,
+\begin{align*}
+\text{\emph{(z-scored loading of a stock)}}=\frac{\text{\emph{(raw characteristic of the stock)}} - \text{\emph{(average over all stocks)}}}{\text{\emph{(standard deviation over all stocks)}}}
+\end{align*}
+The z-scored loading is a pure number. A stock with a value loading of zero is as cheap as the average stock. A stock with a value loading of $+1$ is cheaper than the average by one standard deviation; if the characteristic is approximately normally distributed, that puts the stock among the cheapest 16\% (see Table \ref{tab:normalprobabilities}). A loading of $-2$ belongs to one of the most expensive stocks. Before z-scoring, model builders fill in missing values and cap extreme ones, so that a single company with a strange balance sheet does not distort the other loadings. We return to z-scoring, for the beta factor, in Chapter \ref{ch:factordetails}.
+
+I will use one small example throughout the chapter: ten stocks and three factors. It is small enough that you can redo every calculation in a spreadsheet, and I encourage you to. The example comes in episodes; each one uses the numbers of the previous ones.
+
+\begin{examplenev}{Ten stocks, episode 1: from characteristics to loadings}
+Our market has ten stocks, named A to J and sorted from smallest to largest. For each one we know the market capitalization and the book-to-price ratio (B/P). The model has three factors: Country, Size and Value.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Raw characteristics} & \multicolumn{3}{c}{Loadings}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Stock & Mkt.\ cap (\$B) & $\log_{10}$ cap & B/P & Country & Size & Value\\
+\midrule
+A &   7.9 & 0.9 & 0.9 & 1 & $-1.5$ & $1.5$ \\
+B &  12.6 & 1.1 & 0.4 & 1 & $-1.0$ & $-1.0$ \\
+C &  12.6 & 1.1 & 0.8 & 1 & $-1.0$ & $1.0$ \\
+D &  20.0 & 1.3 & 0.6 & 1 & $-0.5$ & $0.0$ \\
+E &  31.6 & 1.5 & 0.7 & 1 & $0.0$ & $0.5$ \\
+F &  31.6 & 1.5 & 0.3 & 1 & $0.0$ & $-1.5$ \\
+G &  50.1 & 1.7 & 0.6 & 1 & $0.5$ & $0.0$ \\
+H &  79.4 & 1.9 & 0.8 & 1 & $1.0$ & $1.0$ \\
+I &  79.4 & 1.9 & 0.4 & 1 & $1.0$ & $-1.0$ \\
+J & 125.9 & 2.1 & 0.5 & 1 & $1.5$ & $-0.5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The Country loading is one for every stock. For Size, the raw characteristic is the order of magnitude of the market capitalization: its logarithm in base ten. Its average over the ten stocks is 1.5 and its standard deviation is 0.4.\footnote{I use the sample standard deviation, which divides the sum of squared deviations by nine rather than ten.} Stock A has a Size loading of $(0.9-1.5)/0.4=-1.5$. For Value, the raw characteristic is the book-to-price ratio. Its average is 0.6 and its standard deviation is 0.2, so stock A has a Value loading of $(0.9-0.6)/0.2=1.5$. Stock A is small and cheap. Stock J is large and slightly expensive.
+\end{examplenev}
+
+\subsection{From the Loadings of Stocks to the Exposures of a Portfolio}
+A loading belongs to a stock. An \emph{exposure}\index{Exposure}\index{Factor!Exposure} belongs to a portfolio. To find your portfolio's exposure to a factor, multiply each position's net market value by the stock's loading on that factor and sum:
+\begin{align*}
+\text{\emph{(exposure to a factor)}} = & \; \NMV_1 \times \text{\emph{(loading of stock 1)}}+ \ldots +\NMV_n \times \text{\emph{(loading of stock $n$)}}
+\end{align*}
+This is the dollar beta of Chapter \ref{ch:risktour}, computed for each factor. An exposure is a dollar amount, and it can be negative. Since every stock has a loading of one on the country factor, the country exposure is the sum of the position values, the net market value of the portfolio. A portfolio with no country exposure is dollar-neutral.
+
+\begin{examplenev}{Ten stocks, episode 2: the exposures of a portfolio}
+You run a small long--short book in our ten stocks. You like A, C, D, E and H, and you do not like B, F, G and I. You have no opinion on J. The positions are below, in millions of dollars. The last two columns multiply each position by the Size and Value loadings of episode 1.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Stock & NMV (\$M) & Size loading & Value loading & NMV $\times$ Size & NMV $\times$ Value\\
+\midrule
+A & $10$  & $-1.5$ & $1.5$  & $-15.0$ & $15.0$ \\
+B & $-10$ & $-1.0$ & $-1.0$ & $10.0$  & $10.0$ \\
+C & $15$  & $-1.0$ & $1.0$  & $-15.0$ & $15.0$ \\
+D & $5$   & $-0.5$ & $0.0$  & $-2.5$  & $0.0$ \\
+E & $10$  & $0.0$  & $0.5$  & $0.0$   & $5.0$ \\
+F & $-15$ & $0.0$  & $-1.5$ & $0.0$   & $22.5$ \\
+G & $-5$  & $0.5$  & $0.0$  & $-2.5$  & $0.0$ \\
+H & $10$  & $1.0$  & $1.0$  & $10.0$  & $10.0$ \\
+I & $-10$ & $1.0$  & $-1.0$ & $-10.0$ & $10.0$ \\
+J & $0$   & $1.5$  & $-0.5$ & $0.0$   & $0.0$ \\
+\midrule
+Total & $10$ & & & $-25.0$ & $87.5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The gross market value of the book is \$90M. Its exposures are \$10M to Country (the net market value), $-\$25$M to Size, and \$87.5M to Value. You did not set out to make a bet on cheap stocks. But the stocks you like are cheap and the ones you dislike are expensive, and your Value exposure is almost as large as your whole book.
+\end{examplenev}
+
+\subsection{Performance Attribution}
+Multiply Equation (\ref{eq:alphabeta2}) by the net market value of each position and add up across positions. Because the factor returns are common to all stocks, each factor return multiplies the corresponding exposure. This gives the multi-factor version of Equation (\ref{eq:simpleperformanceattribution}):\index{Performance Attribution}
+\begin{align}\label{eq:multifactorattribution}
+  \emph{(today's excess PnL)} =& \; \emph{(exposure to factor 1)} \times \emph{(today's return of factor 1)} + \ldots \notag \\
+                                &+ \emph{(exposure to factor $m$)} \times \emph{(today's return of factor $m$)}\\
+                                &+ \emph{(today's idiosyncratic PnL)} \notag
+\end{align}
+As in Chapter \ref{ch:risktour}, the exposures are those of the positions held at the beginning of the day. Each term of the sum is the PnL of a factor. The last term sums each position's net market value times the stock's idiosyncratic return. We will use this decomposition, with real portfolios and more factors, in Chapters \ref{ch:managingfactorrisk} and \ref{ch:performance}.
+
+\begin{examplenev}{Ten stocks, episode 3: where did the PnL come from?}
+Here is one day of excess returns for the ten stocks. On that day, the returns of the three factors were $+0.55\%$ for Country, $-0.10\%$ for Size and $+0.20\%$ for Value. (Take these three numbers as given. Episode 5 shows where they come from.)
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Stock & NMV (\$M) & Return (\%) & Factor part (\%) & Idio return (\%) & Idio PnL (\$K)\\
+\midrule
+A & $10$  & $0.50$  & $1.00$ & $-0.50$ & $-50.0$ \\
+B & $-10$ & $0.50$  & $0.45$ & $0.05$  & $-5.0$ \\
+C & $15$  & $1.60$  & $0.85$ & $0.75$  & $112.5$ \\
+D & $5$   & $0.90$  & $0.60$ & $0.30$  & $15.0$ \\
+E & $10$  & $0.00$  & $0.65$ & $-0.65$ & $-65.0$ \\
+F & $-15$ & $-1.00$ & $0.25$ & $-1.25$ & $187.5$ \\
+G & $-5$  & $1.30$  & $0.50$ & $0.80$  & $-40.0$ \\
+H & $10$  & $0.50$  & $0.65$ & $-0.15$ & $-15.0$ \\
+I & $-10$ & $2.30$  & $0.25$ & $2.05$  & $-205.0$ \\
+J & $0$   & $-1.10$ & $0.30$ & $-1.40$ & $0.0$ \\
+\midrule
+Total & & & & & $-65.0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The factor part of a stock's return is the sum of its loadings times the factor returns. For stock A it is $1\times 0.55\% + (-1.5)\times(-0.10\%) + 1.5\times 0.20\% = 1.00\%$. The idiosyncratic return is the rest: $0.50\%-1.00\%=-0.50\%$.
+
+Your total PnL for the day is the sum of net market value times return over the positions: \$190K. Using the exposures of episode 2, the factor PnLs are
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Factor & Exposure (\$M) & Factor return (\%) & PnL (\$K)\\
+\midrule
+Country & $10.0$  & $0.55$  & $55.0$ \\
+Size    & $-25.0$ & $-0.10$ & $25.0$ \\
+Value   & $87.5$  & $0.20$  & $175.0$ \\
+\midrule
+All factors & & & $255.0$\\
+Idiosyncratic & & & $-65.0$\\
+\midrule
+Total & & & $190.0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+You made \$190K. Your stock picks \emph{lost} \$65K. The day was saved by a bet you did not know you had: cheap stocks did well, and that alone was worth \$175K.
+\end{examplenev}
+
+\begin{insightenv}{\label{ins:factorpnl}A good day is not always a good day for your ideas.}
+Total PnL measures what the book made; idiosyncratic PnL measures what your stock-specific views made. They can have opposite signs, and often do when factor exposures are large. Read the attribution before you congratulate or blame yourself.
+\end{insightenv}
+
+\subsection{Risk}
+How much can the PnL of the portfolio fluctuate? In Chapter \ref{ch:risktour} we had two sources of risk, the market and the residuals, and we combined them with Pythagoras's theorem\index{Pythagoras's Theorem}, because they were uncorrelated. Here too, factor PnL and idiosyncratic PnL are uncorrelated, so
+\begin{align*}
+\text{\emph{(portfolio variance)}} = \text{\emph{(factor variance)}} + \text{\emph{(idio variance)}}
+\end{align*}
+The share of the second term in the total is the \emph{percentage idio variance}\index{Percentage Idio Variance} of the portfolio (Section \ref{ssc:factorrisklimit}).
+
+Among the factors themselves, Pythagoras's theorem does not hold. Factor returns are correlated (Figure \ref{fig:allfactor_correlation} in the next chapter), so a risk model supplies a \emph{factor covariance matrix}\index{Factor!Covariance Matrix} containing each factor's volatility and every pairwise correlation. When two factors are correlated, the variance of their combined PnL includes an extra term that depends on their correlation, as we saw for the correlated residuals of BAC and KO in Section \ref{sec:measuringrisk}. Procedure \ref{proc:multifactorvol} gives the steps.\footnote{In formulas: let $\bb$ be the vector of the exposures, $\bOmega_f$ the covariance matrix of the factor returns, $\NMV_i$ the net market value of stock $i$ and $\sigma_i$ the volatility of its idiosyncratic return. The portfolio variance is $\bb\transpose \bOmega_f \bb + \sum_i \NMV_i^2\sigma_i^2$. See Section \ref{sec:multifactorappendix}.}
+
+\begin{examplenev}{Ten stocks, episode 4: the risk of the portfolio}
+In the risk model, the daily volatilities of the factors are 1.0\% for Country, 0.3\% for Size and 0.4\% for Value. The correlations are zero between Country and Size, $-0.25$ between Country and Value, and $+0.5$ between Size and Value. The daily idiosyncratic volatilities are 2\% for stocks A, B and C; 1.5\% for D, E, F and G; and 1\% for H, I and J.
+
+\emph{Step 1.} The dollar volatilities of the three factors, taken alone, are $\$10\text{M}\times 1.0\%=\$100$K for Country, $-\$25\text{M}\times 0.3\%=-\$75$K for Size, and $\$87.5\text{M}\times 0.4\%=\$350$K for Value.
+
+\emph{Step 2.} The sum of the squares is $100^2+75^2+350^2=138{,}125$ (in thousands of dollars, squared).
+
+\emph{Step 3.} Country and Size are uncorrelated and add nothing. Country and Value add $2\times 100\times 350\times(-0.25)=-17{,}500$. Size and Value add $2\times (-75)\times 350\times 0.5=-26{,}250$. The factor variance is $138{,}125-17{,}500-26{,}250=94{,}375$, and the factor volatility is \$307.2K. Had we ignored the correlations, we would have said \$371.7K.
+
+\emph{Step 4.} Net market value times idiosyncratic volatility is \$200K for A and for B, \$300K for C, \$75K for D, \$150K for E, \$225K for F, \$75K for G, \$100K for H and for I, and zero for J. The sum of the squares is $274{,}375$: the idiosyncratic volatility is \$523.8K.
+
+\emph{Step 5.} The total variance is $94{,}375+274{,}375=368{,}750$. The daily volatility of the book is \$607.2K, and the percentage idio variance is $274{,}375/368{,}750=74.4\%$.
+
+One quarter of the variance of your book comes from factors, and nearly all of that from the Value bet of episode 2.
+\end{examplenev}
+
+\begin{procedureenv}{\label{proc:multifactorvol}Compute the daily dollar volatility of a portfolio with a multi-factor model}
+\begin{enumerate}
+    \item For each factor, multiply the exposure by the daily volatility of the factor. Keep the sign of the exposure. This is the dollar volatility of the factor taken alone.
+    \item Square these numbers and add them up.
+    \item For each distinct pair of factors, multiply their two dollar volatilities by the correlation between the two factors, and multiply by two. Add all these terms to the sum of step 2. The result is the factor variance, and its square root is the factor dollar volatility.
+    \item For each stock, multiply the net market value by the daily idiosyncratic volatility of the stock. Square these numbers and add them up. The result is the idio variance, and its square root is the idiosyncratic dollar volatility.
+    \item Add factor variance and idio variance. The square root is the total daily dollar volatility. The idio variance divided by this sum is the percentage idio variance.
+\end{enumerate}
+\end{procedureenv}
+
+Figure \ref{fig:factorangle} illustrates step 3 for the Size and Value exposures of the example. Think of the correlation as an angle. Two uncorrelated sources of risk are at a right angle, and we are back to the triangle of Figure \ref{fig:variance_triangle}. Two sources that offset each other form a narrower angle, and their sum is shorter. In the example, you are short Size and long Value, and the two factors are positively correlated: the two exposures partly hedge each other.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  risk vector/.style={-{Latex[length=2.6mm,width=1.8mm]}, line width=1.2pt},
+  risk label/.style={font=\small, text=black!75}]
+% One centimeter is $50K of daily volatility. Value: 350 -> 7 cm along the x axis.
+% Size: 75 -> 1.5 cm at 120 degrees, because the two contributions have correlation -0.5.
+\coordinate (O) at (0,0);
+\coordinate (V) at (7,0);
+\coordinate (S) at ({7+1.5*cos(120)},{1.5*sin(120)});
+\draw[risk vector, draw=apmDiagramAccent] (O) -- (V);
+\draw[risk vector, draw=apmDiagramAccent] (V) -- (S);
+\draw[risk vector, draw=red!75!black] (O) -- (S);
+\draw[draw=black!45, line width=.6pt] (6.45,0) arc[start angle=180, end angle=120, radius=0.55];
+\node[risk label, anchor=north] at (3.5,-0.12) {Value alone: \$350K};
+\node[risk label, anchor=west] at (7.0,0.85) {Size alone: \$75K};
+\node[risk label, anchor=south east, text=red!75!black] at (3.0,0.75) {Size and Value together: \$319.2K};
+\node[risk label, anchor=east] at (6.3,0.2) {$60^\circ$};
+\end{tikzpicture}
+\caption{Combining two correlated sources of risk. The lengths of the two blue arrows are the dollar volatilities of the Value and Size exposures of episode 4. The correlation between the two contributions is $-0.5$ (a positive correlation between the factors, and exposures of opposite sign), so that the second arrow forms an angle of $60^\circ$ with the first, instead of a right angle. The red arrow is the volatility of the two together: $\sqrt{350^2+75^2-26{,}250}=\$319.2$K, less than Value alone.}
+\label{fig:factorangle}
+\end{figure}
+
+\subsection{Predicted Beta}
+The same model inputs also give the \emph{predicted beta}\index{Beta!Predicted} of a stock or portfolio to a benchmark. In Chapter \ref{ch:risktour} beta was the slope of a regression on past returns. A multi-factor model gives you a beta without running that regression. The benchmark is a portfolio, so it has factor exposures like any other. Predicted beta measures how much your portfolio's factor PnL moves with the benchmark's factor PnL:
+\begin{align*}
+\text{\emph{(predicted beta)}} = \frac{\text{\emph{(covariance between the factor returns of portfolio and benchmark)}}}{\text{\emph{(factor variance of the benchmark)}}}
+\end{align*}
+The formula holds for a benchmark with low idiosyncratic volatility, such as a broad index (Section \ref{sec:riskfaq}). The general formula, for a benchmark that carries idiosyncratic risk of its own, is a good exercise; you can check your answer in Section \ref{ssc:mf-betas} of the appendix. Do not confuse the predicted beta with the loading on the Beta factor in Chapter \ref{ch:factordetails}. The loading is a characteristic of the stock, and an input to the model. The predicted beta is an output: it uses all the loadings of the stock and the whole factor covariance matrix.
+\section{The Machinery of Risk Models}\label{se:characteristic models}
+As we mentioned, the distinctive feature of characteristic models is that they use stock features (or characteristics) as primitives. Characteristics are numerical values: each stock, at each date, and for each characteristic type (the ``factor''), has one specific value. For each date, each factor has an associated return. For example, give every stock the same characteristic, equal to one. The associated factor is the country, or intercept, factor; and its return is close to the average return of the stocks on that day. Now consider the historical market beta of a stock as its characteristic. The associated factor is the beta factor, and its return is \emph{not} the return of the market: it is the return of a portfolio that is long high-beta stocks and short low-beta stocks. For the size factor, the characteristic is the order of magnitude of the market capitalization (e.g., the logarithm of the market cap) of a stock; and so on. Characteristics are intuitive; factor models less so. The goal of this section is to give an intuitive explanation of how factor models are constructed and estimated.
 
 Perhaps the easiest way to think about a factor model is as a \emph{superposition} of effects on the stocks. A wave breaking on the shore does not have a perfect, sinusoidal shape. It is made of a large wave, and then of a few smaller waves riding on it, and then many  ripples on top of the smaller waves. These effects \emph{sum up}. Similarly, stock returns are the effect of a large shock (the market), then a few smaller ones (sectors, the larger style factors), then a few even smaller ones. And then there are shocks that are specific to each stock only, and that need to be estimated separately. Like waves, many of these movements have similar amplitude over time. In technical terms, we say that their volatility is persistent. This is a blessing, because it allows us to estimate future volatilities from past ones. In some cases, however, the volatility of a factor is not very persistent: in the case of the short interest, hedge fund holdings or of momentum, the factors experience large returns; you can think of these large returns as the tsunami that will wreak havoc on your portfolio, if you are not prepared for it. We will cover them in detail in the next chapter.
 %***
+
+\subsection{The Regression, Turned on Its Side}
+In Chapter \ref{ch:risktour} we took one stock and many days. Each day gave us one point: the return of the market on the horizontal axis, the return of the stock on the vertical one. We knew the factor return, and the slope of the line through the points was the beta of the stock. A fundamental model turns this picture on its side (Figure \ref{fig:crosssection}). We take \emph{one day and many stocks}. Each stock gives us one point: its loading on the horizontal axis, its return on that day on the vertical one. We know the loadings, and the slope of the line through the points is the return of the factor on that day. This is a \emph{cross-sectional regression}\index{Regression!Cross-sectional}. With several factors we have several loadings for each stock and one slope for each factor, as in a regression with several explanatory variables. Repeating the regression each day produces a return history for every factor.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  grid cell/.style={draw=black!35, line width=.4pt, minimum width=8mm, minimum height=6mm, inner sep=0pt, font=\scriptsize},
+  side label/.style={font=\small, text=black!75, align=center}]
+\foreach \row in {1,...,5} {
+  \foreach \col in {1,...,6} {
+    \node[grid cell, fill=white] at ({0.8*\col},{-0.6*\row}) {};
+    \node[grid cell, fill=white] at ({8.2+0.8*\col},{-0.6*\row}) {};
+  }
+}
+\foreach \row in {1,...,5} {
+  \node[grid cell, fill=apmDiagramProcess] at (2.4,{-0.6*\row}) {};
+}
+\foreach \col in {1,...,6} {
+  \node[grid cell, fill=apmDiagramBranch] at ({8.2+0.8*\col},-2.4) {};
+}
+\node[side label, rotate=90] at (-0.05,-1.8) {days};
+\node[side label] at (2.8,0.15) {stocks};
+\node[side label, rotate=90] at (8.15,-1.8) {days};
+\node[side label] at (11.0,0.15) {stocks};
+\node[side label, text width=6.4cm, anchor=north] at (2.8,-3.5) {\textbf{Time-series regression}\\one stock, many days\\known: the factor returns\\estimated: the beta of the stock};
+\node[side label, text width=6.4cm, anchor=north] at (11.0,-3.5) {\textbf{Cross-sectional regression}\\one day, many stocks\\known: the loadings of the stocks\\estimated: the factor returns of the day};
+\end{tikzpicture}
+\caption{Two regressions on the same table of returns, with one row for each day and one column for each stock. The time-series regression of Chapter \ref{ch:risktour} uses a column. The cross-sectional regression of a fundamental model uses a row.}
+\label{fig:crosssection}
+\end{figure}
 
 \begin{figure}[!htbp]
 \centering
@@ -156,20 +345,20 @@ Perhaps the easiest way to think about a factor model is as a \emph{superpositio
   {Stock returns\\$\mathbf{r}$};
 \node[apm process, text width=5.6cm, minimum height=12mm] (regression) at (0,-3.28)
   {\textbf{Cross-sectional regression}\\[2pt]
-   $\mathbf{r}=\mathbf{B}\mathbf{f}+\boldsymbol{\epsilon}$};
+   $\mathbf{r}=\mathbf{B}\mathbf{f}+\boldsymbol{\alpha}+\boldsymbol{\epsilon}$};
 \node[apm outcome, text width=3.55cm, minimum height=12mm] (portfolios) at (6.4,-3.28)
   {Factor-mimicking\\portfolios};
 
 \node[apm data, text width=4.85cm, minimum height=12mm] (factor) at (-3.3,-4.92)
   {Factor returns\\$\mathbf{f}$};
 \node[apm data, text width=4.85cm, minimum height=12mm] (residual) at (3.3,-4.92)
-  {Idiosyncratic returns\\$\boldsymbol{\epsilon}$};
+  {Idiosyncratic returns\\$\boldsymbol{\alpha}+\boldsymbol{\epsilon}$};
 \node[apm process, text width=5.4cm, minimum height=12mm] (covariance) at (-3.3,-6.56)
-  {Estimate factor covariances\\$\{\mathbf{f}_t\}\longrightarrow\boldsymbol{\Omega}$};
+  {Estimate factor covariances\\$\{\mathbf{f}_t\}\longrightarrow\boldsymbol{\Omega}_f$};
 \node[apm process, text width=5.4cm, minimum height=12mm] (volatility) at (3.3,-6.56)
-  {Estimate residual volatilities\\$\{\boldsymbol{\epsilon}_t\}\longrightarrow\boldsymbol{\sigma}$};
+  {Estimate idiosyncratic volatilities\\$\{\boldsymbol{\epsilon}_t\}\longrightarrow\boldsymbol{\sigma}$};
 \node[apm outcome, text width=5.6cm, minimum height=12mm] (model) at (0,-8.2)
-  {\textbf{Risk model}\\[2pt]$(\mathbf{B},\boldsymbol{\Omega},\boldsymbol{\sigma})$};
+  {\textbf{Risk model}\\[2pt]$(\mathbf{B},\boldsymbol{\Omega}_f,\boldsymbol{\sigma})$};
 
 \draw[apm connector] (prep.south) -- (0,-.75) coordinate (split);
 \draw[apm arrow] (split) -| (loadings.north);
@@ -187,38 +376,409 @@ Perhaps the easiest way to think about a factor model is as a \emph{superpositio
 % Carry the original stock characteristics through to the risk model.
 \draw[apm arrow] (loadings.west) -- ([xshift=-12mm]loadings.west) |- (model.west);
 \end{apmflowchart}
-\caption{Daily construction of a fundamental equity risk model. The regression uses the stock characteristics known at the start of the return period. The history of factor returns gives the factor covariance matrix. Each stock's residual-return history gives its idiosyncratic volatility.}
+\caption{Daily construction of a fundamental equity risk model. The regression uses the stock characteristics known at the start of the return period. What the factors do not explain is the idiosyncratic return of each stock: its alpha plus its zero-mean residual, as in Equation (\ref{eq:alphabeta2}). The history of factor returns gives the factor covariance matrix. Each stock's idiosyncratic-return history gives its idiosyncratic volatility.}
 \label{fig:riskmodelprocess}
 \end{figure}
 
 There are many steps in the generation of a fundamental risk model. The major tasks involved are:
 \begin{enumerate}
-	\item On each date, in advance of market open, an up-to-date list of characteristics of the stocks are received from data vendors, checked for data integrity, and preprocessed; for example, certain loadings are scaled and centered, so that average of the loadings over a certain investment universe is zero, and their standard deviation is one. These characteristics are arranged into a \emph{loadings matrix} \index{Loadings Matrix} $\bB$ with a number of rows equal to the number of assets, and a number of columns equal to the number of characteristics.
-	\item Factor returns and idiosyncratic returns for the previous day are estimated using a cross-sectional linear regression. This means that the stock returns are the dependent variable (the ``$y$'' in a regression equation) and the matrix of stock characteristics are the independent variables.    The estimates -- the regression coefficients -- are the factor returns\index{Factor!Returns}; the list of factor returns is more or less universally denoted by $\bff$. The residuals of the regression are the idiosyncratic returns (or residual returns) of the stock; and the vector of residuals, like the symbol for residuals in undergraduate regression courses, this is denoted by the symbol $\epsilon$.   
-	\item Once the latest factor and idiosyncratic returns are estimated, we enrich the existing time series of these returns and, using the entire time series, estimate the factor covariance matrix and the individual idiosyncratic volatilities.
+	\item On each date, in advance of market open, an up-to-date list of stock characteristics is received from data vendors, checked for data integrity, and preprocessed; for example, certain loadings are scaled and centered, so that the average loading over a given investment universe is zero, and the standard deviation is one. These are the characteristics known \emph{before} the trading day begins. They are arranged into a \emph{loadings matrix} \index{Loadings Matrix} $\bB$ with a number of rows equal to the number of assets, and a number of columns equal to the number of characteristics. Multiplying this matrix by the list of factor returns is shorthand for what we did in episode 3: for each stock, multiply each loading by the return of its factor, and add up.
+	\item After the market closes, factor returns and idiosyncratic returns for that day are estimated using a cross-sectional linear regression. The loadings are those of step 1, known before the day began; the returns of a day are never explained with characteristics that became available only afterwards. This means that the stock returns are the dependent variable (the ``$y$'' in a regression equation) and the stock characteristics are the independent variables.    The estimates -- the regression coefficients -- are the factor returns\index{Factor!Returns}; the list of factor returns is more or less universally denoted by $\bff$. The residuals of the regression are the idiosyncratic returns (or residual returns) of the stock; and the vector of residuals, as in undergraduate regression courses, is denoted by $\bepsilon$. Because the risk model does not know your alphas, it cannot subtract them before the regression: each stock's alpha stays in its residual, which therefore estimates the whole idiosyncratic return, alpha plus $\epsilon$. Over a single day the difference is small, because daily alpha is tiny compared to daily volatility (Insight \ref{ins:volatilityscale}).
+	\item Once the latest factor and idiosyncratic returns are estimated, we enrich the existing time series of these returns and, using the entire time series, estimate the factor covariance matrix, denoted by $\bOmega_f$, and the individual idiosyncratic volatilities, whose list is denoted by $\bsigma$.
 \end{enumerate}
-As a byproduct of the second step, the estimation procedure also generates portfolios, one for each factor. These portfolios have returns equal to the factor returns; hence the term \emph{factor-mimicking portfolios} (FMPs) \index{Factor-Mimicking Portfolios}\index{FMP|see {Factor-Mimicking Portfolios}}. They play an important role for performance attribution and hedging. The process is exemplified in Figure \ref{fig:riskmodelprocess}.
+As a byproduct of the second step, the estimation procedure also generates portfolios, one for each factor. These portfolios have returns equal to the estimated factor returns; hence the term \emph{factor-mimicking portfolios} (FMPs) \index{Factor-Mimicking Portfolios}\index{FMP|see {Factor-Mimicking Portfolios}}. They play an important role for performance attribution and hedging. The process is exemplified in Figure \ref{fig:riskmodelprocess}.
 %
- These steps are repeated every day. 
+ These steps are repeated every day.
+
+\subsection{Factor Returns Are Portfolio Returns}
+In least squares, each estimated coefficient is a weighted sum of the dependent variable, with weights that depend only on the explanatory variables. Here the dependent variable is the day's stock returns and the explanatory variables are the loadings, so each estimated factor return is a weighted sum of stock returns using weights known before the day begins. A weighted sum of stock returns is the return of a portfolio.
+
+By least squares, each factor's portfolio also has an exposure of one to its own factor and zero to every other factor in the model: a \emph{pure} bet on that factor. For this reason, an industry factor is not a sector ETF (Insight \ref{ins:industryfactors}): its portfolio holds stocks outside the industry too, long and short, in the amounts needed to cancel exposures to the other factors.
+
+\begin{examplenev}{Ten stocks, episode 5: one day of estimation}
+Regress the ten returns of episode 3 on the three columns of loadings of episode 1, by ordinary least squares. The estimated coefficients are $+0.55\%$ for Country, $-0.10\%$ for Size and $+0.20\%$ for Value: the factor returns that we took as given in episode 3. The residuals of the regression are the idiosyncratic returns in that table.
+
+The same regression gives the three factor-mimicking portfolios. To avoid decimals, the weights of the Size and Value portfolios below are multiplied by 24.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Stock & Return (\%) & Country weight & Size weight $\times 24$ & Value weight $\times 24$ \\
+\midrule
+A & $0.50$  & $0.1$ & $-3.0$ & $3.0$ \\
+B & $0.50$  & $0.1$ & $-4.0$ & $-4.0$ \\
+C & $1.60$  & $0.1$ & $-2.0$ & $2.0$ \\
+D & $0.90$  & $0.1$ & $-1.5$ & $-0.5$ \\
+E & $0.00$  & $0.1$ & $0.5$  & $1.5$ \\
+F & $-1.00$ & $0.1$ & $-1.5$ & $-4.5$ \\
+G & $1.30$  & $0.1$ & $1.5$  & $0.5$ \\
+H & $0.50$  & $0.1$ & $4.0$  & $4.0$ \\
+I & $2.30$  & $0.1$ & $2.0$  & $-2.0$ \\
+J & $-1.10$ & $0.1$ & $4.0$  & $0.0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The Country portfolio holds ten percent in each stock, and its return is the average return of the ten stocks, $5.5\%/10=0.55\%$. The Size portfolio is long the large stocks and short the small ones. Multiply its weights by the returns and add up: you get $-2.4\%$, and $-2.4\%/24=-0.10\%$. The Value portfolio gives $4.8\%/24=+0.20\%$.
+
+Now check the exposures. The weights of the Size portfolio add up to zero (no Country exposure). Multiplied by the Size loadings of episode 1, they add up to 24, which is an exposure of one after dividing by 24. Multiplied by the Value loadings, they add up to zero. The Value portfolio is not simply ``long cheap, short expensive'': it holds more of stock H, which is large and cheap, than of stock A, which is cheaper but small, so that its Size exposure is zero.
+\end{examplenev}
+
+\subsection{Universe, Weights, and Redundant Factors}
+Estimating the daily cross-sectional regression in practice requires specifying the stock universe, the regression weights, and how redundant factors are handled. The estimated factor returns depend on each choice.
+
+\emph{The stocks.} The regression is run on a reference set of stocks, the \emph{estimation universe}\index{Estimation Universe}: typically the liquid, investable stocks of the market that the model covers. This is the same set over which the loadings are z-scored. A stock outside the estimation universe still receives loadings and an idiosyncratic return, but it does not enter the regression that estimates the factor returns.
+
+\emph{The weights.} Episode 5 gave every stock equal weight; commercial models do not. The return of a small, volatile stock is a noisy measurement of the factor returns, and it would be unwise to let a thousand small stocks decide the return of the Value factor. Model builders therefore use a \emph{weighted} regression, in which each stock receives a weight that increases with its size or decreases with its idiosyncratic volatility; a common choice is the square root of the market capitalization. If we weight the ten stocks of our example by the inverse of their idiosyncratic variances (episode 4), the estimated factor returns of the day become $+0.62\%$, $-0.20\%$ and $-0.01\%$, instead of $+0.55\%$, $-0.10\%$ and $+0.20\%$. With thousands of stocks the estimates are much less sensitive than with ten; but two vendors that use the same loadings and different weights do not publish the same factor returns.
+
+\emph{Redundant factors.} Suppose we add industries to our example: stocks A to E are banks, and stocks F to J are consumer staples. Each stock has a loading of one on its industry and of zero on the other. Because the Country column equals the sum of the two industry columns, the regression cannot separate the three factors. On the day of episode 3, the banks returned 0.70\% on average, and the staples 0.40\%. With these three factors alone, a Country return of 0.55\% with industry returns of $+0.15\%$ and $-0.15\%$ fits the data; so does a Country return of zero with industry returns of 0.70\% and 0.40\%, or a Country return of 0.40\% with 0.30\% for banks and zero for staples. All three give the same factor part and the same idiosyncratic return to every stock. To publish one set of factor returns, the model builder has to add a rule: for example, that the industry returns average to zero, which selects the first of the three.
+
+The resulting factor returns are \emph{estimates}. A factor-mimicking portfolio is made of stocks, and stocks have idiosyncratic returns. The return of the portfolio is therefore the return of the factor plus some idiosyncratic noise. With the ten stocks and the idiosyncratic volatilities of episode 4, the noise in the Value portfolio has a volatility of 0.57\% a day, more than the 0.4\% of the factor itself: with ten stocks, we would mostly be measuring noise. With thousands of stocks the noise is much smaller, because it is spread over many small positions; but it is never zero. Chapter \ref{ch:managingfactorrisk} returns to this noise when we use these portfolios to hedge.
+
+\begin{insightenv}{\label{ins:modelblind}What a fundamental factor model can and cannot see.}
+A fundamental model uses only the characteristics included by its builders, and estimates volatilities and correlations from recent history. It fails in two ways.
+
+First, when stocks start moving together for a reason that is not among its factors (a new theme, a new regulation, a crowded trade), the common movement ends up in the idiosyncratic returns, which are then no longer uncorrelated. The model understates the risk of a portfolio concentrated in that theme. The remedies are a statistical model used as a second opinion, and custom factors (Section \ref{sec:customfactors}).
+
+Second, when factor volatilities and correlations change abruptly, the predicted risk lags behind. Stress scenarios (Section \ref{sec:scenarioanalysis}) and exposure limits that do not depend on predicted volatility (Section \ref{ssc:signlefactorexposures}) address this lag.
+\end{insightenv}
+
+\Needspace{12\baselineskip}
+\section{Are All Factors Created Equal?}\label{sec:rotations}
+The model builder chooses whether to z-score the loadings, which weights to use in the regression, and which rule to impose on the industries. Would another builder, starting from the same characteristics, end up with a different model? Your portfolio's predicted risk would be the same, while almost everything reported for the individual factors would change.
+
+\begin{examplenev}{Ten stocks, episode 6: the same model, written twice}
+A second vendor uses the same three characteristics for our ten stocks, but does not z-score them. In her model, the Size loading is the logarithm of market capitalization (0.9 for stock A), and the Value loading is the book-to-price ratio (0.9 for stock A). Call the model of the previous episodes Model I and hers Model II. Run the regression of episode 5 with her loadings, on the same returns. Then compute exposures and factor PnL as in episodes 2 and 3, and factor risk as in episode 4.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Model I (z-scored)} & \multicolumn{3}{c}{Model II (raw)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Country & Size & Value & Country & Size & Value\\
+\midrule
+Factor return (\%)            & $0.55$ & $-0.10$ & $0.20$  & $0.325$ & $-0.25$ & $1.00$ \\
+Exposure (\$M)                & $10.0$ & $-25.0$ & $87.5$  & $10.0$  & $5.0$   & $23.5$ \\
+Factor PnL (\$K)              & $55.0$ & $25.0$  & $175.0$ & $32.5$  & $-12.5$ & $235.0$ \\
+Dollar vol., taken alone (\$K) & $100.0$ & $-75.0$ & $350.0$ & $237.8$ & $37.5$ & $470.0$ \\
+\midrule
+Total factor PnL (\$K)        & \multicolumn{3}{c}{$255.0$} & \multicolumn{3}{c}{$255.0$} \\
+Idiosyncratic PnL (\$K)       & \multicolumn{3}{c}{$-65.0$} & \multicolumn{3}{c}{$-65.0$} \\
+Factor volatility (\$K)       & \multicolumn{3}{c}{$307.2$} & \multicolumn{3}{c}{$307.2$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+In Model II the exposures are the sums of net market value times raw characteristic: for Value, $10\times 0.9-10\times 0.4+\ldots=\$23.5$M. The factor PnLs are again exposure times factor return: $23.5\times 1.00\%=\$235$K for Value.
+
+The two models agree on every stock's factor part and idiosyncratic return, and therefore on the portfolio's total factor PnL, idiosyncratic PnL and factor risk. They disagree on every factor: your Size exposure is negative in one and positive in the other, Size made \$25K in one and lost \$12.5K in the other, and even the Country factor, whose loadings are identical in both, has a different return (0.55\% against 0.325\%).
+\end{examplenev}
+
+The two models of episode 6 are the same model, written in two different ways. Going from one to the other is called a \emph{rotation}\index{Rotation!Of a Factor Model}\index{Risk Model!Equivalent} of the model, by analogy with turning the axes of a map: the places stay where they are, and their coordinates change.\footnote{The word is used loosely. A rotation in the strict sense turns the axes without stretching them; here we allow any recombination of the factors that can be undone. Do not confuse it with the ``factor rotations'' of sell-side reports, which are large moves in the returns of some factors.} Replace each column of loadings with a combination of the model's columns from which the original columns can be recovered. The resulting model has
+\begin{itemize}
+	\item \emph{the same} factor part and idiosyncratic return for every stock; the same total factor PnL and idiosyncratic PnL for every portfolio; the same factor risk, idiosyncratic risk and total risk for every portfolio;
+	\item \emph{different} factor returns, factor volatilities and correlations, exposures, and PnL and risk attributed to each individual factor.
+\end{itemize}
+Z-scoring is a rotation, provided the model has a country factor. Subtracting the average from a column of loadings is the same as subtracting a multiple of the Country column, whose entries are all one; dividing by the standard deviation changes the unit of measure. Without a country factor, centering the loadings does change the model. The rule that we imposed on the industries in Section \ref{se:characteristic models} is a rotation too: it moves return between the country factor and the industry factors, and leaves their sum alone. Section \ref{ssc:rotationmath} gives the formulas.
+
+Figure \ref{fig:rotationpnl} adds a third way of writing the model. In Model III, Country and Size have the same z-scored loadings as in Model I. Only Value is different: it is the part of the Value loading that is not explained by the Size loading.\footnote{In our ten stocks, small companies tend to be cheap. Model III replaces the Value loading with the Value loading plus one third of the Size loading, which is uncorrelated with the Size loading.} The return of the Value factor is still 0.20\%. But the return of the \emph{Size} factor changes, from $-0.10\%$ to $-0.17\%$, even though nobody touched the Size loadings. Because a factor's return depends on which other factors are in the model, ``the return of Size'' has meaning only within a specified model.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=9pt, width=0.95\linewidth, height=6.4cm,
+  ymin=-100, ymax=290, ytick={-100,0,100,200},
+  ylabel={PnL (\$K)}, ylabel style={font=\small},
+  symbolic x coords={Country,Size,Value,All factors,Idiosyncratic},
+  xtick=data, x tick label style={font=\small}, y tick label style={font=\small},
+  enlarge x limits=0.14, axis lines*=left, ymajorgrids, grid style={black!12},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid style={black!60}},
+  legend style={font=\small, draw=none, at={(0.02,0.98)}, anchor=north west, legend columns=1},
+  legend cell align=left]
+\addplot[fill=apmDiagramAccent, draw=apmDiagramAccent] coordinates {(Country,55) (Size,25) (Value,175) (All factors,255) (Idiosyncratic,-65)};
+\addplot[fill=apmDiagramBranch, draw=apmDiagramLine] coordinates {(Country,32.5) (Size,-12.5) (Value,235) (All factors,255) (Idiosyncratic,-65)};
+\addplot[fill=apmDiagramOutcome, draw=apmDiagramLine] coordinates {(Country,55) (Size,41.7) (Value,158.3) (All factors,255) (Idiosyncratic,-65)};
+\legend{Model I (z-scored loadings), Model II (raw loadings), Model III (Value net of Size)}
+\end{axis}
+\end{tikzpicture}
+\caption{One day of PnL for the portfolio of episode 2, attributed with three ways of writing the same model. The PnL of each factor depends on the model. The total factor PnL (\$255K) and the idiosyncratic PnL ($-\$65$K) do not.}
+\label{fig:rotationpnl}
+\end{figure}
+
+So, are all factors created equal? For predicting total portfolio risk, yes: any rotation of a good model is equally good. For your purposes, no. Some ways of writing a model are more useful than others, and a good model builder chooses the factors so that:
+\begin{itemize}
+	\item \emph{You can interpret them.} ``Cheaper than the average stock by one standard deviation'' is a statement about a company. The Country return of Model II, 0.325\%, is the return of a hypothetical company with a market capitalization of one dollar and no book value. Nobody has an intuition for that.
+	\item \emph{They mean the same thing tomorrow.} A z-scored loading is always measured against today's average stock. A raw one drifts with the level of the market.
+	\item \emph{You can act on them.} We will set limits on single-factor exposures (Section \ref{ssc:signlefactorexposures}) and hedge them. Both make sense only for a factor that corresponds to something you recognize, and whose portfolio you can trade.
+\end{itemize}
+This also explains why statistical models are hard to interpret (Table \ref{tab:modelcomparison}): every rotation fits the returns equally well, so the fit alone does not single out one set of factors or give them names.
+
+In practice, do not compare the exposures, returns or PnL of ``the same'' factor across two models, or across two versions of one model: ``My Value exposure went from \$87.5M to \$23.5M'' may mean that you traded, or only that the definition changed. Likewise, a factor limit or hedge is defined \emph{in a given model}; hedging Value in Model I and in Model III trades two different portfolios. By contrast, two good models should roughly agree on the quantities that survive a rotation (total factor risk, idiosyncratic risk, percentage idio variance, idiosyncratic PnL). When they disagree there, the models are not rotations of each other and contain different information.
+
+\begin{insightenv}{\label{ins:rotations}The total survives; the pieces do not.}
+Rewriting a factor model with different factors changes every factor exposure, factor return and factor PnL, while preserving the split between factor and idiosyncratic risk and PnL. Rely on that split, and read any single-factor number in the context of the other factors in that model.
+\end{insightenv}
+
+If returns were normally distributed, no data could distinguish one rotation from another, and the choice of factors would be purely a matter of taste. Because returns have heavy tails, some rotations stand out in the data; Section \ref{ssc:varimax} of the appendix presents recent research on this.
+\section{\starsection Frequently Asked Questions About Risk}\label{sec:riskfaq}
+In this section I answer common questions about risk models and their practical use. These questions really do come up all the time. You can skip it on a first reading, but whenever you have a practical question or doubt, please check this section first. The first group covers volatility and its estimation, with or without a factor model; the second covers multi-factor models.
+
+\paragraph{Volatility and estimation.}
+\begin{itemize}
+ \item[Q:] \emph{How do I convert the annualized volatility of a portfolio into a weekly or a monthly volatility?}\index{Volatility!Change of Horizon}
+ 		\item[A:] Recall that the variances of uncorrelated random variables sum up. If the weekly returns are uncorrelated with each other and all have the same variance, the annual variance of a portfolio is the sum of the weekly variances: variance(yearly) = variance(week 1) + variance(week 2) + \ldots + variance(week 52) =  52 $\times$ variance(weekly). The volatility is the square root of the variance, therefore
+ 		$$\text{\emph{(yearly volatility)}}=\sqrt{52}\times \text{\emph{(weekly volatility)}}$$
+ 		The weekly volatility is the annual volatility divided by $\sqrt{52}$. There are approximately 252 trading days in a year; by a similar reasoning, the daily volatility is the annual volatility divided by $\sqrt{252}$. Formulas for monthly, quarterly or multi-year vol are derived similarly. This rule is an approximation: it loses accuracy when returns trend or revert across periods, when volatility changes over time, or around jumps such as earnings days. It also treats the return of a long period as the sum of the returns of the short ones, ignoring compounding, which is harmless when volatilities are small. Section \ref{ssc:volscaling} gives the details.
+ %
+  	\item[Q:] \emph{Is the daily volatility equal to the average absolute daily return?}\index{Volatility!vs. absolute deviation}
+  	\item[A:] No. If we assume that a return  $r$ is normally distributed with standard deviation $\sigma$ and mean zero, the absolute return follows a \emph{folded normal distribution}\index{Folded Normal Distribution}. Its expected value is given in \citep{leone1961} by
+  	\begin{align*}
+  	\text{\emph{(average absolute daily return)}}=&\sqrt{\frac{2}{\pi}}	\times \text{\emph{(daily volatility)}}\\
+  	\simeq & 0.8 \times \text{\emph{(daily volatility)}}
+  	\end{align*}
+  	so it is slightly smaller than the daily volatility. In practice, daily returns are heavy-tailed: we counted the days with large returns in Section \ref{ssc:riskdefinition}. In that sample (2016--2020, 1,259 trading days) the average absolute daily excess return was 59\% of the daily volatility for the market factor, 65\% for BAC and 63\% for KO, all below 80\%.
+  	%
+  	\item[Q:] \emph{Why can't I estimate expected returns from historical returns using some law of large numbers? If I use hourly returns instead of daily returns to increase the size of my dataset, can I get a more accurate estimate?}\index{Returns!Means from Historical Data}
+  	\item[A:] You can't hope to increase the accuracy of your estimates by cutting the same history into finer pieces. Say that the returns of a stock are normally distributed, have expected annualized returns $\alpha$ and annualized volatility equal to $\sigma$. If you split one year in $n$ intervals (252 for daily returns; about 1640 for hourly returns, since there are six and a half trading hours in a day; about 9800 for 10-minute returns), then the expected return in one period is $\alpha/n$ and the volatility is $\sigma/\sqrt{n}$ (as we have seen from the previous question about volatility scaling). When you take the average of the $n$ returns, the expected value of the per-period return is $\alpha/n$; the standard error of the estimate is equal to the standard error of the return around the mean (i.e., $\sigma/\sqrt{n}$) divided by the square root of the number of observations, as you may recall from introductory statistics. Hence the estimation error is
+  	$$(\sigma/\sqrt{n})/\sqrt{n}=\sigma/n$$
+  	So our 95\% confidence interval for the expected return in one period is centered on the average that we observed:
+  	$$\text{\emph{(average of the $n$ returns)}}  \pm 1.96\frac{\sigma}{n}$$
+  	The greater the value of $n$, the smaller the error, as expected. But what we are estimating is smaller too! Multiply everything by $n$ to go back to annual terms: the interval for the annual expected return is $n$ times the average, plus or minus $1.96\sigma$, and its width doesn't depend on $n$. The signal-to-noise ratio, defined as the ratio of the expected value of the estimate to its standard error, is $\alpha/\sigma$; and it is reasonable to expect $\alpha$ to be much smaller than $\sigma$. Even if we have a very large number of observations within the year, the accuracy does not improve. The problem is that, as we increase the number of observations $n$, we have to estimate a fainter signal: not $\alpha$, but $\alpha/n$. (At very high frequencies it gets worse, because the noise of trading, like the bounce between bid and ask prices, enters the returns.) A \emph{longer} history does help. With $T$ years of data the error on the annual expected return is $\sigma/\sqrt{T}$. For a stock with a volatility of 30\%, the 95\% interval is plus or minus 59\% after one year, and still plus or minus 12\% after twenty-five years; and this assumes that the expected return has not changed in the meantime. Section \ref{ssc:meanestimation} states the assumptions.
+  	%
+   	%TODO: November 2016 is listed below as a large volatility event. In the factor data used for this book the daily volatility of the market factor in that month was below its typical level; specify which portfolio or factors the example refers to.
+   	\item[Q:] \emph{Your model predicts a volatility that is twice my current realized volatility. But I have been given by my hedge fund a risk budget based on predicted volatility. It is very difficult for me to make money!}
+ 	\item[A:] Usually this occurs in the aftermath of a large volatility event: think September 2008, November 2016, or March 2020. Volatility models still rely on recent history; and if history shows a big spike in returns, the prediction stays high after the market has calmed down. How long it stays high depends on how fast the model downweights old data: if the model weights past returns with a half-life of three months, the weight of the spike is one half after three months and still one quarter after six, which is why it takes at least three to six months for a model suited for fundamental investors to return to normal levels. If the overestimation occurs in ``normal'' times, then there could be issues with the model specification. The opposite miss also happens, typically at the beginning of a turbulent period: the model predicts a volatility \emph{lower} than the realized one. Nobody complains about it, because the same risk budget then allows a larger book; but it is the more dangerous of the two, because you are running more risk than you were given.
+\end{itemize}
+
+\paragraph{Multi-factor models in practice.}
+\begin{itemize}
+	\item[Q:] \emph{How can two models with different versions of the factors (e.g., z-scored vs raw) be different for specific factors and equivalent in the aggregate?}\index{Risk Model!Equivalent}
+ 	\item[A:] On an intuitive level, the characteristics in the two models contain the same information, so it makes sense that operationally they are equivalent. On a more rigorous level, the two models are the same model written with different factors: one is a rotation of the other (Section \ref{sec:rotations}). The factor part and the idiosyncratic part of every return, the total factor risk and the total factor PnL are the same in the two models; the returns, the exposures and the PnL of the individual factors are not. Episode 6 illustrates this on ten stocks; for z-scoring, equivalence holds provided the model includes a country factor.
+ 	 \item[Q:] \emph{What is the unit of measure of the loadings? Of the exposures? Of the portfolio volatility?}
+ 	\item[A:] Loadings are pure, dimensionless numbers, once they have been z-scored (Section \ref{sec:loadings}). Exposures are numbers times positions in local currency, so they are in currency units. Volatility is in currency \emph{or} in percentages. A \$10m annualized volatility means that the standard deviation of the PnL distribution at the end of the year is \$10m. An annualized volatility of 10\% for a portfolio with a gross market value of \$1b means that this standard deviation is 10\% $\times$ \$1b, or \$100m. Always check what the percentage refers to: gross market value, or the capital of the fund (Section \ref{sec:measuringrisk}).
+ %
+ 	\item[Q:] \emph{Your model predicts the wrong market beta.}\index{Beta!To the Market}
+ 	\item[A:] There could be several reasons for this. First, the predicted beta might not be to your regional benchmark, but to a custom benchmark based on the estimation universe of the risk model (Section \ref{se:characteristic models}). Sometimes this is not made sufficiently clear. My preference is to enable the PM with her favorite benchmark, provided that it satisfies a few requirements: it has to be sufficiently broad and representative of the market; and it has to be sufficiently liquid, via an ETF or a future, or both.
+ 	Secondly, the beta is estimated with respect to a risk model, which in turn may not be adequate for the purpose. For example, using a global model (i.e., representing all tradable world assets) to estimate the beta of a European portfolio to the STOXX50 is not advisable. Better choose a European model.
+ 	\item[Q:] \emph{Your model predicts a beta that is different from the Bloomberg beta.}\index{Beta!Historical vs. Predicted}
+ 	\item[A:] The Bloomberg beta (\emph{BETA $\langle GO\rangle$}) is a historical beta. It is estimated by performing a linear univariate regression of an asset's returns against the benchmark returns. In the \emph{raw} Bloomberg beta, all the observations are equal weighted. The model beta is estimated based on the model's factor covariance matrix and is a \emph{predicted beta} (Section \ref{sec:loadings}), distinct from a stock's loading on the Beta factor of Chapter \ref{ch:factordetails}. The factor covariance matrix and the idiosyncratic volatilities are estimated using more sophisticated methods than equal weighting. The historical beta is a less accurate measure of forward-looking sensitivity for several reasons. First, while the risk model is also based on historical data, it weights past observations using a weighting scheme that discounts observations further in the past, and is optimal for the forecast horizon of interest (e.g., two months out). Raw Bloomberg betas are equal-weighted, with no horizon optimization. Second, both factor and idio volatilities are estimated separately, with different weighting schemes. Third, modelers apply several advanced adjustments for the estimates that capture time-series dependencies and changes in volatility regimes. Taken together, these methods make a difference.
+ 	\item[Q:] \emph{In Section \ref{sec:measuringrisk} (Table \ref{tab:portfoliocomparison}) you say that the idiosyncratic volatility of the benchmark is essentially zero. But why?}
+ 	\item[A:] Let us consider the easy part first: the beta of the benchmark is, by definition, one, because the beta is computed with respect to the benchmark itself. Now, for the idiosyncratic volatility. The sum of the weights of the constituents is one. Assume, as the risk model does, that the idiosyncratic returns of different stocks are uncorrelated. By Pythagoras's Theorem (again, in Section \ref{sec:measuringrisk}), the squared idiosyncratic volatility of the portfolio is the sum of the squared idiosyncratic volatilities of its constituents, each multiplied by its squared weight:
+ 	\begin{align*}
+\text{\emph{(weight stock 1)}}^2\times \text{\emph{(idio vol stock 1)}}^2 +\ldots +
+\text{\emph{(weight stock n)}}^2\times \text{\emph{(idio vol stock n)}}^2
+ 	\end{align*}
+ 	Now, take the largest idiosyncratic volatility among the constituents, and denote it $\sigma_{\max}$. The sum above is smaller than
+ 	\begin{align*}
+[ \text{\emph{(weight stock 1)}}^2  +\ldots +
+\text{\emph{(weight stock n)}}^2 ] \sigma_{\max}^2
+ 	\end{align*}
+The bracketed sum of squared weights is the \emph{Herfindahl index}\index{Herfindahl Index} of the portfolio, denoted by $H$ (Procedure \ref{proc:effectivestocks}). The idiosyncratic variance of the benchmark is therefore at most $H \sigma_{\max}^2$. For a diversified portfolio, $H$ is close to zero, and the result follows. For example, if the weights are all equal to $1/n$, then $H=1/n^2+\ldots +1/n^2=1/n$, and the idiosyncratic variance is at most $\sigma_{\max}^2/n$. The idiosyncratic volatility is at most $\sigma_{\max}/\sqrt{n}$. Since $n$ is usually at least 50, and can reach several thousand, the idiosyncratic volatility is small. In practice, on one side the weights are not all identical, and this makes $H$ larger and diversification worse; but on the other, stocks with the largest weights are the large-cap companies, with lower idiosyncratic risk, and therefore their contribution to the sum is damped.
+ 	\item[Q:] \emph{I know linear algebra and statistics and want to learn more about the details of the estimation process. Can you recommend a reference?}
+ 	\item[A:] The short survey paper  \citep{connor2010a} (also available online) is a good starting point. The book by the same authors with Lisa Goldberg \citep{connor2010} is suitable for self-study and as a reference. The collections \citep{jurczenko2015, litterman2003} are also useful.
+\end{itemize}
+\Needspace{30\baselineskip}
 \section{Takeaway Messages}
-\begin{takeawayenv} 
+\begin{takeawayenv}
   There are three types of factor models:
     \begin{enumerate}
-        \item \emph{Fundamental}; 
+        \item \emph{Fundamental};
         \item \emph{Time series};
         \item \emph{Statistical}.
-    \end{enumerate} 
-   Fundamental models rely on characteristics of the individual stocks and are commonly used by fundamental investors. They describe two features of returns: 
+    \end{enumerate}
+   Fundamental models rely on characteristics of the individual stocks and are commonly used by fundamental investors. They describe two features of returns:
    \begin{enumerate}
    	\item Their \emph{expected returns};
    	\item Their \emph{risk}.
-   \end{enumerate} 
+   \end{enumerate}
+   In daily use:
+   \begin{enumerate}
+   	\item A stock has \emph{loadings}; a portfolio has \emph{exposures}. Exposures times factor returns give the factor PnL; what is left is the idiosyncratic PnL. Factor variance (with the correlations among factors) plus idio variance give the risk.
+   	\item Factor returns are estimated every day with a cross-sectional regression. Each one is the return of a \emph{factor-mimicking portfolio}.
+   	\item The same model can be written with different factors (a \emph{rotation}). The split between factor and idiosyncratic risk and PnL stays the same, while the numbers for each factor change.
+   \end{enumerate}
 \end{takeawayenv}
-%   They are offered by commercial vendors in many variants. Important factors that are common to many of them are:
-%      \begin{enumerate}
-%      	\item \emph{Market (country, beta, volatility)}
-%        \item \emph{Technical (momentum and reversal)} 
-%        \item \emph{Valuation: Value and Growth} 
-%        \item \emph{Crowding: Short Interest, hedge fund holdings} 
-%    \end{enumerate} 
- 
+\clearpage
+\section{\starsection\starsection Appendix: Formulas, Rotations and Two Conventions}\label{sec:multifactorappendix}
+This appendix is for the quantitative researcher and the risk manager. It collects the formulas behind the chapter, shows when two models are equivalent and when heavy-tailed data distinguish them, and states the assumptions behind two conventions of Section \ref{sec:riskfaq}.
+%TODO: Subsections ``Factor Model'', ``Factor-Mimicking Portfolios'', ``Percentage Idio Variance'' and ``Betas'' below reproduce Sections 1.1--1.4 of appendix_thematicfactors_wiley.tex, as the brief asks. That file is not among the files this unit may modify, so the originals are still there and the material now appears twice. When they are removed from the general appendix, move \label{ssc:factorestimation} (cited in chapter_limits_wiley.tex and twice in the general appendix) to the subsection on factor-mimicking portfolios below, in place of \label{ssc:mf-fmp}.
+\subsection{Factor Model}\label{ssc:mf-factormodel}
+ We have $n$ assets, $m$ factors. Time is discrete. The master equation of returns according to factor models is
+ $$\mathbf r_t= \balpha+\bB_t \mathbf f_t+ \bepsilon_t$$
+ where
+\begin{itemize}
+	\item[$\mathbf r_t$]: $n$-dimensional vector of asset returns in excess of cash;
+	\item[$\balpha$]: $n$-dimensional vector of expected stock-specific returns;
+	\item[$\bepsilon _t$]: $n$-dimensional vector of stock-specific surprises, each with mean zero;
+	\item[$\mathbf f_t$]: $m$-dimensional vector of factor returns;
+	\item[$ \bB_t$]: $n\times m$ matrix of factor loadings.
+\end{itemize}
+Row $i$ of this equation is Equation (\ref{eq:alphabeta2}), with $\beta_{i,j}$ the entry of $\bB_t$ in row $i$ and column $j$. In these models there are far fewer factors than assets ($m\ll n$). The stock-specific return is $\mathbf r_t-\bB_t\mathbf f_t=\balpha+\bepsilon_t$. Its expected value is $\balpha$.
+For the risk calculation, take the loadings as given. The factor returns and residuals have covariance matrices $\COV_{f,t}$ and $\COV_{\epsilon,t}$. Assume that they are jointly normal and uncorrelated with each other. In applications $\COV_{\epsilon,t}$ is sparse and often diagonal; in this chapter it is diagonal, with entries $\sigma_i^2$. The asset covariance matrix is
+\begin{align}
+\bOmega_{r,t}= \bB_t{\bOmega}_{f,t}  \bB_t\transpose +\COV_{\epsilon,t}
+\end{align}
+The expected excess returns are $\balpha+\bB_t\E(\mathbf f_t)$.
+
+\subsection{Factor{-\penalty0\hskip0pt\relax}Mimicking Portfolios}\label{ssc:mf-fmp}
+In a fundamental model the loadings $\bB$ are given. Suppress the time subscript and take $\balpha$ as given. To estimate the realized factor returns, subtract the expected stock-specific returns and fit $\by=\br-\balpha$ by weighted least squares:
+\begin{align}
+ \min_{\bff\in\R^m}\quad (\by-\bB\bff)\transpose\bW(\by-\bB\bff).
+\end{align}
+Here $\bW$ is symmetric positive definite and $\bB$ has full column rank. With an intercept and a complete set of industry indicators, one must first drop a redundant column or impose an identifying constraint. Define
+\begin{align}
+ \bV\transpose &= (\bB\transpose\bW\bB)\inv\bB\transpose\bW,\\
+ \hat\bff &= \bV\transpose\by,\qquad
+ \hat\bepsilon=(\bI-\bB\bV\transpose)\by .
+\end{align}
+Since $\bV\transpose\bB=\bI$, the estimation error is $\bV\transpose\bepsilon$, whose conditional mean given the factors is zero. Regressing the excess returns before subtracting alpha instead adds $\bV\transpose\balpha$ to the estimate. This term vanishes when $\bB\transpose\bW\balpha=0$. This is the regression described in Section \ref{se:characteristic models}, where the alphas are not known to the model builder; its residual is then $(\bI-\bB\bV\transpose)(\balpha+\bepsilon)$.
+
+Column $i$ of $\bV$ gives the weights of the \emph{factor-mimicking portfolio}\index{Factor-Mimicking Portfolios} for factor $i$. It has unit exposure to that factor and zero exposure to the others. Its realized excess return is $\bv_i\transpose\br$ and its return after subtracting $\bv_i\transpose\balpha$ estimates $f_i$. Among portfolios with those exposures, the weights obtained with $\bW=\bOmega_\epsilon\inv$ minimize residual variance. Under these weights,
+\begin{align}
+ \hat\bff &= \bff+\bV\transpose\bepsilon,\notag\\
+ \bOmega_{\hat\bff} &= \bOmega_f+(\bB\transpose\bOmega_\epsilon\inv\bB)\inv .
+\end{align}
+In practice the residual covariance is estimated. A common diagonal proxy sets $W_{ii}$ equal to the square root of stock $i$'s market capitalization averaged over, say, 21 trading days.
+
+In the ten-stock example, $\bW=\bI$ and $\bB\transpose\bB$ has diagonal entries 10, 9, 9; the only non-zero off-diagonal entry is $-3$, between Size and Value. The Country weights are $1/10$, and the Size and Value weights of stock $i$ are $(3s_i+v_i)/24$ and $(s_i+3v_i)/24$, where $s_i$ and $v_i$ are its Size and Value loadings.
+%
+\subsection{Percentage Idio Variance}\label{ssc:mf-pctidio}
+ Given a portfolio $\mathbf w\in \R^n$ of dollar holdings, define the factor exposures $\mathbf b= \bB\transpose \mathbf w$.
+ \begin{align}
+ \mathbf w\transpose  \COV_r \mathbf w = & \mathbf  b\transpose  \COV_\bff \mathbf b & + & & \mathbf w\transpose \COV_{\bepsilon} \mathbf w\\
+	& {\emph{(factor var)}} & + & &{\emph{(idio var)}}
+\end{align}
+The percentage idio variance is
+\begin{align}
+	\frac{\mathbf w\transpose \COV_\epsilon \mathbf w}{\mathbf b\transpose  \COV_\bff \mathbf b + \mathbf w\transpose \COV_\epsilon \mathbf w}
+\end{align}
+The PnL of the portfolio is $\mathbf w\transpose\br=\mathbf b\transpose\bff+\mathbf w\transpose(\balpha+\bepsilon)$, which is Equation (\ref{eq:multifactorattribution}).
+\subsection{Betas}\label{ssc:mf-betas}
+Consider a benchmark with weights $\mathbf v\in\R^n$ for its components. The weights are positive and sum to one. The predicted beta of a portfolio $\bw\in\R^n$ to the benchmark is
+\begin{align}
+\beta(\mathbf w, \mathbf v)=\frac{\mathbf w\transpose  \COV_r \mathbf v}{ {\mathbf v\transpose  \COV_r \mathbf v} }
+\end{align}
+Write $\mathbf b_w=\bB\transpose\mathbf w$ and $\mathbf b_v=\bB\transpose\mathbf v$ for the exposures of portfolio and benchmark. The numerator is $\mathbf b_w\transpose\COV_\bff\mathbf b_v+\mathbf w\transpose\COV_\epsilon\mathbf v$ and the denominator is $\mathbf b_v\transpose\COV_\bff\mathbf b_v+\mathbf v\transpose\COV_\epsilon\mathbf v$. When the idiosyncratic variance of the benchmark, $\mathbf v\transpose\COV_\epsilon\mathbf v$, is small compared to its factor variance, and so is the term $\mathbf w\transpose\COV_\epsilon\mathbf v$, the beta is approximately
+\begin{align}
+\beta(\mathbf w, \mathbf v)\simeq\frac{\mathbf b_w\transpose  \COV_\bff \mathbf b_v}{ {\mathbf b_v\transpose  \COV_\bff \mathbf b_v} }
+\end{align}
+which is the formula in words of Section \ref{sec:loadings}.
+
+\subsection{Equivalent Models}\label{ssc:rotationmath}
+A factor model is not uniquely identified. Let $\bC$ be an $m\times m$ invertible matrix, and define
+\begin{align}
+\tilde\bB=\bB\bC\inv, \qquad \tilde\bff=\bC\bff, \qquad \tilde\bOmega_f=\bC\bOmega_f\bC\transpose .
+\end{align}
+Then $\tilde\bB\tilde\bff=\bB\bff$: the model $\br=\balpha+\tilde\bB\tilde\bff+\bepsilon$ has the same returns, the same $\balpha$ and the same $\bepsilon$ as the original one. Its asset covariance matrix is the same too, because $\tilde\bB\tilde\bOmega_f\tilde\bB\transpose=\bB\bOmega_f\bB\transpose$. For a portfolio $\bw$, the exposures become $\tilde\bb=\tilde\bB\transpose\bw=(\bC\transpose)\inv\bb$, and
+\begin{align}
+\tilde\bb\transpose\tilde\bff=\bb\transpose\bff, \qquad \tilde\bb\transpose\tilde\bOmega_f\tilde\bb=\bb\transpose\bOmega_f\bb .
+\end{align}
+Total factor PnL and total factor variance are unchanged; the individual terms $\tilde b_j\tilde f_j$ and the individual entries of $\tilde\bb$, $\tilde\bff$ and $\tilde\bOmega_f$ are not. The same holds for the estimates. The columns of $\tilde\bB$ span the same space as those of $\bB$, so that weighted least squares with the same weights $\bW$ gives the same fitted values and residuals, and $\hat{\tilde\bff}=\bC\hat\bff$. This is usually termed the \emph{rotational indeterminacy} of factor models, although $\bC$ need not be a rotation (an orthogonal matrix).
+
+\emph{Z-scoring}. Let column $j$ of $\bB$ be a raw characteristic $\mathbf x$, with average $a$ and standard deviation $d>0$ over the estimation universe. Its z-scored version is $(\mathbf x-a\bone)/d$. This is a combination of the columns of $\bB$ if and only if the vector of ones $\bone$ is one; in particular, if the model has a country factor. In the ten-stock example, with the factors ordered as Country, Size, Value, Model II is obtained from Model I with
+\begin{align*}
+\bC\inv=\begin{pmatrix} 1 & 1.5 & 0.6\\ 0 & 0.4 & 0 \\ 0 & 0 & 0.2\end{pmatrix}, \qquad
+\bC=\begin{pmatrix} 1 & -3.75 & -3\\ 0 & 2.5 & 0 \\ 0 & 0 & 5\end{pmatrix}
+\end{align*}
+and $\bC\,(0.55,-0.10,0.20)\transpose=(0.325,-0.25,1.00)\transpose$, the factor returns of episode 6. In Model II the factor volatilities are 2.38\%, 0.75\% and 2\% a day, and the correlations are $-0.73$ (Country and Size), $-0.85$ (Country and Value) and $0.5$ (Size and Value). Model III is obtained from Model I by replacing the Value loading $v_i$ with $v_i+s_i/3$; its factor returns are $(0.55,-0.167,0.20)$, its exposures $(10,-25,79.17)$ and its factor PnLs $(55.0, 41.7, 158.3)$, in the units of the example.
+
+\emph{Industries}. With a country factor and a complete set of industry indicators, $\bB$ does not have full column rank: adding a constant to the country return and subtracting it from every industry return leaves $\bB\bff$ unchanged. An identifying constraint selects one of these equivalent solutions.
+
+\subsection{Heavy Tails and Varimax}\label{ssc:varimax}
+%TODO: The brief names a subfolder ``factordata.csv'' in ``EQI Wiley''. No file or folder of that name exists there. This section uses ../../factordata/ (annual files factor_returns_1998.csv to factor_returns_2020.csv, 82 daily series, 1998-01-02 to 2020-08-25), whose ``Market Intercept'' series is identical to the market factor used in Chapter 3 on all 1,170 common dates. Confirm that this is the intended dataset and that it is the Axioma AXUS4 model.
+The covariance matrix alone does not distinguish between equivalent models. Normalize the factors so that $\bOmega_f=\bI$. Then, for every orthogonal matrix $\bR$, the factors $\bR\bff$ also have covariance $\bI$. If the factor returns are normally distributed, $\bff$ and $\bR\bff$ have the same distribution, and no amount of data can distinguish one from the other.
+
+\citet{rohe2023} show that this is a special property of the normal distribution. Suppose that the factors are independent and \emph{leptokurtic}, i.e., with heavier tails than the normal distribution. Then mixing them makes them more similar to normal variables, and the original factors are those for which the tails are heaviest. The authors prove that a classical procedure of factor analysis recovers these factors, up to order and sign: compute the principal components\index{Principal Components Analysis} of the data, then rotate them with \VARIMAX\index{VARIMAX}. Let $\bZ$ be the matrix of the first $k$ principal component scores, with one row for each observation, scaled so that each column has mean zero and variance one. \VARIMAX{} chooses the orthogonal matrix $\bR$ that maximizes the sum, over the columns of $\bZ\bR$, of the variance of the squared entries. Since each column of $\bZ\bR$ has unit variance, this is the sum of the kurtoses of the columns, minus $k$. For normal data the sum of the kurtoses is $3k$ for every $\bR$.
+
+I apply this idea to the daily returns of the 82 factors of a US model (Axioma AXUS4, whose market factor we used in Chapter \ref{ch:risktour}), from January 1998 to August 2020. To remove the effect of changing volatility, I divide each return by the volatility of its series over the previous 63 trading days, lagged by one day (Figure \ref{fig:momentum_qqnorm} uses a similar scaling). This leaves 5,636 days.
+
+\emph{Two factors}. Take the returns of two industry factors, Banks and Software. Their correlation is $-0.14$. Transform the pair so that the two series are uncorrelated and have unit variance, changing them as little as possible,\footnote{If $\bS$ is the sample covariance matrix of the pair, multiply the centered data by $\bS^{-1/2}$, the inverse of the symmetric square root.} and then rotate the two axes by an angle between $0^\circ$ and $90^\circ$. Every rotated pair has the identity covariance matrix. Figure \ref{fig:varimaxsweep} shows the sum of their kurtoses. It is 11.44 for the original pair, is highest at $6^\circ$ (11.52) and lowest at $51^\circ$ (9.64). The data distinguish the vendor's two factors from an equal mix of them. The difference between $0^\circ$ and $51^\circ$ is 1.80; resampling blocks of 21 days 1,000 times gives a 95\% interval for it of $[0.92, 2.64]$. Not every pair is as clear-cut. For Size and Value the sum of the kurtoses ranges from 9.11 to 9.70, and the same interval contains zero.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\linewidth, height=6.2cm,
+  xmin=0, xmax=90, ymin=5.5, ymax=12.2,
+  xtick={0,15,30,45,60,75,90}, ytick={6,8,10,12},
+  xlabel={Rotation angle (degrees)}, ylabel={Sum of the two kurtoses},
+  label style={font=\small}, tick label style={font=\small},
+  axis lines*=left, ymajorgrids, grid style={black!12},
+  legend style={font=\small, draw=none, at={(0.98,0.42)}, anchor=east}, legend cell align=left]
+\addplot[apmDiagramAccent, line width=1.2pt, mark=*, mark size=1.3pt] coordinates {(0,11.44) (5,11.52) (10,11.49) (15,11.35) (20,11.12) (25,10.82) (30,10.50) (35,10.18) (40,9.92) (45,9.73) (50,9.65) (55,9.68) (60,9.82) (65,10.05) (70,10.34) (75,10.67) (80,10.98) (85,11.25) (90,11.44)};
+\addplot[black!60, dashed, line width=1pt] coordinates {(0,6) (90,6)};
+\legend{Banks and Software factor returns, Normally distributed returns}
+\end{axis}
+\end{tikzpicture}
+\caption{Sum of the kurtoses of two uncorrelated, unit-variance combinations of the Banks and Software factor returns, as the pair is rotated. Every point of the curve has the same covariance matrix. For normally distributed returns the curve would be flat at 6.}
+\label{fig:varimaxsweep}
+\end{figure}
+
+\emph{Many factors}. Now treat the 82 series as the ``assets'' of a statistical model. Standardize each series, and compute the first four principal components. They explain 26.2\% of the total variance. Then rotate them with \VARIMAX{} as described above. The rotated model explains the same 26.2\%, and reproduces the same fitted returns: it is an equivalent model in the sense of Section \ref{ssc:rotationmath}. The sum of the kurtoses of the four factors goes from 21.9 to 24.6 (it would be 12 for normal data). Table \ref{tab:varimaxloadings} shows the four series with the largest loadings on each factor, before and after the rotation.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{\label{tab:varimaxloadings}The four largest loadings (in absolute value) of 82 factor-return series on four statistical factors, before and after a \VARIMAX{} rotation of the principal components. The signs of the factors are arbitrary.}
+\begin{tabular}{@{}llrlr@{}}
+\toprule
+ & \multicolumn{2}{c}{Principal components} & \multicolumn{2}{c}{After \VARIMAX}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Factor & Series & Loading & Series & Loading\\
+\midrule
+1 & Market Sensitivity & $0.67$ & Air Freight \& Logistics & $0.54$ \\
+  & Tobacco & $-0.64$ & Machinery & $0.53$ \\
+  & Market Intercept & $0.62$ & Automobiles & $0.50$ \\
+  & Volatility & $0.58$ & Specialty Retail & $0.50$ \\
+\midrule
+2 & Software & $0.49$ & Communications Equipment & $0.59$ \\
+  & Communications Equipment & $0.47$ & Software & $0.59$ \\
+  & Building Products & $-0.44$ & Semiconductors & $0.58$ \\
+  & Semiconductors & $0.43$ & Technology Hardware & $0.55$ \\
+\midrule
+3 & Oil, Gas \& Consumable Fuels & $-0.71$ & Oil, Gas \& Consumable Fuels & $-0.59$ \\
+  & Energy Equipment \& Services & $-0.65$ & Energy Equipment \& Services & $-0.59$ \\
+  & Gas Utilities & $-0.51$ & Metals \& Mining & $-0.48$ \\
+  & Metals \& Mining & $-0.45$ & Machinery & $-0.47$ \\
+\midrule
+4 & Banks & $0.72$ & Banks & $0.73$ \\
+  & Thrifts \& Mortgage Finance & $0.67$ & Capital Markets & $0.67$ \\
+  & Capital Markets & $0.61$ & Thrifts \& Mortgage Finance & $0.65$ \\
+  & Diversified Financial Services & $0.61$ & Diversified Financial Services & $0.61$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The third and fourth factors (energy, financials) hardly change. The second one loses its negative loadings on building products and becomes a technology factor. The first one changes the most: from a contrast between market-sensitive and defensive series to a group of cyclical industries. I report the table as it is, without claiming that the rotated factors are ``the true ones''. The theorem assumes independent factors with heavy tails and observations that are independent over time. Daily returns satisfy neither assumption exactly, even after scaling by volatility, and the inputs here are already the factor returns of a fundamental model. Even so, both experiments show that once we look beyond the covariance matrix, not all rotations of a model behave alike in the data.
+
+\begin{procedureenv}{\label{proc:varimax}Principal components followed by a \VARIMAX{} rotation}
+\begin{enumerate}
+    \item Arrange the returns in a matrix with one row for each day and one column for each series. Divide each return by the volatility of its series over the previous 63 days, not including the day of the return. Subtract from each column its average and divide by its standard deviation. Call the result $\bX$, with $T$ rows.
+    \item Compute the singular value decomposition $\bX=\bU\bD\bV\transpose$. Keep the first $k$ columns of $\bU$ and $\bV$ and the first $k$ singular values. The scores are $\bZ=\sqrt{T}\,\bU$ and the loadings are $\bV\bD/\sqrt{T}$, so that $\bX$ is approximated by scores times the transpose of the loadings.
+    \item Start from $\bR=\bI$. Repeat until convergence: set $\bY=\bZ\bR$; let $\mathbf G$ be the matrix whose entries are the cubes of the entries of $\bY$, minus $\bY$ times the diagonal matrix of the average squared entries of the columns of $\bY$; compute the singular value decomposition $\bZ\transpose\mathbf G=\mathbf P\mathbf S\mathbf Q\transpose$; set $\bR=\mathbf P\mathbf Q\transpose$.
+    \item The rotated scores are $\bZ\bR$ and the rotated loadings are $\bV\bD\bR/\sqrt{T}$. Their product is unchanged.
+\end{enumerate}
+\end{procedureenv}
+
+\subsection{Scaling Volatility Over Time}\label{ssc:volscaling}
+Let $X_1,\ldots,X_n$ be the returns of $n$ consecutive periods. The variance of their sum is
+\begin{align}
+\var\Big(\sum_{j=1}^n X_j\Big)=\sum_{j=1}^n \var(X_j)+2\sum_{i<j}\cov(X_i,X_j).
+\end{align}
+The square-root rule of Section \ref{sec:riskfaq} follows under two conditions: the covariances between the returns of different periods are zero, and the variances are all equal to the same $s^2$. Then the variance of the sum is $n s^2$ and its standard deviation is $\sqrt{n}\,s$. Positive covariances between periods (trends) make the long-horizon volatility larger than the rule says; negative ones (reversals) make it smaller. If the variances change over time, the rule holds with $s^2$ replaced by their average.
+
+A third condition is linearity: the rule applies to the \emph{sum} of single-period returns, whereas multi-period returns compound. For two periods the compounded return is $(1+X_1)(1+X_2)-1=X_1+X_2+X_1X_2$. If $X_1$ and $X_2$ are independent, with mean zero and variance $s^2$, its variance is $2s^2+s^4$. For $n$ periods it is
+\begin{align}
+(1+s^2)^n-1 = n s^2+\frac{n(n-1)}{2}s^4+\ldots
+\end{align}
+The square-root rule keeps the first term and drops the others, starting with the one in $s^4$. This is accurate when volatilities are small. With a daily volatility of 1\%, the rule gives an annual volatility of $\sqrt{252}\times 1\%=15.87\%$, against 15.97\% for the compounded return. With a daily volatility of 3\%, it gives 47.6\% against 50.4\%. Dollar PnLs of a portfolio rebalanced to constant dollar positions, and logarithmic returns, add up exactly, and for them this third condition is not needed.
+
+\subsection{Estimating the Expected Return from History}\label{ssc:meanestimation}
+In Section \ref{sec:riskfaq} I wrote $\alpha$ for a stock's annual expected return and $n$ for the number of intervals in a year; here I write $\mu$ and $K$, to avoid confusion with the alpha of Equation (\ref{eq:alphabeta2}) and with the number of stocks.
+
+Split one year into $K$ intervals of equal length. Assume that the returns of the intervals add up, that they are independent, and that each is normally distributed with mean $\mu/K$ and variance $\sigma^2/K$; $\sigma$ is known. The average $\bar r$ of the $K$ returns has mean $\mu/K$ and variance $(\sigma^2/K)/K=\sigma^2/K^2$. A 95\% confidence interval for the expected return of one interval is therefore $\bar r\pm 1.96\,\sigma/K$, and for the annual expected return it is
+\begin{align}
+K\bar r\pm 1.96\,\sigma ,
+\end{align}
+whose width does not depend on $K$. Indeed $K\bar r$ is the return of the year, and one year of data is one observation of the annual return, however finely we slice it. With $T$ years of data, under the same assumptions, the estimate of $\mu$ is the average annual return and the interval is $\pm 1.96\,\sigma/\sqrt{T}$. The accuracy of the expected-return estimate depends on the length of the history, not on the sampling frequency; this point is due to \citet{merton1980}. The opposite is true for the variance, whose estimate does improve with the sampling frequency.
+
+The interval counts in the main text (1,640 hourly and 9,800 ten-minute returns in a year) are rounded values of $252\times 6.5=1{,}638$ and $252\times 6.5\times 6=9{,}828$, and ignore the return between the close and the next open. If $\sigma$ is estimated from the same data, the multiplier 1.96 is replaced by the corresponding quantile of Student's $t$ distribution.

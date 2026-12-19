@@ -1,0 +1,9 @@
+Completed the Turn 2 `critic-reader` review of `chapter_factorintro_wiley.tex` after reading `AGENTS.md`, `editorial/multifactor/brief.md`, the chapter, all current book chapters/appendices in reading order, `../../newcommands.tex`, and `../../bibliography.bib`, and wrote 21 numbered findings to `editorial/multifactor/notes/t02-critic-reader-gemini.md`.
+
+Verdict is `fix-first`: the current ~8-page draft misses the brief's core additions (loadings, rotations/"Are all factors created equal?", recurring 10-asset multi-episode examples, visuals/boxes, and the chapter-local appendix with the `factordata.csv`/Varimax study), hides its only estimation section behind `\starsection` after an FAQ that depends on it, lacks the multi-factor risk/attribution bridge needed by Chapters 5–11, and contains a broken roadmap plus errors in FAQ Q1, FAQ Q6, line 142, lines 196–197, and Takeaways.
+
+For the next turn (`critic-skeptic`), note especially that the chapter currently asserts fundamental models' superiority in Table 1 without defining the performance metric, treats cross-sectional estimation and FMPs as frictionless/unbiased while silently dropping $\balpha$, and has not yet drafted the rotational invariance or Varimax material.
+
+Questions for the author before Turn 4/5:
+1. The brief points to `My Drive/latex_old/EQI Wiley/ch_stransformingmodels.tex` for rotational invariance, but that file only has 63 lines on model evaluation (QLIKE, MSE, Woodbury/Determinant)—which file in `EQI Wiley` contains the rotational invariance treatment?
+2. When migrating Subsections 1.1–1.4 from `appendix_thematicfactors_wiley.tex` into the new end-of-chapter appendix, will Turn 5 be permitted to remove those subsections from `appendix_thematicfactors_wiley.tex` to avoid duplicate labels (such as `ssc:factorestimation`) during build?
