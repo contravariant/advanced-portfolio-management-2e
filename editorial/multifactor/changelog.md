@@ -154,3 +154,78 @@ Before adding, check that the shared bibliography does not already hold these un
 
 - Length: 40 pages against a target of 25-35. About four of them are white space left by example boxes that cannot break across pages. The natural cut, if one is wanted, is the "Many factors" part of the Varimax subsection (Table 4.2 and Procedure 4.2, about two and a half pages).
 - The FAQ answer on z-scored vs raw factors lost its Excel analogy (items 2.4 and 3.8 show it is wrong). This is the only passage of the old text that was removed and not replaced in kind.
+
+## Turn 7 - tighten
+
+File changed: `chapter_factorintro_wiley.tex`. Role: plain-style line edit (`tighten`); no substantive claims, equations, numbers, citations, labels, cross-references, index entries, or `%TODO:` comments were added, altered, or removed. No line in the file ended with `% keep`.
+
+### Word count
+
+- `texcount -inc -brief chapter_factorintro_wiley.tex`:
+  - Before: `11,776` text + `109` headers + `612` captions/other = `12,497` prose words.
+  - After: `11,046` text + `107` headers + `610` captions/other = `11,763` prose words (`-734` words, `-5.9%`; `texcount` counts the numbers in the two `\Needspace` guards, so prose decreased by `736` words).
+- `wc -w chapter_factorintro_wiley.tex`:
+  - Before: `15,458` tokens.
+  - After: `14,725` tokens (`-733` tokens, `-4.7%`).
+
+### Compile
+
+- Command: `latexmk -pdfxe APC_2nd.tex` (exits 0). Chapter 4 now runs from page 47 to page 84 (38 pages, down from 40 in Turn 5).
+- Errors: none.
+- Warnings (all pre-existing; reported separately from content): three undefined citations (`daniel1997`, `rohe2023`, `merton1980`) pending addition to read-only `../../bibliography.bib`; LibertinePress font-shape substitutions at lines 240 (bold math in `\paragraph`) and 753 (italic monospaced in Procedure 4.2); `Underfull \vbox` warnings around unbreakable boxes. Zero `Overfull` boxes in Chapter 4 (two `\Needspace` guards at lines 445 and 579, matching `chapter_losses_wiley.tex`, prevent `Insight 4.2` and `Example 4.6` from overflowing page 67 and keep the `Takeaway Messages` heading on page 76 with its box).
+
+### Number of changes by Part 2 heading (A to F)
+
+- **A. Contrast and reveal:** 14
+- **B. Symmetry and number:** 9
+- **C. Staging and signposting:** 17
+- **D. Diction:** 19
+- **E. Padding and false depth:** 23
+- **F. Rhythm and layout:** 7
+
+(Paragraph edits that addressed more than one mannerism are counted under each heading they repaired.)
+
+### Ten largest changes (for easy restoration)
+
+1. **§4.1, line 12** (opening transition and punchy slogan closer):
+   - Before: `"Chapter \ref{ch:risktour} ended with a loose thread. ... The remedy is to name the other things that stocks have in common, and to give each of them its own return. That is a multi-factor model."`
+   - After: `"In the single-factor model of Chapter \ref{ch:risktour}, the market is the only factor... A multi-factor model names the other things that stocks have in common and gives each of them its own return."`
+2. **§4.1, line 65** (covariance-matrix estimation paragraph):
+   - Before: `"There is a second barrier, and cheap storage has done nothing about it... No computer can fix that. A factor model can, because it asks much less of the data... This is also why the residuals matter so much. ... at all."`
+   - After: `"The second barrier is statistical, and cheap storage has not removed it... A factor model needs far fewer estimates: the covariances among 50 factors, and one volatility for the residual of each stock. If the factors capture what stocks have in common... estimate their covariances."`
+3. **§4.1, line 91** (expected-return lead-in and clefts):
+   - Before: `"A word on what these models describe. ... can therefore describe their expected returns too, and not only their risk. The evidence is on its side. \citet{daniel1997} find that it is the characteristics of a stock (its size, its book-to-price ratio), rather than the way its returns move together..."`
+   - After: `"In a factor model... can therefore describe expected returns as well as risk. \citet{daniel1997} find that a stock's characteristics (size and book-to-price), rather than how its returns move..."`
+4. **§4.1, line 99** (negative-framing roadmap closer):
+   - Before: `"What I do not provide here is a list of the most important factors; their interpretation, and why they matter to you. That is the subject of Chapter \ref{ch:factordetails}."`
+   - After: `"Chapter \ref{ch:factordetails} lists the most important factors, their interpretation, and why they matter to you;..."`
+5. **§4.2.3, line 240** (correlated factors and factor covariance matrix):
+   - Before: `"Inside the world of factors, though, Pythagoras's theorem does not hold. ... look at Figure \ref{fig:allfactor_correlation}... This is why a risk model comes with...; now it matters. Procedure \ref{proc:multifactorvol} shows how to use it."`
+   - After: `"Among the factors themselves, Pythagoras's theorem does not hold. Factor returns are correlated (Figure \ref{fig:allfactor_correlation}...), so a risk model supplies... in Section \ref{sec:measuringrisk}. Procedure \ref{proc:multifactorvol} gives the steps."`
+6. **§4.3.2, lines 394--396** (self-answered question and forward signpost on FMPs):
+   - Before: `"Why should a regression coefficient be the return of a portfolio? Because of how least squares works. ... These portfolios have a remarkable property... This is what the next chapter means when it says that an industry factor is not a sector ETF..."`
+   - After: `"In least squares, each estimated coefficient is a weighted sum... By least squares, each factor's portfolio also has an exposure of one to its own factor and zero to every other factor... For this reason, an industry factor is not a sector ETF..."`
+7. **§4.3.3, lines 426--435** (counted subsection heading, staged correction, and tour-guide preview):
+   - Before: `"\subsection{Three Things the Regression Needs} The regression of episode 5 looks automatic. It is not: the model builder makes three choices... \emph{A unique answer.} ... Now the model has a problem. ... This is our first encounter with a fact that deserves its own section: the same model can be written with different factors. Finally, a word of caution about what the regression gives you. The factor returns are \emph{estimates}."`
+   - After: `"\subsection{Universe, Weights, and Redundant Factors} Estimating the daily cross-sectional regression in practice requires specifying... \emph{Redundant factors.} Because the Country column equals... [preview sentence cut] The resulting factor returns are \emph{estimates}."`
+8. **§4.4, lines 447, 475, and 482** (rotation intro tease, rule drum-roll, and two-fragment Size slogan):
+   - Before: `"By now you may have a suspicion. ... The answer has two halves, and you need both: ... Here is the rule. Take a model, and... ``The return of Size'' has no meaning by itself. ``The return of Size in this model'' does."`
+   - After: `"The model builder chooses... Your portfolio's predicted risk would be the same, while almost everything reported for the individual factors would change. ... Replace each column of loadings... Because a factor's return depends on which other factors are in the model, ``the return of Size'' has meaning only within a specified model."`
+9. **§4.4, lines 513--521** (personified statistical procedure, numbered practical lessons, Insight 4.3 slogan, and Varimax teaser):
+   - Before: `"Nothing in the procedure prefers one set of factors to another, so nothing gives the factors a name. There are three practical lessons. First... Second... Third... Trust the split. ... One last remark, for the curious. ... heavy tails give the data preferences of their own."`
+   - After: `"every rotation fits the returns equally well, so the fit alone does not single out one set of factors or give them names. In practice, do not compare... Rely on that split... If returns were normally distributed, no data could distinguish one rotation from another... Because returns have heavy tails, some rotations stand out in the data;..."`
+10. **§4.7.6, lines 686, 688, and 751** (Varimax heading, personified covariance/data, and closing recap):
+    - Before: `"\subsection{When the Data Take Sides: Varimax} ... The covariance matrix cannot tell two equivalent models apart... no amount of data can prefer... What the two experiments do show is the point of this section: ... the data have something to say about the choice of the factors."`
+    - After: `"\subsection{Heavy Tails and Varimax} ... The covariance matrix alone does not distinguish between equivalent models... no amount of data can distinguish... Even so, both experiments show that once we look beyond the covariance matrix, not all rotations of a model behave alike in the data."`
+
+### Passages left for the author (with reasons)
+
+- **§4.7.5, line 677 (`\emph{Z-scoring}`):** `"This is a combination of the columns of $\bB$ if and only if the vector of ones $\bone$ is one; in particular, if the model has a country factor."` Both the compressed wording (`"is one"` for `"is a linear combination of the columns of \bB"`) and the `"if and only if"` claim fail when the mean $a=0$ (and replacing column $j$ can drop rank when $1 - a c_j = 0$; see Turn 6 item `6.14`). Left unchanged because repairing it alters the mathematical statement.
+- **Five `%TODO:` passages** (lines 14, 61, 547, 603, 687): historical/citation checks and `lintner1965`/`mossin1966` BibTeX author defect in §4.1; November 2016 volatility event in §4.5; duplicated §§1.1--1.4 in `appendix_thematicfactors_wiley.tex` (outside this unit's writable files); and `../../factordata/` / AXUS4 confirmation in §4.7.6.
+- **Substantive items from Turn 6 (`editorial/multifactor/notes/t06-verify-codex.md`) outside `tighten` scope:**
+  - **§4.1, lines 15, 65, 81--88, 91 (`6.1`--`6.4`):** exact vs. approximate APT pricing (`6.1`); rank deficiency ($T < n$) vs. total observation count (`6.3`); forecast horizon/metric in Table 4.1 (`6.4`); and non-zero expected factor return premise behind `"therefore"` in line 91 (`6.2`).
+  - **§4.2.3 & §4.4, lines 245--290, 462, 509 (`6.5`, `6.6`, `6.8`):** unit error in line 509 (`"market capitalization of one dollar"` should be **\$1 billion**, since Model II takes $\log_{10}$ of market cap in \$B; `6.5`); signed exposure-times-volatility (`-\$75K`) vs. nonnegative standalone volatility and $60^\circ$ vs. $120^\circ$ vector angle in Figure 4.2 (`6.6`); and explicit zero-correlation inputs in Episode 4 (`6.8`).
+  - **§§4.2.2, 4.3.1--4.3.3, Figure 4.4, Insight 4.2 (`6.7`, `6.10`--`6.12`):** cross-sectional OLS absorbing any component of $\balpha+\bepsilon$ in the column space of $\bB$ (`6.7`); prior-close information cutoff vs. pre-open delivery (`6.10`); impossibility of unit/zero pure industry portfolios when Country = Banks + Staples (`6.11`); and WLS weighting dependence of intercept and FMP noise (`6.12`).
+  - **§4.4, lines 447, 475, 495--501, 513, 518 (`6.13`, `6.15`, `6.16`):** regression reweighting changing the estimator and factor/idio PnL split (`6.13`); Model III's Value hedge trading the same unit portfolio at \$79.17M vs. \$87.5M notional while `"changes every"` overstates partial rotations (`6.15`); and PCA variance ordering vs. subspace rotational freedom (`6.16`).
+  - **§4.5 & §§4.7.7--4.7.8, lines 541--575, 773--782 (`6.17`--`6.20`):** $(n-1)s^2/2$ leading compounding term (`6.17`); $\alpha, n$ vs. $\mu, K$ notation, bid-ask telescoping in annual log-return means, and `"The opposite"` for variance (`6.18`); half-life fractions not implying `"at least three to six months"` (`6.19`); and `"smaller than"` vs. `"at most"` in line 570 (`6.20`).
+  - **§4.7.6, lines 690--751 (`6.22`, `6.24`--`6.26`):** zero-mean/fourth-cumulant condition for Varimax (`6.22`), unrounded kurtosis differences `1.71` / `1.79` vs. `1.80` (`6.24`), block-bootstrap target angle specification (`6.25`), and Building Products retaining a `-0.22` loading after Varimax (`6.26`).
