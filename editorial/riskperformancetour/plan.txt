@@ -14,5 +14,8 @@ grok     critic-skeptic   --blind
 you      decide
 claude   revise
 codex    verify
+you      decide
+claude   revise
+codex    verify
 gemini   tighten
 you      read
