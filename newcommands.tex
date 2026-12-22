@@ -529,60 +529,186 @@
 \fi
 
 
+% ---- Boxes that are taller than a page ---------------------------------
+% The boxed environments below (procedure, insight, FAQ, intro box,
+% takeaway) are floats, and LaTeX cannot break a float: one that is taller
+% than the page runs off the paper. Such a box is set in the text instead,
+% at the place where it is written, and continues on the next page. A box
+% that fits on a page stays a float and is not affected.
+% The switch takes a second run, like a cross-reference: the first run
+% measures the box and records its number in the .aux file.
+\makeatletter
+\newcounter{gappyBox}
+\newbox\gappy@box@measure
+\newdimen\gappy@box@height
+\newcount\gappy@box@read
+\newcount\gappy@box@reread
+% 1 while the current box is one that is set in the text and may break.
+% It is a macro and not a new conditional, because a project that sets
+% \gappyProjectCommandsLoaded makes TeX skip this block, and TeX cannot
+% skip over a conditional that has not been defined yet.
+\newcommand*\gappy@box@tall{0}
+% Written to the .aux file: box number #1 is taller than a page.
+\newcommand*\gappyTallBox[1]{%
+  \global\@namedef{gappy@box@tall@#1}{}\global\advance\gappy@box@read\@ne}
+% At the end of the run LaTeX reads the .aux file again. If the list of
+% tall boxes has changed, ask for another run in the usual way.
+\newcommand*\gappy@box@recheck[1]{\advance\gappy@box@reread\@ne
+  \@ifundefined{gappy@box@tall@#1}{\@tempswatrue}{}}
+\AddToHook{enddocument/afterlastpage}{\let\gappyTallBox\gappy@box@recheck}
+\AddToHook{enddocument/afteraux}{%
+  \ifnum\gappy@box@reread=\gappy@box@read\else\@tempswatrue\fi}
+\newcommand*\gappy@box@record{%
+  \if@filesw\immediate\write\@auxout{%
+    \string\@ifundefined{gappyTallBox}{}{\string\gappyTallBox{\gappy@box@id}}}\fi}
+% The height of a box that is set in the text, taken when it is drawn.
+% For a box in one piece it is the height of its frame.
+\newcommand*\gappy@box@addpart{%
+  \pgfextracty\@tempdima{\pgfpointdiff{\pgfpointanchor{frame}{south}}{\pgfpointanchor{frame}{north}}}%
+  \global\advance\gappy@box@height\@tempdima}
+% A box that breaks is drawn in parts, and each part but the last runs to
+% the foot of its page, so the parts add up to more than the box needs.
+% tcolorbox has worked out the height of the box in one piece before it
+% broke it (\tcb@h@total, still valid while the first part is drawn): use
+% that. Should a later tcolorbox not have it, add up the parts instead,
+% which errs on the side of keeping the box in the text.
+\newcommand*\gappy@box@known{0}
+\newcommand*\gappy@box@addtall{%
+  \ifnum\gappy@box@known=\z@
+    \ifnum\c@tcbbreakpart=\@ne
+      \@ifundefined{tcb@h@total}{\gappy@box@addpart}%
+        {\global\gappy@box@height\dimexpr\tcb@h@total\relax
+         \gdef\gappy@box@known{1}}%
+    \else
+      \gappy@box@addpart
+    \fi
+  \fi}
+% A box that is set in the text stays there until it is a point shorter
+% than the page, so that a box of just about the height of the page does
+% not go back and forth from one run to the next.
+\newcommand*\gappy@box@keep{%
+  \ifdim\gappy@box@height>\dimexpr\textheight-\p@\relax \gappy@box@record \fi}
+\newcommand*\gappy@box@reset{\global\gappy@box@height\z@ \gdef\gappy@box@known{0}}
+% \gappyBoxBegin{<float type>}{<tcolorbox options>} ... \gappyBoxEnd{<float type>}
+\newcommand*\gappyBoxBegin[2]{%
+  \stepcounter{gappyBox}%
+  \edef\gappy@box@id{\the\c@gappyBox}%
+  \@ifundefined{gappy@box@tall@\gappy@box@id}{%
+    \def\gappy@box@tall{0}%
+    \begin{#1}[!htbp]%
+    \setbox\gappy@box@measure\vbox\bgroup
+    \begin{tcolorbox}[#2]%
+  }{%
+    \def\gappy@box@tall{1}%
+    \gappy@box@reset
+    \begin{tcolorbox}[enhanced, breakable, height fixed for=first and middle, #2, overlay={\gappy@box@addtall}]%
+    \@ifundefined{captionsetup}{\def\@captype{#1}}{\captionsetup{type=#1}}%
+  }%
+}
+% The same for a box that sits in the text (the examples): whole while it
+% fits on a page, broken across pages once it is taller than one.
+\newcommand*\gappyTextBoxBegin[1]{% #1: tcolorbox options
+  \stepcounter{gappyBox}%
+  \edef\gappy@box@id{\the\c@gappyBox}%
+  \gappy@box@reset
+  \@ifundefined{gappy@box@tall@\gappy@box@id}%
+    {\def\gappy@box@tall{0}%
+     \begin{tcolorbox}[enhanced, #1, overlay={\gappy@box@addpart}]}%
+    {\def\gappy@box@tall{1}%
+     \begin{tcolorbox}[enhanced, breakable, height fixed for=first and middle, #1, overlay={\gappy@box@addtall}]}%
+}
+\newcommand*\gappyTextBoxEnd{%
+  \end{tcolorbox}%
+  \ifnum\gappy@box@tall=\z@
+    \ifdim\gappy@box@height>\textheight
+      \gappy@box@record
+      \@latex@warning{A box is taller than the page. After one more run
+        it will continue on the next page}%
+    \fi
+  \else
+    \gappy@box@keep
+  \fi
+  \gappy@box@reset}% so that a box around this one starts from zero
+\newcommand*\gappyBoxEnd[1]{%
+  \end{tcolorbox}%
+  \ifnum\gappy@box@tall>\z@
+    \gappy@box@keep
+    \gappy@box@reset
+  \else
+    \egroup
+    % The float holds the box and the space that follows it. What has to
+    % fit on the page is the box: take it out of a copy and measure it.
+    \setbox\@tempboxa\vbox{\unvcopy\gappy@box@measure
+      \global\gappy@box@height\lastskip \unskip
+      \setbox\@tempboxa\lastbox
+      \ifvoid\@tempboxa
+        \global\gappy@box@height\dimexpr\ht\gappy@box@measure
+          +\dp\gappy@box@measure-\gappy@box@height\relax
+      \else
+        \global\gappy@box@height\dimexpr\ht\@tempboxa+\dp\@tempboxa\relax
+      \fi}%
+    \ifdim\gappy@box@height>\textheight
+      \gappy@box@record
+      \@latex@warning{A box is taller than the page. After one more run
+        it will continue on the next page}%
+      \box\gappy@box@measure
+    \else
+      \ifdim\dimexpr\ht\gappy@box@measure+\dp\gappy@box@measure\relax>\textheight
+        % Only the space after the box does not fit: let it go.
+        \vbox to\textheight{\unvbox\gappy@box@measure\vss}%
+      \else
+        \box\gappy@box@measure
+      \fi
+    \fi
+    \end{#1}%
+  \fi
+}
+\makeatother
+
 \newenvironment{procedureenv}[1]
 {
-	\begin{procedure}[!htbp]
-	\begin{tcolorbox}[sharp corners, colback=blue!10!white, colframe=blue!40!black]
+	\gappyBoxBegin{procedure}{sharp corners, colback=blue!10!white, colframe=blue!40!black}
 	\caption{\gappyFloatCaptionText{#1}} 
 	\rule{\textwidth}{0.4pt}
 }
 {
-	\end{tcolorbox}
-	\end{procedure}
+	\gappyBoxEnd{procedure}
 }
 \newenvironment{insightenv}[1]
 {
-	\begin{insight}[!htbp]
-	\begin{tcolorbox}[sharp corners, colback=red!10!white, colframe=red!40!black]
+	\gappyBoxBegin{insight}{sharp corners, colback=red!10!white, colframe=red!40!black}
 	\caption{\gappyFloatCaptionText{#1}} 
 	\rule{\textwidth}{0.4pt}
 }
 {
-	\end{tcolorbox}
-	\end{insight}
+	\gappyBoxEnd{insight}
 }
 \newenvironment{faqenv}[1]
 {
-	\begin{FAQ}[!htbp]
-	\begin{tcolorbox}[sharp corners,colback=green!10!white, colframe=green!40!black]
+	\gappyBoxBegin{FAQ}{sharp corners,colback=green!10!white, colframe=green!40!black}
 	\caption{\emph{#1}} 
 	\rule{\textwidth}{0.4pt}
 }
 {
-	\end{tcolorbox}
-	\end{FAQ}
+	\gappyBoxEnd{FAQ}
 }
 \newenvironment{introboxenv}
 {
-	\begin{introbox}[!htbp]
-	\begin{tcolorbox}[sharp corners] 
+	\gappyBoxBegin{introbox}{sharp corners} 
 		{\centering \textbf{The Questions}\\} 
 	\rule{\textwidth}{0.4pt}
 }
 {
-	\end{tcolorbox}
-	\end{introbox}
+	\gappyBoxEnd{introbox}
 }
 \newenvironment{takeawayenv}
 {
-	\begin{takeaway}[!htbp]
-	\begin{tcolorbox}[colframe=white!60!black, sharp corners] 
+	\gappyBoxBegin{takeaway}{colframe=white!60!black, sharp corners} 
 		{\centering \textbf{The Takeaways}\\} 
 	\rule{\textwidth}{0.4pt}
 }
 {
-	\end{tcolorbox}
-	\end{takeaway}
+	\gappyBoxEnd{takeaway}
 }
 
 
@@ -621,12 +747,12 @@
 \providecommand{\fnum@example}{\examplename~\theexample}
 \providecommand{\ext@example}{loe}
 \newenvironment{examplenev}[1]{%
-  \begin{tcolorbox}[sharp corners, colback=green!8!white, colframe=green!40!black]
+  \gappyTextBoxBegin{sharp corners, colback=green!8!white, colframe=green!40!black}%
   \@ifundefined{captionsetup}{\def\@captype{example}}{\captionsetup{type=example}}%
   \caption{\gappyFloatCaptionText{#1}}%
   \noindent\rule{\linewidth}{0.4pt}\par\noindent\ignorespaces
 }{%
-  \end{tcolorbox}%
+  \gappyTextBoxEnd
 }
 \makeatother
 \fi

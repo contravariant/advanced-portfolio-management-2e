@@ -150,6 +150,40 @@
   
 \bibliographystyle{apalike}  
 \bibliography{../../bibliography}
+% Keep see-also references after all page numbers in the index.
+\index{Alphas|seealso{Valuation Gaps}}
+\index{Alternative Data|seealso{Custom Factors}}
+\index{Diversification|seealso{Effective Number of Stocks}}
+\index{Drawdowns|seealso{Stop-Loss Rules}}
+\index{Factor-Mimicking Portfolios|seealso{Hedging}}
+\index{Loadings|seealso{Exposures}}
+\index{Low-Volatility Anomaly|seealso{Betting Against Beta (BAB)}}
+\index{Market Impact|seealso{Implementation Shortfall}}
+\index{Risk Management|seealso{Risk Limits}}
+\index{Sharpe Ratios|seealso{Information Ratios}}
+\clearpage
+\begingroup
+% The index needs a bookmark distinct from the bibliography's.
+\AddToHookNext{cmd/@makeschapterhead/before}{\phantomsection}
+\linespread{0.98}\small\raggedright\raggedbottom
+\setlength{\columnsep}{1.5em}
+% Keep each entry together, and each heading with its first subentry.
+\interlinepenalty=10000
+\makeatletter
+\def\APMindexlevel{0}
+\def\APMindexitem#1{%
+  \par\ifnum#1>\APMindexlevel\relax\nobreak\fi
+  \def\APMindexlevel{#1}%
+  \hangindent=3em\relax
+  \ifnum#1>0 \hspace*{#1em}\fi}
+\renewcommand*{\@idxitem}{\APMindexitem{0}}
+\renewcommand*{\subitem}{\APMindexitem{1}}
+\renewcommand*{\subsubitem}{\APMindexitem{2}}
+\makeatother
+% Avoid a lone page number on a continuation line.
+\let\APMindexpage\hyperpage
+\renewcommand*{\hyperpage}{\ifdim\lastskip>0pt\unskip\nobreakspace\fi\APMindexpage}
 \printindex
+\endgroup
 \end{document}
  

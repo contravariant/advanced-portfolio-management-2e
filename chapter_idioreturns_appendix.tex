@@ -14,12 +14,12 @@ Let
 	\item[$g$]:  constant one-period earnings growth rate;
 	\item[$m$]:  constant one-period required return, or discount rate;
 	\item[$r_t^f$]: the one-period risk-free rate known at date $t$;
-	\item[$R_{t+1}$]:=$(P_{t+1}+d_{t+1})/P_t$, the gross return
+	\item[$R_{t+1}$]:=$(P_{t+1}+d_{t+1})/P_t$, the gross return\index{Returns!Gross and simple}
 	\item[$r_{t+1}$]:=$R_{t+1}-1$, the corresponding simple return
 	\item[$\Delta z_t$]:=$z_{t+1}-z_t$, the one-period change in any dated quantity $z_t$.
 \end{itemize}
 
-The constant payout ratio is a simplification. An empirical DCF model would
+The constant payout ratio\index{Payout Ratios} is a simplification. An empirical DCF model would
 model payout explicitly or replace earnings with the appropriate free cash
 flow. Here the assumption isolates the relation among growth, discounting, and
 the price--earnings multiple.
@@ -40,7 +40,7 @@ one, and the following geometric series converges:
 	                  {1-(1+g)/(1+m)}\\
 	&= \kappa e_t\frac{1+g}{m-g}.
 \end{align}
-Consequently, the Gordon formula written as an earnings multiple is
+Consequently, the Gordon formula written as an earnings multiple\index{Gordon's Formula!Earnings multiples} is
 \begin{align}
 	q_t:=\frac{P_t}{e_t}=\kappa\frac{1+g}{m-g}.
 	\label{eq:gordon-multiple}
@@ -56,7 +56,7 @@ Because the payout ratio is constant, it drops out of changes in $\log q_t$.
 It nevertheless remains economically relevant through the cash-flow yield, so
 we retain $\kappa$ below.
 
-The discount rate $m$ is the return that investors require for holding the
+The discount rate\index{Cost of Equity!Discount rate and risk premium} $m$ is the return that investors require for holding the
 asset, often called the cost of equity. It contains both compensation for the
 time value of money and a premium for bearing risk:
 \begin{align}
@@ -81,7 +81,7 @@ $d_{t+1}=\kappa e_{t+1}$.  The gross return is
 \end{align}
 For positive prices and earnings, write $\tilde q_t=\log q_t$ for the log
 multiple and $g_{t+1}=\log(e_{t+1}/e_t)=\log(1+g^{\mathrm{real}}_{t+1})$
-for log earnings growth. Taking logs gives the total log return
+for log earnings growth. Taking logs gives the total log return\index{Returns!Logarithmic}
 \begin{equation}
   \begin{aligned}
     \ell_{t+1}:=\log R_{t+1}
@@ -95,7 +95,7 @@ The last term is the dividend's contribution to the log return.
 Following \citet{bogle1991}, substitute $q_{t+1}=q_t+\Delta q_t$ in
 equation~\eqref{eq:gordon-bogle-gross-return} and let
 $y_{t+1}:=d_{t+1}/P_t=\kappa(1+g^{\mathrm{real}}_{t+1})/q_t$ be the realized
-cash-flow yield.  The simple return is the sum of three terms,
+cash-flow yield\index{Returns!Realized cash-flow yields}.  The simple return is the sum of three terms,
 \begin{align}
 	r_{t+1}
 	=\underbrace{y_{t+1}}_{\text{cash-flow yield}}
@@ -104,7 +104,7 @@ cash-flow yield.  The simple return is the sum of three terms,
 	  \frac{\Delta q_t}{q_t}}_{\text{change in the multiple}}
 	\label{eq:bogle-decomposition}
 \end{align}
-The identity is exact.  Bogle's decomposition is its first-order version,
+The identity is exact.  Bogle's decomposition is its first-order version\index{Gordon-Bogle Return Decomposition!First-order approximations},
 with the factor $1+g^{\mathrm{real}}_{t+1}$ in the last term set to one.  The
 omitted product $g^{\mathrm{real}}_{t+1}\,\Delta q_t/q_t$ is second order when
 earnings growth and the relative change in the multiple are small.
@@ -142,14 +142,14 @@ Here is another interesting way to approximate linearly the decomposition \eqref
 An immediate consequence is the following:
 \begin{insightenv}{Multiples and Return Sensitivity}
 \begin{itemize}
-	\item A revision in $g$ or $m$ affects returns proportionally to $q_t/\kappa$. Returns of companies with high multiples are more sensitive to changes in expected growth rates $g_t$ and discount rates $m_t$ than companies with low multiples.
+	\item A revision in $g$ or $m$ affects returns proportionally to $q_t/\kappa$. Returns of companies with high multiples are more sensitive to changes in expected growth rates\index{Earnings Multiples!Growth and discount-rate sensitivity} $g_t$ and discount rates $m_t$ than companies with low multiples.
 	\item Companies with low multiples are more sensitive to realized earnings growth.
 	\item 	An earnings surprise moves $g^{\mathrm{real}}_{t+1}$
 away from $g$ and passes into the return about one for one. 
 \end{itemize}
 \end{insightenv}  
 \vspace{10mm}\\ 
-Finally, one more decomposition of returns, this time multiplicative. The three terms combine into the exact identity
+Finally, one more decomposition of returns, this time multiplicative\index{Returns!Multiplicative decompositions}. The three terms combine into the exact identity
 \begin{align}
 	1+r_{t+1}
 	=
@@ -217,7 +217,7 @@ collect on a share, and at the price $P$ she holds
 \end{equation}
 shares. The constant $d>0$ is her \emph{capacity}, the number of shares she
 adds for each dollar by which her valuation exceeds the price. The rule that
-gives her holding at each price is her \emph{demand schedule}, and this one
+gives her holding at each price is her \emph{demand schedule}\index{Demand Schedules!Linear}, and this one
 is linear in the price. A manager who holds 1,000 shares when her valuation
 is one dollar above the price holds 2,000 when it is two dollars above, and
 is short 1,000 when it is one dollar below.
@@ -232,7 +232,7 @@ $\hat P_i$ and capacities $d_i$. Together they hold
  D=\sum_i d_i,\qquad \bar P=\sum_i\frac{d_i}{D}\hat P_i .
  \label{eq:app-linear-sum}
 \end{equation}
-The group has the schedule of a single investor whose capacity is the sum of
+The group has the schedule of a single investor\index{Demand Schedules!Aggregation} whose capacity is the sum of
 the capacities and whose valuation is their average, weighted by capacity.
 Neither $D$ nor the weights depend on the price. Three results in the
 sections that follow rest on this.
@@ -263,7 +263,7 @@ starts with no position. Her valuation $\hat P_i$ is her forecast of the
 end-of-period share price plus any dividends, and $\sigma_P$ is the standard
 deviation of that payoff in dollars per share. She is charged $\gamma_i/2$
 dollars for each unit of profit variance, where $\gamma_i\geq 0$ is her
-absolute risk aversion. The share would trade at $P_0$ without her order,
+absolute risk aversion\index{Risk Aversion!Absolute}. The share would trade at $P_0$ without her order,
 and each share she buys raises the price by $\lambda_i\geq 0$ dollars. An
 order for $n$ shares is then filled, on every share, at
 \begin{equation}
@@ -328,7 +328,7 @@ by $n/D_{-i}$, so that
  \lambda_i=\frac{1}{D_{-i}}.
  \label{eq:app-linear-others}
 \end{equation}
-Her effect on the price is the reciprocal of the capacity of the rest. With
+Her effect on the price is the reciprocal of the capacity of the rest\index{Market Impact!Counterparty capacity}. With
 $N$ identical investors, each has $(N-2)/(N-1)$ of the capacity that risk
 alone would give her, which is half with three investors and 99\% with a
 hundred. \citet{kyle1989} studies a market of this kind.
@@ -337,7 +337,7 @@ Suppose instead that dealers fill her order together with orders for $u$
 shares from investors who trade for reasons unrelated to the value of the
 share, and that they see only the total. A large total is more likely when
 her valuation is high, so the dealers raise the price with it. In the model
-of \citet{kyle1985} the dealers regard her valuation as normal with mean
+of \citet{kyle1985}\index{Kyle Model} the dealers regard her valuation as normal with mean
 $P_0$ and standard deviation $\sigma_v$, and $u$ as normal with mean zero
 and standard deviation $\sigma_u$. She is indifferent to risk, and
 \begin{equation}
@@ -348,7 +348,7 @@ Her effect on the price is small when the other investors trade many shares
 and large when the dealers are very uncertain of the value.
 
 Two further results support proportionality, whoever fills the order.
-\citet{huberman2004} show that if the lasting effect of an order on the
+\citet{huberman2004} show that if the lasting effect\index{Market Impact!Permanent effects} of an order on the
 price is not proportional to its size, some sequence of purchases and sales
 that ends with no position has an expected profit. \citet{almgren2005}
 estimate the lasting effect on about 30,000 institutional orders and cannot
@@ -485,7 +485,7 @@ expectation of the first two terms of \eqref{eq:app-map-gain}, so by
   +\underbrace{\frac{S_t}{D}}_{\text{concession}}.
  \label{eq:app-map-alpha}
 \end{equation}
-Dividing by $P_t$ gives her alpha. It has two sources. She values the share
+Dividing by $P_t$ gives her alpha\index{Alphas!Disagreement and price concessions}. It has two sources. She values the share
 at more than the average active investor does, or the active investors as a
 group are holding shares at a discount.
 
@@ -501,7 +501,7 @@ each holding in the same way,
 Each active investor holds her share $w_i$ of the supply $S_t$ and a second position
 proportional to her disagreement with the average valuation.} The second
 positions sum to zero share for share, so the gains on them cancel across the
-active investors whatever the stock does next. A manager who earns a return
+active investors\index{Active and Passive Investing!Who pays for alpha} whatever the stock does next. A manager who earns a return
 because her forecast was better than the average takes it from the other
 active investors, in proportion to their capacity and to their distance on
 the other side of the average. This is the arithmetic of
@@ -536,7 +536,7 @@ gives
    -\frac{\E^A_t\bigl[V_{A,t+H}-P_{t+H}\bigr]}{(1+m)^H}.
  \label{eq:app-map-gap}
 \end{equation}
-Her expected gain is the gap between value and price today, less the present
+Her expected gain is the gap between value and price\index{Valuation Gaps!Alpha over finite holding periods} today, less the present
 value of the gap she expects to remain when she sells. A share she values at
 \$110 and buys at \$100 has a gap of \$10. If she expects the price to stand
 \$7 below her value at her exit, in today's dollars, her expected gain is
@@ -551,7 +551,7 @@ By \eqref{eq:app-map-price} the gap has three parts,
  \qquad \bar V_t=\sum_iw_iV_{i,t}.
  \label{eq:app-map-three}
 \end{equation}
-The first is the amount by which the manager expects more cash from the
+The first is the amount by which the manager expects more cash\index{Valuation Gaps!Cash flows, resale and concessions} from the
 business than the average active investor does. The second is the difference
 between what the average investor thinks the share is worth to a permanent
 owner and what she bids, given that she will sell. It is zero if every
@@ -617,7 +617,7 @@ public.
 The concession goes to zero when the shares find other holders. Suppose an index
 fund must sell. With valuations unchanged, the price falls until the active
 investors hold the extra shares, and it falls farther the smaller their
-capacity. Demand is called \emph{inelastic} when the number of shares
+capacity. Demand is called \emph{inelastic}\index{Demand Elasticities!Inelastic markets} when the number of shares
 investors want to hold changes little in percentage terms for a given
 percentage change in price. For the aggregate equity market,
 \citet{gabaix2021search} estimate that a dollar of inflow raises total value

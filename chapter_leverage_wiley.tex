@@ -26,7 +26,7 @@ Leverage Decisions are usually not under the control of a portfolio manager, the
 %\end{align*}
 %The other variables play an important role too. This is the one question where you need to read the long answer.\\
 %\\
- Although I am going to analyze this problem only from a risk perspective, I would like to point out that there are additional dimensions to it. On the one side, the Treasury department would look at funding adequacy and set an upper limit to leverage based on its counterparty agreements, a detailed simulation of margin rules and worst-case scenarios. On the other side, the strategic positioning of a firm compared to its peers is essential to its success. The value proposition of the firm determines the parameters that determine leverage in the present, and set the direction for its future risk posture. Even through the narrow path of risk, this is a complex answer. How should leverage ratio be defined? What are the drivers of the leverage ratio? We make a few assumptions.
+ Although I am going to analyze this problem only from a risk perspective, I would like to point out that there are additional dimensions to it. On the one side, the Treasury department would look at funding adequacy\index{Leverage!Funding and margin constraints} and set an upper limit to leverage based on its counterparty agreements, a detailed simulation of margin rules and worst-case scenarios. On the other side, the strategic positioning of a firm compared to its peers is essential to its success. The value proposition of the firm determines the parameters that determine leverage in the present, and set the direction for its future risk posture. Even through the narrow path of risk, this is a complex answer. How should leverage ratio be defined? What are the drivers of the leverage ratio? We make a few assumptions.
 \begin{enumerate}
 	\item The portfolio has negligible factor variance;
 	\item The stocks have all the same percentage idio volatility, which we denote with the symbol $\sigma$;
@@ -46,13 +46,13 @@ It is relatively straightforward to extend the model. Stocks don't have the same
 %TODO 
 \section{Allocating Volatility}
 \section{Setting a Sustainable Leverage}
-Define \emph{leverage} as the ratio $L$ of Gross Market Value to Assets Under Management (AUM):
+Define \emph{leverage}\index{Leverage} as the ratio $L$ of Gross Market Value to Assets Under Management (AUM):
 \begin{align*}
 	L=\frac{\GMV}{\AUM}
 \end{align*}
 Other definitions differ from this one by a constant (e.g., ratio of Long Market Value to AUM). 
 
-The \emph{ratio of portfolio dollar volatility to GMV} is given by\footnote{Proof in the Appendix.}
+The \emph{ratio of portfolio dollar volatility to GMV}\index{Volatilities!Dollar volatility divided by GMV} is given by\footnote{Proof in the Appendix.}
 \begin{align*}
 	\frac{\text{\emph{(single stock percentage idio vol)}}}{\sqrt{\text{\emph{(number of stocks)}}}}=\frac{\sigma}{\sqrt n}
 \end{align*}
@@ -64,12 +64,12 @@ where $s$ is the Sharpe Ratio; hence
 \begin{align*}
 	\text{\emph{(expected PnL)}} = {\sharpesym} \times \frac{\sigma}{\sqrt n} \times \GMV
 \end{align*}
-The  return is the expected PnL divided by AUM:
+The  return is the expected PnL divided by AUM\index{Returns!On assets under management}:
 \begin{align}
 	\text{\emph{(return)}} = & s \times \frac{\sigma}{\sqrt n} \times GMV \times \frac{L}{GMV} \notag \\
 	= & {\sharpesym} \times \frac{\sigma}{\sqrt n}\times L \label{eq:expected_return}
 \end{align}
-Therefore, if we want to achieve a minimum return before fees, we have to satisfy the inequality \emph{(expected return)} $\ge$ \emph{(min return)}, and this implies that 
+Therefore, if we want to achieve a minimum return before fees\index{Leverage!Minimum for target returns}, we have to satisfy the inequality \emph{(expected return)} $\ge$ \emph{(min return)}, and this implies that
 \begin{align}\label{eq:leverage_lowerbound}
 	L\ge \frac{\sqrt n}{\sigma}\times \frac{\text{\emph{(min return)}}}{\sharpesym}
 \end{align}
@@ -84,11 +84,11 @@ The important messages of Formula (\ref{eq:leverage_lowerbound}) are that:
 	\item The minimum leverage is proportional to minimum return;
 	\item Everything being equal, the higher the sharpe, the lower the leverage.	
 \end{itemize}
-The problem of high leverage is the increased risk of a high drawdown. Consider the annualized return of the strategy. It is approximately distributed as a normal random variable, with expected value given by Equation (\ref{eq:expected_return}), i.e., $s\times ({\sigma}/{\sqrt n}) \times L$, and with volatility equal to $({\sigma}/{\sqrt n}) \times L$. However, in  large drawdown events, it is always the case that the realized volatility is a multiple of the predicted volatility; investors experience two, three, even six sigma events. Residual portfolio volatility doesn't present the same realized shock levels than factor volatility: as we discussed in Section \ref{sec:limits}, factors are shocked far more than idio. In any case, this is an instance in which we need to deviate from theory and assume that realized portfolio volatility is inflated by a positive factor $\kappa$: 
+The problem of high leverage is the increased risk of a high drawdown. Consider the annualized return of the strategy. It is approximately distributed as a normal random variable, with expected value given by Equation (\ref{eq:expected_return}), i.e., $s\times ({\sigma}/{\sqrt n}) \times L$, and with volatility equal to $({\sigma}/{\sqrt n}) \times L$. However, in  large drawdown events, it is always the case that the realized volatility is a multiple of the predicted volatility\index{Leverage!Volatility inflation under stress}; investors experience two, three, even six sigma events. Residual portfolio volatility doesn't present the same realized shock levels than factor volatility: as we discussed in Section \ref{sec:limits}, factors are shocked far more than idio. In any case, this is an instance in which we need to deviate from theory and assume that realized portfolio volatility is inflated by a positive factor $\kappa$:
 $\text{\emph{(portfolio volatility)}}={\kappa\times \sigma \times L}/{\sqrt n}$, 
 where $\kappa$ is a constant which we set based on experience, with values between 1 (if we really believe in models) and 3 (if we are skeptical).
 
-How much of an annualized loss are we willing to tolerate, and with which probability? This depends on the risk appetite of the fund's investors, and on the track record of the fund itself. Losing 5\% of AUM in the first year of life of a fund is more compromising than losing 20\% after a ten-year successful track record. And what should the max probability $p_\text{loss}$ of this loss be? A  reasonable value for $p_\text{loss}$ is 1\%, even better 0.1\%. Intuitively, the higher the leverage, the riskier the fund; therefore our requirements on maximum loss and probability force an upper limit on leverage.
+How much of an annualized loss are we willing to tolerate, and with which probability? This depends on the risk appetite of the fund's investors, and on the track record of the fund itself. Losing 5\% of AUM in the first year of life of a fund is more compromising than losing 20\% after a ten-year successful track record. And what should the max probability $p_\text{loss}$ of this loss be? A  reasonable value for $p_\text{loss}$ is 1\%, even better 0.1\%. Intuitively, the higher the leverage, the riskier the fund; therefore our requirements on maximum loss and probability force an upper limit on leverage\index{Leverage!Upper bound from loss probability}.
 
 The formula that bounds the leverage from above is\footnote{The requirement on the drawdown occurring with probability less than $p_\text{loss}$ is 
 \begin{align*} 
@@ -143,14 +143,14 @@ We can make this concrete by assuming probability of drawdown equal to 2.5\% and
 \begin{align*}
   	\frac{\sqrt n}{\sigma}\times \frac{\text{\emph{(min return)}}}{\sharpesym} \le  L \le \frac{\sqrt n}{\sigma} \times \frac{\text{\emph{(max d.d.)}}}{4- \sharpesym}
 \end{align*}
-In Table \ref{tab:leverage} you can see some numerical examples. Aside from the values themselves, there is another message in Equation (\ref{eq:leveragebounds}): it is possible that the lower bound on leverage is bigger than the upper bound. You can interpret this scenario as one in which the hedge fund is not sustainable, from a risk perspective. Given the parameters of the fund (Sharpe, breadth, volatility of the coverage universe) and the performance and risk requirements (annualized returns and max annualized drawdown), there is no leverage that meets these requirements. You could read this scenario as a potential explanation of ``why so many hedge funds fail''. From a different angle, you could read the equation for an explanation of the sustainability of multi-manager platforms. Their Sharpe Ratio before fees is very high (in fact, close to or greater than 4), which enables them to be highly leveraged. Finally, the formula is also compatible with the business model of the ``tiger cubs''\index{Tiger Cubs}. These funds have very low breadth (an effective number of assets sometimes smaller than 10), invest in high-volatility stocks, have a Sharpe between 0.5 and 1, and have high tolerance for drawdowns. With these parameters, the lower and upper bounds on leverage are $(1, 1.5)$.
+In Table \ref{tab:leverage} you can see some numerical examples. Aside from the values themselves, there is another message in Equation (\ref{eq:leveragebounds}): it is possible that the lower bound on leverage\index{Leverage!Feasible range} is bigger than the upper bound. You can interpret this scenario as one in which the hedge fund is not sustainable, from a risk perspective. Given the parameters of the fund (Sharpe, breadth, volatility of the coverage universe) and the performance and risk requirements (annualized returns and max annualized drawdown), there is no leverage that meets these requirements. You could read this scenario as a potential explanation of ``why so many hedge funds fail''. From a different angle, you could read the equation for an explanation of the sustainability of multi-manager platforms. Their Sharpe Ratio before fees is very high (in fact, close to or greater than 4), which enables them to be highly leveraged. Finally, the formula is also compatible with the business model of the ``tiger cubs''\index{Tiger Cubs}. These funds have very low breadth (an effective number of assets sometimes smaller than 10), invest in high-volatility stocks, have a Sharpe between 0.5 and 1, and have high tolerance for drawdowns. With these parameters, the lower and upper bounds on leverage are $(1, 1.5)$.
 
 One last important point: if we combine the main formula in this answer with the relationship between Sharpe Ratio and Information Ratio we covered in Section \ref{ssc:factorrisklimit}, we can understand why it is so important to have a higher percentage idio $p_\text{idio}$: because it improves the SR of a portfolio, allowing sufficient leverage. % IR-SR=(1-sqrt(p))IR -> SR=sqrt(p)&IR
 Let us use the IR instead of the Sharpe:
 \begin{align} \label{eq:leveragebounds_ir}
   	\frac{\sqrt n}{\sigma}\times \frac{\text{\emph{(min return)}}}{\sqrt{p_\text{idio}} \times \text{\emph{(Inf. Ratio)}}}\le  L	 \le   \frac{\sqrt n}{\sigma} \times \frac{\text{\emph{(max d.d. \%})}}{4- \sqrt{p_\text{idio}}\times \text{\emph{(Inf. Ratio)}}}
 \end{align}
- When the percentage idio $p_\text{idio}$ increases, it works its magic on both sides of the equation: the lower admissible leverage decreases and the highest admissible leverage increases. The fact that the interval is wider gives an additional margin of safety: even if some of the parameters in the formula are inaccurate, it is more likely that you will meet the requirements on returns and drawdown.
+ When the percentage idio\index{Leverage!Effect of percentage idio variance} $p_\text{idio}$ increases, it works its magic on both sides of the equation: the lower admissible leverage decreases and the highest admissible leverage increases. The fact that the interval is wider gives an additional margin of safety: even if some of the parameters in the formula are inaccurate, it is more likely that you will meet the requirements on returns and drawdown.
  % 
  \section{Takeaway Messages}
 \begin{takeawayenv} 
