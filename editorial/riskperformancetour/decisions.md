@@ -6,7 +6,7 @@ Yours alone. turns.py lists each round's items here; you rule on them.
 <!-- turns: turn 4 -->
 <!-- After each '=>' write: accept | reject | modify: <what to do instead>.
      Items you leave blank are not implemented. -->
-- 1.1 (error, codex) §3.9 lines 529–551, Table 3.10 - compounding excess returns => modify: remark that the formula holds well as an approximation for small returns in absolute values
+- 1.1 (error, codex) §3.9 lines 529–551, Table 3.10 - compounding excess returns => modify: remark that the formula holds well as an approximation for small returns in absolute values => reject: I fixed it myself
 - 1.2 (error, codex) §3.9 lines 529, 543, 550–551 - terminal loss and drawdown use different starting marks => accept
 - 1.3 (gap, codex) §3.9 lines 529–542, 552 - a market move alone does not determine total PnL => modify: the suggested correction is not clear. So add a note at the end of the section titled: \paragraph{suggested rewrite} with your own rewrite of the entire section
 - 1.4 (gap, codex) §3.9 lines 551–556 - what the KO replay can establish => reject
@@ -60,3 +60,29 @@ Yours alone. turns.py lists each round's items here; you rule on them.
 - 3.6 (gap, grok) Cash-flow duration — the cited fit explains almost none of beta => accept
 - 3.7 (gap, grok) Table `tab:BACestimates` — "95%" after the chapter rejects the errors those intervals assume => accept
 - 3.8 (gap, grok) Where Does Alpha Come From? — "as we will see" in Section `sec:trading` => reject
+
+## Turn 7 - your decisions
+<!-- turns: turn 7 -->
+<!-- After each '=>' write: accept | reject | modify: <what to do instead>.
+     Items you leave blank are not implemented. -->
+- 6.1 (error, codex) §3.2, line 76 (2.6) - When expected return equals alpha => reject: fixed it already
+- 6.2 (error, codex) §3.3, line 89 (2.8) - The proposed calculation misses the market adjustment => accept
+- 6.3 (error, codex) §§3.3 and 3.12.1, lines 87 and 788–792 (1.20, 3.7) - What the 95% calculation assumes => modify: you must understand that the main text is not for a quantitative audience so it must not be exceedingly precise. So edit accordingly
+- 6.4 (clarity, codex) §§3.2–3.4 and 3.9, lines 76, 89, 141 and 611 (1.26, 2.9) - Definitions still arrive late => reject
+- 6.5 (gap, codex) Example 3.1 and §3.12.2, lines 194–196 and 795–799 (2.9, 2.1) - Assigning the entire beta to one source => modify: §3.12.2 as a whole is really unclear. Comment the entire subsection with a %TODO: add in chapter 6
+- 6.6 (error, codex) §3.5.1, lines 237–252 (1.16, 2.11) - What survives rescaling => reject
+- 6.7 (error, codex) §3.5.2, line 370 (2.16) - NAV changes with performance => reject: I have fixed myself. Check that NAV are never conflated with AUM.
+- 6.8 (gap, codex) §3.5.2, line 409, footnote 20 (1.13) - Which pairs the median covers => reject: you are nitpicking
+- 6.9 (error, codex) Procedure 3.1, step 3 and §3.12.4, lines 419, 859 and 869–871 (2.15) - Shorts and zero residuals => reject
+- 6.10 (error, codex) §3.5.2, line 441 (2.16) - Industry tilts and long–short risk => reject: fixed it myself
+- 6.11 (gap, codex) §3.6, lines 508–511 (2.2, 1.18) - What the rally explains => reject
+- 6.12 (error, codex) §3.7, line 555 (2.2) - Good alpha and the value of market exposure => reject: I fixed it
+- 6.13 (gap, codex) §3.8, line 565 (2.19) - Margin on the ETF short => reject: irrelevant
+- 6.14 (gap, codex) §3.9, both versions of episode 5, lines 642–659, 679–696 and 917–921 (2.20) - The quarter is a new modeling assumption => reject: small returns and linear approximation
+- 6.15 (error, codex) §3.9, suggested rewrite, line 668 (1.3, 1.14) - The normal model has no finite loss cutoff => reject
+- 6.16 (gap, codex) §§3.12.5 and 3.12.7, lines 896 and 923–927 (2.1, 1.1) - Linking daily excess PnL => reject
+- 6.17 (error, codex) §3.7, line 555 (2.18) - Missing citation and wrong publisher => reject: fixed it in text
+- 6.18 (error, codex) §3.3, pp. 25–26 - The Table 3.1 link goes to Koller => accept
+- 6.19 (gap, codex) New footnotes, pp. 38 and 50 - Missing PDF destinations => accept
+- 6.20 (clarity, codex) §§3.6–3.7, pp. 43–45 (2.3) - Two lines occupy page 43 =>  accept
+- 6.21 (clarity, codex) §3.9, pp. 51–52 (1.3) - The original ending floats into the alternative => reject: I will fix it myself
