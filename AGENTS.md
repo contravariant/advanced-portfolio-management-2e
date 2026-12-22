@@ -23,6 +23,11 @@ in fundamental teams.
 Assume one introductory course in statistics, and no more. A reader with that
 background, reading the unstarred sections in order, must be able to follow everything.
 
+The main text should be have formulas spelled in words. It should contain no outright 
+incorrect statements but it should not be too exact and rigorous. The appendix should be 
+more quantitative, but at the level of an undergraduate student. No measure theory or
+advanced analysis or algebra is permitted.
+
 ## Voice
 
 The author speaks in the first person, directly to "you", the investor. The tone is

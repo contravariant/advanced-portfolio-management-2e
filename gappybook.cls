@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{gappybook}[2026/11/28 v1.1 Personal book class with selectable fonts]
+\ProvidesClass{gappybook}[2026/12/22 v1.2 Personal book class with selectable fonts]
 
 % =====================================================================
 %  gappybook.cls -- personal book class for long-form research projects.
@@ -8,6 +8,7 @@
 %      \documentclass{gappybook}          % defaults to 11pt, Lucida Bright
 %      \documentclass[12pt,twoside,font=palatino]{gappybook}
 %      \documentclass[font=libertinepress]{gappybook}
+%      \documentclass[linespacing=1.5]{gappybook}   % wider line spacing
 %
 %  Fonts: lucidabright (default), palatino, libertine, times,
 %  computermodern, libertinepress. Bare names such as [palatino] also work.
@@ -15,6 +16,13 @@
 %  Palatino and Times use TeX Gyre Pagella and Termes; Computer Modern
 %  uses Latin Modern. Linux Libertine is paired with Libertinus Math.
 %  Each choice sets the main, sans, monospace, and math fonts.
+%
+%  Line spacing: linespacing=<x> sets the lines of the running text <x>
+%  times as far apart as the default, e.g. linespacing=1.5. The default
+%  is 1 and changes nothing. Footnotes, floats (figures, tables and
+%  their captions) and the text inside tcolorbox boxes keep the default
+%  spacing. The option is not called "spacing" because microtype reads
+%  a class option of that name as its own.
 %
 %  Font directory: by default the Lucida OpenType faces are looked up
 %  in "../lucidaot/" relative to the main file.  To point elsewhere,
@@ -82,6 +90,7 @@
 \DeclareVoidOption{times}{\def\gappybook@font{times}}
 \DeclareVoidOption{computermodern}{\def\gappybook@font{computermodern}}
 \DeclareVoidOption{libertinepress}{\def\gappybook@font{libertinepress}}
+\DeclareStringOption[1]{linespacing}
 \PassOptionsToClass{11pt}{book}
 \DeclareDefaultOption{\PassOptionsToClass{\CurrentOption}{book}}
 \ProcessKeyvalOptions*
@@ -116,6 +125,39 @@
 \RequirePackage[most]{tcolorbox}
 \RequirePackage{float}
 \RequirePackage{needspace}
+
+% ---- Line spacing ---------------------------------------------------
+% linespacing=<x> sets the lines of the running text <x> times as far
+% apart as the default. At the default, 1, nothing is loaded and nothing
+% changes. This block has to stay before hyperref: setspace loaded after
+% hyperref removes the targets of the footnote links.
+\ExplSyntaxOn
+\exp_args:Nno \regex_match:nnTF { \A (\d+\.?\d*|\.\d+) \Z } { \gappybook@linespacing }
+  { \@tempswatrue } { \@tempswafalse }
+\ExplSyntaxOff
+\if@tempswa\ifdim\gappybook@linespacing\p@>\z@\else\@tempswafalse\fi\fi
+\if@tempswa\else
+  \ClassError{gappybook}{Invalid line spacing `\gappybook@linespacing'}{%
+    Give a positive number: linespacing=1.5 sets the lines 1.5 times as
+    far apart as the default.}%
+  \def\gappybook@linespacing{1}%
+\fi
+\ifdim\gappybook@linespacing\p@=\p@\else
+  \RequirePackage{setspace}
+  \setstretch{\gappybook@linespacing}
+  % setspace keeps footnotes and ordinary floats at the default spacing.
+  % Do the same for floats placed with [H] (float package) and for the
+  % text inside tcolorbox boxes, so that no float or box grows taller
+  % than the page it fits on at the default spacing.
+  \let\gappybook@floatboxreset\@floatboxreset
+  \def\@floatboxreset{%
+    \def\baselinestretch{\setspace@singlespace}\gappybook@floatboxreset}
+  \tcbset{every box/.append style={
+    fonttitle=\setstretch{\setspace@singlespace},
+    fontupper=\setstretch{\setspace@singlespace},
+    fontlower=\setstretch{\setspace@singlespace}}}
+\fi
+
 \RequirePackage{hyperref}
 \RequirePackage{empheq}
 \RequirePackage{environ}
