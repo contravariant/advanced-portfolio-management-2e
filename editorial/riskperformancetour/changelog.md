@@ -120,3 +120,86 @@ Compile warnings:
 Content, not compile:
 
 - The chapter runs from p. 21 to p. 64: 44 pages, against the 25 to 40 of the brief. About 4 of them are the suggested rewrite, which repeats §3.9, and 7 are the appendix. With one version of §3.9 it is about 40.
+
+## Turn 8 - revise
+
+Agent: Claude Code. File changed: `chapter_tour_wiley_edited.tex`. Section, footnote and page numbers below are those of the PDF built at the end of this turn. The rulings are those of `## Turn 7 - your decisions`.
+
+### Items
+
+- 6.1 not done - rejected ("fixed it already"). The paragraph is as you left it.
+- 6.2 done - §3.3, second paragraph: "we add up the daily returns" is replaced by the calculation that Table 3.1 uses. Subtract from each day's return the estimated beta times that day's market return, average what remains, multiply by 252. The 16% of residual noise and the rest of the paragraph are unchanged.
+- 6.3 done (as modified) - Main text, footnote 6 of §3.3: the last two sentences are replaced by one, "The 95% rests on textbook assumptions about the residuals that daily data need not meet; Section 3.12.1 states them." Gone are "exact only if", the appeal to the tail counts of §3.5.1, and "The comparisons made in the text do not depend on it"; no robustness check takes its place. Appendix, §3.12.1: two sentences after the description of the intervals give the sufficient conditions (given the market returns, residuals $\epsilon_{i,t}$ independent and normal, with mean zero and the same variance every day: exactly 95%; otherwise the probability can differ, which is why the chapter says "conventional"). This is my reading of your ruling: the main text stays plain and the conditions go in the appendix. If you meant the main text only, delete those two sentences of §3.12.1 and the last clause of the footnote.
+- 6.4 not done - rejected.
+- 6.5 done (as modified) - The subsection "Two Sources of Beta in a Present-Value Model" (§3.12.2 in v3) is commented out, line by line, under `%TODO: add in chapter 6`. Two changes follow from it, so that nothing points at text that is no longer there: in Example 3.1 the sentence "Section 3.12.2 has the decomposition." is removed (the two sentences before it and the Campbell-Mei citation stay), and the opening paragraph of the appendix no longer lists "the two sources of beta in a present-value model". The numbers of the example are untouched. The remedy the critic proposed is not applied: the sentences it concerned are the ones commented out.
+- 6.6 not done - rejected.
+- 6.7 not done - rejected ("I have fixed myself"). The check you asked for is under "NAV and AUM" below. I changed nothing.
+- 6.8 not done - rejected.
+- 6.9 not done - rejected.
+- 6.10 not done - rejected ("fixed it myself").
+- 6.11 not done - rejected.
+- 6.12 not done - rejected ("I fixed it").
+- 6.13 not done - rejected.
+- 6.14 not done - rejected.
+- 6.15 not done - rejected.
+- 6.16 not done - rejected.
+- 6.17 not done - rejected ("fixed it in text"). See "Noticed in your v3 edits" below.
+- 6.18 done - §3.3, "Valuation analysis" item: the citation is now `\mbox{\citep{koller2015}}` and cannot break across lines or pages. In this build it is on one line of p. 26. In footnote 6 the link on "Table 3.1" goes to p. 26 and the link on "3.12.1" to p. 58. `xdvipdfmx` prints no warning, and there is no overfull line. A scratch build of the v3 text shows that your edits had already moved the page break off the citation; the `\mbox` keeps it that way after the next reflow.
+- 6.19 not done in the text - the cause is in `APC_2nd.tex`, which this unit may not modify. It is diagnosed and tested: see "For the book owner: footnote links" below.
+- 6.20 done - The comment line and the `\filbreak` before Figure 3.4 are removed. Page 44 now holds the last two lines of §3.6, Figure 3.4, the heading of §3.7 and its two-line introduction; episode 3 starts p. 45. The page with two lines is gone and the chapter ends one page earlier, on p. 63. What is left: p. 44 is still a short page, stretched to fill (wide gaps around the heading of §3.7), because the box of episode 3 cannot break and does not fit under the introduction. I added no page-breaking command; that would go beyond the item.
+- 6.21 not done - rejected ("I will fix it myself").
+
+### %TODO lines in the file
+
+- `%TODO: add in chapter 6`, above the commented-out subsection (your ruling on 6.5).
+- In Example 3.1, above "A present-value model makes this idea measurable.": point to the decomposition once it is in Chapter 6. The pointer to the commented-out subsection was removed.
+- Unchanged from turn 5: the one on "Volatility and Loss Quantiles" appearing twice in the book.
+
+### Labels
+
+`\label{ssc:tour-cfdr}` is commented out with its subsection, by the ruling on 6.5. Nothing in the book refers to it any more (checked in every file the book includes). No other label is changed and none is added. The appendix subsections after it renumber (Volatility and Loss Quantiles is now 3.12.2, Scenarios 3.12.6) and so do the appendix equations; every reference is by label and resolves.
+
+### Numbers recomputed
+
+From `output/BAC_KO_AXUS4_daily_returns.csv`, BAC, 2018, 251 days, with a scratch script that is not in the repository:
+
+- Slope 1.0866. Sum of the daily excess returns −15.480%; 252 times their mean −15.542%; 252 times the slope times the mean market return −4.676%; 252 times the mean of (return less slope times market return) −10.865%, the −10.9% of Table 3.1. This agrees with item 6.2.
+- Residual standard deviation 1.0338% a day; times √252, 16.41%. 252 times the standard error of the daily alpha, 16.45%.
+
+No number on the page is new: 1.03%, 252 and 16% were there.
+
+### NAV and AUM (the check asked for under 6.7)
+
+Searched every file the book includes.
+
+- "NAV" or "net asset value" occurs once in the book: §3.5.2 (p. 39), "A fund reporting returns on net asset value (NAV) divides by its NAV." The sentence is in v0.
+- "AUM" occurs in §3.5.2 (p. 37: your v3 definition, and "GMV is several times its AUM") and in the leverage chapter (leverage is GMV over AUM; the return is PnL over AUM; "5% of AUM").
+- No sentence equates the two or uses one in place of the other.
+- Two things to know, neither changed. NAV is now used once without a definition (v3 removed it), as the denominator of reported returns, which is the role the leverage chapter gives to AUM. And `\index{AUM|see {Assets Under Management}}` points to an index entry that exists nowhere in the book; there is also a space before the full stop that follows it.
+
+### For the book owner: footnote links (6.19)
+
+- Cause: `APC_2nd.tex`, line 47, loads `setspace` after the class has loaded `hyperref`. `setspace` redefines the command that sets footnote text and drops the anchor that `hyperref` had put there. The footnote marks keep their links; the destinations `Hfootnote.N` are never written. The same line produces "Package microtype Warning: Unable to apply patch `footnote'".
+- Tested outside the repository on a four-line document with the book's class (`gappybook`, `libertinepress`), two footnotes, `pdfinfo -dests`:
+  - as in the book (`\usepackage{setspace}` after the class): two links, no destination;
+  - without `setspace`: `Hfootnote.1` and `Hfootnote.2` present, no microtype warning;
+  - `\RequirePackage{setspace}` before `\documentclass`: both destinations present, no microtype warning;
+  - `\PassOptionsToPackage{hyperfootnotes=false}{hyperref}` before `\documentclass`: no footnote links at all.
+- No file the book loads uses a `setspace` command (`\setstretch`, `\doublespacing`, `spacing`, ...), so deleting line 47 is the simplest fix. Moving it above `\documentclass` as `\RequirePackage{setspace}` keeps the package. I did not test either on the whole book: that needs an edit to `APC_2nd.tex`.
+
+### Noticed in your v3 edits (not changed)
+
+- §3.7, footnote 25 and the sentences before its mark (p. 46): the text says "about 6.9% a year after inflation"; the footnote gives 10.02% and 3.0% and writes "$1.102/1.03-1\simeq6.78\%$". 1.1002/1.03 − 1 is 6.82%, and 1.102/1.03 − 1 is 6.99%. The footnote also has "Damoradan" for Damodaran, and its second sentence starts " reports compound annual rates" with no subject.
+- §3.7, same page: "market exposure makes the portfolio worse (. The third is" has an open parenthesis and nothing after it.
+
+### Build
+
+`latexmk -pdfxe APC_2nd.tex`, run from the repository root after the last edit: exit 0, 356 pages, no errors. The chapter runs from p. 21 to p. 63.
+
+Compile warnings:
+
+- Undefined citations `daniel1997`, `rohe2023`, `merton1980` (pp. 69, 98, 102), in other chapters. Not from this unit. `sbbi2019` is no longer cited.
+- Six `Underfull \vbox` warnings in the chapter (pp. 30, 37, 41, 44, 46, 52 as the log counts them). A scratch build of the v3 text has the same six (30, 37, 41, 45, 47, 53), so this turn adds none. Page 30 is new since turn 5: Example 3.1 does not fit under "Cash-flow duration" and moves to p. 31.
+- "Package microtype Warning: Unable to apply patch `footnote'": see the section on footnote links.
+- Font warnings for the bold shape of `LibertinePress-Math`, as before.
+- No undefined reference, no label defined twice, no overfull line in the chapter, no "Float too large", no `xdvipdfmx` warning.
