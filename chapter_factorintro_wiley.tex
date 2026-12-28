@@ -640,7 +640,7 @@ Column $i$ of $\bV$ gives the weights of the \emph{factor-mimicking portfolio}\i
 In practice the residual covariance is estimated. A common diagonal proxy sets $W_{ii}$ equal to the square root of stock $i$'s market capitalization averaged over, say, 21 trading days.
 
 In the ten-stock example, $\bW=\bI$ and $\bB\transpose\bB$ has diagonal entries 10, 9, 9; the only non-zero off-diagonal entry is $-3$, between Size and Value. The Country weights are $1/10$, and the Size and Value weights of stock $i$ are $(3s_i+v_i)/24$ and $(s_i+3v_i)/24$, where $s_i$ and $v_i$ are its Size and Value loadings.
-%
+% TODO: estimation with rank-deficient loadings matrices
 \subsection{Percentage Idio Variance}\label{ssc:mf-pctidio}
  Given a portfolio $\mathbf w\in \R^n$ of dollar holdings, define the factor exposures $\mathbf b= \bB\transpose \mathbf w$.
  \begin{align}
