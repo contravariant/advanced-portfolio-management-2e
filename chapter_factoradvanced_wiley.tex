@@ -1,47 +1,111 @@
 \chapter{Understand Factors}\label{ch:factordetails}
+\chaptermark{Understand Factors}
 \chapternotice
 \begin{introboxenv} 
 \begin{itemize}
-\item\emph{What will you learn here}. The definition and interpretation of the most important risk model factors, with a special emphasis on style factors.
+\item\emph{What will you learn here}. The definition and interpretation of the most important risk model factors, with a special emphasis on style factors; how their returns behave and move together; and how to use them to read a performance attribution and to formulate a scenario.
 \item\emph{Why does this matter}. If a factor model is the skeleton of the market, then the factors are the large muscles of the body. They literally move the markets. You may want to give them a name, and know how they do it.
-\item\emph{When will you need this}. You will revisit this chapter during large drawdowns, looking for clues; and on a periodic basis, when you want to parse sell-side reports discussing factor ``rotations''. 
+\item\emph{When will you need this}. You will revisit this chapter during large drawdowns, looking for clues; and on a periodic basis, when you want to parse sell-side reports discussing factor ``rotations''; and whenever your attribution shows a factor PnL that you did not expect, or you want to ask what a market regime would do to your portfolio. 
 \end{itemize}
 \end{introboxenv}
-\chaptermark{Understand Factors}
-Factors partially explain stock returns. Some of them exhibit trends (i.e., non-zero expected returns) and volatilities. Many of these factors were first introduced to describe puzzling returns not explained by the CAPM\index{Capital Asset Pricing Model (CAPM)}. Researchers provide two explanations for the existence of a non-null factor return. First, these returns could be the compensation a portfolio manager receives for the risk taken in the portfolio. Investors are rational after all, and don't leave money on the table, in the form of non-priced risk. However, some researcher push for ``behavioral'' explanations\index{Factors!Returns!Risk and behavioral explanations}, in which the expected returns stem from investors' bounded rationality: investors have cognitive biases, inability to process infinite information and to perform complex optimizations in their head. I am presenting both, because, while the former seems more relevant to risk management, the latter helps the investor interpret the factor.
+\section{Why Factors Move, and How They Move Together}\label{sec:factoroverview}
+Factors partially explain stock returns. A factor does two different jobs. The first is about \emph{risk}: stocks with similar loadings move together, whether or not the factor pays anything on average. The second is about \emph{expected returns}: some factors have earned a non-zero return on average over long periods; why they did, and whether they will again, is debated. Many of these factors were first introduced to describe puzzling returns not explained by the CAPM\index{Capital Asset Pricing Model (CAPM)}. Researchers provide three explanations for the existence of a non-null factor return. First, these returns could be the compensation a portfolio manager receives for the risk taken in the portfolio. Investors are rational after all, and don't leave money on the table, in the form of non-priced risk. However, some researcher push for ``behavioral'' explanations\index{Factors!Returns!Risk and behavioral explanations}, in which the expected returns stem from investors' bounded rationality: investors have cognitive biases, inability to process infinite information and to perform complex optimizations in their head. A third explanation points to \emph{institutional constraints}\index{Factors!Returns!Constraints and market structure}: many investors cannot borrow or short, are measured against a benchmark, or must sell when they lose money, and their trades move prices for reasons that have little to do with the value of the companies. I am presenting all three, because, while the first seems more relevant to risk management, the other two help the investor interpret the factor.
+Here is the thesis of the chapter. Factors have meanings, and their returns have recognizable habits: some drift, some crash, and several move together when investors are under stress. Knowing them pays in two ways. You can read the factor lines of your performance attribution (Section \ref{sec:loadings}), and tell a bet you meant to take from one that came along with your stocks. And you can formulate a scenario with more than one moving part, extending the market shocks of Section \ref{sec:scenarioanalysis}. Section \ref{sec:factorsynthesis} does both on an example. How large your exposures should be, and how to hedge them, are questions for Chapters \ref{ch:managingportfolio} and \ref{ch:managingfactorrisk}.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{figures/allfactors3b_cor}
-    \caption{Summary correlation matrix between the factor returns of a US model (Axioma AXUS4) for the years 2008-2017.}
+    \caption{Summary correlation matrix between the daily factor returns of a US model (Axioma AXUS4, medium-horizon version, 82 factors), from April 4, 2007 to December 29, 2017. Each daily return is first divided by the volatility of its own series over the previous 63 trading days. ``Market'' is the country factor. The numbered rectangles are discussed in the text.}
   \label{fig:allfactor_correlation}
 \end{figure} 
 
-Like rabbits, factors come in many guises; like rabbits, they multiply at an exponential rate. Commercial vendors err on the side of safety and include a large number of factors in their models (usually between 50 and 100). Figure \ref{fig:allfactor_correlation} shows the correlation matrix\index{Factors!Correlations} of a popular model. There are several clusters of highly correlated factors on the diagonal: there is a financials cluster, a health care cluster, a consumer retail cluster, and several others industry clusters. The highest correlation cluster is made of the factors related to the broad market: ``market'', ``market sensitivity'', and ``volatility''. In addition, there are groups of correlations that have an intuitive interpretation.
+Like rabbits, factors come in many guises; like rabbits, they multiply at an exponential rate. Commercial vendors err on the side of safety and include a large number of factors in their models (usually between 50 and 100). Figure \ref{fig:allfactor_correlation} shows the correlation matrix\index{Factors!Correlations} of a popular model. There are several clusters of highly correlated factors on the diagonal: there is a financials cluster, a health care cluster, a consumer retail cluster, and several others industry clusters. The average correlation is 0.44 within the financials cluster, and 0.34 within health care. The highest correlation cluster is made of the factors related to the broad market: ``Market'' (the country factor), ``Market Sensitivity'', and ``Volatility''; the average of their three correlations is 0.79. The last two are style factors, and I describe them below. In addition, there are correlations \emph{between} groups, numbered in the figure, that have an intuitive interpretation. In parentheses I give the average correlation in each rectangle.
 \begin{itemize}
-\item Group \#1 shows that there are positive correlations between two groups of production inputs: ``metals and mining'', ``chemicals'', ``construction materials'' on one side, and ``paper and forest products'' to ``construction engineering''.
-\item Group \#2 shows that these same industrial outputs are positively correlated with market factors, i.e., these industries are cyclical. 
-\item Group \#3 shows that financial industries are also cyclical. 
-\item Group \#4 shows a positive correlation between cyclical industries that are connected via supply chain relationship (products, and their retail channels): ``consumer durables'', ``autos'' and ``auto parts'' on one side, ``multiline retail'', ``distributors'', ``luxury goods'' on the other. 
-\item Groups \#5 and \#6 show that utilities and consumer staples industries are negatively correlated with the market factors returns, consistently with their status as defensives.
+\item Group \#1 shows that there are positive correlations between two groups of production inputs: ``Metals \& Mining'', ``Chemicals'', ``Construction Materials'' on one side, and ``Paper \& Forest Products'' to ``Construction \& Engineering'' on the other ($+0.25$).
+\item Group \#2 shows that these same industrial outputs are positively correlated with market factors, i.e., these industries are cyclical ($+0.18$). 
+\item Group \#3 shows that financial industries are also cyclical ($+0.17$). 
+\item Group \#4 shows a positive correlation between cyclical industries that are plausibly connected via supply chain relationship (products, and their retail channels): ``Household Durables'', ``Automobiles'' and ``Auto Components'' on one side, ``Multiline Retail'', ``Distributors'', ``Textiles, Apparel \& Luxury Goods'' on the other ($+0.15$). The supply chain is my reading of the association; the correlation alone does not prove it. 
+\item Groups \#5 and \#6 show that utilities and consumer staples industries are negatively correlated with the market factors returns, consistently with their status as defensives ($-0.22$ and $-0.34$).
 \end{itemize}
 % Main Idea
 % What risk does it capture
 % What anomaly does it describe
 % How does it work in practice
 % detailed description
-The factors in the first four groups are  termed \emph{style factors}\index{Factors!Style}, and their description takes most of this chapter.
-For the sake of brevity, I describe those factors that seem material, experimentally robust, investable, and interpretable. I classify them in four sets:
+Chapter \ref{ch:multifactor} separated two kinds of loadings. \emph{Membership} loadings say what a stock belongs to: its country and its industry. They are equal to zero or one, and all six groups above are correlations among industry factors, or between them and the market. The other factors have loadings that are continuous characteristics of the company or of its stock, like its beta or its book-to-price ratio. These are termed \emph{style factors}\index{Factors!Style}, and their description takes most of this chapter.
+For the sake of brevity, I describe those factors that seem material, experimentally robust, investable, and interpretable. I classify them in four sets, in the order in which I describe them:
 \begin{enumerate}
-	\item \textbf{The economic environment}: country, beta, industries, volatility.
-	\item \textbf{The trading environment}: short interest, active manager holdings. 
-	\item \textbf{Technical Factors}: momentum continuation and reversal.
-	\item \textbf{The company's valuation}: value, profitability, growth. 
+	\item \textbf{The economic environment}: country, industries, beta (or market sensitivity), volatility. The first two are membership factors; the last two are styles.
+	\item \textbf{The company's valuation}: value, profitability, growth; and, briefly, size and liquidity. 
+	\item \textbf{The trading environment}: crowding, as seen through short interest and active manager holdings. 
+	\item \textbf{Technical Factors}: momentum continuation and reversal, that is, medium-term and short-term momentum.
 \end{enumerate}
-\section{The Economic Environment}
-A handful of factors show high return correlations to each other. Although they have different interpretations and behaviors, we consider them together. 
+Neither short interest nor active manager holdings is among the 82 factors of Figure \ref{fig:allfactor_correlation}; they are additional factors, described in Section \ref{sec:crowding}. Table \ref{tab:factorcorrelations} isolates the country factor and nine style factors, over a longer period and for the version of the model that has a short-term momentum factor.
+\begin{table}[!htbp]
+\centering
+\small
+\caption{\label{tab:factorcorrelations}Correlations between the daily returns of the country factor and of nine style factors of a US model (Axioma AXUS4, short-horizon version), from April 3, 1998 to August 25, 2020 (5,636 days). As in Figure \ref{fig:allfactor_correlation}, each daily return is first divided by the volatility of its own series over the previous 63 trading days. Column headings abbreviate the row names: MS is Market Sensitivity, EY is Earnings Yield and MTM is Medium-Term Momentum.}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & Cty. & MS & Vol. & Size & Val. & EY & Prof. & Gro. & MTM \\
+\midrule
+Country & & & & & & & & & \\
+Market Sensitivity & $0.82$ & & & & & & & & \\
+Volatility & $0.73$ & $0.83$ & & & & & & & \\
+Size & $0.36$ & $0.12$ & $0.13$ & & & & & & \\
+Value & $0.04$ & $0.08$ & $0.07$ & $0.11$ & & & & & \\
+Earnings Yield & $0.05$ & $0.01$ & $-0.02$ & $0.03$ & $-0.08$ & & & & \\
+Profitability & $0.00$ & $-0.06$ & $-0.12$ & $-0.02$ & $0.17$ & $-0.15$ & & & \\
+Growth & $-0.05$ & $-0.03$ & $0.00$ & $-0.02$ & $-0.12$ & $-0.25$ & $-0.16$ & & \\
+Medium-Term Momentum & $0.12$ & $0.02$ & $0.05$ & $0.03$ & $-0.15$ & $-0.09$ & $-0.06$ & $0.26$ & \\
+Short-Term Momentum & $-0.26$ & $-0.28$ & $-0.28$ & $-0.06$ & $-0.11$ & $-0.04$ & $0.03$ & $0.01$ & $0.09$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Three things stand out.
+\begin{itemize}
+\item \emph{The market block.} Country, Market Sensitivity and Volatility have correlations between 0.73 and 0.83. On most days they are one bet, counted three times.
+\item \emph{Most other correlations are small.} Outside that block the largest are between Size and Country (0.36), and between Short-Term Momentum and the market block (about $-0.27$).
+\item \emph{Averages hide regimes.}\index{Factors!Correlations!Changes over time} The correlation between Medium-Term Momentum and Market Sensitivity, computed within one calendar year, was 0.46 in 1999 and $-0.44$ in 2002; it was 0.31 in 2010 and $-0.48$ in 2016. Section \ref{ssc:mediumtermmomentum} explains why.
+\end{itemize}
+Table \ref{tab:factorstatistics} summarizes how the returns of each factor behaved. All numbers are per unit of exposure: one dollar of exposure to the country factor, and none to the others, earned 7.6 cents a year on average.
+\begin{table}[!htbp]
+\centering
+\small
+\caption{\label{tab:factorstatistics}Summary statistics of daily factor returns. Style and country factors: Axioma AXUS4, short-horizon version, January 2, 1998 to August 25, 2020 (5,699 days). Short interest and active manager holdings: daily changes of two index series used here as proxies (Section \ref{sec:crowding}), January 9, 2007 to January 13, 2020 (3,395 days). Mean and volatility are annualized, in percent. Skewness, excess kurtosis and the two counts of large days are computed after dividing each daily return by the volatility of its series over the previous 63 trading days; ``$<-3$'' and ``$>3$'' count the days below $-3$ and above 3. The last column is the largest decline: the largest fall of the running sum of returns from a previous peak, in percentage points.}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Factor & Mean & Vol. & Skew. & Ex.\ kurt. & $<-3$ & $>3$ & Decline \\
+\midrule
+Country & $7.62$ & $20.56$ & $-0.56$ & $3.11$ & 58 & 28 & $-71.6$ \\
+Market Sensitivity & $-3.20$ & $7.36$ & $-0.12$ & $0.81$ & 33 & 22 & $-87.0$ \\
+Volatility & $-6.18$ & $5.47$ & $-0.34$ & $1.18$ & 48 & 14 & $-153.8$ \\
+Size & $-5.61$ & $8.00$ & $0.02$ & $2.00$ & 24 & 26 & $-173.6$ \\
+Liquidity & $3.75$ & $2.78$ & $-0.20$ & $2.50$ & 30 & 31 & $-6.0$ \\
+Value & $0.47$ & $2.33$ & $-0.10$ & $1.44$ & 40 & 17 & $-17.0$ \\
+Earnings Yield & $2.05$ & $2.34$ & $-0.14$ & $2.62$ & 22 & 29 & $-9.7$ \\
+Dividend Yield & $-0.47$ & $1.59$ & $0.11$ & $1.82$ & 24 & 40 & $-14.0$ \\
+Profitability & $4.99$ & $2.18$ & $0.15$ & $1.96$ & 15 & 44 & $-4.5$ \\
+Growth & $-0.15$ & $1.59$ & $-0.19$ & $1.41$ & 39 & 29 & $-11.0$ \\
+Medium-Term Momentum & $2.84$ & $3.68$ & $-0.52$ & $3.00$ & 43 & 23 & $-20.6$ \\
+Short-Term Momentum & $-15.95$ & $4.59$ & $-1.14$ & $16.29$ & 98 & 25 & $-361.3$ \\
+\midrule
+Short Interest (proxy) & $-3.09$ & $2.52$ & $0.68$ & $4.67$ & 19 & 33 & $-42.7$ \\
+Active Manager Holdings (proxy) & $1.13$ & $1.22$ & $-0.20$ & $2.21$ & 21 & 15 & $-2.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+\item \emph{Scale.} The country factor has a volatility of about 20\% a year. Market Sensitivity and Size are at 7--8\%, Volatility and the two momentum factors between 3.7\% and 5.5\%, the valuation factors around 2\%. A small volatility does not make a factor harmless: your PnL is your exposure times the factor return, and nothing prevents a large exposure to a quiet factor.
+\item \emph{Drift.} These averages are facts about one model and less than 23 years, not promises. Section \ref{ssc:meanestimation} gives the rule for their precision: with 22.6 years of data, the 95\% interval around an average annual return is about $\pm 0.4$ times the annual volatility. For Market Sensitivity that is $-3.2\%\pm 3.0\%$; for Value, $0.5\%\pm 1.0\%$; for Profitability, $5.0\%\pm 0.9\%$.
+\item \emph{Tails.}\index{Factors!Returns!Heavy tails} A \emph{skewness} below zero says that large losses are more frequent, or larger, than large gains; an \emph{excess kurtosis} above zero says that extreme days are more frequent than under a normal distribution. The last columns count the days on which a factor moved by more than three times its recent volatility. A normal distribution would give seven or eight on each side in 5,636 days (four or five in the shorter sample of the two proxies). Every factor has more, and several have many more on one side: the country factor and both momentum factors on the side of losses, Profitability and Short Interest on the side of gains.
+\end{itemize}
+\section{The Economic Environment}\label{sec:marketfactors}
+A handful of factors show high return correlations to each other. Although they have different interpretations and behaviors, we consider them together. They are the country factor, the industry factors, beta and volatility. 
 \begin{figure} 
   \includegraphics[width=\linewidth]{figures/Market Intercept_ts}
-    \caption{Time Series of the country factor cumulative returns, 2007-2017.}
+    \caption{Time Series of the country factor cumulative returns, 1998--2020. Here and in the other time series of this chapter, the cumulative return is the running sum of the daily factor returns, not compounded, in decimals (1.0 is 100\%), from January 2, 1998 to August 25, 2020; the model is Axioma AXUS4, short-horizon version.}
   \label{fig:market_ts}
 \end{figure}
 %\begin{figure} 
@@ -49,117 +113,311 @@ A handful of factors show high return correlations to each other. Although they 
 %    \caption{quantile-quantile plot of the market factor. The daily returns are z-scored by the factor volatility estimated using the data of the previous three months and plotted against the quantiles of the normal distribution.}
 %  \label{fig:market_qqnorm}
 %\end{figure}
-\subsection{Country}
+\subsection{Country}\label{ssc:country}
 %\textbf{Country}.
-The first factor is the simplest: the \emph{country} factor\index{Factors!Country}\index{Country Factors|see{Factors, Country}}, sometimes also termed the market factor. Each stock has unit exposure to this factor. This is the Great Equalizer: when it moves, all stocks are affected the same way. This also means that a portfolio that is neutral the country factor is effectively dollar-neutral, because the total exposure is equal to zero:
-$$ 0=1\times \NMV_1 +\ldots 1\times \NMV_n= \NMV_1 +\ldots  \NMV_n$$
+The first factor is the simplest: the \emph{country} factor\index{Factors!Country}\index{Country Factors|see{Factors, Country}}, sometimes also termed the market factor. Each stock has unit loading on this factor. This is the Great Equalizer: when it moves, all stocks are affected the same way. This also means that, in a model with a single country factor, a portfolio that is neutral the country factor is effectively dollar-neutral, because the total exposure, which is the sum of the net market values of its positions, is equal to zero:
+$$ 0=1\times \NMV_1 +\ldots + 1\times \NMV_n= \NMV_1 +\ldots + \NMV_n$$
+Vendors also offer multi-country models\index{Risk Models!Multi-country}, which cover regions (Europe, Asia Pacific, North America); in these models there is not a single country factor, but many; typically one per country, although it is conceivable that two different countries may have the same country factor because of very similar economic exposures.
+
+\emph{Interpretation}. You can interpret it as a baseline factor, whose returns are close to the average of the returns of the stocks traded. It is called a country factor because, when the risk model includes assets from different countries, it usually describes the country risk of a stock by giving it a unit loading on the country to which it belongs. To a first approximation, on any given day its return is an average of the asset returns on that same day. It is a weighted average, in which large companies count more (Section \ref{se:characteristic models}); in the model I use in this chapter, it is roughly the return of the capitalization-weighted universe of stocks. On a given day this average can be negative, and it often is. Its \emph{expected} return is positive for the same reason for which the expected return of the market is (Chapter \ref{ch:risktour}): over long periods stocks have earned more than cash, and we assume that they will continue to do so. Figure \ref{fig:market_ts} shows the history of the factor between 1998 and 2020: an average return of 7.6\% a year, and two bear markets. In the second one, between October 9, 2007 and March 9, 2009, the running sum of its returns fell by 72 percentage points.
+\subsection{Industries}\label{ssc:industries}
+%\textbf{Industries}. 
+Industry factors\index{Factors!Industry} are a natural extension of countries. In a global risk model, countries are a partition of the global investment universe. In a country risk model, industries are a partition of a country's investment universe. Like in the case of countries, there is one factor per industry, and a stock has unit loading on that industry if it satisfies some criterion for inclusion; otherwise it has zero loading.\footnote{This is the simplest convention, and it is the one of the model I use in this chapter. Some models let a company with several lines of business belong to more than one industry, with loadings that are fractions and add up to one.} Sometimes the criterion adopted is an official classification scheme. A popular such scheme is the Global Industry Classification Standard (GICS)\index{Global Industry Classification Standard (GICS)}, developed and maintained by MSCI and Standard \& Poor's. GICS has four levels, ranging from sectors to sub-industries. In other cases, risk model providers create a custom classification, which is more tailored to the risk model's intended use. Most notably, the investment universe in some countries does not contain all the GICS industries, and this requires some pruning and aggregation of the original classification. Table \ref{tab:country_industry_loadings} shows how loadings look for a sample of companies in the US and Canada across a handful of sectors: each company has a loading of one on one country and on one sector. Factor models usually go one level deeper, to the industry level.
 %library(xtable) 
 %x <- c(
 %'MSFT',1,0, 0,0,1,0,
 %'RCI' ,0,1, 0,0,1,0,
-%'MGI' ,0,1, 0,0,1,0,
+%'MGI' ,1,0, 0,0,1,0,
 %'T'   ,1,0, 0,0,1,0,
 %'AAPL',1,0, 0,0,1,0,
 %'GOOG',1,0, 0,0,1,0,
-%'TSLA',1,0, 1,0,0,0,
+%'TSLA',1,0, 0,0,0,1,
 %'SJR' ,0,1, 0,0,1,0,
-%'F'   ,0,1, 1,0,0,0,
-%'BBD' ,1,0, 1,0,0,0,
+%'F'   ,1,0, 0,0,0,1,
+%'BBD.B',0,1, 1,0,0,0,
 %'GE'  ,1,0, 1,0,0,0,
 %'GS'  ,1,0, 0,1,0,0,
 %'MS'  ,1,0, 0,1,0,0,
 %'RY'  ,0,1, 0,1,0,0,
 %'TD'  ,0,1, 0,1,0,0,
-%'ATD' ,0,1, 0,1,0,1,
-%'L'   ,0,1, 0,1,0,1,
-%'WMT' ,0,1, 0,1,0,1)
+%'ATD' ,0,1, 0,0,0,1,
+%'L'   ,0,1, 0,0,0,1,
+%'WMT' ,1,0, 0,0,0,1)
 %
 %A <- as.data.frame(matrix(x, ncol=7, byrow = T))
 %colnames(A) <- c('Ticker','USA', 'CANADA', 'Industrials', 'Financials', 'Technology', 'Consumer')
 %A <- with(A,A[order(CANADA, Industrials, Financials, `Technology`, Consumer, decreasing = F),])
 %print(xtable(A, caption='Country and industry loadings for a sample of US and Canadian companies.'), include.rownames=FALSE)
 %
-Vendors also offer multi-country models\index{Risk Models!Multi-country}, which cover regions (Europe, Asia Pacific, North America); in these models there is not a single country factor, but many; typically one per country, although it is conceivable that two different countries may have the same country factor because of very similar economic exposures.
+%TODO: confirm the companies meant by three tickers of the original table, and their sectors in 2019: MGI (taken here as MoneyGram, US), L (taken as Loblaw, Canada) and BBD (taken as Bombardier, class B shares, Canada).
+\begin{table}[!htbp]
+\centering
+\small
+\caption{\label{tab:country_industry_loadings}Country and industry loadings for a sample of US and Canadian companies. Each company has a loading of one on its country and on its sector, and of zero on the others. The four sectors group the GICS sectors of 2019: Industrials (Ind.), Financials (Fin.), Information Technology and Communication Services (TMT), Consumer Discretionary and Consumer Staples (Cons.). The Canadian companies are listed in Toronto.}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Ticker & Company & USA & Canada & Ind. & Fin. & TMT & Cons. \\
+\midrule
+AAPL & Apple & 1 & 0 & 0 & 0 & 1 & 0 \\
+ATD & Alimentation Couche-Tard & 0 & 1 & 0 & 0 & 0 & 1 \\
+BBD.B & Bombardier & 0 & 1 & 1 & 0 & 0 & 0 \\
+F & Ford Motor & 1 & 0 & 0 & 0 & 0 & 1 \\
+GE & General Electric & 1 & 0 & 1 & 0 & 0 & 0 \\
+GOOG & Alphabet & 1 & 0 & 0 & 0 & 1 & 0 \\
+GS & Goldman Sachs & 1 & 0 & 0 & 1 & 0 & 0 \\
+L & Loblaw & 0 & 1 & 0 & 0 & 0 & 1 \\
+MGI & MoneyGram & 1 & 0 & 0 & 0 & 1 & 0 \\
+MS & Morgan Stanley & 1 & 0 & 0 & 1 & 0 & 0 \\
+MSFT & Microsoft & 1 & 0 & 0 & 0 & 1 & 0 \\
+RCI & Rogers Communications & 0 & 1 & 0 & 0 & 1 & 0 \\
+RY & Royal Bank of Canada & 0 & 1 & 0 & 1 & 0 & 0 \\
+SJR & Shaw Communications & 0 & 1 & 0 & 0 & 1 & 0 \\
+T & AT\&T & 1 & 0 & 0 & 0 & 1 & 0 \\
+TD & Toronto-Dominion Bank & 0 & 1 & 0 & 1 & 0 & 0 \\
+TSLA & Tesla & 1 & 0 & 0 & 0 & 0 & 1 \\
+WMT & Walmart & 1 & 0 & 0 & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begin{table}[ht]
-\centering\caption{\label{tab:country_industry_loadings}Country and industry loadings for a sample of US and Canadian companies.}{\begin{tabular}{rcccccc}  \topruleTicker & USA & Canada & Ind. & Fin. & Tech. & Cons. \\   \midrule  AAPL & 1 & 0 & 0 & 0 & 1 & 0 \\   ATD & 0 & 1 & 0 & 1 & 0 & 1 \\   BBD & 1 & 0 & 1 & 0 & 0 & 0 \\   F & 0 & 1 & 1 & 0 & 0 & 0 \\   GE & 1 & 0 & 1 & 0 & 0 & 0 \\   GOOG & 1 & 0 & 0 & 0 & 1 & 0 \\   GS & 1 & 0 & 0 & 1 & 0 & 0 \\   L & 0 & 1 & 0 & 1 & 0 & 1 \\   MGI & 0 & 1 & 0 & 0 & 1 & 0 \\   MS & 1 & 0 & 0 & 1 & 0 & 0 \\   MSFT & 1 & 0 & 0 & 0 & 1 & 0 \\   RCI & 0 & 1 & 0 & 0 & 1 & 0 \\   RY & 0 & 1 & 0 & 1 & 0 & 0 \\   SJR & 0 & 1 & 0 & 0 & 1 & 0 \\   T & 1 & 0 & 0 & 0 & 1 & 0 \\   TD & 0 & 1 & 0 & 1 & 0 & 0 \\   TSLA & 1 & 0 & 1 & 0 & 0 & 0 \\   WMT & 0 & 1 & 0 & 1 & 0 & 1 \\    \bottomrule\end{tabular}
-}{}\end{table}
-\emph{Interpretation}. You can interpret it as a baseline factor, whose returns are close to the average of the returns of the stocks traded. It is called a country factor because, when the risk model includes assets from different countries, it usually describes the country risk of a stock by giving it a unit exposure to the country to which it belongs. Its expected returns are positive because, to a first approximation, on any given day they are the average of the asset returns on that same day; and this equal-weighted average return is positive.
-\subsection{Industries}
-%\textbf{Industries}. 
-Industry factors\index{Factors!Industry} are a natural extension of countries. In a global risk model, countries are a partition of the global investment universe. In a country risk model, industries are a partition of a country's investment universe. Like in the case of countries, there is one factor per industry, and a stock has unit exposure to that industry if it satisfies some criterion for inclusion; otherwise it has zero exposure. Sometimes the criterion adopted is an official classification scheme. A popular such scheme is the Global Industry Classification Standard (GICS)\index{Global Industry Classification Standard (GICS)}, developed and maintained by MSCI and Standard \& Poor's. GICS has four levels, ranging from sectors to sub-industries. In other cases, risk model providers create a custom classification, which is more tailored to the risk model's intended use. Most notably, the investment universe in some countries does not contain all the GICS industries, and this requires some pruning and aggregation of the original classification. Table \ref{tab:country_industry_loadings} shows how loadings look for a sample of companies in the US and Canada across a handful of sectors. Factor models usually go one level deeper, to the industry level.
+%TODO: the vendor files available for this revision contain only the style factor portfolios; confirm the number of holdings of an industry factor portfolio (``usually ranging in the thousands'').
+\emph{Interpretation}. The interpretation of an industry factor's return is different from the return of a simple capitalization-weighted portfolio of stocks in that industry, as in the case of sector SPDRS\index{Factors!Industry!Comparison with sector ETFs}. The interpretation of the risk model's industry portfolio is more involved, and it is worth going slowly.
 
-\emph{Interpretation}. The interpretation of an industry factor's return is different from the return of a simple capitalization-weighted portfolio of stocks in that industry, as in the case of sector SPDRS\index{Factors!Industry!Comparison with sector ETFs}. The interpretation of the risk model's industry portfolio is more involved. It has unit exposure to that industry and no exposure to any other industries, like an industry benchmark. In addition, it has no exposure to any style factor as well. Whereas the Technology SPDR ETF may have, at some point in time, a positive momentum exposure because all its member have enjoyed positive returns, an industry media factor portfolio will have no momentum exposure. The benefit of the factor-based approach is that its returns are not conflating the returns of several factors: you know that internet media has positive returns not because of its momentum content. In addition, a factor exists for each industry, rather than at the more aggregated sector level, as is the case for many popular benchmarks. If you inspect the industry portfolios estimated with a factor model, you will notice that they contain a large number of stocks, usually ranging in the thousands. The reason is that, even if the industry contains only a few hundred stocks, the industry portfolio employs additional stocks in order to eliminate the exposure to all factors that are not the industry itself.
+Start from a puzzle. Every stock belongs to the country, and every stock belongs to one industry. If on a given day all stocks go up by 1\%, did the country go up by 1\%, or did every industry? The data cannot tell. Model builders settle the matter with a rule (Section \ref{se:characteristic models}): the country factor takes the part that is common to all stocks, and the industry returns must average to zero across industries, where larger industries count more. The consequence is that \emph{the return of an industry factor is a return relative to the market}\index{Factors!Industry!Returns relative to the market}. A positive return of the banks factor does not say that banks went up. It says that banks did better than the average stock, after taking into account their style loadings. You have seen this in the ten-stock example of Chapter \ref{ch:multifactor}: on a day when banks returned 0.70\% and consumer staples 0.40\%, the country factor returned their average, 0.55\%, and the two industry factors returned what was left: $+0.15\%$ for banks and $-0.15\%$ for staples.
+
+The same rule tells you what the industry portfolio holds. It is long the stocks of its industry and short a basket of all the industries, so that it has no net dollar investment and no exposure to the country factor. In the example, the banks portfolio is long half a dollar of banks and short half a dollar of staples, and its return is half of the difference between 0.70\% and 0.40\%: 0.15\%. In addition, it has no exposure to any style factor in the model. Whereas the Technology SPDR ETF may have, at some point in time, a positive momentum exposure because its members have outperformed the rest of the market, a technology industry factor portfolio will have no momentum exposure. The benefit of the factor-based approach is that its returns are not conflating the returns of several factors: you know that technology has positive returns not because of its momentum content. In addition, a factor exists for each industry, rather than at the more aggregated sector level, as is the case for many popular benchmarks. If you inspect the industry portfolios estimated with a factor model, you will notice that they contain a large number of stocks, usually ranging in the thousands. The reason is that, even if the industry contains only a few hundred stocks, the industry portfolio employs additional stocks in order to eliminate the exposure to all factors that are not the industry itself. For example, on December 29, 2017 each of the style factor portfolios published for a US model (Axioma AXUS4) held 3,142 stocks.
 
 \begin{insightenv}{\label{ins:industryfactors}Industry Factors and sector ETFs.}
-Industry Factors have different returns than sector ETFs. They are more granular and have no exposure to style factors.
+Industry Factors have different returns than sector ETFs. They are more granular, they measure the return of an industry relative to the market, and they have no exposure to the style factors in the model.
 \end{insightenv}
 
-\subsection{Beta} 
-The second factor is the \emph{beta}\index{Factors!Beta} (or \emph{market sensitivity}\index{Factors!Market sensitivity|see{Betas}}) factor. We have encountered this factor in the first chapter. The beta exposure of a stock is its historical sensitivity to the ``market'' returns; in the US it is common to use the returns of the S\&P 500. I put market in quotes because the definition of the market is slightly arbitrary\footnote{One of the early and influential criticisms of the CAPM\index{Capital Asset Pricing Model (CAPM)} was in fact that we don't know and can't know the market portfolio.}  \citep{roll1977}. Should it be all equity assets in the US? All equity assets in the world? All tradable assets to investors? The choice of the S\&P 500 is motivated by a few considerations. First, all investors are familiar with it; second, it is sufficiently broad and representative of the  US ``investable'' universe (i.e., sufficiently liquid), so that the choice of a broader index (say, the Russell 3000) does not result in very different betas.
+\subsection{Beta, or Market Sensitivity}\label{ssc:beta}
+The next factor is the \emph{beta}\index{Factors!Beta} (or \emph{market sensitivity}\index{Factors!Market sensitivity|see{Betas}}) factor; the tables and the figures of this chapter use the second name. We have encountered beta in Chapter \ref{ch:risktour}. The beta loading of a stock is its historical sensitivity to the ``market'' returns; in the US it is common to use the returns of the S\&P 500. I put market in quotes because the definition of the market is slightly arbitrary\footnote{One of the early and influential criticisms of the CAPM\index{Capital Asset Pricing Model (CAPM)} was in fact that we don't know and can't know the market portfolio.}  \citep{roll1977}. Should it be all equity assets in the US? All equity assets in the world? All tradable assets to investors? The choice of the S\&P 500 is motivated by a few considerations. First, all investors are familiar with it; second, it is sufficiently broad and representative of the  US ``investable'' universe (i.e., sufficiently liquid), so that the choice of a broader index (say, the Russell 3000) usually does not result in very different betas; how different depends on the stock and on the period.
 
-A few words on the way this factor is estimated, in case you want to reproduce it on your own, or want to compare it to other betas (say, the Bloomberg-generated beta). In commercial risk models, the time series regression does not give equal importance to all past daily returns. Recent days are weighted more than days far in the past, usually exponentially so: for example, yesterday is fully weighted at 1, the day before is weighted at 1/2, the next day at 1/4, and so on; in practice the weighting scheme\index{Betas!Exponential weighting} is such that the historical horizon used in the regression ranges between four and twelve months.\footnote{More precisely, this means that the weighted sum of observation ages is, for example, four months:
+A few words on the way this factor is estimated, in case you want to reproduce it on your own, or want to compare it to other betas (say, the Bloomberg-generated beta). In commercial risk models, the time series regression does not give equal importance to all past daily returns. Recent days are weighted more than days far in the past, usually exponentially so: for example, a return of 56 trading days ago (a little less than three months) counts half as much as yesterday's, one of 112 days ago a quarter as much, and so on. We say that the weights have a \emph{half-life} of 56 days (Section \ref{sec:riskfaq}). In practice the weighting scheme\index{Betas!Exponential weighting} is such that the historical horizon used in the regression ranges between four and twelve months.\footnote{More precisely, this means that the weighted average of the ages of the observations is, for example, four months. Say that yesterday's return has age zero, the previous day's has age one, and so on, and give a return of age $t$ the weight $(1-w)\times w^t$; these weights add up to one. Then, for $w=80/81$,
 $$
-w\times 1 + w^2 \times 2 + w^3 \times 3 +\ldots + w^t \times t +\ldots  = \text{80 trading days}
+(1-w)\times\left(w\times 1 + w^2 \times 2 + w^3 \times 3 +\ldots + w^t \times t +\ldots\right)  = \frac{w}{1-w}= \text{80 trading days}
 $$
-In this case, the weight for day $t$ would be $w^t=(80/81)^t$.
-} Moreover, the weighting scheme could be even slightly more sophisticated than the  exponential one.  
+In this case, the weight for day $t$ would be proportional to $w^t=(80/81)^t$, which halves every 56 trading days.
+} Moreover, the weighting scheme could be even slightly more sophisticated than the  exponential one. The model whose factor returns I plot in this chapter is an example, and it does not use exponential weights at all: it regresses six months of daily returns of the stock on those of the market, gives smaller weights to the first and to the last ten days of the window, and corrects the estimate for stocks that do not trade at the same time as the market \citep{scholes1977}. Outside risk models it is also common to \emph{shrink}\index{Betas!Shrinkage} the estimate toward one, because an extreme historical beta is usually less extreme later: \citet{frazzini2014} use 0.6 times the estimated beta plus 0.4, and estimate correlations from three-day returns. Do not be surprised if three sources give you three betas for the same stock.
 
-\emph{Interpretation}\index{Factors!Interpretation of beta}. Consider a dollar-neutral portfolio that is long high-beta assets and short low-beta assets.\footnote{More details about the exact weights are given in Section \ref{se:characteristic models}.}. You would expect the portfolio to have positive returns because, according to the Capital Asset Pricing Model, high-beta assets have greater sensitivity to the market, and the market has positive expected returns. This is however not the case. In fact, taking the \emph{opposite} view -- shorting high-beta names and going long low-beta names -- yields positive returns. This strategy is often termed ``betting against beta (BAB)''\index{Betting Against Beta (BAB)}, after an influential paper  \citep{frazzini2014} on the subject. This result is robust and is very relevant to the fundamental investors for two reasons. The first one is related to performance. If the investor's portfolio is long the beta factor, then the performance will suffer somewhat from this exposure, since the factor's expected returns are negative.
- We want to measure the impact of this exposure and, at the very least, weight if the size of the negative PnL attribution is too high compared to the idiosyncratic PnL of the portfolio. If it is, then setting an upper limit on the beta exposure makes sense.
+In the discussion above, we have always assumed that the loading in the risk model is the ``raw'' loading, typically a number greater than zero and usually close to one. You may want to keep in mind that this loading is sometimes transformed by \emph{z-scoring}\index{Z-scoring} it. We met z-scoring in Section \ref{sec:loadings}: subtract from all the loadings an average loading, and then divide the resulting number by the standard deviation of the loadings. The first step \emph{centers} the betas\index{Betas!Centered}. Whereas the raw beta of the benchmark was one, its z-scored beta is now equal to zero, provided that the average we subtract is the benchmark's own, with the benchmark's weights. The model I use here subtracts the capitalization-weighted average, so that a capitalization-weighted portfolio of all its stocks has a loading close to zero; a model that subtracts the simple average does not have this property. The second step \emph{scales} the beta using a natural unit of measure: the standard deviation. If betas are approximately normally distributed, this helps telling you how big is the beta of an asset compared to the other assets in the investment universe. If an asset has a z-scored beta equal to one, then the asset is in the top 16\% high-beta assets; if the z-scored beta is two, then it is in the top 2\%, and only  0.13\%  of assets should have a beta of 3 or greater. On a risk report, then, a Market Sensitivity exposure of zero does not mean ``no beta''; it means ``the beta of the market''. And because every stock has a loading of one on the country factor, centering does not change what the model says about your portfolio: it moves return between the country factor and the beta factor (Section \ref{sec:rotations}).
+\begin{examplenev}{The pair trade of January 2, 2018, seen by a multi-factor model}
+On January 2, 2018 you were long \$1M of Coca-Cola (KO) and short \$1M of Bank of America (BAC). In Chapter \ref{ch:risktour} the pair was dollar-neutral, and its dollar beta was $-\$1.72$M. Here is how the US model of this chapter saw the two stocks on that day.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrlr@{}}
+\toprule
+Stock & Country loading & Market Sensitivity loading & Industry & Predicted beta\\
+\midrule
+BAC & 1 & $1.045$ & Banks & $1.615$\\
+KO & 1 & $-1.225$ & Beverages & $0.194$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exposures of the pair follow from the rule of Section \ref{sec:loadings}: multiply the loading of each stock by its net market value, and add.
+\begin{itemize}
+\item \emph{Country}: $1\times\$1\text{M}+1\times(-\$1\text{M})=0$. The pair is dollar-neutral, and the country factor does not see it.
+\item \emph{Market Sensitivity}: $(-1.225)\times\$1\text{M}+1.045\times(-\$1\text{M})=-\$2.27$M. The loadings are z-scored: KO was more than one standard deviation below the average, and BAC one above.
+\item \emph{Industries}: $+\$1$M of Beverages and $-\$1$M of Banks.
+\item \emph{Predicted beta}: in dollars, $0.194\times\$1\text{M}+1.615\times(-\$1\text{M})=-\$1.42$M.
+\end{itemize}
+Compare the last number with the $-\$1.72$M of Chapter \ref{ch:risktour}, which came from the historical betas of 2017 (0.13 and 1.85). The predicted beta is not a regression on past returns: it is built from all the loadings of the stock and from the factor covariance matrix (Section \ref{sec:loadings}).
+\end{examplenev}
+
+\begin{insightenv}{\label{ins:threebetas}One market, three numbers.}
+A multi-factor model splits the market factor of Chapter \ref{ch:risktour} in pieces. The \emph{Country} exposure of a portfolio is its net market value. Its \emph{Market Sensitivity} exposure says whether it owns stocks that move more, or less, than the average stock. Its \emph{predicted beta} puts everything together, industries and other styles included. A dollar-neutral portfolio has zero Country exposure; it is market-neutral only if its predicted beta is zero as well.
+\end{insightenv}
+\emph{Interpretation}\index{Factors!Interpretation of beta}. Consider a dollar-neutral portfolio that is long high-beta assets and short low-beta assets.\footnote{More details about the exact weights are given in Section \ref{se:characteristic models}.}. You would expect the portfolio to have positive returns because, according to the Capital Asset Pricing Model, high-beta assets have greater sensitivity to the market, and the market has positive expected returns. This is however not quite the case. Three different things go under the name of ``beta'' here, and it pays to keep them apart.
+\begin{enumerate}
+\item \emph{The line is too flat.}\index{Security Market Line} High-beta stocks have earned more than low-beta stocks, but much less than their betas would justify. In the language of Chapter \ref{ch:risktour}, low-beta stocks have had positive alpha, and high-beta stocks negative alpha.
+\item \emph{Betting against beta.} You do not capture that alpha by taking the \emph{opposite} view with equal dollars -- shorting high-beta names and going long low-beta names. That portfolio has a negative beta, and loses money when the market goes up. Instead, you buy more dollars of low-beta names than you short of high-beta names, so that each side has a beta of one. This strategy is often termed ``betting against beta (BAB)''\index{Betting Against Beta (BAB)}, after an influential paper  \citep{frazzini2014} on the subject; in the US, their portfolio holds about \$1.40 of low-beta stocks for every \$0.70 of high-beta stocks sold short.
+\item \emph{The beta factor of a risk model.} This is the factor of Figure \ref{fig:beta_ts}. Its portfolio has one unit of exposure to beta, and no exposure to the country factor, to the industries and to the other styles. It is dollar-neutral: long high-beta stocks, short low-beta ones. It is neither the market (Chapter \ref{ch:multifactor}) nor a BAB portfolio with the sign changed.
+\end{enumerate}
+\begin{examplenev}{Equal dollars, or equal betas?}
+A portfolio of low-beta stocks has a beta of 0.5, and you expect it to return 4\% a year more than cash. A portfolio of high-beta stocks has a beta of 1.5, and you expect it to return 8\% more than cash. If the market is expected to return 6\% more than cash, the CAPM asks for 3\% and 9\%: the first portfolio has an alpha of $+1\%$, the second of $-1\%$. Here are two ways to bet against beta.
+\begin{itemize}
+\item \emph{Equal dollars.} Long \$1 of the low-beta portfolio, short \$1 of the high-beta one. The beta is $0.5-1.5=-1$, and the expected return is $4\%-8\%=-4\%$ of one dollar. You are short the market, and you expect to lose.
+\item \emph{Equal betas.} Long \$2 of the low-beta portfolio and short two thirds of a dollar (\$0.67) of the high-beta one: each side has a beta of one, because $2\times 0.5=1$ and $\frac{2}{3}\times 1.5=1$, and the beta of the whole is zero. The expected return is $2\times 4\%-\frac{2}{3}\times 8\%=8\%-5.33\%=+2.67\%$ of one dollar.
+\end{itemize}
+The stocks and the view are the same; the sign of the expected return is not. \citet{frazzini2014} report both versions for a capitalization-weighted portfolio of US stocks: the one with equal betas returned 0.51\% a month, the one with equal dollars 0.03\%.
+\end{examplenev}
+This result is very relevant to the fundamental investors for two reasons. The first one is related to performance. Between 1998 and 2020 the beta factor of the model returned $-3.2\%$ a year on average, with a volatility of 7.4\% (Table \ref{tab:factorstatistics}); its return was positive in only 8 of the 22 calendar years from 1998 to 2019. Figure \ref{fig:beta_ts} shows that most of the loss came early: 58 percentage points in the three years from 2000 to 2002. If the investor's portfolio is long the beta factor, then the performance has suffered somewhat from this exposure. It does not follow that it will suffer in the future: as we saw, with 22 years of data an average of $-3.2\%$ is barely distinguishable from zero.
+ We want to measure the impact of this exposure and, at the very least, weight if the size of the negative PnL attribution is too high compared to the idiosyncratic PnL of the portfolio. What to do when it is, is a subject for Chapter \ref{ch:managingfactorrisk}.
 
 
 \begin{figure}[!htbp]
   \includegraphics[width=\linewidth]{figures/Beta_ts}
-    \caption{Time Series of the Beta factor cumulative returns, 1998-2020.}
+    \caption{Time Series of the Beta factor cumulative returns, 1998-2020. This is the Market Sensitivity factor of the model; the conventions are those of Figure \ref{fig:market_ts}.}
   \label{fig:beta_ts}
 \end{figure}
-Understanding performance matters; understanding the risk associated to this factor is no less important, and the two are naturally related. Why does this factor lose money? How fast? And in what investing environment can we expect to see the factor lose money? As it is often the case, there is no agreement on the causes of the anomaly. Frazzini and Pedersen (F\&P henceforth)\index{F\&P} note that many investors face constraints when investing\index{Leverage!Constraints and demand for high-beta stocks}. Some institutional investors, for example, are not allowed to short stocks and to apply leverage to their portfolio. F\&P suggest that these investors will seek higher returns by holding stocks with higher sensitivity to the market; higher beta should after all imply higher returns. By doing so, they provide excess demand for these stocks, which increase in price. Eventually the intrinsic value of the stock dominates, and the subsequent returns are negative. In this interpretation, the beta factor returns will be positive when we are in a ``risk-on'' environment. Investors are bullish, their risk appetite grows, and the way this is expressed in a portfolio is by buying riskier stocks linked to the economic trends. The opposite happens in a ``risk-off'' environment\index{Risk-On and Risk-Off}. In addition, in a sell-off environment, all stocks become more correlated to each other and to the market.
+Understanding performance matters; understanding the risk associated to this factor is no less important, and the two are naturally related. Why does this factor lose money? How fast? And in what investing environment can we expect to see the factor lose money? As it is often the case, there is no agreement on the causes of the anomaly. Frazzini and Pedersen (F\&P henceforth)\index{F\&P} note that many investors face constraints when investing\index{Leverage!Constraints and demand for high-beta stocks}. Some institutional investors, for example, are not allowed to short stocks and to apply leverage to their portfolio. F\&P suggest that these investors will seek higher returns by holding stocks with higher sensitivity to the market; higher beta should after all imply higher returns. By doing so, they provide excess demand for these stocks, which increase in price. Eventually the intrinsic value of the stock dominates, and the subsequent returns are lower than the betas of these stocks would justify. This is an explanation of the third kind: a constraint, not a risk or a mistake. The idea is older: \citet{black1972} showed that, when investors cannot borrow freely, expected returns increase with beta more slowly than the CAPM says. Two other explanations have support in the data. One is behavioral\index{Lottery Demand}: some investors like stocks that can go up a lot in a few days, as they would like a lottery ticket, and high-beta stocks are among them. \citet{bali2015} find that the underperformance of high-beta stocks mostly goes away after controlling for a measure of this demand. The other is about risk: not all beta is equally bad \citep{campbell2004}. A stock can fall with the market because investors cut their forecasts of future cash flows, or because they require a higher return on the same cash flows (Chapter \ref{ch:risktour}). The first loss is permanent; the second comes with higher returns afterward, and stocks sorted by beta differ mostly in this second, more benign kind of sensitivity. In this interpretation, the beta factor returns will be positive when we are in a ``risk-on'' environment. Investors are bullish, their risk appetite grows, and the way this is expressed in a portfolio is by buying riskier stocks linked to the economic trends. The opposite happens in a ``risk-off'' environment\index{Risk-On and Risk-Off}. The data agree: the correlation between the daily returns of this factor and of the country factor is 0.82 (Table \ref{tab:factorcorrelations}). Between September 2 and November 20, 2008, as the market fell, the factor returned $-13.6\%$; between March 10 and May 8, 2009, as it rebounded, $+15.5\%$. In addition, in a sell-off environment, all stocks become more correlated to each other and to the market.
 \begin{figure}[h!bt] 
   \includegraphics[width=\linewidth]{figures/beta_compression}
-    \caption{Beta compression phenomenon.}
+    \caption{Beta compression phenomenon: interquartile range of the historical betas of the Russell 3000 constituents, from January 9, 2007 to December 31, 2009. The dashed lines mark September 1, 2008 and January 1, 2009.}
   \label{fig:beta_compression}
 \end{figure}
-It is often said that ``in a crisis, all correlations go to one''. A similar phenomenon occurs with betas. For example, in Figure \ref{fig:beta_compression} I take the Russell 3000 constituents, estimate their historical betas on each date and display, for every date, the difference between the 75th percentile of the betas and the 25th percentile on that date (the interquantile range). The range of variation decreases rapidly between Sept. 1, 2008 and January 1, 2009, i.e., in the most acute period of the 2008 financial crisis. This phenomenon is termed \emph{beta compression}\index{Betas!Compression} and is documented by Frazzini and Pedersen. The implication for a fundamental investor is that he/she can interpret its returns as a barometer of the overall risk appetite in the market, and that high exposures can be especially risky in a sudden derisking regime change.
+It is often said that ``in a crisis, all correlations go to one''. Something related, but not identical, happens to betas: they move toward one. \citet{frazzini2014} give the reason. In a crisis, a large part of the return of every stock is the same shock: investors need cash, or require a higher return on everything they own, and all prices fall together, by a similar percentage. The larger this common part, the closer the beta of a stock is to one, whatever its beta in calm times. The betas of defensive stocks rise, and those of aggressive stocks fall. For example, in Figure \ref{fig:beta_compression} I take the Russell 3000 constituents, estimate their historical betas on each date and display, for every date, the difference between the 75th percentile of the betas and the 25th percentile on that date (the interquartile range). The range fell from 0.69 at the beginning of September 2008 to 0.55 by October 20, 2008, i.e., in the most acute period of the 2008 financial crisis, and was back to 0.67 by year end. This phenomenon is termed \emph{beta compression}\index{Betas!Compression} and is documented by Frazzini and Pedersen with a different measure: between 1984 and 2012 the standard deviation of the betas of US stocks was 0.34 when credit markets were calm, and 0.29 when they were turbulent. The implication for a fundamental investor is that he/she can interpret its returns as a barometer of the overall risk appetite in the market, and that high exposures can be especially risky in a sudden derisking regime change. Here is the step in between. Suppose that your book is long low-beta stocks and short high-beta stocks, or that you have hedged it with a short position in the market, sized on the betas of a calm period (Section \ref{sec:simplehedging}). When betas compress, the betas of your longs rise and those of your shorts fall. The book acquires a positive beta that you did not choose, at the time when the market is falling. You have seen one case in Chapter \ref{ch:risktour}: the beta of KO went from 0.41 in 2019 to 0.78 in 2020, and the hedged book, which had no dollar beta at the 2019 betas, had \$3.35M at the 2020 betas.
 
 Another potential explanation has to do with the relationship between this factor and the next one in our list: the volatility factor, which we analyze next.
 
-In the discussion above, we have always assumed that the loading in the risk model is the ``raw'' loading, typically a number greater than zero and usually close to one. You may want to keep in mind that this loading is sometimes transformed by \emph{z-scoring}\index{Z-scoring} it. Z-scoring is a simple operation, which consists first of subtracting from all the loadings the average loading of all assets, and then dividing the resulting number by the standard deviation of the loadings:
-\begin{align*}
-\text{\emph{(z-scored loading of an asset)}}=\frac{\text{\emph{(raw loading of an asset) - (average of all loadings)}}}{\text{\emph{(standard deviation of all loadings)}}}	
-\end{align*}
-The first step \emph{centers} the betas\index{Betas!Centered}. Whereas the raw beta of the benchmark was one, its z-scored beta is now equal to zero. The second step \emph{scales} the beta using a natural unit of measure: the standard deviation. If betas are approximately normally distributed, this helps telling you how big is the beta of an asset compared to the other assets in the investment universe. If an asset has a z-scored beta equal to one, then the asset is in the top 16\% high-beta assets; if the z-scored beta is two, then it is in the top 2\%, and only  0.13\%  of assets should have a beta of 3 or greater.
- 
-\subsection{Volatility}\index{Factors!Interpretation of volatility} The volatility factor is easy to describe broadly: its returns are those of a portfolio that is long high-volatility stocks and short low-volatility stocks. Go down one level, and there are plenty of details: which volatility, total return volatility or idiosyncratic volatility? And over what time interval do we estimate the volatility? The behavior of the factor is robust to definitions, and can be summarized as: \emph{the volatility factor has negative returns}. There is a direct relationship to the beta factor, because the beta depends on the stock volatility. From univariate regression, we know that the beta of a stock to the market is given by the formula
-\begin{align*}
-\text{\emph{beta}} = \text{\emph{(correlation of stock to market)}} \times \frac{\text{\emph{(stock volatility)}}}{\text{\emph{(market volatility)}}}
-\end{align*}
-Market volatility identically affects all stock. If all stocks have the same correlation to the market, then beta and volatility would be just proportional to each other. Correlations are not identical across stocks. Whether this is sufficient to make the beta factor a distinct one from the volatility one is still not settled. Many of the considerations we make for the volatility factor hold for beta as well.
+\subsection{Volatility}\label{ssc:volatility}\index{Factors!Interpretation of volatility} The volatility factor is easy to describe broadly: its returns are those of a portfolio that is long high-volatility stocks and short low-volatility stocks. Go down one level, and there are plenty of details: which volatility, total return volatility or idiosyncratic volatility? And over what time interval do we estimate the volatility? The size of the effect depends on these choices,\footnote{\citet{ang2006a} use idiosyncratic volatility: the volatility of the part of a stock's return that the market, size and value factors do not explain. Between 1963 and 2000, the fifth of US stocks with the highest idiosyncratic volatility returned about 1\% a month less than the fifth with the lowest. \citet{bali2008} show that the result is sensitive to the details: giving every stock in the same groups the same weight, instead of weighting by capitalization, moves the difference from $-0.93\%$ a month to about zero.} but the behavior of the factor in most studies, and in the model I use here, can be summarized as: \emph{the volatility factor has negative returns}. In this model the loading is built from the absolute daily returns of the stock over the past sixty trading days, each divided by the dispersion of returns across stocks on the same day; it is then made uncorrelated, across stocks, with the beta loading. Between 1998 and 2020 the factor returned $-6.2\%$ a year, with a volatility of 5.5\%. There is a direct relationship to the beta factor, because the beta depends on the stock volatility. In Chapter \ref{ch:risktour} we wrote the beta of a stock to the market as the correlation of the stock to the market, times the ratio of the volatility of the stock to the volatility of the market; the volatility there is the total one, not the idiosyncratic one.
+Market volatility identically affects all stock. If all stocks have the same correlation to the market, then beta and volatility would be just proportional to each other. Correlations are not identical across stocks. Whether this is sufficient to make the beta factor a distinct one from the volatility one is still not settled. Many of the considerations we make for the volatility factor hold for beta as well. In the model I use here the two loadings are uncorrelated across stocks by construction, and yet the correlation between the returns of the two factors is 0.83 (Table \ref{tab:factorcorrelations}).
 
 
 \begin{figure}[!htbp]
   \includegraphics[width=\linewidth]{figures/Volatility_ts}
-    \caption{Time Series of the Volatility factor cumulative returns, 2007-2017.}
+    \caption{Time Series of the Volatility factor cumulative returns, 1998--2020. The conventions are those of Figure \ref{fig:market_ts}.}
   \label{fig:volatility_ts}
 \end{figure}
-\emph{Interpretation}. The factor has received more attention than many other factors because it is has survived the test of time and is quite strong: investing in low-volatility stocks and shorting high-volatility stocks, while being neutral to most other factors, yields large risk-adjusted performance. A large number of papers attempts to explain the low-volatility anomaly\index{Low-Volatility Anomaly} in two ways:
+Figure \ref{fig:volatility_ts} shows a steady negative drift, interrupted by short and sharp gains. The gains come when the market rebounds after a sell-off, and the most volatile stocks, many of them the losers of the sell-off, lead the way: the factor returned $+12.3\%$ between March 10 and May 8, 2009, and $+10.1\%$ between March 24 and June 8, 2020. Its only positive calendar years between 1998 and 2019 were 2003 and 2009. If you are short volatile stocks, these are the months in which this factor costs you the most.
+\emph{Interpretation}. The factor has received more attention than many other factors because it is has survived the test of time and is quite strong: investing in low-volatility stocks and shorting high-volatility stocks, while being neutral to most other factors, has yielded large risk-adjusted performance in historical tests, before trading costs. A large number of papers attempts to explain the low-volatility anomaly\index{Low-Volatility Anomaly} in two ways:
 \begin{itemize}
-    \item The volatility anomaly follows from investors' preferences and constraints; this is the approach followed by F\&P. Other mechanisms can explain why volatile stocks are overpriced. \citep{blitz2014} note that the original CAPM\index{Capital Asset Pricing Model (CAPM)} makes other assumptions which are violated beyond frictionless, unconstrained investing. For example, portfolio managers often care about relative performance; they are envious rather than greedy. In addition, their incentive resembles a call option: a floor in the case of a poor performance, and no ceiling in case of a good one. All these considerations can inflate the demand for volatile stocks.
-    \item Once we include other stock characteristics, the anomaly disappears. After adding profitability (e.g., Earnings-to-Price) and value (Book-to-Price) as characteristics (see below) in the model, the excess returns of low-vol stocks (and beta) disappear (see, for example,  \citep{beveratos2014,fama2016,novy2016}). 
+    \item The volatility anomaly follows from investors' preferences and constraints; this is the approach followed by F\&P. Other mechanisms can explain why volatile stocks are overpriced. \citet{blitz2014} note that the original CAPM\index{Capital Asset Pricing Model (CAPM)} makes other assumptions which are violated beyond frictionless, unconstrained investing. For example, portfolio managers often care about relative performance; they are envious rather than greedy. In addition, their incentive resembles a call option: a floor in the case of a poor performance, and no ceiling in case of a good one. All these considerations can inflate the demand for volatile stocks.
+    \item Once we include other stock characteristics, the anomaly becomes much smaller, or disappears. \citet{fama2016} find that the high average returns of low-volatility and low-beta stocks are captured by a profitability factor and an investment factor: these stocks behave like those of profitable firms that invest conservatively. \citet{novy2016} finds that the most volatile stocks are disproportionately small, unprofitable growth firms, and that controlling for size, profitability and valuation explains the performance of defensive strategies. \citet{beveratos2014} find that low-volatility stocks pay high dividends, so that their returns overlap with those of stocks that are cheap on valuation ratios such as earnings-to-price and book-to-price (see below). 
 \end{itemize}   
-How is this relevant to the fundamental investor? There are a few take-aways. First, the characteristics of beta, volatility, and profitability\footnote{N.B.: a highly profitable stock is typically a low-volatility and low-beta one. So, whereas the beta and vol factors have negative expected returns, the profitability factor has a positive one.} overlap to a large degree, and describe broadly a company with ``bond-like'' characteristics, generating dividends to investors, exhibiting less volatility than its peers. It is useful to see what is the exposure to this overall theme in your portfolio. It enriches and quantifies other types of exposures monitored by investors, like the cyclical-vs-defensive balance in a portfolio\index{Portfolios!Cyclical and defensive stocks}, which usually is described in bespoke ways that depend on the industries covered by the investor.
+The second view is not easy to reconcile with the factor of Figure \ref{fig:volatility_ts}: the model that produces it already contains profitability, value, earnings yield and dividend yield factors, and its volatility factor still lost 6.2\% a year. The academic tests and the risk model do not measure the same thing: the former ask whether a portfolio of low-volatility stocks earns more than its exposures to a few return factors explain, the latter estimates all factor returns together, from all stocks. The matter is not settled, and I would not treat the negative return of this factor as a law.
+How is this relevant to the fundamental investor? There are a few take-aways. First, the characteristics of beta, volatility, and profitability\footnote{N.B.: a highly profitable stock is typically a low-volatility and low-beta one. In the sample of Table \ref{tab:factorstatistics}, the beta and vol factors have had negative average returns, and the profitability factor a positive one.} overlap to a large degree, and describe broadly a company with ``bond-like'' characteristics, generating dividends to investors, exhibiting less volatility than its peers. The comparison with bonds is more than a figure of speech: in a long US history, the returns of low-volatility stocks were more sensitive to the returns of government bonds than the returns of the market were \citep{blitz2014a}. When you formulate a scenario in which interest rates rise sharply, do not assume that the low-volatility, high-dividend stocks are the safe part of your book. It is useful to see what is the exposure to this overall theme in your portfolio. It enriches and quantifies other types of exposures monitored by investors, like the cyclical-vs-defensive balance in a portfolio\index{Portfolios!Cyclical and defensive stocks}, which usually is described in bespoke ways that depend on the industries covered by the investor.
 
-Secondly, these factors do have a non-zero risk-adjusted return. By having positive exposure to beta and volatility, the portfolio manager incurs expected losses. These losses usually are justified by the fact that among stocks with high volatility there are some that exhibit strong idiosyncratic performance. The good portfolio manager has an edge in identifying them. However, it is important to quantify the incurred cost.
-\section{The Trading Environment}\label{sec:crowding}
-According to a risk model, asset returns are driven by factor returns. But what drives factor returns? To a first approximation, we consider factors as random and independent from the past. Certainly, there is short-term dependence in returns; but it dissipates after one or two days, and cannot be exploited by fundamental investors. We model the market as the aggregation of preferences of many small investors, none of whom able to influence its returns. The everyday experience of a portfolio manager is very different. Not only are asset returns driven by factors external to the investment universe, but also the behavior of investors reacting to asset returns affects factors, in a continuous feedback loop. The relevant characteristic of an asset is its \emph{ownership level} among active investors. This can be partially identified both on the short and on the long sides by means of different data sources.
-% 
-\begin{figure}[!htbp]
-  \includegraphics[width=\linewidth]{figures/Short Interest_ts}
-    \caption{Time Series of the Short Interest factor cumulative returns, 2007-2017.}
-  \label{fig:shortinterest_ts}
+Secondly, these factors have had a non-zero risk-adjusted return. By having positive exposure to beta and volatility, the portfolio manager has incurred losses on average; whether she should expect them in the future depends on which of the explanations above is right. These losses usually are justified by the fact that among stocks with high volatility there are some that exhibit strong idiosyncratic performance. The good portfolio manager has an edge in identifying them. However, it is important to quantify the incurred cost.
+
+\section{The Company: Valuation Factors}\label{sec:valuationfactors}
+Characteristics of intrinsic value of a firm are estimated, refined, compared by analysts on a daily basis, since the dawn of fundamental investing. Unsurprisingly, there are so many such characteristics, that some risk model providers don't employ them as individual factors, but rather group some of them into composites that serve as factors. It is not possible to go in detail into each one of them for a few reasons. First of all, there just are too many of them. One risk provider uses six characteristics just to define one factor (profitability); and there are many other variants. Secondly, a smaller subset of factors exhibits the necessary features of simplicity (elementary ratios), credibility (with a large out-of-sample history), and relevance in the events of large drawdowns. Lastly, it is likely that this large set of factors is subject to the problem of overfitting.  
+\begin{figure} 
+%
+\centering
+\begin{tabular}{cc}
+  \includegraphics[width=65mm]{figures/Earnings Yield_ts} &   \includegraphics[width=65mm]{figures/Profitability_ts} \\
+(a) Earnings Yield & (b) Profitability \\[6pt] 
+  \includegraphics[width=65mm]{figures/Value_ts} &   \includegraphics[width=65mm]{figures/Dividend Yield_ts} \\
+(c) Value & (d) Dividend Yield \\[6pt] 
+\end{tabular} 
+    \caption{\label{fig:value_ts}A quartet of value factors: cumulative returns, 1998--2020, with the conventions of Figure \ref{fig:market_ts}. Panel (b), Profitability, is not a valuation ratio; it is discussed in Section \ref{ssc:profitability}.} 
 \end{figure}
-$ $\\
-\subsection{Short Interest} 
+
+\subsection{Value}\label{ssc:value}\index{Factors!Value}
+The characteristic most frequently used to measure the value of a company is the book-to-price (BTOP, or B/P) ratio\index{Book-to-Price Ratios}, i.e., the book value of common equity divided by the market capitalization. When Fama and French  introduced their influential three-factor model\index{Fama-French Three-Factor Model} \citep{fama1993a}, one of the three factors was built on BTOP: it is the return of a portfolio long stocks with high BTOP and short stocks with low BTOP, known as HML (``high minus low''). The other two are the return of the market in excess of cash, and a factor built in the same way on size. Value can be defined using alternative characteristics that seem to describe the same returns, and that may be more appropriate for certain industries:
+\begin{itemize}
+    \item \emph{Sales-to-Price}\index{Sales-to-Price Ratios}: the company's sales over the most recent twelve months, divided by the market capitalization;
+    \item \emph{Cash-Flow-to-Price}\index{Cash-Flow-to-Price Ratios}: the most recent twelve months of cash flow available to shareholders (usually, free cash flow to equity), divided by the market capitalization;
+    \item \emph{Earnings-to-Price}\index{Earnings-to-Price Ratios}: trailing 12-months earnings or forward 12-month earnings predicted by analysts, divided by market capitalization;
+    \item \emph{EBITDA-to-EV}\index{EBITDA-to-Enterprise-Value Ratios}:  trailing 12-month earnings before interest,
+taxes, depreciation and amortization (EBITDA) to Enterprise Value (EV);
+	\item \emph{Dividend Yield}\index{Dividend Yields}: trailing or forecasted annual dividend per share, divided by the price of a share.
+\end{itemize}
+%TODO: the first edition said that the first two characteristics ``are used by some of MSCI Barra models'' and that dividend yield is an independent factor in MSCI Barra models too. I could verify neither statement against a specific model and vintage, and I removed the two attributions; restore them with the model name if they are confirmed.
+The first two are used in some commercial models. Lakonishok, Shleifer and Vishny  \citep{lakonishok1994} study the third, together with BTOP, with past sales growth, and with a cash-flow-to-price ratio in which cash flow is earnings plus depreciation, not free cash flow. Finally, the last characteristic is often used as independent factor in commercial models; it is one in the model of this chapter (Axioma\textsuperscript{\textcopyright}).
+These five characteristics differ from BTOP in that they are ratios of a flow quantity (dollars per year) to a stock quantity (market capitalization, or enterprise value in the fourth); whereas BTOP is a ratio of a stock quantity to a stock quantity. Fama and French use this metric for two reasons: a) they find in their 1992 paper \citep{fama1993} that, among the variables they test (beta, size, leverage and earnings-to-price), it keeps its explanatory power when the others are included; the test does not cover all the ratios above; b) it is usually more stable over time, since book value accumulates the earnings retained over many years, and does not depend only on the last one. It is not immune to change: dividends, share issues, buybacks and write-downs all move it. Earnings-to-price is naturally related to dividend yield, which is usually treated as a separate factor. This suggests that the separation between factors is somewhat arbitrary. We already saw how volatility and profitability (often called \emph{quality}) are related and are broadly considered defensive factors. The relationship among the above characteristics, and between them and dividend yield, is similarly nuanced. Since ``value'' means different things to different people, fundamental investors disagree with the definition of value in risk models. If it's just BTOP, then usually the ratio is not equally meaningful across industries: the book value of a bank, whose assets are mostly financial, cannot be compared with that of a software company, whose main assets are not on its balance sheet. If it is a combination of many descriptors, then it is viewed as hopelessly opaque. However, this factor, in its many descriptors, does describe one of the most important dimensions of investing. Indeed, the value/glamour dichotomy is one of the few essential ones by which an analyst classifies her portfolio, together with a few others like cyclical/defensive, international/domestic, and trending/contrarian. 
+
+Figure \ref{fig:value_ts} shows a quartet of value factors. Earnings Yield\index{Factors!Earnings yield composites} is the combination of two terms, with weights of three to one: Realized earnings to price, in which earnings are the sum of the four most recently reported quarterly net incomes; and Forecasted earnings-to-price, calculated from the 12-month forward-looking IBES\textsuperscript{\textcopyright} consensus earnings estimate. Both are divided by the average total issuer market capitalization computed over the last 30 calendar days. Profitability\index{Factors!Profitability} is the combination of return-on- equity, return-on-assets, cash-flow-to-assets, cash-flow-to-income, gross margin, and sales-to-assets descriptors. Value: ratio of common equity to average 30-day total issuer market capitalization. Dividend Yield: the sum of the dividends paid (excluding non-recurring, special dividends) over the most recent year, divided by the average total issuer market capitalization computed over the last 30 calendar days.
+
+
+\emph{Interpretation}. There are many possible explanations of why and how value works. The empirical evidence supporting these theories is not conclusive. Even so, it is useful to review them. They are arrows in the investor's quiver.
+
+\begin{itemize} 
+    \item Value may give a measure of the time horizon of the portfolio, in the following sense. Value and growth together can be interpreted as a \emph{duration}\index{Factors!Value!Duration of growth and value stocks} exposure in the portfolio. Growth stocks receive most of their value from cash flows far into the future; not unlike a long-term bond. Value stocks, conversely are more similar to companies under distress, with a shorter time horizon; their valuation is realized at a much shorter horizon. This reading is conditional: a low multiple alone does not say when the cash arrives, because the same multiple can come from different combinations of growth, required return and payout (see Gordon's formula below). \citet{petkova2006} finds that shocks to the term spread (the difference between long-term and short-term bonds yields) are correlated to the returns of HML. This is evidence about the return of a portfolio; it does not measure when the cash flows of each company arrive.
+	\item It may capture a specific risk profile of the portfolio. Under the risk-based explanation, some value stocks are more exposed than growth stocks to earnings, dividend and distress shocks\index{Factors!Value!Distress risk}; their higher expected return would be compensation for bearing those risks. \citet{chen1988} find that small companies with high BTOP cut their dividends more often, carry more debt, and have more uncertain earnings than large companies with low BTOP; they do not measure how much the market pays for each of these risks. This is a hypothesis, not a definition of value. If we further sort distressed firms according to BTOP, then high BTOP companies have higher returns than low BTOP ones \citep{griffin2002}: among the most distressed fifth of US companies the difference was 14\% a year, against between 3\% and 5.5\% among the three least distressed fifths. Much of it comes from the poor returns of the expensive distressed companies, which is a result about returns and not a proof that the difference is a reward for risk.
+    \item Moreover, this riskiness has a possible intuitive interpretation \citep{zhang2005a}. Value stocks have high fixed costs, and high levels of unproductive capital, of which they cannot dispose cheaply. The slack capacity generates downside risk during recessions, which is not matched by upside profitability in times of expansion. Being pro-cyclical is not enough for a return premium. The condition is more specific: a stock that loses money in the times when investors value an extra dollar the most must offer a higher return to be held, a fundamental and intuitive fact of asset pricing  \citep{cochrane1999}. As for the evidence, \citet{black2009} find that in the US, between 1959 and 2005, the accumulated performance of value relative to growth stocks shared a long-run trend with macroeconomic variables: it was lower when industrial production and money supply were higher, and higher when the prices of long-term government bonds were higher. They do not measure the reaction of value stocks to bad economic news. 
+    \item Finally, the higher returns of value stocks may be due to investor behavior, and not to compensation for risk. If investors systematically overestimate growth of companies with high growth, for example, by extrapolating past growth\index{Factors!Value!Extrapolation of growth}, and underestimate the growth of low-growth companies, then companies with high growth (value) characteristics will experience a downward (upward) price correction. We expand on this explanation below.
+\end{itemize}
+The first and the third explanations seem to pull in opposite directions: is a value stock like a short-term bond, or like a cyclical company? Chapter \ref{ch:risktour} gives a way to hold both. A stock can lose money because investors expect lower cash flows, or because they require a higher return on the same cash flows. Stocks with low book-to-price are more exposed to the second kind of news, as a long-term bond is; stocks with high book-to-price are more exposed to the first, as a cyclical company is. \citet{campbell2004} estimate the two sensitivities separately, and find this pattern in US stocks after 1963. The two explanations describe the two sides of the same portfolio.
+A more quantitative approach to understanding the valuation anomaly is through Gordon's formula\index{Gordon's Formula}, which links the price of a security to its dividend, the dividend growth, and the required rate of return on the stock. The formula makes three assumptions: dividends grow at the same rate forever; investors require the same rate of return forever; and this rate is larger than the growth rate. The price is today's, and the dividend is the one that will be paid over the next year:
+\begin{align*}
+	\text{\emph{price}}=\frac{\text{\emph{(next year's dividend)}}}{\text{\emph{(rate of return)}}-\text{\emph{(growth rate)}}}
+\end{align*}
+Alternatively, we replace dividend by the product of cash flow and payout ratio. The cash flow is the one available to shareholders over the next year, and the payout ratio is the fraction of it that is paid as dividends, which we also assume constant:
+ \begin{align*}
+	\text{\emph{price}}=\frac{\text{\emph{(payout ratio)}} \times \text{\emph{(next year's cash flow)}}}{\text{\emph{(rate of return)}} - \text{\emph{(growth rate)}} }
+\end{align*}
+Rearrange the terms, so that we can link the cash-flow-to-price ratio, or cash-flow yield (CF/P), to other fundamental quantities:
+ \begin{align*}
+	\frac{\text{\emph{(next year's cash flow)}}}{\text{\emph{price}}}=\frac{\text{\emph{(rate of return)}} - \text{\emph{(growth rate)}}}{\text{\emph{(payout ratio)}}}
+\end{align*}
+
+\begin{examplenev}{What a higher cash-flow yield implies}
+Consider two stocks with different cash-flow-to-price ratios. Under the Gordon assumptions, and holding payout and the required return fixed, the stock with the higher cash-flow yield has lower implied growth\index{Cash-Flow-to-Price Ratios!Implied growth}; equivalently, the stock with the higher price-to-cash-flow multiple has higher implied growth. Here are the numbers. Both companies pay out half of their cash flow, and investors require a return of 6.6\% a year on both. The first stock has a cash-flow yield of 4\%, i.e., a multiple of 25; the second has a yield of 6\%, i.e., a multiple of 16.7. From the last formula, the growth rate is the rate of return minus the product of payout ratio and yield: $6.6\%-0.5\times 4\%=4.6\%$ for the first stock, and $6.6\%-0.5\times 6\%=3.6\%$ for the second. One percentage point of growth, forever, separates a multiple of 25 from one of 16.7.
+\end{examplenev}
+Chapter~\ref{ch:idioreturns} relaxes those assumptions and examines how expected growth, required returns, and flows jointly determine the multiple.
+A similar conclusion may be obtained with the earnings-to-price (E/P) ratio. However, we can read Gordon's formula the other way around: if the forecasted growth of a company is revised upward, and its required return and payout do not change, then its cash-flow yield is depressed, and the stock becomes a ``glamour'' stock\index{Glamour Stocks}. The earnings growth is measured by past earnings growth, growth of sales (GS), analyst consensus growth; or a weighted average of these (Section \ref{ssc:growth} gives one definition). The behavioral interpretation of the value anomaly is that investors overshoot in their predictions. Specifically, Lakonishok, Shleifer and Vishny rank US stocks by their past sales growth and by their valuation ratios, which they read as a measure of the growth that investors expect. They find that, between 1968 and 1990, stocks with low past growth and low expected growth outperformed their glamour counterparts (high past growth and high expected growth). After forming a portfolio long Value and short Glamour, the stocks do not show the same spread in growth as before. In the five years before, the cash flows of the glamour stocks had grown by 21\% a year, and those of the value stocks by 8\%; from the second to the fifth year after, they grew by 9.5\% and 8.8\%. The authors' interpretation is that prices had extrapolated past growth, and adjusted as growth failed to continue. This is an interpretation of the result: the convergence of growth rates alone does not guarantee that the portfolio outperforms.
+
+\subsection{Profitability}\label{ssc:profitability}
+Two ratios are often listed among the value characteristics, and do not have a price in them:
+\begin{itemize}
+	\item \emph{(Revenues-Cost of Goods Sold)/Assets};
+	\item \emph{Net Income/Equity}.
+\end{itemize}
+The first is \emph{gross profitability}\index{Factors!Profitability!Gross profitability}; the second is the return on equity. They do not say whether a company is cheap. They say how much it earns on the capital it employs. The Profitability factor of Figure \ref{fig:value_ts} combines six ratios of this kind. Brokers and vendors often call this family \emph{quality}\index{Factors!Quality}, a label that covers different things: \citet{asness2019}, for example, combine profitability, growth and safety. When you read ``quality'', ask which.
+
+The factor has the steadiest history of Table \ref{tab:factorstatistics}: an average return of 5.0\% a year with a volatility of 2.2\%, a positive return in 21 of the 22 calendar years from 1998 to 2019, and a largest decline of 4.5 percentage points, between October 1999 and March 2000. Its best period was the bear market that followed: between March 27, 2000 and October 9, 2002 it gained 40 points, while the country factor lost 61.
+
+\emph{Interpretation}. \citet{novymarx2013} documents the premium for US stocks between 1963 and 2010: the fifth of stocks with the highest gross profitability returned 0.31\% a month more than the fifth with the lowest. He also finds that profitable companies look like growth companies, with high prices relative to their book value; hence the title of his paper, which calls profitability ``the other side of value''. Why should profitable companies earn more? Read Gordon's formula once more: two companies with the same price, the same payout ratio and the same growth, but different cash flows, must have different rates of return, and the one with the larger cash flow has the higher one. The formula does not say why investors do not pay more for the more profitable company.
+
+For you, the factor is first of all a description. A book that is long good businesses and short bad ones has a positive Profitability exposure, and, as we saw, often a negative exposure to beta and volatility. In this sample that combination was paid three times: by Profitability, by Market Sensitivity and by Volatility.
+
+\subsection{Growth}\label{ssc:growth}
+Growth\index{Factors!Growth} is the other variable in Gordon's formula. In the model of this chapter the loading is the average of two growth rates, of earnings and of sales; each is estimated from the last five years of history and from analyst forecasts for up to one year ahead. It is, then, mostly \emph{past} growth. The factor has no drift worth mentioning: $-0.15\%$ a year between 1998 and 2020, with a volatility of 1.6\% (Table \ref{tab:factorstatistics}). Its returns are related to those of other factors: the correlation is $-0.25$ with Earnings Yield, and $+0.26$ with Medium-Term Momentum (Table \ref{tab:factorcorrelations}).
+
+\emph{Interpretation}. Two remarks. First, in a risk model growth is not the opposite of value. In everyday language a ``growth stock'' is an expensive stock, the short side of HML; a risk model has two separate factors, and a stock can be cheap and growing. Second, the evidence of Lakonishok, Shleifer and Vishny is a warning about this characteristic: past growth persists less than one would think. A factor built on past growth and without a drift is what you would expect if prices already reflect the growth that everybody has seen.
+
+\subsection{Size and Liquidity}\label{ssc:sizeliquidity}
+Two more style factors appear in Figure \ref{fig:allfactor_correlation}, in Table \ref{tab:factorstatistics}, and in your risk reports. They are not valuation factors, but they are characteristics of the company and of its stock.
+
+\emph{Size}\index{Factors!Size}. You met it in Chapter \ref{ch:multifactor}: the loading is the logarithm of the market capitalization, so that a positive exposure says that your portfolio is tilted toward larger companies. \citet{banz1981} found that the smallest companies of the New York Stock Exchange had earned more than their betas explained. Later evidence is less kind: \citet{alquist2018} find that in the US, between 1926 and 2017, small stocks earned 2.5\% a year more than large ones, mostly in January and among the very smallest companies, and more reliably after controlling for profitability, because small companies are on average less profitable. In the model of this chapter the Size factor returned $-5.6\%$ a year between 1998 and 2020, with a volatility of 8.0\%: other things being equal, smaller companies did better. The sign changed toward the end: between January 2017 and August 2020 the factor gained 20 percentage points. I would not read either number as a forecast.
+
+%TODO: confirm the reading of the Liquidity factor's positive average return against the academic evidence quoted below; with the data available for this revision the two cannot be reconciled, only compared.
+\emph{Liquidity}\index{Factors!Liquidity}. The loading is the logarithm of the ratio between the average daily dollar volume of the stock over the past month and its market capitalization: it says how fast the company changes hands. The factor returned $+3.8\%$ a year, with a volatility of 2.8\%; 62 of the 85 percentage points of its cumulative return came between 1998 and 2003. In this model and in this sample, stocks that trade more did better than stocks of the same size that trade less. Academic studies of portfolios of stocks point the other way: \citet{amihud2002} finds that stocks whose price moves more for each dollar traded have earned higher returns, and \citet{ibbotson2013} find that, between 1972 and 2011, the quarter of US stocks with the lowest turnover returned 14.5\% a year, and the quarter with the highest 7.2\%. Treat your Liquidity exposure as a description of what you own, heavily traded stocks or neglected ones, and not as a source of return.
+\begin{insightenv}{\label{ins:valuationfactors}A multiple is a statement about growth and required return.}
+Gordon's formula says that a stock is cheap for one of two reasons, or for both: investors expect its cash flows to grow slowly, or they require a high return to hold it. The Value and Earnings Yield exposures of your portfolio tell you how much of this bet you carry. The Profitability and Growth exposures tell you what kind of companies you carry it with.
+\end{insightenv}
+We have two takeaways from this overview of valuation factors. First: for the fundamental investor, valuation is an essential element of investing, and value factor exposures allow her to summarize an aggregate tilt of a portfolio at a glance. This is useful for portfolio \emph{synthesis}. In the long run, these factors can explain a significant fraction of the PnL of a Portfolio manager; how large a fraction depends on the exposures she has held, and only her own attribution can tell. 
+Secondly, as the chart of factor returns show, the volatilities of these factors are not large: about 2\% a year per unit of exposure, against 3.7\% for momentum and 7.4\% for beta (Table \ref{tab:factorstatistics}). Their drawdowns and run-ups are not all small, but they are slow. The Value factor lost 17 percentage points between May 17, 2007 and March 6, 2009; Earnings Yield lost almost 10 between December 2017 and August 2020; Profitability gained 113 over the whole sample. Understanding and managing the exposures to these factors usually matters for strategic positioning of a portfolio more than for short-run tactical portfolio management.
+\section{The Trading Environment: Crowding}\label{sec:crowding}
+%TODO: add the chapter or section of the cited book that documents the short-term dependence of factor returns.
+According to a risk model, asset returns are driven by factor returns. But what drives factor returns? To a first approximation, we consider factors as random and independent from the past. Certainly, there is a minor short-term dependence in returns; but it dissipates after one or two days, and cannot be exploited by fundamental investors \citep[see][]{paleologo2025}. We model the market as the aggregation of preferences of many small investors, none of whom able to influence its returns. The everyday experience of a portfolio manager is very different. Not only are asset returns driven by factors external to the investment universe, but also the behavior of investors reacting to asset returns affects factors, in a continuous feedback loop. The relevant characteristic of an asset is its \emph{ownership level} among active investors. This can be partially identified both on the short and on the long sides by means of different data sources.
+We say that a position is \emph{crowded}\index{Crowding|textbf} when many investors of the same kind hold it, for similar reasons, and are likely to want to leave it at the same time. A crowded position is not a wrong position. It is one whose return depends, more than usual, on what its other holders do. Chapter \ref{ch:idioreturns} (Section \ref{sec:flows}) explains how the trades of other investors move the price of one stock; here we are interested in what happens to many stocks at once. A portfolio can be crowded in three ways:
+\begin{itemize}
+\item \emph{On the long side}: it owns the stocks that many active managers own, in size.
+\item \emph{On the short side}: it is short the stocks that many others are short. The danger is a \emph{short squeeze}\index{Shorting Stocks!Short squeezes}: the shorts are bought back in a hurry, and the price jumps.
+\item \emph{Indirectly}\index{Crowding!From shared models and constraints}: managers whose ideas have nothing in common can end up with similar portfolios, because they use the same risk models and live with the same constraints. \citet{chincarini2018a} build portfolios from one hundred unrelated, randomly generated signals. When the portfolios must be long-only and fully invested, their overlap, on a scale from zero (unrelated) to one (identical), is about 0.9; for market-neutral portfolios it is zero.
+\end{itemize}
+Why should crowding hurt? \citet{stein2009} separates two mechanisms.
+\begin{enumerate}
+\item \emph{Nobody knows how full the trade is}\index{Crowding!Anchored and unanchored trades}. If you buy a stock because it is cheap relative to a value that you have estimated, the price tells you when the trade is full: as others buy, the discount shrinks, and you buy less. If you buy a stock because it has gone up, nothing tells you. The purchases of the others make your signal stronger, nobody observes how much money follows the same rule, and the price can go too far and then come back. \citet{baltas2019} calls the first kind of trade \emph{convergent} and the second \emph{divergent} (Figure \ref{fig:crowdingtypes}).
+\item \emph{Leverage and forced sales}\index{Crowding!Forced sales}. Funds that borrow to hold their positions must reduce them after a loss. Each fund takes prices as given, and ignores that its own sales lower the price at which the others will sell (Figure \ref{fig:deleveragincgcycle}). Losses and higher margin requirements feed each other \citep{brunnermeier2009market}.
+\end{enumerate}
+\begin{figure}[!htbp]
+\centering
+\begin{apmflowchart}
+\node[apm data, text width=3.15cm, minimum height=14mm] (csig) at (-6.6,0)
+  {Price below\\estimated value};
+\node[apm process, text width=3.15cm, minimum height=14mm] (cbuy) at (-2.2,0)
+  {Investors buy};
+\node[apm process, text width=3.15cm, minimum height=14mm] (cprice) at (2.2,0)
+  {Price rises\\toward value};
+\node[apm outcome, text width=3.15cm, minimum height=14mm] (cend) at (6.6,0)
+  {Signal weakens:\\buying slows};
+\node[apm data, text width=3.15cm, minimum height=14mm] (dsig) at (-6.6,-2.4)
+  {Price has\\gone up};
+\node[apm process, text width=3.15cm, minimum height=14mm] (dbuy) at (-2.2,-2.4)
+  {Investors buy};
+\node[apm process, text width=3.15cm, minimum height=14mm] (dprice) at (2.2,-2.4)
+  {Price rises\\further};
+\node[apm alert, text width=3.15cm, minimum height=14mm] (dend) at (6.6,-2.4)
+  {Signal strengthens:\\no stopping point};
+
+\draw[apm arrow] (csig.east) -- (cbuy.west);
+\draw[apm arrow] (cbuy.east) -- (cprice.west);
+\draw[apm arrow] (cprice.east) -- (cend.west);
+\draw[apm arrow] (dsig.east) -- (dbuy.west);
+\draw[apm arrow] (dbuy.east) -- (dprice.west);
+\draw[apm arrow] (dprice.east) -- (dend.west);
+\draw[apm arrow] (dend.south) -- ++(0,-0.8) -| (dbuy.south);
+\end{apmflowchart}
+    \caption{\label{fig:crowdingtypes}Two kinds of crowded trade. Top row: a convergent trade, like value, has an anchor, and its own success makes the signal weaker. Bottom row: a divergent trade, like momentum, has none, and its own success makes the signal stronger.}
+\end{figure}
+
+The distinction matters when a broker tells you that a factor is ``crowded''. \citet{baltas2019} measures crowding from the returns of the stocks in a factor portfolio (more on this below), and compares what happened after the periods in which the measure was highest and lowest. In the year after high crowding, the divergent factors (momentum, low beta, quality) returned between 13 and 29 percentage points less than in the year after low crowding. Value, a convergent factor, returned 17 points \emph{more}. The rule is not perfect: size, which he also classifies as convergent, did worse after high crowding. But a blanket rule to avoid whatever is crowded has no support in these data.
+\subsection{Short Interest}\label{ssc:shortinterest}
 \index{Factors!Short interest|textbf}
 %\index{Factor!short interest\relax|seealso{Short Interest}}
 %\begin{figure}  
@@ -167,24 +425,34 @@ $ $\\
 %    \caption{Short Interest can be treacherous.}
 %  \label{fig:shortinterest_meme}
 %\end{figure}
-If an investor has a negative outlook on an asset, she can short it, i.e., borrow the stock, sell it, then purchase it at a later date and return it to the owner. The process of borrowing is costly. A net \emph{borrow rate} (or \emph{borrow fee}) is charged to the trader \citep{fabozzi2004}. 
+If an investor has a negative outlook on an asset, she can short it, i.e., borrow the stock, sell it, then purchase it at a later date and return it to the owner. The process of borrowing is costly. A net \emph{borrow rate} (or \emph{borrow fee}) is charged to the trader \citep{fabozzi2004}. The fee is quoted as a percentage per year of the value of the shares borrowed. The borrower leaves cash with the lender as collateral, and receives interest on it, the \emph{rebate}; the fee is the difference between the market interest rate and the rebate. For most stocks it is small. In a sample of about 4,500 US stocks between 2006 and 2011, the median fee was 0.12\% a year, the average 0.85\%, and for one stock in a hundred it was above 14.8\% \citep{engelberg2018a}. The \emph{short interest}\index{Short Interest|see{Factors, Short interest}} of a stock is the number of its shares that have been sold short and not yet bought back at a given date. This is available either via regulatory reports (e.g., NYSE reporting twice a month in the U. S.), or via data providers, which query the lenders and the brokers and aggregate their records of stock loans. Keep three things apart: the stock of open short positions, the daily flow of short sales, and the loans of shares \citep{reed2013}. 
 There are several available shorting metrics, among them:
 \begin{itemize}
-	\item \emph{Short Ratio}:\index{Factors!Short interest!Short ratios} Short Interest divided by the market capitalization of the company;
-	\item \emph{Short-to-Float}:\index{Factors!Short interest!Short-to-float} Short Interest divided by the market value of traded stocks;
-	\item \emph{Days-to-Cover}\index{Factors!Short interest!Days-to-cover}: Short Interest divided by the average trading volume of the underlying security;
-	\item \emph{Utilization Rate}\index{Factors!Short interest!Utilization rates}: Short Interest divided by market value of stocks made available to loan by brokers;
-	\item \emph{Borrow Rate}\index{Factors!Short interest!Borrow rates}: Average rate charged by brokers to short the stock.
+	\item \emph{Short Ratio}:\index{Factors!Short interest!Short ratios} shares sold short divided by the shares outstanding of the company. Some sources give the name ``short ratio'' to days-to-cover, defined below;
+	\item \emph{Short-to-Float}:\index{Factors!Short interest!Short-to-float} shares sold short divided by the float, i.e., the shares that are available for trading;
+	\item \emph{Days-to-Cover}\index{Factors!Short interest!Days-to-cover}: shares sold short divided by the average daily trading volume, in shares, of the underlying security;
+	\item \emph{Utilization Rate}\index{Factors!Short interest!Utilization rates}: shares on loan divided by the shares made available to loan by the same lenders;
+	\item \emph{Borrow Rate}\index{Factors!Short interest!Borrow rates}: Average fee, in percent per year, charged to borrow the stock.
 \end{itemize}
-The performance of these metrics as a risk factor varies slightly and depends heavily on the other factors included in the model.
+%TODO: there is no test, on a common sample and with common controls, of how the factor returns differ across the five metrics; the sentence below is qualified accordingly.
+The performance of these metrics as a risk factor varies from one to the other, and depends heavily on the other factors included in the model. What follows is for one series.
 
-\emph{Interpretation}. Shorting a stock is risky. A stock can have returns greater than 100\%, but cannot lose more than 100\%. Investors who short stocks have two special features. First, they are more sophisticated than the population average; second, they are unconstrained, relative to a large fraction of the investing population which has no-shorting constraints\index{Shorting Stocks!Constraints and overpricing}. These constraints reduce the natural demand for shorts, and as a result they cause a mispricing for these assets. The fact that a stock is heavily shorted indicates that informed investors believe that the stock is overpriced. As a stock characteristic, shorting can be included in a factor model and tested. The short interest\index{Short Interest|see{Factors, Short interest}} usually denotes the market value of the stock lent by brokers at a given point in time. This is available either via regulatory reports (e.g., bimonthly NYSE reporting in the U. S.), or via data providers, which query the brokers and aggregate them.
+\emph{Interpretation}. Shorting a stock is risky. A stock can have returns greater than 100\%, but cannot lose more than 100\%: the gain of a short position is at most the amount sold, and its loss has no limit. Investors who short stocks are usually credited with two special features. First, they are more sophisticated than the population average; second, they are unconstrained, relative to a large fraction of the investing population which has no-shorting constraints\index{Shorting Stocks!Constraints and overpricing}. These constraints reduce the natural demand for shorts, and as a result they can cause a mispricing for these assets. The fact that a stock is heavily shorted may indicate that informed investors believe that the stock is overpriced. It may indicate other things as well. Short sales also come from hedgers and market makers, who have no view on the stock; and short interest can rise because more shares have become available to borrow, with no change in anybody's opinion \citep{cohen2007}. As a stock characteristic, shorting can be included in a factor model and tested.
+%TODO: identify the provider, the vintage and the construction (short-interest metric, universe, weights, controls, rebalancing) of the short interest index series plotted in Figure \ref{fig:shortinterest_ts}; it is described in the text as a proxy. Confirm also its orientation (a positive return means that heavily shorted stocks did better than the others), which the text infers from the behavior of the series.
+Figure \ref{fig:shortinterest_ts} shows a Short Interest factor. It is not a factor of the risk model used so far: it is a proxy, an index series that behaves as the return of heavily shorted stocks relative to the others. Read the sign with care. A positive exposure means that you are \emph{long} the stocks that others are short. A short book concentrated in popular shorts has a negative exposure, and makes money when the factor falls. Between January 2007 and January 2020 the factor returned $-3.1\%$ a year, with a volatility of 2.5\% (Table \ref{tab:factorstatistics}); the sum of its daily returns is $-42\%$, and its only positive calendar year was 2018. Most of the decline is early: 32 of the 42 points were lost between 2007 and 2012, and 10 between 2013 and 2019. The figure does not show this drift, because the average return was subtracted before plotting; it shows when the factor did better or worse than its own average.
 
- It is more important to understand why short interest has such a strong negative performance. This fact, which is now the consensus view, is not so obvious; as late as 1995 some of the conventional wisdom was that hight short interest predicted high future returns \citep{epstein1995}. There are several explanations. We mentioned the first one: institutional constraints introduce price distortions. The implication of this explanation is that, if active institutional managers with no-short constraints become smaller participants, the size of the anomaly should become smaller as well. Another possible explanation is that shorting is indicative of \emph{dispersion belief} among investors in the valuation of a company. This is connected to the dispersion anomaly\index{Dispersion Anomaly}: a lack of consensus among sell-side analyst recommendation is related to poor future returns \citep{diether2002}. A third explanation is that informed investors correct short-term (past 5-day returns) overreaction \citep{diether2009}; in this respect, short interest is related to short-term reversal. Finally, an explanation of the short-interest anomaly is that it is a compensation for risk. The returns of a short position are left-skewed, which makes them inherently riskier. In addition, the returns of shorts can be affected by a self-reinforcing behavior of the investors, who cover the stock\index{Shorting Stocks!Short squeezes} in times of distress, thus generating even higher return for the stock, not unlike running for the exit at the same time in a crowded theater. These phenomena do exist but are still not well understood empirically.
+The large days are on the other side. The skewness of the factor is positive, and there are 33 days above three times its recent volatility against 19 below; the largest, on September 18, 2008, was 8.7 times. So the factor drifts down on ordinary days and jumps up in a squeeze. For the manager who is short these stocks the picture is reversed: a small and steady gain, and once in a while a large loss in a few days.
+% 
+\begin{figure}[!htbp]
+  \includegraphics[width=\linewidth]{figures/Short Interest_ts}
+    \caption{Short Interest proxy: running sum of the daily returns, in percent, from January 9, 2007 to January 13, 2020, after subtracting from each the average daily return of the whole period. The line shows the deviations from the average drift, which is $-3.1\%$ a year, and it ends at zero by construction.}
+  \label{fig:shortinterest_ts}
+\end{figure}
+ It is more important to understand why short interest has such a strong negative performance. This fact, which is now the consensus view, is not so obvious; as late as 1995 some of the conventional wisdom was that high short interest predicted high future returns \citep{epstein1995}. There are several possible explanations. We mentioned the first one: institutional constraints introduce price distortions. One implication of this explanation, which the data of this chapter cannot test, is that, if active institutional managers with no-short constraints become smaller participants, the size of the anomaly should become smaller as well. The evidence is conditional, too: in US data from 1988 to 2005, the stocks in the top 1\% by short interest underperformed by about 1\% a month. The stocks with the least short interest outperformed: by 1.4\% a month when all stocks count equally, and by 0.5\% when large companies count more \citep{boehmer2010}. Another possible explanation is that shorting is indicative of \emph{dispersion of beliefs} among investors in the valuation of a company. This is connected to the dispersion anomaly\index{Dispersion Anomaly}: a lack of consensus among the earnings forecasts of sell-side analysts is related to poor future returns \citep{diether2002}. A third explanation is that informed investors correct short-term (past 5-day returns) overreaction: \citet{diether2009} find that short sales increase after a stock has gone up, and that the stocks with the most short sales underperform in the following days. Their evidence is about the daily flow of short sales, not about the open positions reported twice a month, and one cannot simply be read for the other; in this respect, short selling is related to short-term reversal (Section \ref{ssc:shorttermmomentum}). Finally, an explanation of the short-interest anomaly is that it is a compensation for risk. The loss on a short position has no limit, and in a squeeze it is large and sudden; volatility does not capture this risk. There is also a risk that belongs to the short side only, the loan itself. The lender can raise the fee, or ask for the shares back, before your thesis has had time to play out, and fees are higher for the stocks that have gone up the most: 2.4\% a year on average for the top 2\% of stocks by past return, against 0.85\% for all stocks \citep{engelberg2018a}. In addition, the returns of shorts can be affected by a self-reinforcing behavior of the investors, who cover the stock\index{Shorting Stocks!Short squeezes} in times of distress, thus generating even higher return for the stock, not unlike running for the exit at the same time in a crowded theater. These phenomena do exist but are still not well understood empirically.
 
 %****
-\subsection{Active Manager Holdings (AMH)}\index{Factors!Active manager holdings}\index{AMH|see{Factors, Active manager holdings}}
-We saw that short interest data describes the aggregate short positions of informed investors. Is it possible to obtain similar data for the long positions? The 1934 Securities Exchange Act (also known as the ``34 Act'') was amended in 1975. The newly added Section 13(f)\index{Form 13F Filings} required institutional asset managers holding a portfolio with a fair market value exceeding \$100M to report their long holdings on a quarterly basis \citep{sec13f}. The holdings are reported up to 45 days after the end of the quarter. Since then, the percentage of investors with portfolios exceeding the minimal threshold has increased, and 13(f) data has become an indispensable source of information. Because of the regulatory disclosure requirements, the data have different features compared to short interest. First, they are far less current than short interest data, since the positions can be as old as 135 days. This drawback can be partially remedied by resorting to commercial data sets. The sellers of these data source and aggregate them from commercial entities, like prime brokerages. The reporting delays are shorter and the coverage goes beyond the United States. Secondly, 13(f) data are more disaggregated than short interest. We have the ability to analyze the holdings by investor Asset under Management, and most importantly investment style. The holdings of a purely quantitative, high-turnover investor are less informative than those of a long-biased, low-turnover, ``tiger cub''\index{Tiger Cubs} (the hedge funds started by the alumni of J. Robertson's Tiger Management); which in turn are differently informative than those of an activist investor with extremely low turnover and a very concentrated portfolio. Therefore, there is not a single characteristic that can be extracted from this data, but rather many variants. This makes 13(f) data a very useful dataset.
+\subsection{Active Manager Holdings (AMH)}\label{ssc:amh}\index{Factors!Active manager holdings}\index{AMH|see{Factors, Active manager holdings}}
+We saw that short interest data describes the aggregate short positions of informed investors. Is it possible to obtain similar data for the long positions? The 1934 Securities Exchange Act (also known as the ``34 Act'') was amended in 1975. The newly added Section 13(f)\index{Form 13F Filings} required institutional asset managers holding a portfolio with a fair market value exceeding \$100M to report their long holdings on a quarterly basis \citep{sec13f}. The holdings are reported up to 45 days after the end of the quarter.\footnote{More precisely, the test is on the fair value of the securities that the SEC lists under Section 13(f), and over which the manager has investment discretion: at least \$100 million in total on the last trading day of any month of a calendar year. A manager who meets the test files within 45 days of the end of that year, and of the first three quarters of the following one. The filing covers long positions in those securities only. It shows neither the short positions nor the total assets of the manager.} Since then, the percentage of investors with portfolios exceeding the minimal threshold has increased, and 13(f) data has become an indispensable source of information. Because of the regulatory disclosure requirements, the data have different features compared to short interest. First, they are far less current than short interest data, since the positions can be as old as 135 days: a quarter of about 90 days, plus up to 45 days to file.\footnote{Just before a new filing appears, the latest public one describes holdings that are about a quarter and 45 days old: those of June 30, 2019 were the latest available until November 14, 2019, which is 137 days later. In a historical test, use the date on which each filing became public.} This drawback can be partially remedied by resorting to commercial data sets. The sellers of these data source and aggregate them from commercial entities, like prime brokerages. The reporting delays are shorter and the coverage goes beyond the United States. Secondly, 13(f) data are more disaggregated than short interest. We have the ability to analyze the holdings by investor Asset under Management, and most importantly investment style. The holdings of a purely quantitative, high-turnover investor are less informative than those of a long-biased, low-turnover, ``tiger cub''\index{Tiger Cubs} (the hedge funds started by the alumni of J. Robertson's Tiger Management); which in turn are differently informative than those of an activist investor with extremely low turnover and a very concentrated portfolio. Therefore, there is not a single characteristic that can be extracted from this data, but rather many variants. This makes 13(f) data a very useful dataset.
 
 \begin{figure}[!htbp]
 \centering
@@ -196,9 +464,9 @@ We saw that short interest data describes the aggregate short positions of infor
 \node[apm process, text width=3.15cm, minimum height=14mm] (deleverage) at (2.2,0)
   {Funds deleverage};
 \node[apm outcome, text width=3.15cm, minimum height=14mm] (safe) at (6.6,0)
-  {Safe liquidity\\level};
+  {Tolerable leverage\\or liquidity};
 \node[apm process, text width=3.15cm, minimum height=14mm] (supply) at (2.2,-2.3)
-  {Excess supply};
+  {Excess supply\\of common longs};
 
 \draw[apm arrow] (shock.east) -- (losses.west);
 \draw[apm arrow] (losses.east) -- (deleverage.west);
@@ -206,141 +474,313 @@ We saw that short interest data describes the aggregate short positions of infor
 \draw[apm arrow] (deleverage.south) -- (supply.north);
 \draw[apm arrow] (supply.west) -| (losses.south);
 \end{apmflowchart}
-    \caption{The deleveraging cycle.}
+    \caption{The deleveraging cycle, drawn for the long positions. For the short positions, read ``excess demand'' in place of ``excess supply'': the funds buy back the stocks they are short, and their prices rise. The loop needs three conditions: the funds hold the same positions, they are under pressure to trade, and nobody is willing to take the other side at the current price. It stops when leverage, or liquidity, is back to a level that the funds can tolerate; these are two different conditions.}
   \label{fig:deleveragincgcycle}
 \end{figure}
 % 
 \begin{figure}[h!tb]
   \includegraphics[width=\linewidth]{figures/13F_ts}
-    \caption{\label{fig:13F_ts}Time Series of the Active Manager Holdings factor cumulative returns, 2007-2017.}
+    \caption{\label{fig:13F_ts}Active Manager Holdings proxy: running sum of the daily returns, in decimals (0.01 is 1\%), from January 9, 2007 to January 13, 2020, after subtracting from each the average daily return of the whole period, as in Figure \ref{fig:shortinterest_ts}. The average that was subtracted is $+1.1\%$ a year, and the line ends at zero by construction.}
 \end{figure}
-\emph{Interpretation}. AMH gives the investor some visibility into the investment choices of her peers. There is variation across investors, but there is commonality as well; and it is captured by the factor. If you think of the extreme case in which every hedge fund holds a copy of the same portfolio, then this factor is a measure of ``crowding''\index{Crowding}. In the absence of external shocks, the process is beneficial to consensus stocks, as different portfolio managers bid up the same stocks. However, if an adverse external event occurs that generates a sufficiently high loss for the aggregate portfolio (think a macroeconomic event like a recession forecast, or a catastrophe like Fukushima's disaster), then its holders react by ``deleveraging'' (or ``derisking'')\index{Deleveraging Cycles} their portfolio: they trade against their own positions. Since they all hold a similar portfolio, there is a temporary excess supply for their securities. This in turns generates further negative returns for their positions, which forces them to deleverage even more (see Figure \ref{fig:deleveragincgcycle}). In this respect, even if the shock is exogenous, the risk is endogenous, in the sense that losses are amplified by the behavior of the actors, not by changes in asset valuations. The cycle comes to an end when their leverage ratio is at tolerable levels. Even though the cycle is initiated by an external event that serves as catalyst, the deleveraging phenomenon is endogenous. Both the AMH factor and the short interest factor are proxy measures for the deleveraging process.
+\emph{Interpretation}. AMH gives the investor some visibility into the investment choices of her peers. There is variation across investors, but there is commonality as well; and it is captured by the factor. If you think of the extreme case in which every hedge fund holds a copy of the same portfolio, then this factor is a measure of ``crowding''\index{Crowding}. In the absence of external shocks, the process is beneficial to consensus stocks, as long as different portfolio managers keep buying, and bid up the same stocks. However, if an adverse external event occurs that generates a sufficiently high loss for the aggregate portfolio (think a macroeconomic event like a recession forecast, or a catastrophe like Fukushima's disaster), then its holders react by ``deleveraging'' (or ``derisking'')\index{Deleveraging Cycles} their portfolio: they trade against their own positions, selling what they own and buying back what they are short. Since they all hold a similar portfolio, there is a temporary excess supply for the securities they own, and an excess demand for those they are short. This in turns generates further negative returns for their positions, which forces them to deleverage even more (see Figure \ref{fig:deleveragincgcycle}). In this respect, even if the shock is exogenous, the risk is endogenous, in the sense that losses are amplified by the behavior of the actors, not by changes in asset valuations. The cycle comes to an end when their leverage ratio is at tolerable levels. Even though the cycle is initiated by an external event that serves as catalyst, the deleveraging phenomenon is endogenous. Neither the AMH factor nor the short interest factor measures forced trades directly. They measure positions that many investors have in common, and that are therefore exposed to a common unwind. In this sense, both the AMH factor and the short interest factor are proxy measures for the deleveraging process.
 
 
- In Figure \ref{fig:13F_ts}, we show the factor returns of a ``vanilla'' factor that only takes into account the holdings of fundamental long-short and long-biased hedge funds; for long biased, we process the data so as to estimate the ``active'' holding in excess of the benchmark, a standard procedure \citep{cohen2010, angelini2019}. The performance of the factor was excellent in 2008, when, in the words of a consumer portfolio manager, picking up winners and losers was ``like shooting fish in a barrel''. The performance afterwards has been marginal, and has been characterized by rapid drawdowns at the end of 2015 and in 2016.
-
-
-
-\begin{figure}[!htbp] 
-  \includegraphics[width=\linewidth]{figures/Medium-Term Momentum_ts}
-    \caption{\label{fig:momentum_ts}Time Series of the medium-term momentum factor cumulative returns, 1998-2020.}
-\end{figure}
-\subsection{Momentum}\index{Factors!Momentum}
-The momentum characteristic of a stock is given by its past performance over a given interval compared to its peers. For example, one-month momentum is the return over the past month; 12 month is the return over the past year; and longer-term momentum factors are similarly defined. For the longest time traders have used recent and not-so-recent history in their investment decisions: for example, in Lefevre's classic  \citep{lefevre1923}, the hero of the book (legendary trader Jesse Livermore) uses a similar strategy in the Boston boiler rooms at the turn of the 20th century. Researchers pointed out ``inertia'' in stock prices as early as 1937 \citep{cowles1937}; but the anomaly entered mainstream academic research in the 1980s, with research by Jegadeesh and Titman \citep{jegadeesh1993, jegadeesh2011}. ``Momentum'' has a different meaning from trend-following\index{Trend Following}, because it is based on \emph{relative} performance, whereas\index{Factors!Momentum!Relative and absolute returns} the latter is based on absolute performance. As a toy example, consider a small universe composed of technology stocks. None of the stocks had negative trailing 12-month returns. Trend Following is long in all the stocks, proportional to their returns. A simple Momentum strategy is long (equal weights) the top two stocks and short the bottom stocks. Table \ref{tab:momentum} has the weights for the two portfolios.
-%
-\begin{table}[ht]
+%TODO: identify the provider, the vintage and the construction (fund screen, benchmark subtraction, constituents, rebalancing and publication lags, controls) of the holdings index series plotted in Figure \ref{fig:13F_ts}.
+ In Figure \ref{fig:13F_ts}, we show the factor returns of a ``vanilla'' factor that only takes into account the holdings of fundamental long-short and long-biased hedge funds; for long biased, we process the data so as to estimate the ``active'' holding in excess of the benchmark, a standard procedure \citep{cohen2010, angelini2019}.\footnote{Some qualifications. The two papers are precedents for this approach; they do not describe this series. Like the short interest series of Figure \ref{fig:shortinterest_ts}, the series is a proxy, and its fund screen, its benchmarks, its rebalancing dates and its lags are not documented here. A positive return means that the widely held stocks did better than the others. The statements made earlier in this section, on the growing share of investors above the filing threshold, on the speed and the coverage of commercial data, and on which holdings are more informative, are not backed by a test in this chapter: how informative a holding is depends on how long the manager keeps it, and on how old the data are when you see them.} Between January 2007 and January 2020 the factor returned 1.1\% a year, with a volatility of 1.2\% (Table \ref{tab:factorstatistics}). The performance of the factor was excellent in 2008 ($+4.1\%$), when, in the words of a consumer portfolio manager, picking up winners and losers was ``like shooting fish in a barrel''. The performance afterwards has been weaker: $+3.8\%$ in 2009, and $+4.9\%$ in total in the ten years that followed. It has been characterized by rapid drawdowns at the end of 2015 and in 2016: the factor lost 2.3 percentage points between July 17, 2015 and March 8, 2016. As for Short Interest, the average return was subtracted before plotting, so that the decline of the line after 2009 is a return below the average of the period, and not a loss.
+\subsection{Measuring Crowding}\label{ssc:crowdingmeasures}
+Short interest and holdings are two of the three families of measures that you will meet. Each sees something and is blind to something else (Table \ref{tab:crowdingproxies}).
+\begin{table}[!htbp]
 \centering
-\caption{\label{tab:momentum}Performance of Stock and hypothetical portfolios, for trend-following and momentum. Data are relative to Nov 28, 2019.}{
-\begin{tabular}{rrrr}
-  \toprule
-  Stock  & 1-Yr Return (\%) & TF Portfolio (\$m)  & MO Portfolio  (\$m)\\ 
-  \midrule
-FB & 43.5 & 1 & 1\\ 
-MSFT & 40 & 1 & 1\\ 
-GOOG & 20.7 & .5 & 0\\ 
-IBM & 11.2  & 0.25 & 0\\ 
-NFLX & 8.2 & 0.125 & -1\\
-AMZN & 7.4 & 0.125 & -1 \\
-  \bottomrule
+\small
+\caption{\label{tab:crowdingproxies}Three families of crowding measures.}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.24\linewidth}p{0.2\linewidth}p{0.27\linewidth}@{}}
+\toprule
+Measure & What it sees & How timely & Where it is blind \\
+\midrule
+Long holdings (13F filings, data from prime brokers) & Who owns what, by type of investor & Up to a quarter and 45 days old; commercial data are faster & Short positions, derivatives, trades within the quarter \\
+\addlinespace
+Stock lending (short interest, utilization, fees) & Open short positions, and the cost of holding them & From daily to twice a month & The long side; whether a short is a view or a hedge \\
+\addlinespace
+Returns (how much the stocks in a basket move together) & Common trading in a group of stocks, whoever does it & As timely as prices & Whether the stocks move together because of their holders, or because of a theme that the risk model lacks \\
+\bottomrule
 \end{tabular}
-}{}
 \end{table}
-%
-A momentum-based portfolio generated by a risk model would be closer to the MO portfolio above, with some twists described in Section \ref{se:characteristic models}.\index{Factors!Momentum!Term structure}
+The third family needs an explanation. If the same investors buy and sell a group of stocks together, the returns of those stocks become more correlated than a risk model predicts. \citet{baltas2019} takes the stocks on each side of a factor portfolio, removes from their returns the part explained by known factors, and averages the correlations of what is left: a high correlation within the longs and within the shorts, and a low one between them, signals crowding. It is a proxy for the money invested, not a measurement of it.
 
-Momentum is a robust anomaly. It has been observed in many equity markets (US, Europe, Asia, with the notable exception of Japan), in many asset classes \citep{asness2013} (equities, commodities, bonds) and over long time intervals \citep{geczy2016} (two centuries). The reason for its continued out-performance cannot be ascribed to characteristics of stocks alone. For stocks, however, momentum has a well-identified term structure \citep{novymarx2012}:
-\begin{itemize}
-	\item Strong (weak) performance in the previous 0--1 months is reverting\index{Return Reversals!Short term}: winners (losers) in the past  month are losers (winners) in the near future. The effect is stronger as the historical observations are shortened. Strong performance in the past week is reverting more than strong performance in the past month, for example.
-	\item Performance in the interval between one months and one year shows continuation -- i.e., true momentum. 
-	\item Performance beyond a year in the past is reverting\index{Return Reversals!Long term}. For example, a stock with large positive returns in the period between 15 months ago and a year ago will have negative expected returns, every other characteristic being equal.
-\end{itemize}
-In addition to the term structure, there is an industry structure\index{Factors!Momentum!Industry effects}, i.e., industry indices as a whole have momentum, and momentum within an industry has distinctive characteristics (it can be weaker or stronger).
+The two series of this section are related as you would expect, if both reflect the fortunes of the same investors. The correlation between their daily returns is $-0.37$: on days when widely held stocks do well, heavily shorted stocks do badly. The holdings proxy is positively correlated with Medium-Term Momentum (0.18), and the short interest proxy negatively ($-0.22$): the stocks that funds own tend to be past winners, and the stocks that they short tend to be past losers.\footnote{Correlations of daily returns, each divided by the volatility of its series over the previous 63 trading days, from April 11, 2007 to January 13, 2020.} Both have heavy tails, on opposite sides (Figure \ref{fig:crowding_qq}).
 
-\emph{Interpretation}. The most frequently mentioned explanations are both investor overreaction \emph{and} investor underreaction\index{Factors!Momentum!Overreaction and underreaction}. Perhaps investors underreact to news because they are overconfident and inattentive, especially when the flow of information is continuous and not very salient, to the point where it gets ignored; investors are like ``frogs in the pan'', not realizing that the environment is changing under their feet and reacting with a delay \citep{da2014}. But then, of course, investors may overreact to returns and extrapolate them into the future, generating demand for the stock and thus feeding further optimism \citep{delong1990}. Even a cursory read of the research on momentum will convince you that \emph{we don't understand the origins of momentum}. We have complex, hard-to-falsify theories based on observational data. If overreaction or underreaction are behind momentum, then why does momentum exhibit reverting behavior at short horizons, continuation behavior at medium horizons, and reversion behavior again at long horizons?
-\begin{figure} 
-  \includegraphics[width=\linewidth]{figures/Medium-Term Momentum_hist}
-    \caption{Quantile-Quantile plot of the medium-term momentum factor cumulative returns, 2007-2017. Factor returns are z-scored using rolling three-month realized volatility. The red rectangle highlights the heavy left tail of the return distribution.}
-  \label{fig:momentum_qqnorm}
-\end{figure}
-In addition to behavioral explanation of momentum, the last decade has seen the emergence of risk-based explanations. The return of a momentum strategy is compensation for risk, and specifically for \emph{tail risk}\index{Tail Risk!Momentum premium}, i.e., the risk that a momentum portfolio will experience large losses. This is visible in Figure \ref{fig:momentum_qqnorm}. In this picture, we first z-score the daily factor returns with the estimated volatility of the factor in the previous three months. This step is necessary to make returns across different periods and different volatilities comparable. Then, we compute the quantiles of these scaled momentum returns. For example, the 5\% quantile is the threshold for which returns below this value occur in 5\% of the days in the historical sample. If the 5\% quantile is negative and even lower than the quantile for the normal distribution, then this means that for the same probability value, larger negative returns will occur for the momentum distribution than for bell-distributed returns. Factor returns are heavier-tailed than the norm. Figure \ref{fig:momentum_qqnorm} confirms this phenomenon: we plot momentum quantiles\index{Quantile-Quantile Plots} on the y axis versus normal quantiles on the x axis. The left tail is below the red line, which corresponds to the case in which momentum is distributed like a Gaussian. These quantiles are very large, corresponding to large drawdowns\index{Momentum Crashes}. These results are confirmed and extended in an important paper by Daniel and Moskowitz \citep{daniel2016}. This fact suggests that momentum returns are not earned for free. The price to pay is the risk of large, sudden losses. In this vein, two additional studies \citep{chabiyo2018, ruenzi2018} define a stock characteristic, the \emph{Lower Tail Dependence}\index{Lower Tail Dependence (LTD)} (or LTD), which describes the probability that the stock exhibits large losses when the market exhibits a large loss; think of it as a ``left tail'' beta. This is an intuitive and undesirable feature of a stock. Then, the authors show that viewing this characteristic as an additional factor makes momentum redundant, i.e., the LTD factor has positive returns (like momentum) and, given LTD, momentum's returns become insignificant. An additional feature of momentum losses is that the losses of the factor portfolio come from its short side, not the long one. The  Great Recession case is instructive. During 2008, Momentum experienced higher volatility but did not lose money (see Figure \ref{fig:momentum_ts}). However, in 2009 the stocks that had experienced large losses in the previous year rallied as the market rebounded. These stocks had negative momentum, and were therefore held short in the momentum portfolio. To be sure, the long side of the momentum portfolio also appreciated, but not as much; hence the large loss of the momentum factor as a whole. If you look closely, in early 2016 momentum experienced another crash; this one concentrated among energy stocks like Chesapeake Energy Co. (CHK) and Seadrill Limited (SDRL), which had experienced steady losses since early 2014, and had a runup of 200--350\% in the period February--March 2016. The reason behind the bullwhip return of the short side of momentum is not entirely clear. An intuitive explanation, which should resonate with the fundamental investor, is the following. According to the well-known Merton Model of corporate debt\index{Merton Model of Corporate Debt} \citep{merton1974} you can view a stock as a call option on the assets of a company. The owner of the company can decide to shut down the company, liquidate the assets, pay back its debts, and receive the balance. The price of the company is the value of this option. When a company has large negative momentum loadings, the value of the option has decreased, and the company's assets have therefore lost value. If the option was in the money, now it's less so, and may in fact be an out-of-the-money option. Like an out-of-the money option, the company's stock price is more sensitive to shocks in the value of its assets, or in the price of its debt, compared to an in-the-money option. Suppose that there is a common driver of the asset value for a group of comparable companies. In the simplest case, this could be proxied by the market returns, but in more specific cases it could be, for example, the availability of debt refinancing options for the group of companies. Then, this driver will cause a much larger appreciation of the short side of the momentum portfolio compared to the long side.
-
-
-While behavioral explanations may be somewhat enlightening to the fundamental investor, the risk associated to holding momentum is concrete and always present. Recent history is punctuated with sudden, violent drawdowns. A successful portfolio manager unavoidably holds a portfolio that is long momentum, even without actively trading exposure to this factor.  Long successful stocks eventually have a positive momentum loading; the opposite is true for the shorts. In both cases, the dollar momentum exposure of the portfolio increases naturally. The manager has to balance the upside of these positions with the risk implied in the momentum exposure. The good news is that the risk model gives a first estimate of this risk.
-
- 
-
-\section{The Company: Valuation Factors}
-Characteristics of intrinsic value of a firm are estimated, refined, compared by analysts on a daily basis, since the dawn of fundamental investing. Unsurprisingly, there are so many such characteristics, that some risk model providers don't employ them as individual factors, but rather group some of them into composites that serve as factors. It is not possible to go in detail into each one of them for a few reasons. First of all, there just are too many of them. One risk provider uses six characteristics just to define one factor (earnings quality); and there are many other variants. Secondly, a smaller subset of factors exhibits the necessary features of simplicity (elementary ratios), credibility (with a large out-of-sample history), and relevance in the events of large drawdowns. Lastly, it is likely that this large set of factors is subject to the problem of overfitting.  
-\begin{figure} 
-%
+\begin{examplenev}{A crowded unwind: August 6--9, 2007}
+In the four trading days from August 6 to August 9, 2007 the US market gained 1.4\%, and a reader of the front page would have noticed nothing. Inside the market, four style factors that many quantitative managers owned fell together. The table shows the return of each factor in the four days, next to its daily volatility in the previous three months.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Factor & Return & Daily volatility \\
+\midrule
+Medium-Term Momentum & $-2.51\%$ & $0.11\%$ \\
+Profitability & $-1.59\%$ & $0.07\%$ \\
+Value & $-1.42\%$ & $0.08\%$ \\
+Earnings Yield & $-1.15\%$ & $0.08\%$ \\
+Short Interest (proxy) & $+3.30\%$ & $0.13\%$ \\
+Active Manager Holdings (proxy) & $-0.85\%$ & $0.08\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+On August 8 alone, momentum lost 1.1\%, about ten times its typical daily move. Heavily shorted stocks went up, and widely held stocks went down: this is what an unwind looks like from outside, with longs being sold and shorts being bought back. If your book had \$50M of exposure to Medium-Term Momentum and \$30M to Profitability, these two lines of your attribution lost
+\[
+2.51\%\times\$50\text{M}+1.59\%\times\$30\text{M}=\$1.26\text{M}+\$0.48\text{M}=\$1.73\text{M}
+\]
+in four days, in a rising market. On August 10 part of the move reversed: momentum gained 0.6\%, Earnings Yield 0.7\%, and the short interest proxy lost 1.3\%. \citet{khandani2007} reconstruct the week. Their reading is that the fast liquidation of one or more large market-neutral portfolios moved prices, and that the losses forced other managers, who held similar positions and used similar risk models, to cut their own. They also note that the first seller, and its motives, cannot be identified from outside.
+\end{examplenev}
+\begin{figure}[!htbp]
 \centering
 \begin{tabular}{cc}
-  \includegraphics[width=65mm]{figures/Earnings Yield_ts} &   \includegraphics[width=65mm]{figures/Profitability_ts} \\
-(a) Earnings Yield & (b) Profitability \\[6pt] 
-  \includegraphics[width=65mm]{figures/Value_ts} &   \includegraphics[width=65mm]{figures/Dividend Yield_ts} \\
-(c) Value & (d) Dividend Yield \\[6pt] 
-\end{tabular} 
-    \caption{\label{fig:value_ts}A quartet of value factors.} 
+  \includegraphics[width=65mm]{figures/Short Interest_hist} &   \includegraphics[width=65mm]{figures/13F_hist} \\
+(a) Short Interest & (b) Active Manager Holdings \\[6pt]
+\end{tabular}
+    \caption{\label{fig:crowding_qq}Quantile plots of the daily returns of the two crowding proxies against a standard normal distribution, from March 29, 2007 to December 30, 2016. Each daily return is divided by the volatility of its series over the previous 63 trading days. If the returns were normally distributed, the points would lie on the straight line. The largest values are $+8.7$ for Short Interest (September 18, 2008) and $-6.4$ for Active Manager Holdings (September 28, 2015).}
 \end{figure}
 
-\subsection{Value}\index{Factors!Value}
-The characteristic most frequently used to measure the value of a company is the book-to-price (BTOP, or B/P) ratio\index{Book-to-Price Ratios}, i.e., the book value of common equity divided by the market capitalization. When Fama and French  introduced their influential three-factor model\index{Fama-French Three-Factor Model} \citep{fama1993}, one of the three factors was BTOP (the other two being market and size). Value can be defined using alternative characteristics that seem to describe the same returns, and that may be more appropriate for certain industries:
+\begin{insightenv}{\label{ins:crowding}Two questions about a crowded position.}
+First: does the trade have an anchor? If its success makes the signal weaker, as in a value trade, crowding has a natural limit. If its success makes the signal stronger, as in a momentum trade, it does not. Second: who else holds the position, and what could force them to leave? Holdings and short interest answer the second question only in part. They measure common positions, not forced trades, and they do it with a delay.
+\end{insightenv}
+\section{Technical Factors}\label{sec:technicalfactors}
+The last set of factors uses no information about the company, and none about its owners: only the past returns of its stock. The model of this chapter has two of them. They differ in the window of past returns that they use: the past year without the last month for Medium-Term Momentum, and the last month for Short-Term Momentum. Their average returns have opposite signs, and their characters are very different.
+\begin{figure}[!htbp] 
+  \includegraphics[width=\linewidth]{figures/Medium-Term Momentum_ts}
+    \caption{\label{fig:momentum_ts}Time Series of the medium-term momentum factor cumulative returns, 1998-2020. The conventions are those of Figure \ref{fig:market_ts}.}
+\end{figure}
+\subsection{Medium-Term Momentum}\label{ssc:mediumtermmomentum}\index{Factors!Momentum}
+The momentum characteristic of a stock is given by its past performance over a given interval compared to its peers. For example, one-month momentum is the return over the past month; 12 month is the return over the past year; and longer-term momentum factors are similarly defined. For the longest time traders have used recent and not-so-recent history in their investment decisions: for example, in Lefevre's classic  \citep{lefevre1923}, the hero of the book (legendary trader Jesse Livermore) uses a similar strategy in the Boston boiler rooms at the turn of the 20th century. Researchers pointed out ``inertia'' in stock prices as early as 1937 \citep{cowles1937}; but the anomaly entered mainstream academic research in the 1990s, with research by Jegadeesh and Titman \citep{jegadeesh1993, jegadeesh2011}. ``Momentum'' has a different meaning from trend-following\index{Trend Following}, because it is based on \emph{relative} performance, whereas\index{Factors!Momentum!Relative and absolute returns} the latter is based on absolute performance. As a toy example, consider a small universe composed of technology stocks. None of the stocks had negative trailing 12-month returns. Trend Following is long in all the stocks, proportional to their returns. A simple Momentum strategy is long (equal weights) the top two stocks and short the bottom stocks. Table \ref{tab:momentum} has the weights for the two portfolios.
+%
+\begin{table}[!htbp]
+\centering
+\small
+\caption{\label{tab:momentum}One-year total returns of six stocks, from the close of November 28, 2018 to the close of November 27, 2019, and two hypothetical portfolios: trend-following (TF) and momentum (MO). Positions are in millions of dollars, and a negative number is a short position. The TF portfolio invests \$3M in proportion to the returns.}
+\begin{tabular}{@{}lrrr@{}}
+  \toprule
+  Stock  & 1-Yr Return (\%) & TF Portfolio (\$M)  & MO Portfolio  (\$M)\\
+  \midrule
+FB & 47.7 & 1.008 & 1\\
+MSFT & 39.1 & 0.827 & 1\\
+GOOG & 20.9 & 0.442 & 0\\
+IBM & 14.0  & 0.296 & 0\\
+NFLX & 11.8 & 0.249 & $-1$\\
+AMZN & 8.4 & 0.178 & $-1$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
+%
+The six returns add up to 141.9\%, so that the TF position in FB, for example, is $\$3\text{M}\times 47.7/141.9=\$1.008$M. The MO portfolio has \$4M of gross market value and no net market value. It is short NFLX and AMZN, which went up by 11.8\% and 8.4\%, because the others went up more. A momentum-based portfolio generated by a risk model would be closer to the MO portfolio above, with some twists described in Section \ref{se:characteristic models}.\index{Factors!Momentum!Term structure}
+The toy example ranks the stocks on the last twelve months. Risk models, and most academic studies, leave out the most recent month, for a reason that will be clear in a moment. In the model of this chapter, the Medium-Term Momentum\index{Factors!Momentum!Twelve-minus-one definition} loading of a stock is its cumulative return over the last 250 trading days, excluding the last 20: roughly, the past twelve months without the last one. This is known as ``12--1'' momentum. The return of the last 20 days is the loading of a separate factor, Short-Term Momentum (Section \ref{ssc:shorttermmomentum}). A common variant, \emph{residual momentum}\index{Factors!Momentum!Residual momentum}, ranks stocks on the part of their past return that the factors of a model do not explain; in the studies reviewed by \citet{wiest2023}, this halves the volatility of the strategy.
+
+Between 1998 and 2020 the factor of Figure \ref{fig:momentum_ts} returned 2.8\% a year, with a volatility of 3.7\%, and its return was positive in 18 of the 22 calendar years to 2019 (Table \ref{tab:factorstatistics}). Its largest decline, 20.6 percentage points between November 25, 2008 and October 28, 2009, took away more than seven years of average return in eleven months.
+
+Momentum is a robust anomaly. It has been observed in many equity markets (US, Europe, Asia; it is weak in Japan in several samples \citep{jegadeesh2011}), in many asset classes \citep{asness2013} (equities, commodities, bonds) and over long time intervals \citep{geczy2016} (two centuries). The reason for its continued out-performance cannot be ascribed to characteristics of stocks alone. For stocks, however, momentum has a well-identified term structure. The statements that follow are about the average return of past winners \emph{relative to} past losers; in a rising market both groups can go up.
 \begin{itemize}
-    \item \emph{Sales-to-Price}\index{Sales-to-Price Ratios}: the most recent company sales divided by the market capitalization;
-    \item \emph{Cash-Flow-to-Price}\index{Cash-Flow-to-Price Ratios}: the most recently cash flow (usually, free cash flow) divided by the market capitalization;
-    \item \emph{Earnings-to-Price}\index{Earnings-to-Price Ratios}: trailing 12-months earnings or forward 12-month earnings predicted by analysts, divided by market capitalization;
-    \item \emph{EBITDA-to-EV}\index{EBITDA-to-Enterprise-Value Ratios}:  trailing 12-month earnings before interest,
-taxes, depreciation and amortization (EBITDA) to Enterprise Value (EV);
-	\item \emph{Dividend Yield}\index{Dividend Yields}: trailing or forecasted dividend, divided by price;
-	\item \emph{(Revenues-Cost of Goods Sold)/Assets};
-	\item \emph{Net Income/Equity}.
+	\item Strong (weak) performance in the previous 0--1 months is reverting\index{Return Reversals!Short term}: winners (losers) in the past  month are losers (winners) in the near future. The effect has been found for the past week and for the past month \citep{lehmann1990, jegadeesh1990}. It is often said to be stronger as the historical observations are shortened, so that strong performance in the past week is reverting more than strong performance in the past month; the studies I cite do not compare the two on the same sample.
+	\item Performance in the interval between one months and one year shows continuation -- i.e., true momentum. Within this interval, the months do not count equally. In US data from 1927 to 2010, \citet{novymarx2012} finds that the return between twelve and seven months ago predicts future returns better than the return between six and two months ago: a strategy based on the former earned 1.20\% a month, and one based on the latter 0.67\%. The predictive power of a past month rises with its distance, up to twelve months, and then collapses. \citet{goyal2015} do not find the same pattern outside the US. 
+	\item Performance over much longer intervals is reverting\index{Return Reversals!Long term}: the winners of the past three to five years have had lower returns than the losers. The profits of a momentum portfolio are themselves partly given back. In US data from 1965 to 1998, a portfolio long the winners and short the losers of the past six months gained 12\% in its first year, and had lost all of it by the end of the fifth; in the second half of that sample the decline was smaller, and not statistically significant \citep{jegadeesh2011}.
 \end{itemize}
-The first two are used by some of  MSCI\textsuperscript{\textcopyright} Barra models; the third and the fourth are studied by Lakonishok, Shleifer and Vishny  \citep{lakonishok1994}. Finally, the last characteristic is often used as independent factor in commercial models (MSCI\textsuperscript{\textcopyright} Barra, Axioma\textsuperscript{\textcopyright}).
-These four characteristics differ from BTOP in that they are ratios of a flow quantity (dollars per year) to a stock quantity (market capitalization); whereas BTOP is a ratio of a stock quantity to a stock quantity. Fama and French have repeatedly expressed a preference for this metric because a) they find in their 1992 paper that it has greater explanatory power than alternative ratio; b) it is more stable over time, since book value depends on the sum of earnings, not on the last one. Earnings-to-price is naturally related to dividend yield, which is usually treated as a separate factor. This suggests that the separation between factors is somewhat arbitrary. We already saw how volatility and quality are related and are broadly considered defensive factors. The relationship among the above characteristics, and between them and dividend yield, is similarly nuanced. Since ``value'' means different things to different people, fundamental investors disagree with the definition of value in risk models. If it's just BTOP, then usually the ratio is not equally meaningful for industries (as in the case of banks). If it is a combination of many descriptors, then it is viewed as hopelessly opaque. However, this factor, in its many descriptors, does describe one of the most important dimensions of investing. Indeed, the value/glamour dichotomy is one of the few essential ones by which an analyst classifies her portfolio, together with a few others like cyclical/defensive, international/domestic, and trending/contrarian. 
+In addition to the term structure, there is an industry structure\index{Factors!Momentum!Industry effects}, i.e., industry indices as a whole have momentum, and momentum within an industry has distinctive characteristics (it can be weaker or stronger). Industry momentum is strongest at the horizon of one month, which is where individual stocks revert \citep{wiest2023}; and when a month is left out between the ranking and the holding period, it becomes insignificant in the tests reviewed by \citet{jegadeesh2011}.
+\emph{Momentum as a factor of factors}\index{Factors!Momentum!Factor of factors}. A stock can be a winner for two reasons: because of something that happened to the company, or because the factors on which it loads have done well. If cheap stocks have beaten expensive ones for a year, the list of winners is full of cheap stocks, and a momentum portfolio is, among other things, long value. If high-beta stocks have collapsed, the losers are high-beta stocks, and the momentum portfolio is short beta. Momentum has no fixed identity: it owns whatever has been winning. This is why its correlations with the other factors change sign (Table \ref{tab:factorcorrelations}). And factors themselves tend to persist: across 20 factors, the average return was 0.51\% a month after a year of positive returns, and 0.06\% after a year of negative ones \citep{wiest2023}. Some authors go further, and argue that the momentum of stocks is mostly the momentum of the factors behind them \citep{ehsani2017}; the conclusion depends on which factors one includes.
 
-Figure \ref{fig:value_ts} shows a quartet of value factors. Earnings Yield\index{Factors!Earnings yield composites} is the combination of three terms: Realized earnings to price; Forecasted earnings-to-price, calculated as the 12-month forward-looking earnings estimate, divided by the average total issuer market capitalization computed over the last 30 calendar days; 12-month forward-looking IBES\textsuperscript{\textcopyright} consensus earnings estimates. Profitability\index{Factors!Profitability} is the combination of return-on- equity, return-on-assets, cash-flow-to-assets, cash-flow-to-income, gross margin, and sales-to-assets descriptors. Value: ratio of common equity to average 30-day total issuer market capitalization. Dividend Yield: the sum of the dividends paid (excluding non-recurring, special dividends) over the most recent year, divided by the average total issuer market capitalization computed over the last 30 calendar days.
-
-
-\emph{Interpretation}. There are many possible explanations of why and how value works. The empirical evidence supporting these theories is not conclusive. Even so, it is useful to review them. They are arrows in the investor's quiver.
-
-\begin{itemize} 
-    \item Value gives a measure of the time horizon of the portfolio, in the following sense. Value and growth together can be interpreted as a \emph{duration}\index{Factors!Value!Duration of growth and value stocks} exposure in the portfolio. Growth stocks receive most of their value from cash flows far into the future; not unlike a long-term bond. Value stocks, conversely are more similar to companies under distress, with a shorter time horizon; their valuation is realized at a much shorter horizon. \citep{petkova2006} finds that shocks to the term spread (the difference between long-term and short-term bonds yields) is correlated to the returns of value stocks.
-	\item It may capture a specific risk profile of the portfolio. Under the risk-based explanation, some value stocks are more exposed than growth stocks to earnings, dividend and distress shocks\index{Factors!Value!Distress risk}; their higher expected return is compensation for bearing those priced risks \citep{chen1988}. This is a hypothesis, not a definition of value. If we further sort distressed firms according to BTOP, then high BTOP companies have higher returns than low BTOP ones \citep{griffin2002}.
-    \item Moreover, this riskiness has an intuitive interpretation. Value stocks have high fixed costs, and high levels of unproductive capital. The slack capacity generates downside risk during recessions, which is not matched by upside profitability in times of expansion. Pro-cyclical stocks must have a return premium, a fundamental and intuitive fact of asset pricing  \citep{cochrane1999}. Value stocks are more sensitive to bad economic news (industrial production, inflation, money supply, interest rates); see \citep{black2009}. 
-    \item Finally, the higher returns of value stocks may be due to investor behavior, and not to compensation for risk. If investors systematically overestimate growth of companies with high growth, for example, by extrapolating past growth\index{Factors!Value!Extrapolation of growth}, and underestimate the growth of low-growth companies, then companies with high growth (value) characteristics will experience a downward (upward) price correction. We expand on this explanation below.
-\end{itemize}
-A more quantitative approach to understanding the valuation anomaly is through Gordon's formula\index{Gordon's Formula}, which links the price of a security to its dividend, the dividend growth, and the required rate of return on the stock.
-\begin{align*}
-	\text{\emph{price}}=\frac{\text{\emph{dividend}}}{\text{\emph{(rate of return)}}-\text{\emph{(growth rate)}}}
-\end{align*}
-Alternatively, we replace dividend by the product of cash flow and payout ratio:
- \begin{align*}
-	\text{\emph{price}}=\frac{\text{\emph{(payout ratio)}} \times \text{\emph{(cash flow)}}}{\text{\emph{(rate of return)}} - \text{\emph{(growth rate)}} }
-\end{align*}
-Rearrange the terms, so that we can link the cash-flow-to-price ratio to other fundamental quantities:
- \begin{align*}
-	\frac{\text{\emph{(cash flow)}}}{\text{\emph{price}}}=\frac{\text{\emph{(rate of return)}} - \text{\emph{(growth rate)}}}{\text{\emph{(payout ratio)}}}
-\end{align*}
-
-\begin{examplenev}{What a higher cash-flow yield implies}
-Consider two stocks with different cash-flow-to-price ratios. Under the Gordon assumptions, and holding payout and the required return fixed, the stock with the higher cash-flow yield has lower implied growth\index{Cash-Flow-to-Price Ratios!Implied growth}; equivalently, the stock with the higher price-to-cash-flow multiple has higher implied growth.
+\begin{examplenev}{Momentum changes friends}
+Take the five calendar years that followed the largest yearly returns, positive or negative, of the beta factor. For each, the table shows the return of the beta factor in the previous year, and the correlation between the daily returns of Medium-Term Momentum and of the beta factor during the year.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Year & Beta factor, previous year & Correlation, during the year \\
+\midrule
+2001 & $-23.0\%$ & $-0.28$ \\
+2002 & $-21.1\%$ & $-0.44$ \\
+2003 & $-13.5\%$ & $-0.03$ \\
+2009 & $-10.7\%$ & $-0.32$ \\
+2010 & $+13.4\%$ & $+0.31$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+After a year in which high-beta stocks lost, momentum was short beta; after 2009, in which they gained 13.4\%, it was long. In March 2009 a manager who was long momentum was, without having chosen it, short the stocks that would rebound the most. The rule is a tendency and not a law: over the 22 years from 1999 to 2020, the correlation between the two columns is 0.46. Value behaves in a similar way: in the 8 years that followed a negative return of the Value factor, its correlation with momentum averaged $-0.34$; in the other 14 years, $-0.09$.
 \end{examplenev}
-Chapter~\ref{ch:idioreturns} relaxes those assumptions and examines how expected growth, required returns, and flows jointly determine the multiple.
-A similar conclusion may be obtained with the earning-to-price (E/P) ratio. However, we can read Gordon's formula the other way around: if the forecasted growth of a company is revised upward, then its C/F ratio is depressed, and the stock becomes a ``glamour'' stock\index{Glamour Stocks}. The earnings growth is usually measured by past earnings growth, growth of sales (GS), 1-year or 2-year analyst consensus growth; or a weighted average of these. The behavioral interpretation of the value anomaly is that investors overshoot in their predictions. Specifically, Lakonishok, Shleifer and Vishny show that stocks with low past growth and low expected growth outperform their glamour counterparts (high past growth and high expected growth). After forming a portfolio long Value and short Glamour, the stocks do not show the same spread in growth as originally forecasted, and from this portfolio outperformance follows.
+\emph{Interpretation}. The most frequently mentioned explanations are both investor overreaction \emph{and} investor underreaction\index{Factors!Momentum!Overreaction and underreaction}. Perhaps investors underreact to news because they are overconfident and inattentive, especially when the flow of information is continuous and not very salient, to the point where it gets ignored; investors are like ``frogs in the pan'', not realizing that the environment is changing under their feet and reacting with a delay \citep{da2014}. But then, of course, investors may overreact to returns and extrapolate them into the future, generating demand for the stock and thus feeding further optimism \citep{delong1990}. Even a cursory read of the research on momentum will convince you that \emph{we don't understand the origins of momentum}. We have complex, hard-to-falsify theories based on observational data. If overreaction or underreaction are behind momentum, then why does momentum exhibit reverting behavior at short horizons, continuation behavior at medium horizons, and reversion behavior again at long horizons? The third kind of explanation, market structure, also has something to say. Momentum is the typical divergent trade of Section \ref{sec:crowding}: it has no anchor, and its own success makes the signal stronger \citep{baltas2019}.
+One explanation deserves the attention of a fundamental investor. Prices follow earnings: a company that beats expectations goes up, and tends to beat them again. \citet{novymarx2015} argues that price momentum is, to a large extent, this \emph{earnings momentum}\index{Factors!Momentum!Earnings momentum} seen through prices. In US data from 1975 to 2012, once stocks are compared on their recent earnings surprises, their past returns add little to the prediction of future returns. Earlier studies had concluded that neither of the two subsumes the other \citep{jegadeesh2011}, and the question is open. But the distinction is useful. If you are long a stock that is a winner because its earnings keep improving, your momentum exposure is a by-product of a thesis. If the stock is a winner and you cannot say why, it is the other kind.
+\begin{figure} 
+  \includegraphics[width=\linewidth]{figures/Medium-Term Momentum_hist}
+    \caption{Quantile-Quantile plot of the daily returns of the medium-term momentum factor (Axioma AXUS4, medium-horizon version), from April 4, 2007 to December 29, 2017. Each daily return is divided by the realized volatility of the factor over the previous three months (63 trading days). The red line is the standard normal distribution. The red rectangle highlights the heavy left tail of the return distribution.}
+  \label{fig:momentum_qqnorm}
+\end{figure}
+In addition to behavioral explanation of momentum, the last decade has seen the emergence of risk-based explanations. In this view, the return of a momentum strategy is compensation for risk, and specifically for \emph{tail risk}\index{Tail Risk!Momentum premium}, i.e., the risk that a momentum portfolio will experience large losses. This is visible in Figure \ref{fig:momentum_qqnorm}. In this picture, we first divide the daily factor returns by the estimated volatility of the factor in the previous three months. This step is necessary to make returns across different periods and different volatilities comparable. Then, we compute the quantiles of these scaled momentum returns. For example, the 5\% quantile is the threshold for which returns below this value occur in 5\% of the days in the historical sample. If the 5\% quantile is negative and even lower than the quantile for the normal distribution, then this means that for the same probability value, larger negative returns will occur for the momentum distribution than for bell-distributed returns. Factor returns are heavier-tailed than the norm. In this sample the 5\% quantile is $-1.70$, against $-1.64$ for the normal distribution, and the difference grows as we move into the tail: there are 21 days below $-3$, where a normal distribution would give three or four, and only 9 above $+3$. The worst day, August 8, 2007, is at $-8.7$. Figure \ref{fig:momentum_qqnorm} confirms this phenomenon: we plot momentum quantiles\index{Quantile-Quantile Plots} on the y axis versus normal quantiles on the x axis. The left tail is below the red line, which corresponds to the case in which momentum is distributed like a Gaussian. These quantiles are very large, corresponding to large daily losses\index{Momentum Crashes}. The plot ignores the order of the days, and so it does not show drawdowns; for those, see Figure \ref{fig:momentum_ts}. These results are confirmed and extended in an important paper by Daniel and Moskowitz \citep{daniel2016}. This fact suggests, without proving it, that momentum returns are not earned for free. The price to pay would be the risk of large, sudden losses.
 
-We have two takeaways from this overview of valuation factors. First: for the fundamental investor, valuation is an essential element of investing, and value factor exposures allow her to summarize an aggregate tilt of a portfolio at a glance. This is useful for portfolio \emph{synthesis}. In the long run, these factors can explain a significant fraction of the PnL of a Portfolio manager. 
-Secondly, as the chart of factor returns show, the volatilities and the drawdowns and run-ups of these factors are not large. Understanding and managing the exposures to these factors matters for strategic positioning of a portfolio more than for short-run tactical portfolio management.
+In this vein, two additional studies \citep{chabiyo2018, ruenzi2018} define a stock characteristic, the \emph{Lower Tail Dependence}\index{Lower Tail Dependence (LTD)} (or LTD), which describes the probability that the stock exhibits large losses when the market exhibits a large loss; think of it as a ``left tail'' beta, with the difference that it is a probability, between zero and one, and not a sensitivity. This is an intuitive and undesirable feature of a stock. \citet{chabiyo2018} find that stocks with high LTD have earned more than stocks with low LTD: about 0.36\% a month in the US between 1963 and 2012. A factor built on LTD has positive returns (like momentum), and overlaps with it. \citet{ruenzi2018} ask how much of the return of momentum this factor explains. In the US, in a test on 50 yearly returns, the part of the return of momentum that the market, size and value factors do not explain falls from 11.9\% to 1.8\% a year when the LTD factor is added; and 1.8\% cannot be told apart from zero. In 23 developed markets the reduction is much smaller, on average from 11.6\% to 8.6\%. The authors conclude that a substantial part of momentum profits is a premium for crash risk. With fifty observations, one cannot conclude that it is all of it. There is also a tension that you should notice: LTD is about stocks that fall when the market falls, and the worst losses of momentum, as we are about to see, came when the market \emph{rose}.
+
+An additional feature of momentum losses is that, in the largest episodes, the losses of the momentum portfolio have come from its short side, not the long one \citep{daniel2016}.
+\begin{examplenev}{Two momentum crashes: 2009 and 2016}
+The  Great Recession case is instructive. During 2008, Momentum experienced higher volatility (5.0\% annualized, against 3.0\% in 2007) but did not lose money over the calendar year: it returned $+4.7\%$, with a drawdown of 6 percentage points along the way (see Figure \ref{fig:momentum_ts}). However, in 2009 the stocks that had experienced large losses in the previous year rallied as the market rebounded. These stocks had negative momentum, and were therefore held short in the momentum portfolio. To be sure, the long side of the momentum portfolio also appreciated, but not as much; hence the large loss of the momentum factor as a whole: $-12.6\%$ between March 10 and the end of May 2009, and $-17.8\%$ in the calendar year. The factor return does not say which side lost; the portfolios of Daniel and Moskowitz do. Between March and May 2009 the market gained 26\%, their portfolio of past losers 163\%, and their portfolio of past winners 8\%.
+
+%TODO: the contributions of each sector to the return of the momentum factor in February and March 2016 are needed to confirm that the loss was concentrated among energy stocks; the two stocks below are examples, not an attribution.
+If you look closely, in early 2016 momentum experienced another crash, a smaller one: the factor lost 3.1\% in February and March. This one is associated with energy stocks like Chesapeake Energy Co. (CHK) and Seadrill Limited (SDRL), which had experienced large losses since 2014, and had a runup of more than 200\% from their lows in the period February--March 2016: CHK closed at \$1.59 on February 12 and at \$5.23 on March 7 ($+229\%$); SDRL at \$1.63 on February 10 and at \$6.06 on March 7 ($+272\%$).
+\end{examplenev}
+This is the rule in the episodes studied by \citet{daniel2016}, in US data from 1927 to 2013. The crashes of momentum came after long market declines, and in months in which the market rebounded: the market rose in each of the 15 worst months of their momentum portfolio. After a long decline the losers are high-beta stocks and the winners are low-beta stocks, as in the example above, so that the momentum portfolio has a negative beta. And after a decline its beta is more negative when the market rises (about $-1.8$) than when it falls (about $-0.7$): the portfolio behaves as if it had sold a call option on the market.
+
+The reason behind the bullwhip return of the short side of momentum is not entirely clear. An intuitive explanation, which should resonate with the fundamental investor, is the following. According to the well-known Merton Model of corporate debt\index{Merton Model of Corporate Debt} \citep{merton1974} you can view a stock as a call option on the assets of a company. When the debt comes due, the shareholders receive what is left of the assets after the debt has been repaid, or nothing, if the assets are worth less than the debt. The value of the stock is the value of this option. Consider a company whose stock has fallen a lot because its assets have lost value. This is one way, not the only one, to acquire a large negative momentum loading. If the option was in the money, now it's less so, and may in fact be an out-of-the-money option: the assets are worth less than the debt, and the stock has a value only because the assets may recover before the debt comes due. Like an out-of-the money option, the company's stock price is more sensitive, in percentage terms, to shocks in the value of its assets, compared to an in-the-money option.\footnote{An example, computed with the Black--Scholes formula. A company has debt of 100 due in one year, its assets have a volatility of 30\% a year, and interest rates are zero. If the assets are worth 120, a 1\% increase in their value raises the value of the stock by about 3.7\%. If they are worth 80, it raises it by about 6.3\%.} Suppose that there is a common driver of the asset value for a group of comparable companies. In the simplest case, this could be proxied by the market returns, but in more specific cases it could be, for example, the availability of debt refinancing options for the group of companies. Then, a positive shock to this driver will cause a much larger percentage appreciation of the short side of the momentum portfolio compared to the long side, if the losers are the more indebted companies. The story fits the rebound of distressed companies with a lot of debt. It cannot be the whole explanation: \citet{daniel2016} find signs of the same behavior in the momentum of commodities and currencies, where there is no corporate debt.
+
+
+While behavioral explanations may be somewhat enlightening to the fundamental investor, the risk associated to holding momentum is concrete and always present. Recent history is punctuated with sudden, violent drawdowns. A successful portfolio manager tends to hold a portfolio that is long momentum, even without actively trading exposure to this factor.  Long successful stocks eventually have a positive momentum loading; the opposite is true for the shorts. In both cases, the dollar momentum exposure of the portfolio increases naturally. The manager has to balance the upside of these positions with the risk implied in the momentum exposure. The good news is that the risk model gives a first estimate of this risk.
+\begin{examplenev}{A winning book becomes a momentum book}
+A year ago you bought \$10M of stock A and sold short \$10M of stock B. Both had a momentum loading of zero. You were right: A has gained 30\% and B has lost 20\%, so that today you are long \$13M of A and short \$8M of B. Suppose that, after such a year, the momentum loading of A is $+1$ and that of B is $-1$. Your dollar exposure to momentum is the sum of loading times net market value:
+\[
+(+1)\times\$13\text{M}+(-1)\times(-\$8\text{M})=\$21\text{M}
+\]
+You did not trade, and you have \$21M of momentum exposure. If the factor repeats its return between March 10 and the end of May 2009, the loss from this exposure is $12.6\%\times\$21\text{M}=\$2.65$M, which is more than half of the \$5M that the two positions have earned.
+\end{examplenev}
+
+\begin{insightenv}{\label{ins:momentumidentity}Momentum owns whatever has been winning.}
+The momentum factor has no fixed identity. Its exposures to the other factors rotate with their past returns, and its worst losses come when the leadership changes abruptly: typically after a long market decline, when the market rebounds and the losers lead. If your book has done well for a year, assume that it is a momentum book until your risk report says otherwise.
+\end{insightenv}
+
+\subsection{Short-Term Momentum and Reversal}\label{ssc:shorttermmomentum}\index{Factors!Short-term momentum}
+In the model of this chapter, the Short-Term Momentum loading of a stock is its return over the last 20 trading days: the month that Medium-Term Momentum leaves out. The names are a source of confusion. A risk model calls the factor \emph{momentum}, and its portfolio is long the recent winners and short the recent losers. Academic papers study the same portfolio with the opposite sign, long the recent losers and short the recent winners, and call it \emph{short-term reversal}. Since the winners of the last month tend to do worse than the losers in the following one, the average return of the Short-Term Momentum factor is \emph{negative}, and that of a reversal strategy is positive. If your risk report shows a positive Short-Term Momentum exposure, you own stocks that have just gone up, and on average the factor has worked against you.
+\begin{figure}[!htbp]
+  \includegraphics[width=\linewidth]{figures/Short-Term Momentum_ts}
+    \caption{\label{fig:shorttermmomentum_ts}Time Series of the short-term momentum factor cumulative returns, 1998--2020. The conventions are those of Figure \ref{fig:market_ts}.}
+\end{figure}
+
+Figure \ref{fig:shorttermmomentum_ts} shows how much. Between 1998 and 2020 the factor returned $-16\%$ a year, with a volatility of 4.6\%, and 2013 was its only positive calendar year. Three features are worth noting.
+\begin{itemize}
+\item \emph{It has faded.} The average was $-25\%$ a year between 1998 and 2009, and $-3.7\%$ a year between 2010 and 2019.
+\item \emph{It comes back when markets are under stress.} The factor lost 12 percentage points between September 2 and November 20, 2008; 14 between March 10 and May 8, 2009; and 23 between March 24 and June 8, 2020.
+\item \emph{It has the heaviest tails of Table \ref{tab:factorstatistics}.} There are 98 days below $-3$ times its recent volatility, and 25 above $+3$. The worst day was March 19, 2020: $-7.5\%$.
+\end{itemize}
+These are returns before trading costs, for a portfolio whose composition changes almost entirely every month.
+
+\emph{Interpretation}. \citet{da2014a} look inside the reversal, in US data from 1982 to 2009. They make three points that matter to a fundamental investor.
+\begin{itemize}
+\item \emph{News does not revert; the rest does.} They split the return of a stock over the past month in two parts: the part that goes with the revisions of analysts' earnings forecasts, and the remainder. The first part tends to continue. It is the remainder that reverts: a reversal strategy based on it earned 1.57\% a month, against 0.67\% for the standard one.
+\item \emph{Losers and winners revert for different reasons.} Among the recent losers, the reversal is stronger when markets are volatile and illiquid: whoever buys a stock that others have sold in a hurry is paid for providing liquidity. Among the recent winners, it is stronger when investors are optimistic, and for stocks that are hard to sell short. This agrees with the second feature above.
+\item \emph{Stocks revert; industries do not.} At the horizon of one month a stock reverts relative to its industry, while the industry continues. Comparing each stock with its industry raises the return of the standard reversal strategy from 0.67\% to 1.20\% a month.
+\end{itemize}
+
+\begin{examplenev}{Two dips}
+Two stocks that you cover have each lost 15\% in a month, in a flat industry. The first cut its guidance, and analysts have lowered their forecasts. The second had no news: a large holder was selling. Both have the same negative Short-Term Momentum loading, and if you buy them both, your attribution will show a negative exposure to the factor, which on average has been paid. The evidence above says that they are different bets. The first drop is news, and news tends to continue. The second is the price of liquidity, and tends to revert. The risk model sees one exposure. You know which is which.
+\end{examplenev}
+
+\begin{insightenv}{\label{ins:shorttermmomentum}Read the sign, then ask why the stock moved.}
+Short-Term Momentum is long the winners of the last month, and its average return is negative. A positive exposure says that you hold stocks that have just gone up; a negative one, that you hold stocks that have just fallen. Whether that is a bet worth having depends on why they moved: news tends to continue, and price pressure tends to revert.
+\end{insightenv}
+\section{Putting Factors Together: Attribution and Scenarios}\label{sec:factorsynthesis}
+We have described the factors one at a time. Your portfolio meets them all at once. This section does the two things that I promised at the beginning of the chapter: it reads an attribution, and it formulates a scenario. The portfolio is hypothetical; the factor returns are those of the model used in the rest of the chapter.
+
+Take a dollar-neutral book, with \$100M of longs and \$100M of shorts, of a kind that is common among fundamental managers: long good businesses whose stocks have done well, short weaker and more volatile ones. Its factor exposures, in dollars, are in the first two columns of Table \ref{tab:synthesisattribution}. The rule is the one of Section \ref{sec:loadings}: the PnL that comes from a factor is the dollar exposure to the factor, times the return of the factor.
+
+\emph{Reading an attribution.} Between February 12 and March 7, 2016, in sixteen trading days, the US market gained about 10\%. The book has no exposure to the country factor, and you might expect a quiet month. Table \ref{tab:synthesisattribution} shows the factor lines of its attribution.
+\begin{table}[!htbp]
+\centering
+\small
+\caption{\label{tab:synthesisattribution}Factor attribution of a hypothetical dollar-neutral book from February 12 to March 7, 2016. The factor returns are the sums of the daily factor returns of the model in the period. The PnL of each line is the exposure times the factor return.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Factor & Exposure (\$M) & Factor return (\%) & PnL (\$M) \\
+\midrule
+Country & $0$ & $+10.31$ & $0.000$ \\
+Market Sensitivity & $-20$ & $+5.87$ & $-1.174$ \\
+Volatility & $-20$ & $+3.34$ & $-0.668$ \\
+Medium-Term Momentum & $+40$ & $-2.93$ & $-1.172$ \\
+Profitability & $+20$ & $+0.70$ & $+0.140$ \\
+Value & $-10$ & $+1.16$ & $-0.116$ \\
+\midrule
+Total & & & $-2.990$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The book lost \$2.99M to factors. Three lines produce the loss, and they look like three separate pieces of bad luck. They are one event. In those weeks high-beta and volatile stocks led the market up, and the stocks that had lost the most in the previous year rebounded; CHK and SDRL, which we met in Section \ref{ssc:mediumtermmomentum}, were among them. The beta and the volatility factors gained, and the momentum factor lost. The three are linked. The beta factor had returned $-4.3\%$ in 2015, so that at the beginning of 2016 momentum was short high-beta stocks: the correlation between the daily returns of momentum and of beta, which is close to zero on average (Table \ref{tab:factorcorrelations}), was $-0.48$ during 2016. So the book had one bet, that the leaders would keep leading and the laggards lagging, and the bet appeared on three lines. Notice also what being dollar-neutral did not do: the Country exposure is zero, and the book still lost money in a market rally, because it is short the stocks that move the most with the market (Insight \ref{ins:threebetas}).
+
+\emph{Formulating a scenario.} In Chapter \ref{ch:risktour} a scenario had one moving part, the market, and a historical replay applied past returns to today's holdings. With a factor model we can replay an episode on today's \emph{exposures}: multiply each exposure by the return that the factor had in the episode, and add up. Table \ref{tab:synthesisscenarios} does it for three episodes that we have met in this chapter. Each one is a regime, with its own signature (Figure \ref{fig:factorregimes}).
+\begin{figure}[!htbp]
+\centering
+\begin{apmflowchart}
+\node[apm data, text width=3.6cm, minimum height=22mm] (s1) at (-5.6,0)
+  {\textbf{Derisking}\\September 2 to\\November 20, 2008};
+\node[apm process, text width=4.6cm, minimum height=22mm] (f1) at (-0.4,0)
+  {Country, Market Sensitivity\\and Volatility fall;\\Momentum and\\Profitability rise};
+\node[apm alert, text width=3.9cm, minimum height=22mm] (h1) at (5.1,0)
+  {Hurts books long\\high-beta and\\volatile stocks};
+\node[apm data, text width=3.6cm, minimum height=22mm] (s2) at (-5.6,-2.9)
+  {\textbf{Rebound after a sell-off}\\March 10 to\\May 8, 2009};
+\node[apm process, text width=4.6cm, minimum height=22mm] (f2) at (-0.4,-2.9)
+  {Market Sensitivity,\\Volatility and Value rise;\\Momentum falls};
+\node[apm alert, text width=3.9cm, minimum height=22mm] (h2) at (5.1,-2.9)
+  {Hurts books long\\winners and short\\losers};
+\node[apm data, text width=3.6cm, minimum height=22mm] (s3) at (-5.6,-5.8)
+  {\textbf{Crowded unwind}\\August 6 to\\August 9, 2007};
+\node[apm process, text width=4.6cm, minimum height=22mm] (f3) at (-0.4,-5.8)
+  {Momentum, Value and\\Profitability fall;\\Short Interest rises;\\the market is flat};
+\node[apm alert, text width=3.9cm, minimum height=22mm] (h3) at (5.1,-5.8)
+  {Hurts books with\\popular longs and\\popular shorts};
+
+\draw[apm arrow] (s1.east) -- (f1.west);
+\draw[apm arrow] (f1.east) -- (h1.west);
+\draw[apm arrow] (s2.east) -- (f2.west);
+\draw[apm arrow] (f2.east) -- (h2.west);
+\draw[apm arrow] (s3.east) -- (f3.west);
+\draw[apm arrow] (f3.east) -- (h3.west);
+\end{apmflowchart}
+    \caption{\label{fig:factorregimes}Three regimes and their factor signatures. Each row describes one historical episode; the next episode of the same kind will differ in the details.}
+\end{figure}
+\begin{table}[!htbp]
+\centering
+\small
+\caption{\label{tab:synthesisscenarios}Three historical replays applied to the exposures of the hypothetical book: the derisking of September 2 to November 20, 2008, the rebound of March 10 to May 8, 2009, and the crowded unwind of August 6 to 9, 2007. For each episode, the first column is the sum of the daily factor returns, in percent, and the second is the PnL, in millions of dollars: exposure times factor return. Each episode is a separate test.}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Derisking} & \multicolumn{2}{c}{Rebound} & \multicolumn{2}{c}{Crowded unwind} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Factor & Exp.\ (\$M) & Return & PnL & Return & PnL & Return & PnL \\
+\midrule
+Country & $0$ & $-52.05$ & $0.000$ & $+33.01$ & $0.000$ & $+1.43$ & $0.000$ \\
+Market Sensitivity & $-20$ & $-13.61$ & $+2.722$ & $+15.50$ & $-3.100$ & $+2.09$ & $-0.418$ \\
+Volatility & $-20$ & $-12.54$ & $+2.508$ & $+12.34$ & $-2.468$ & $+0.51$ & $-0.102$ \\
+Medium-Term Momentum & $+40$ & $+6.37$ & $+2.548$ & $-11.94$ & $-4.776$ & $-2.51$ & $-1.004$ \\
+Profitability & $+20$ & $+5.13$ & $+1.026$ & $+1.24$ & $+0.248$ & $-1.59$ & $-0.318$ \\
+Value & $-10$ & $-4.76$ & $+0.476$ & $+8.09$ & $-0.809$ & $-1.42$ & $+0.142$ \\
+\midrule
+Total & & & $+9.280$ & & $-10.905$ & & $-1.700$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Three lessons come out of the table.
+\begin{itemize}
+\item \emph{The book is not afraid of what you would expect.} In the derisking of 2008, with the country factor down 52\%, the factor lines \emph{made} \$9.3M: the book is short the stocks that fall the most. It is the rebound that hurts: $-\$10.9$M, more than the gain of the sell-off, in a shorter time.
+\item \emph{A scenario is a list of factor returns that go together.} If you shock momentum alone by its return in the rebound, $-11.94\%$, you find a loss of \$4.78M. The episode cost more than twice as much, because beta and volatility moved against the book at the same time, for the same reason.
+\item \emph{The crowded unwind is small and fast.} $-\$1.7$M in four days, in a market that rose by 1.4\%, and with a signature of its own: Value and Profitability fell together with momentum, which they do in neither of the other two.
+\end{itemize}
+A replay of this kind has limits, and you should state them when you show it. It keeps the exposures fixed, while in a real episode they change: momentum loadings are updated, and betas compress (Section \ref{ssc:beta}). It leaves out the returns that are specific to your stocks, which in these episodes were not small. And it replays the past, which will not repeat itself in the same form. What it gives you is the order of magnitude of the loss, and its sign, regime by regime. What to do about it, whether to reduce the exposures, to hedge them or to accept them, is the subject of Chapters \ref{ch:managingportfolio} and \ref{ch:managingfactorrisk}.
+
+\begin{procedureenv}{\label{proc:factorreplay}Replay a market episode on your factor exposures}
+\begin{enumerate}
+    \item Take from your risk report the dollar exposure of the portfolio to each factor, today.
+    \item Choose an episode that represents a regime: a derisking, a rebound, a crowded unwind. Fix its first and last day.
+    \item For each factor, add up its daily returns over the episode.
+    \item Multiply each exposure by the factor return of the episode. This is the PnL of the factor in the replay. Add the PnLs of all the factors.
+    \item Read the result by groups of factors that move together, and not line by line. Ask which single bet of yours explains the largest lines.
+    \item Repeat with other episodes. Each one is a separate test.
+\end{enumerate}
+\end{procedureenv}
+
+\begin{insightenv}{\label{ins:factorbets}Count bets, not lines.}
+An attribution has one line for each factor, and a book has fewer bets than lines. Beta, Volatility and the market are one bet in most regimes. Momentum is a bet on whatever has been winning, and after a sell-off this makes it a bet against beta. Profitable companies tend to have low betas and low volatility, so that a book that is long quality is often short both. Before you conclude that several things went wrong at once, check whether one thing went wrong several times.
+\end{insightenv}
 \section{Takeaway Messages}
 \begin{takeawayenv} 
  Important factors that are common to many factor models are:
       \begin{enumerate}
-      	\item \emph{Market: Country, Beta, Volatility.} 
-     \item \emph{Industries: usually based on external classifications (GICS), occasionally a smaller custom set of factors.}
-        \item \emph{Technical: Momentum and Reversal.} 
-        \item \emph{Valuation: Value and Growth.} 
-        \item \emph{Endogenous: Short Interest, Hedge Fund Holdings.} 
+      	\item \emph{The economic environment: Country, Industries, Beta (or Market Sensitivity), Volatility. Industries are usually based on external classifications (GICS), occasionally a smaller custom set of factors.} 
+        \item \emph{The company: Value, Profitability and Growth; and, on the side, Size and Liquidity.} 
+        \item \emph{The trading environment, or crowding: Short Interest, Active Manager Holdings.} 
+        \item \emph{Technical: Medium-Term Momentum, and Short-Term Momentum (or Reversal).} 
     \end{enumerate} 
-  Factors have \emph{meanings}. They are in relationship with each other and with macroeconomic variables.  
+  Factors have \emph{meanings}. They are in relationship with each other and with macroeconomic variables. Their returns have habits: the factors linked to the market move together; momentum owns whatever has been winning, and suffers when the leaders change; the crowding factors are quiet for long periods and violent for a few days; and every factor has heavier tails than a normal distribution. Use the meanings to read your attribution, and the habits to formulate scenarios with more than one moving part.  
  \end{takeawayenv}
  
 %***
