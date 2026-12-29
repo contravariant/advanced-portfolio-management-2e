@@ -311,3 +311,80 @@ I ran `notes/t09-verify-codex-check.py` without changing it, from the repository
 Content, not compile:
 
 - The chapter runs from p. 105 to p. 161, 57 pages, as in Turn 8; p. 162 is the blank page before Chapter 6. The book has one page more than in Turn 8 (408). It is not in this chapter; I did not look for it, and my guess is the bibliography, which now prints the entries that were missing.
+
+## Turn 12 - tighten
+
+Plain-style line edit of `chapter_factoradvanced_wiley.tex` (Gemini). Added no new claims, examples, citations, caveats, or mathematics. Preserved all 52 `\label` entries (including the two Turn 11 alias labels `fig:crowding_qq` and `fig:factorregimes`), 112 `\ref`/`\eqref` entries, 80 `\cite*` commands, 94 `\index` entries, 3 `%TODO` comments, `\clearpage` before Takeaways, all equations and numerical results, and the single-line-per-paragraph source layout (773 to 771 lines; only the tour-guide transition sentence at old line 263 and its blank line were deleted). There were no `% keep` lines in the file.
+
+### Word count
+
+- `texcount -brief -sum chapter_factoradvanced_wiley.tex`: **20,288 -> 17,103** (-3,185 words, -15.7%).
+- `wc -w chapter_factoradvanced_wiley.tex`: **22,612 -> 19,427** (-3,185 words, -14.1%).
+- 120 individual paragraphs/lines edited; chapter length in PDF dropped from 57 pages (pp. 105--161) to 53 pages (pp. 105--157).
+
+### Changes by Part 2 heading (A to F)
+
+- **A. Contrast and reveal:** 17 changes (removed teased reveals such as "Here is the thesis of the chapter." and "Here is the step in between.", self-answered questions such as "How is this relevant to the fundamental investor?", and reflex corrective antitheses such as "not promises", "not a risk or a mistake", "not a definition of value"; kept contrasts that correct genuine reader misconceptions).
+- **B. Symmetry and number:** 11 changes (cut manufactured counts on unnumbered lists such as "Three things stand out.", "Two remarks.", "Three features are worth noting.", "They make three points...", "Three lessons come out of the table."; folded punchy mirror closers and repaired the sentence fragment in §5.6).
+- **C. Staging and signposting:** 18 changes (deleted tour-guide transition at old L263 and staging lead-ins such as "Start from a puzzle.", "The third family needs an explanation.", "it is worth going slowly", "It is more important to understand", "This section does the two things that I promised..."; cut importance announcements such as "very relevant" and "important paper").
+- **D. Diction:** 38 changes (replaced stock/learned wording and dead weight such as "by means of", "in order to", "the fact that", "serves as", "is indicative of", "nuanced", "exhibits", "quite strong", "very different", "a large number of", "on a daily/periodic/quarterly basis", and harmonized "non-null" to "non-zero"; plus ~28 mechanical grammar and typo fixes from first-edition text such as "some researcher push", "others industry clusters", "neutral the country factor", "SPDRS", "in pieces", "weight if", "all stock", "it is has survived", "papers attempts", "12-months", "return-on- equity", "bonds yields", "none of whom able", "U. S.", "Asset under Management", "This in turns", "between one months", "runup", "out-of-the money", and a double period after a footnote on L228).
+- **E. Padding and false depth:** 16 changes (cut formula openers such as "the last decade has seen the emergence of", removed repeated restatements of the same point across consecutive sentences in Country, Industries, Volatility, Value, AMH, and Momentum, and trimmed participle tails).
+- **F. Rhythm and layout:** 12 changes (merged choppy short-sentence runs, tightened repetitive factor definitions in §5.3.1, fixed inconsistent capitalization in §5.4.1 and stray dash punctuation in §5.5.1, while preserving the author's informal voice, jokes, and images).
+
+### Ten largest changes (by single-paragraph word reduction)
+
+Line numbers are after this turn (previous line number in parentheses).
+
+1. **§5.4.2 Active Manager Holdings (AMH), L488 (was L490), -120 words (288 -> 168):**
+   - Before: `\emph{Interpretation}. AMH gives the investor some visibility into the investment choices of her peers. There is variation across investors, but there is commonality as well; and it is captured by the factor. ... Neither the AMH factor nor the short interest factor measures forced trades directly. ... In this sense, both the AMH factor and the short interest factor are proxy measures for the deleveraging process.`
+   - After: `\emph{Interpretation}. AMH gives you visibility into peers' positions and captures what active portfolios have in common. ... Neither AMH nor short interest measures forced trades directly; both proxy for deleveraging risk by tracking shared positions exposed to a common unwind.`
+2. **§5.5.1 Medium-Term Momentum, L620 (was L622), -104 words (388 -> 284):**
+   - Before: `The reason behind the bullwhip return of the short side of momentum is not entirely clear. An intuitive explanation, which should resonate with the fundamental investor, is the following. According to the well-known Merton Model of corporate debt...`
+   - After: `Why the short side of momentum snaps back with this bullwhip return is not entirely clear, though the Merton model of corporate debt... offers an intuitive explanation for fundamental investors.`
+3. **§5.5.1 Medium-Term Momentum, L607 (was L609), -101 words (343 -> 242):**
+   - Before: `In addition to behavioral explanation of momentum, the last decade has seen the emergence of risk-based explanations. In this view, the return of a momentum strategy is compensation for risk, and specifically for \emph{tail risk}... These results are confirmed and extended in an important paper by Daniel and Moskowitz \citep{daniel2016}.`
+   - After: `Risk-based explanations have also emerged alongside behavioral ones. In this view, momentum's return compensates for \emph{tail risk}... Daniel and Moskowitz \citep{daniel2016} confirm and extend these results.`
+4. **§5.3.1 Value, L308 (was L310), -99 words (312 -> 213):**
+   - Before: `These five characteristics differ from BTOP in that they are ratios of a flow quantity (dollars per year) to a stock quantity... The relationship among the above characteristics, and between them and dividend yield, is similarly nuanced.`
+   - After: `These five ratios divide a flow (dollars per year) by a stock... Just as volatility and profitability (often called \emph{quality}) overlap as defensive factors, these valuation descriptors overlap with one another and with dividend yield.`
+5. **§5.2.2 Industries, L185 (was L185), -86 words (305 -> 219):**
+   - Before: `The same rule tells you what the industry portfolio holds. ... If you inspect the industry portfolios estimated with a factor model, you will notice that they contain a large number of stocks, usually ranging in the thousands. The reason is that...`
+   - After: `The same rule fixes what the industry portfolio holds. ... Because every factor portfolio, industry or style, comes from one regression on the whole estimation universe (Section \ref{se:characteristic models}), each industry portfolio holds thousands of stocks, even when the industry itself has only a few hundred: the extra stocks eliminate exposures to the country and style factors.`
+6. **§5.3.1 Value, L339 (was L341), -82 words (283 -> 201):**
+   - Before: `A similar conclusion may be obtained with the earnings-to-price (E/P) ratio. However, we can read Gordon's formula the other way around: ... Specifically, Lakonishok, Shleifer and Vishny rank US stocks by their past sales growth and by their valuation ratios, which they read as a measure of the growth that investors expect.`
+   - After: `The same reasoning applies to earnings-to-price (E/P). Reading Gordon's formula in reverse: ... Lakonishok, Shleifer, and Vishny rank US stocks by past sales growth and valuation ratios, which they treat as expected growth.`
+7. **§5.2.4 Volatility, L279 (was L281), -76 words (195 -> 119):**
+   - Before: `How is this relevant to the fundamental investor? There are a few take-aways. First, the characteristics of beta, volatility, and profitability... The comparison with bonds is more than a figure of speech: in a long US history...`
+   - After: `For a fundamental investor, beta, volatility, and profitability... overlap heavily and describe ``bond-like'' companies that pay dividends and fluctuate less than their peers. In long US histories, low-volatility stocks have indeed been more sensitive to government-bond returns than the broad market \citep{blitz2014a}.`
+8. **§5.2.4 Volatility, L263 (was L265), -73 words (324 -> 251):**
+   - Before: `\subsection{Volatility}... The volatility factor is easy to describe broadly: its returns are those of a portfolio that is long high-volatility stocks and short low-volatility stocks. Go down one level, and there are plenty of details...`
+   - After: `\subsection{Volatility}... Broadly, the volatility factor is the return of a portfolio long high-volatility stocks and short low-volatility stocks. One level down, the details matter: total or idiosyncratic volatility, and over what window?`
+9. **§5.2.2 Industries, L126 (was L126), -70 words (246 -> 176):**
+   - Before: `Industry factors... are a natural extension of countries. In a global risk model, countries are a partition of the global investment universe. In a country risk model, industries are a partition of a country's investment universe.`
+   - After: `Industry factors... extend countries in the natural way: just as countries partition a global universe, industries partition a country's universe.`
+10. **§5.4.2 Active Manager Holdings (AMH), L456 (was L458), -68 words (345 -> 277):**
+    - Before: `We saw that short interest data describes the aggregate short positions in a stock, those of informed investors among them. Is it possible to obtain similar data for the long positions? ... This drawback can be partially remedied by resorting to commercial data sets.`
+    - After: `Short interest tracks aggregate short positions, including those of informed investors. Can we get similar data on the long side? ... Commercial datasets ease this delay by aggregating holdings from sources such as prime brokerages, with shorter lags and coverage beyond the United States.`
+
+(Close runners-up at -67 words each: §5.2.3 L261 on beta compression/hedge drift, 233 -> 166; and §5.3 L284 opening on valuation factors, 143 -> 76. Also note old L263, a 26-word tour-guide transition into Volatility, was deleted in full.)
+
+### Passages left for the author
+
+- **Three existing `%TODO` items** (L365: Liquidity factor's positive average return in this model vs. academic evidence; L435: no common-sample comparison of the five short-interest metrics; L615: sector breakdown of the February--March 2016 momentum crash): left intact because resolving them requires new analysis or empirical evidence.
+- **Uncited MSCI Barra USFAST datasheet of March 2015** (§5.3.1, L307): still named in prose without a `\cite` key (no entry in `../../bibliography.bib`), as flagged in Turns 8 and 11.
+- **Example 5.8 and Insight 5.6 ("news tends to continue")** (§5.5.2, L659 and L663): left untouched because Turn 11 removed the matching claim from the preceding bullet list (ruling 9.6) while leaving these two boxes unchanged; deciding whether to revise or retain the claim is a content decision.
+- **Attribution closing clause in §5.6** (L690, "the factors still cost the book \$2.99M while the market rose, because it is short the stocks that move the most with the market"): kept as in Turn 11; as Turn 11 noted, Market Sensitivity accounts for \$1.17M of the \$2.99M, so rewording the causal scope is left to the author.
+- **Short-term factor dependence reference** (§5.4, L374, `\citep[see][Section 6.3.4]{paleologo2025}`): left as revised in Turn 11 (ruling 9.9).
+- **Turn 11 structural choices preserved verbatim:** alias labels `\label{fig:crowding_qq}` (Table 5.2) and `\label{fig:factorregimes}` (Table 5.7), `\clearpage` before `\section{Takeaway Messages}` (L738), and commented-out draft/code notes (L29--33, L112--116, L127--151, L420--425, L751--771).
+
+### Build
+
+`latexmk -pdfxe APC_2nd.tex` from the repository root, after the last edit: exit 0, 405 pages (down from 409 in Turn 11), no errors.
+
+- Undefined citations: none in the book. One pre-existing undefined reference, `tab:stress_scenarios` on p. 61, in another chapter.
+- In Chapter 5: no undefined reference, no duplicate label, no overfull `\hbox`, no underfull `\hbox`, no overfull `\vbox`.
+- Ten `Underfull \vbox` warnings in Chapter 5, on pp. 105, 112, 117, 118, 144, 145, 146, 147, 148, and 149 (down from twelve in Turn 11).
+
+Content / layout, not compile:
+
+- Chapter 5 runs from p. 105 to p. 157: **53 pages** (down from 57 pages in Turn 11; p. 158 is the blank verso before Chapter 6 on p. 159). By section: §5.1 five pages (106--110), §5.2 thirteen pages (111--123), §5.3 seven pages (124--130), §5.4 ten pages (131--140), §5.5 eleven pages (141--151), §5.6 five pages (152--156), and §5.7 Takeaway Messages cleanly headed above its box on p. 157.
