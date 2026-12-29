@@ -55,11 +55,11 @@ Yours alone. turns.py lists each round's items here; you rule on them.
 - 2.12 (gap, gemini) §3 (lines 197–200) - cross-sectional regression and factor-mimicking portfolios are asserted without intuition => accept
 - 2.13 (gap, gemini) missing chapter appendix (against brief) - mathematical appendix and Varimax empirical study are not yet in the chapter => accept
 - 2.14 (gap, gemini) §1 (lines 12 & 58) - motivation for multi-factor models skips residual correlation and statistical dimensionality => accept
-- 2.15 (gap, gemini) §1 Table 1 (lines 60–82) - statistical models are hand-waved and "Performance" in Table 1 is undefined =>
+- 2.15 (gap, gemini) §1 Table 1 (lines 60–82) - statistical models are hand-waved and "Performance" in Table 1 is undefined => accept
 - 2.16 (clarity, gemini) §1 & §3 (Fig. 1, eq. (1), line 53, Fig. 2, line 197) - notation shifts and stops across the chapter and from Chapter 3 => accept
 - 2.17 (clarity, gemini) §2 FAQ Q2, Q7, Q8 (lines 95–96, 120–124) - forward references to undefined terms and loose volatility phrasing => accept
 - 2.18 (clarity, gemini) §2 FAQ Q3, Q4, Q5, Q9 (lines 98–117, 126–137) - missing assumptions, unshown backward reference, and regime limits => accept
-- 2.19 (clarity, gemini) introbox (line 8) - opening claim undercuts motivation for the rest of the chapter and book =>
+- 2.19 (clarity, gemini) introbox (line 8) - opening claim undercuts motivation for the rest of the chapter and book => accept
 - 2.20 (clarity, gemini) §2 FAQ (lines 90–140) - what could be condensed or regrouped to improve flow => accept
 - 2.21 (idea, gemini) §3 / new sections - add a concise box on where fundamental factor models break down => accept
 - 3.1 (error, grok) opening and takeaway — a positive factor return is not a higher expected return => accept

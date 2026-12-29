@@ -50,3 +50,7 @@
 __pycache__/
 *.py[cod]
 
+
+.obsidian/
+APM edits/
+APC_2nd ch3-4*.pdf
