@@ -126,3 +126,21 @@ Yours alone. turns.py lists each round's items here; you rule on them.
 - 6.33 (gap, codex) Chapter 5 citations, pp. 120–158 — 14 unresolved keys (1.17, 1.44 and new citations) => accept
 - 6.34 (error, codex) Source identifications, pp. 126, 129–130, 136 and 140–141 (1.44, 2.13) => accept
 - 6.35 (clarity, codex) Table 5.4 and box placement, pp. 105–158 — build warnings => accept
+
+## Turn 10 - your decisions
+<!-- turns: turn 10 -->
+<!-- After each '=>' write: accept | reject | modify: <what to do instead>.
+     Items you leave blank are not implemented. -->
+- 9.1 (error, codex) §5.6, pp. 157–158 — the loss on the book (6.29) => accept
+- 9.2 (error, codex) §5.5.2, p. 155 — a positive exposure today and a historical loss (6.11, 6.27) => accept
+- 9.3 (error, codex) §5.5.2, p. 154 — the return and the score (6.27) => accept
+- 9.4 (gap, codex) §§5.5.1 and 5.6, pp. 148 and 157 — which stocks go into the tenths (6.23) => accept
+- 9.5 (clarity, codex) Example 5.5 and Insight 5.5, pp. 149 and 154 — what the sort guarantees (6.23) => accept
+- 9.6 (gap, codex) §5.5.2, p. 156 — what the news comparison establishes (6.28) => accept
+- 9.7 (error, codex) Figures 5.8 and 5.10, pp. 138 and 142 — the plotted averages (6.16) => accept
+- 9.8 (clarity, codex) §5.2.3, pp. 116 and 122 — portfolio beta and the direction of hedge drift (6.6, 6.9) => accept
+- 9.9 (gap, codex) §5.4, p. 135 — how long dependence lasts (6.33) => accept
+- 9.10 (gap, codex) Chapter 5, pp. 120–156 — 14 unresolved citation keys (6.33) =>
+- 9.11 (error, codex) Chapter 5, pp. 125, 128–129 and 135 — incorrect bibliographic records (6.34) => accept
+- 9.12 (gap, codex) Removed figures — two labels disappeared (6.16, 6.31) => accept
+- 9.13 (clarity, codex) §5.7, pp. 160–161 — heading separated from its box (6.31, 6.35) => accept
