@@ -135,3 +135,121 @@ With scratch scripts outside the repository, from `../../factordata/factor_retur
 Content, not compile:
 
 - The chapter runs from p. 105 to p. 163: 59 pages, against the 30-40 of the brief and about 27 before. By section: 5.1 six pages, 5.2 sixteen, 5.3 nine, 5.4 nine, 5.5 fourteen, 5.6 and the takeaways five. Every addition answers an accepted item; I tightened my own prose but did not drop any of them.
+
+## Turn 8 - revise
+
+Agent: Claude Code. File changed: `chapter_factoradvanced_wiley.tex`. Rulings: `decisions.md`, "Turn 7 - your decisions". Section, figure, table and box numbers are those of the PDF built at the end of this turn. Two figures are gone, so the numbers have moved: the old Figures 5.12, 5.13 and 5.14 are now 5.11, 5.12 and 5.13.
+
+### Items
+
+- 6.1 done - §5.1, reading of Table 5.2: "a dollar of exposure to the country factor contributed 7.6 cents a year on average, on that line of the attribution"; "and none to the others" is gone. §5.2.2: the industry portfolio is short a basket of all the industries "with the weights of that rule"; a new sentence says that its exposure to the other industries is not zero; the extra stocks eliminate the exposure "to the country factor and to the style factors in the model".
+- 6.2 done as modified - §5.2.2: "usually ranging in the thousands" is kept. New sentence: every factor portfolio, industry or style, comes from one regression on the whole estimation universe (Section 4.3) and holds nearly all its stocks, 3,142 on December 29, 2017. The %TODO is deleted.
+- 6.3 done - §5.1, list under Figure 5.1. Group 2: "five of these industries, from Construction & Engineering to Machinery". Group 4: the names are given as examples "among the four industries on one side" and "among the six on the other", and the 0.15 is "over the whole rectangle".
+- 6.4 done - §5.2.1: "two prolonged bear markets, and the sharp sell-off of 2020"; the 72 points of 2007-2009 are kept, and the fall of 41 points between February 19 and March 23, 2020 is added.
+- 6.5 done as modified - Table 5.3: the MGI row is deleted (also in the commented R input), the first column is headed "Company code", L is Loblaw and BBD.B is Bombardier. The %TODO is deleted.
+- 6.6 done - §5.2.3, with 6.31: the z-score paragraph now refers to Section 4.2 and states the two cases. For a dollar-neutral portfolio a Market Sensitivity exposure of zero means that longs and shorts have the same dollar beta, measured with the raw betas; for a fully invested portfolio it means that each dollar has the average beta that the model subtracted. In neither case does it fix the predicted beta (Insight 5.2). The three normal percentiles and the sentence on rotations are gone.
+- 6.7 done - Example 5.1 uses the opening numbers throughout, and says so: "these are the loadings and the predicted betas of December 29, 2017, the previous trading day". BAC: 1.028 and 1.640 (KO is unchanged at this precision). Exposures: Market Sensitivity -$2.25M, predicted beta -$1.45M.
+- 6.8 done - §5.2.3, item 2: the equal-dollar portfolio "does earn that alpha", but it is short the market, and what it loses when the market goes up can more than offset the alpha. Example 5.2 shows the alpha: -4% - (-1) x 6% = +2%. In the sentence on Frazzini and Pedersen I did not use the verifier's "CAPM alpha of 0.51% for equal dollars", which I could not check; I used what the Summary of the brief says of the same two portfolios: returns of 0.51% and 0.03% a month, and the same four-factor alpha, 0.45% a month. See "Choices to check".
+- 6.9 done - §5.2.3, new paragraph after the one on beta compression ("Here is the step in between"). It uses the equal-betas portfolio of Example 5.2: long $2 at a beta of 0.5, short $0.67 at 1.5; halfway to one, 2 x 0.75 - (2/3) x 1.25 = +$0.67. A book that was short beta becomes less short, not necessarily long. With a short position in the market the beta of the hedge stays at one. The Chapter 3 case is described as a hedge drift: KO moved toward one, BAC away from it.
+- 6.10 done as modified - §5.2.4: "nearly uncorrelated" in the two places, and one footnote: the definitions of the loadings given in this chapter are simplified versions of the model's. Nothing else from the handbook.
+- 6.11 done - §5.2.3: the loss applies to a book that "has kept a constant positive exposure"; with a changing exposure the sign is not determined, and the daily contributions have to be added (Section 4.2). §5.2.4, takeaways: the same qualification. §5.3.4, takeaways: the largest drawdowns "are not small, and they are slow", and a new sentence gives the fast move: Profitability lost 1.6 points in four days of August 2007, against a volatility of 2.2% a year.
+- 6.12 done as modified - §5.3.1: both attributions are back, with the model: Sales-to-price and cash-flow-to-price "are two of the four descriptors of the Value factor in its US Total Market Equity Trading Model (USFAST; datasheet of March 2015)", and Dividend Yield "is a factor of its own in USFAST and in the model of this chapter". The %TODO is deleted. The datasheet is named in the prose and has no `\cite`: see "Bibliography".
+- 6.13 done - Insight 5.3 begins "For the same payout ratio, a low multiple of next year's cash flow has one of two reasons", and adds that book-to-price alone does not tell which. §5.3.1: the stock "moves toward" the glamour stocks and need not become one: with growth of 4.1% the second company of Example 5.3 has a yield of (6.6% - 4.1%)/0.5 = 5%, above the 4% of the first.
+- 6.14 done as modified - §5.3.2: "two companies with the same assets, the same price". §5.3.3 opens: "The Growth factor measures mostly past growth, while Gordon's formula needs the growth of the future"; the later sentence that said the same is removed. Nothing else from the item was added.
+- 6.15 done - §5.4: the similarity of a pair of portfolios is on a scale from -1 (opposite positions) to +1 (identical); "the average over all pairs" is about 0.9 for long-only and about zero for dollar-neutral portfolios, and "an average of zero does not rule out shared positions". "Market-neutral" became "dollar-neutral", which is what the experiment constrains.
+- 6.16 done as modified - Table 5.2: the two proxy rows are recomputed on 3,276 trading days; the caption says so. Every number that comes from them is updated: §5.1 (tails), §5.4.1 (-3.2% a year, volatility 2.6%, 31 days above three times the recent volatility against 16 below), caption of Figure 5.8 (-3.2%), §5.4.2 and caption of Figure 5.10 (+1.2%). Figure 5.11 of the previous version (the two quantile plots, `fig:crowding_qq`) is deleted, and §5.4.3 refers to Table 5.2. Details under "Numbers recomputed".
+- 6.17 done as modified - §5.4.1: the series is "an index series whose daily change is the return of heavily shorted stocks relative to the others", and its behaviour is described in relative terms. §5.4.2: short interest is the aggregate short position, "those of informed investors among them". The footnote says that the two series are those of the first edition, that the funds are those named in the text and that the signs are as stated, as facts; no provider is named. §5.4.3: the correlations with momentum are "what you would see if" funds owned past winners, "but a correlation between returns cannot show what anybody holds". Table 5.4, returns row: "Co-movement that the risk model does not explain; common trading is one possible cause". Example 5.4: the two moves are relative returns, both groups may have gone up, and the numbers "are consistent with" an unwind and cannot prove forced trades or common owners. The two %TODO lines on the series are deleted.
+- 6.18 done - §5.4.1: the figures of Boehmer et al. are four-factor alphas, with the weights: -1.2% and -0.9% a month for the most shorted stocks, +1.4% and +0.5% for the least shorted; the raw return of the least shorted, equally weighted, was 2.1% a month.
+- 6.19 done - §5.4.2: "managers meeting a reporting threshold of $100M"; the footnote keeps the technical test. The 137 days are "the case of a manager who files on the last day allowed", and a manager who files earlier is seen earlier. Table 5.4: "Short positions, derivatives that are not reported, trades within the quarter".
+- 6.20 done - §5.4.2: "+5.0% in total in the ten years from 2010 to 2019"; a decline of the line "need not be a loss", and the series without the subtraction gained over those ten years although it lost 1.4 points in 2018.
+- 6.21 done - Example 5.4: $1.255M + $0.477M = $1.732M, "about $1.73M". The second part concerned the diagram of Figure 5.15, which ruling 6.31 deletes; Table 5.7 and the text under it give the market move as +1.4%.
+- 6.22 done - the yearly correlations are labelled as computed on returns "not divided by their volatility" at first use (§5.1), in Example 5.5 and in §5.6. Example 5.5 now uses complete years: 21 years from 1999 to 2019, correlation 0.57; for Value, 7 years after a negative return (-0.32) and 14 others (-0.09).
+- 6.23 done - §5.5.1, "Momentum as a factor of factors": the rotating exposures belong to "a simple portfolio that is long the winners and short the losers"; the momentum factor of a risk model is built to have no exposure to the other factors; the comparison of December 29, 2017 is given (-$0.41 of Market Sensitivity for the sort, -$0.002 for the factor portfolio); what changes for the factor is the correlation of its returns. Example 5.5: "the table shows correlations between returns, and not positions". Example 5.6: "therefore held short" is gone, the loss of the factor is separated from the simple portfolio, and the leg returns are those of "the two portfolios of Daniel and Moskowitz, past winners and past losers". Insight 5.5 and Insight 5.7 follow. §5.6: the opening observation of 2016 is the sort of December 31, 2015 (-$0.83), and the correlation of -0.48 describes the returns during 2016.
+- 6.24 done - §5.5.1: the bullet on long horizons has the link with Value (at an unchanged positive book value a lower price raises book-to-price). The sentence on industries says that at one month the returns of an industry can persist while stocks revert within their industry, and limits the result on the skipped month to "one test reviewed by Jegadeesh and Titman, with six months of ranking and six of holding".
+- 6.25 done - §5.5.1: the two counts are separate (the market rose in all 15 worst months and had fallen over the two previous years in 14); the betas are about -1.5 and -0.7, "both from the third column of their Table 3"; the portfolio is "their portfolio, which is a simple sort".
+- 6.26 done - footnote of §5.5.1: 6.4%.
+- 6.27 done - §5.5.2: the loading is positive "if it has done better than the other stocks in the last month, whether or not it has gone up", with Microsoft on March 23, 2020 (-20.4% in twenty trading days, loading +0.49); the academic trade is "in the opposite direction ... with weights and controls of their own"; a positive exposure is a tilt toward the recent relative winners, long them or short the relative losers. Example 5.8: "Suppose that the model gives both the same negative Short-Term Momentum loading". Insight 5.6 is reworded in the same way.
+- 6.28 done - §5.5.2: the three points are in the order of the paper. First the industry comparison (0.67% to 1.20% a month), then, within industries, the removal of the expected return and of the news in the forecasts (1.57%, "another 0.37 points"); the remainder "is what the forecasts do not explain; selling pressure is one of the things that it can contain".
+- 6.29 done - §5.6: before Table 5.6 the text says that the six exposures are held fixed on every day and that the book is assumed to have no other exposure; the caption repeats the first. "These six lines lost $2.99M". "One bet" is "a reasonable hypothesis, to be checked on the stocks of the book". The limits of the replay: the specific returns are left out and the replay "says nothing" about them, and the result is the size and sign "of the contribution of the factors". §5.1: the market block is a question to ask, with the 1,668 days of mixed signs out of 5,636. Insight 5.7: "often", "can make", and "hypotheses to check on your own book, and not ... rules".
+- 6.30 done as modified - §5.1: the sentence on excess kurtosis is kept; the yardstick is about eleven days on each side in 5,636 days and about six for the two proxies, "because the recent volatility is itself an estimate, made from 63 days only". §5.5.1, Figure 5.12 (the old 5.13): "about five, because the volatility is itself estimated".
+- 6.31 done as modified - (a) the z-score paragraph is two sentences plus the two cases (6.6); (b) Figure 5.15 (`fig:factorregimes`) is deleted, and the sentence that referred to it ends at "signature"; (c) the three paragraphs longer than 400 words are split: the explanations of the beta anomaly in two, those of short interest in three, the description of 13F data in two; the longest paragraph is now 388 source words; (d) repetitions removed, listed under "Removed or merged". No other cut. The chapter takes 57 pages, pp. 105-161 (59 before). To get there I also changed the placement of six floats, which changes no content: see "Choices to check".
+- 6.32 done as modified - caption of Figure 5.6: "The four panels have different vertical scales." No new figure.
+- 6.33 done in part - the pinpoint is added: `\citep[see][Section 6.3.4]{paleologo2025}`. I took it from the manuscript of April 2025, not from the printed book, and that section speaks of a mild short-term autocorrelation without the "one or two days": a %TODO above the passage says both. The fourteen keys are still unresolved, because `../../bibliography.bib` is read-only for me: see "Bibliography".
+- 6.34 done as far as this turn can - nothing in the chapter is wrong; the errors are in the shared bibliography, which I may not write. The corrections for its owner are under "Bibliography".
+- 6.35 done - Table 5.4 has ragged-right paragraph cells: the twelve underfull horizontal boxes are gone and the narrow columns are no longer stretched. Page breaks rechecked after the last edit: see "Build".
+
+### Removed or merged
+
+- Figure 5.11 of the previous version, the quantile plots of the two proxies, with its label `fig:crowding_qq` (ruling 6.16). The label was created in turn 5; nothing else in the book refers to it.
+- Figure 5.15, the diagram of the three regimes, with its label `fig:factorregimes` (ruling 6.31). Same remark.
+- The MGI row of Table 5.3 (ruling 6.5).
+- §5.2.3: the z-score lesson (the two steps, the three percentiles, the sentence on rotations with its reference to Section 4.4). The index entries `Z-scoring` and `Betas!Centered` are kept.
+- Repetitions (ruling 6.31), each one sentence or clause:
+  - §5.3.3, "It is, then, mostly past growth": merged into the new first sentence (6.14).
+  - §5.4.1, "The figure does not show this drift, because the average return was subtracted before plotting; it shows when the factor did better or worse than its own average": the caption of Figure 5.8 says it.
+  - §5.4.2, "Even though the cycle is initiated by an external event that serves as catalyst, the deleveraging phenomenon is endogenous": the paragraph says two sentences earlier that the shock is exogenous and the risk endogenous.
+  - §5.5.1, "The return of the last 20 days is the loading of a separate factor, Short-Term Momentum": the introduction of §5.5 and the first sentence of §5.5.2 say it.
+  - §5.5.1, "it has no anchor, and its own success makes the signal stronger": the caption of Figure 5.7 says it of divergent trades, in almost the same words; the sentence now only names momentum as one.
+- Five %TODO lines, on the author's rulings: the three tickers (6.5), the holdings of industry portfolios (6.2), MSCI Barra (6.12), the two proxy series (6.17).
+
+No `\index` entry is lost, and no `\label` other than the two above.
+
+### %TODO lines in the file
+
+Four. Liquidity sign against the academic evidence (§5.3.4, unchanged); the section of the cited book, to confirm against the printed copy (§5.4, reworded under 6.33); comparison of the five short-interest metrics (§5.4.1, unchanged); sector attribution of the momentum loss of February-March 2016 (Example 5.6, unchanged).
+
+### Bibliography entries to add
+
+`../../bibliography.bib` is unchanged (SHA-1 `f582504...`, as in the task). The fourteen keys of Turn 5 are still missing; the entries given there stand, with one update from the verifier's note 6.33, which answers my question on the year:
+
+    @techreport{novymarx2015, author={R. Novy-Marx}, title={Fundamentally, Momentum Is Fundamental Momentum}, institution={National Bureau of Economic Research}, type={Working Paper}, number={20984}, year={2015}}
+
+The keys: `ang2006a`, `bali2008`, `bali2015`, `baltas2019`, `blitz2014a`, `cohen2007`, `da2014a`, `ehsani2017`, `engelberg2018a`, `goyal2015`, `khandani2007`, `novymarx2015`, `paleologo2025`, `zhang2005a`. No new key in this turn.
+
+Corrections to existing entries, for the owner (6.34):
+
+- `fama1993`: the paper cited is the one of 1992; the text says "their 1992 paper" and the citation prints 1993b.
+- `chen1988`: year 1998.
+- `beveratos2014`: year 2017, 44(1), 91-103.
+- `petkova2006`: author Ralitsa Petkova.
+- `asness2013`: volume 68.
+- `cowles1937`: pages 280-294.
+- `ruenzi2018`: appeared in Economics Letters.
+- `chincarini2018a`: author field `Salvatore Bruno and Ludwig B. Chincarini and Frank Ohara`; with the present comma the text prints "S. Bruno and Ohara".
+- `sec13f`: nothing to do; drop it from the list of Turn 5.
+
+The MSCI datasheet of March 2015 (ruling 6.12) is named in the prose and not cited: I have neither its title nor its address, and I did not make up an entry. If you want a `\cite`, I need those.
+
+### Numbers recomputed
+
+With scratch scripts outside the repository, on the files used in Turn 5. I also ran `notes/t06-verify-codex-check.py` without changing it (exit 0); every number that I took from the verifier's notes is printed by it or follows from numbers on the page.
+
+- Proxy rows of Table 5.2 (6.16). `figures/CIG_revised.csv` has three dates twice (January 4, 5 and 8, 2007) and 119 dates that are not trading days. I kept the first row of each date, kept the dates of the short-horizon factor file from January 8, 2007, and took daily changes of the levels: 3,276 days, January 9, 2007 to January 13, 2020. Mean and volatility are annualized with 252 days; skewness, excess kurtosis and the two counts are on returns divided by the volatility of the previous 63 trading days (3,213 days from April 11, 2007). Short Interest: -3.20, 2.57, 0.69, 4.60, 16, 31, -42.7. Active Manager Holdings: 1.17, 1.25, -0.22, 2.10, 17, 14, -2.3. The counts are those of the verifier.
+- Other proxy numbers, same calendar: sum of the Short Interest returns -41.7 ("-42"), -31.6 in 2007-2012 and -9.9 in 2013-2019, only positive year 2018, largest scaled move +8.67 on September 18, 2008. Holdings: +4.11 in 2008, +3.78 in 2009, +5.00 in 2010-2019, -1.38 in 2018, -2.33 between July 17, 2015 and March 8, 2016, largest scaled move -6.32 on September 28, 2015 (it was -6.4 on the old calendar). Example 5.4 is unchanged (+3.30 and -0.85 over the four days, -1.3 on August 10), and so are the three correlations of §5.4.3 (-0.37, +0.18, -0.22).
+- Yearly correlations (6.22), on raw daily returns and complete years: 0.57 over 1999-2019; Value, -0.32 over 7 years and -0.09 over 14. The table of Example 5.5 was already on raw returns and is unchanged.
+- Yardsticks of 6.30, from a Student t distribution with 62 degrees of freedom: 10.9 days on each side in 5,636 days, 6.2 in 3,213 and 5.3 in 2,706.
+- Country factor: -41.01 points from the close of February 19 to the close of March 23, 2020.
+- Arithmetic on the page: Example 5.1 (-2.253 and -1.446), Example 5.2 (+2%), beta compression (+0.67), Example 5.3 (5%), Example 5.4 (1.255 + 0.477 = 1.732), Da et al. (1.57 - 1.20 = 0.37), option footnote (3.534 to 3.760 is +6.4%).
+
+### Choices to check
+
+- Float placement (6.31, 6.35). After the text edits the chapter took 60 pages, one more than before, because six figures and tables sat alone on pages that were otherwise empty. I changed their placement options, and nothing else: Figure 5.2, Figure 5.6 and Figure 5.12 from none to `[!tb]`; Table 5.3, Figure 5.3 and Figure 5.8 from `[!htbp]` to `[!htb]`. The chapter then takes 57 pages. The verifier asked for this ("use the space on chart pages before cutting material"); your ruling does not mention it. To undo it, restore the six options. Two float pages remain (Figure 5.5 on p. 124; Figure 5.11 with Table 5.5 on p. 146): moving them too gave the same page count and more stretched pages, so I left them.
+- 57 pages, not 55. The cuts are the four that you listed. Getting lower needs a cut that the ruling excludes, or the removal of the two float pages above.
+- Frazzini and Pedersen (6.8). The verifier's note and the Summary of the brief describe the appendix table differently. I followed the Summary, which I could read: returns 0.51% (equal betas) and 0.03% (equal dollars) a month, four-factor alpha 0.45% for both. If the paper's Table B9 says otherwise, this sentence in §5.2.3 is the one to change.
+- Example 5.1 (6.7). Of the two options I took the opening loadings, so that the box compares like with like against the -$1.72M of Chapter 3.
+- The sort portfolios of 6.23 are described as "equally weighted", which is how the verifier's script builds them.
+- In §5.4.3 I gave the dates of the two largest moves of the proxies in place of the reference to the deleted figure.
+
+### Build
+
+`latexmk -pdfxe APC_2nd.tex` from the repository root, after the last edit: exit 0, 408 pages, no errors.
+
+- Undefined citations: 18 warnings, the fourteen keys above (pp. 120-156). `daniel1997` and `merton1980` are in Chapter 4, and the undefined reference `tab:stress_scenarios` (p. 61) is in another chapter.
+- In the chapter: no undefined reference, no duplicate label, no overfull box, no underfull horizontal box (twelve before).
+- Fifteen `Underfull \vbox` warnings, on pp. 105, 112, 114, 116, 118, 119, 121, 122, 128, 143, 144, 149, 150, 151 and 153 (eleven before; sixteen after the text edits and before the float changes). These are pages that stop short before a box or a heading with a footnote that does not fit, and are stretched. The most visible are p. 112 and p. 122, where a gap opens between the figure at the top and the text, and p. 118, where it opens between the items of the list. I could not remove them without moving text.
+- Table 5.4 (p. 143) reads well. The example boxes: none is split and none runs off the page.
+
+Content, not compile:
+
+- The chapter runs from p. 105 to p. 161: 57 pages. By section: 5.1 five pages, 5.2 about fifteen, 5.3 eight, 5.4 eleven, 5.5 twelve, 5.6 and the takeaways five.
+- The takeaway box is alone on p. 161: it does not fit in the half page left on p. 160 under Procedure 5.1 and the heading of Section 5.7, which therefore has nothing under it. The box is a float whose placement is set in `../../newcommands.tex`, not in the chapter file, so I left it.
