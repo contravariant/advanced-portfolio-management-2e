@@ -86,3 +86,43 @@ Yours alone. turns.py lists each round's items here; you rule on them.
 - 3.11 (error, grok) Momentum, lower-tail dependence — "momentum's returns become insignificant" => accept
 - 3.12 (error, grok) Momentum, the Merton paragraph — negative momentum is not moneyness => reject
 - 3.13 (error, grok) Value — the distress cite, and the three-factor cite => reject
+
+## Turn 7 - your decisions
+<!-- turns: turn 7 -->
+<!-- After each '=>' write: accept | reject | modify: <what to do instead>.
+     Items you leave blank are not implemented. -->
+- 6.1 (error, codex) §5.1 and §5.2.2, pp. 109 and 115 — Country and industry exposures (1.8, 2.11) => accept
+- 6.2 (gap, codex) §5.2.2, p. 115 — how many stocks the industry basket holds (1.8) => modify: keep "usually ranging in the thousands". Every factor portfolio, industry or style, comes from one regression on the whole estimation universe, so it holds nearly all of its 3,142 stocks. Say that, and delete the %TODO
+- 6.3 (clarity, codex) Figure 5.1, pp. 107–108 — which pairs enter the averages (1.3, 2.10) => accept
+- 6.4 (error, codex) §5.2.1, p. 113 — a third sell-off in the extended window (1.4, 1.7) => accept
+- 6.5 (clarity, codex) Table 5.3, p. 114 — issuer codes and Toronto tickers (1.6, 2.2, 3.2) => modify: delete the MGI row, head the first column "Company code", and keep L as Loblaw and BBD.B as Bombardier. Delete the %TODO
+- 6.6 (error, codex) §5.2.3, p. 117 — what zero means on a risk report (1.14, 2.20) => accept
+- 6.7 (gap, codex) Example 5.1, p. 118 — which positions the January 2 numbers describe (2.11) => accept
+- 6.8 (error, codex) §5.2.3 and Example 5.2, pp. 119–120 — equal dollars still earn alpha (1.11, 2.5) => accept
+- 6.9 (error, codex) §5.2.3, pp. 122–123 — which hedges acquire positive beta (2.12, 3.6) => accept
+- 6.10 (gap, codex) §§5.2.4, 5.3.4 and 5.5.1, pp. 124, 134–135 and 148 — raw descriptors and published loadings (1.15, 2.14, 2.16) => modify: write "nearly uncorrelated" where the text says "uncorrelated", and add one footnote saying that the formulas given here are simplified versions of the model's. Take nothing else from the handbook
+- 6.11 (gap, codex) §§5.2.3–5.2.4 and 5.3, pp. 120, 127 and 135 — a factor mean and a manager's PnL (1.11, 1.43, 3.7) => accept
+- 6.12 (gap, codex) §5.3.1, p. 129 — the provider claim survives without its name (1.37) => modify: the first edition was right, so restore both attributions with the name of the model. Sales-to-price and cash-flow-to-price are two of the four descriptors of the Value factor in MSCI Barra's US Total Market Equity Trading Model (USFAST), and Dividend Yield is a factor of its own in that model (MSCI datasheet, March 2015). Delete the %TODO
+- 6.13 (error, codex) §5.3.1 and Insight 5.3, pp. 132–133 and 135 — the omitted payout assumption (1.41–1.42, 2.16) => accept
+- 6.14 (gap, codex) §§5.3.2–5.3.3, pp. 133–134 — what Profitability and Growth explain (2.16, 2.18) => modify: in the Gordon comparison say that the two companies have the same assets as well as the same price. Open 5.3.3 by saying that the factor measures mostly past growth, while Gordon's formula needs future growth. Add nothing else
+- 6.15 (error, codex) §5.4, p. 136 — signed overlap (2.13) => accept
+- 6.16 (error, codex) Table 5.2 and Figure 5.11, pp. 110, 112, 139, 144 and 146 — three calendars (1.4, 1.18, 2.3, 2.10, 2.13) => modify: recompute the two proxy rows of Table 5.2 on trading days only (3,276 days) and update every number in the text that comes from them. Delete Figure 5.11 and refer to Table 5.2 instead
+- 6.17 (gap, codex) §§5.4.1–5.4.3, pp. 138–145 — what the proxies identify (1.21, 1.23, 1.24, 2.13) => modify: do as proposed, except that the sign of the two series and the choice of funds are facts, not assumptions: these are the series of the first edition. Do not name a provider
+- 6.18 (clarity, codex) §5.4.1, p. 140 — the benchmark behind “outperformed” (1.20) => accept
+- 6.19 (error, codex) §5.4.2 and Table 5.4, pp. 140–144 — filing threshold, dates and options (1.22, 2.13) => accept
+- 6.20 (error, codex) §5.4.2, pp. 142–143 — ten years after 2009 (1.18, 2.13) => accept
+- 6.21 (error, codex) Example 5.4 and Figure 5.15, pp. 145 and 161 — the August unwind (2.9, 2.13, 2.23) => accept
+- 6.22 (clarity, codex) §5.1, Example 5.5 and §5.6, pp. 109, 150 and 160 — two correlation conventions (2.10, 2.14) => accept
+- 6.23 (error, codex) Examples 5.5–5.6, Insights 5.5 and 5.7 and §5.6, pp. 150–163 — a sort, a factor portfolio and a correlation (1.31, 2.9, 2.14) => accept
+- 6.24 (gap, codex) §5.5.1, p. 149 — which horizon is strongest (1.28, 2.8, 3.10) => accept
+- 6.25 (error, codex) §5.5.1, p. 154 — conditional market betas (2.14) => accept
+- 6.26 (error, codex) §5.5.1, p. 155 — a one-percent rise in asset value (1.33) => accept
+- 6.27 (error, codex) §5.5.2, Example 5.8 and Insight 5.6, pp. 156 and 159 — the sign of short-term momentum (2.15) => accept
+- 6.28 (error, codex) §5.5.2, p. 158 — what the news adjustment adds (2.15) => accept
+- 6.29 (gap, codex) §5.6, Tables 5.6–5.7 and Insight 5.7, pp. 159–163 — attribution over several days (2.9) => accept
+- 6.30 (error, codex) §5.1 and Figures 5.11 and 5.13, pp. 111, 146 and 151–152 — tail counts and the reference distribution (2.10, 1.29) => modify: keep the sentence on excess kurtosis. Because the volatility is itself estimated, the yardstick is about eleven days per side in Table 5.2, six for the two proxies and five in Figure 5.13. Say why in one clause
+- 6.31 (gap, codex) Chapter length and repeated explanations, pp. 105–163 (brief, 2.18, 2.20–2.21) => modify: about 55 pages is fine. Cut the z-score paragraph to two sentences plus the two cases of 6.6, delete Figure 5.15 because Table 5.7 shows the same three episodes, split the paragraphs longer than 400 words, and remove repetitions. No other cuts
+- 6.32 (gap, codex) Figures 5.6 and 5.11, pp. 128 and 146 — the requested comparison (2.3, 2.23) => modify: say in the caption of Figure 5.6 that the four panels have different vertical scales. No new figure
+- 6.33 (gap, codex) Chapter 5 citations, pp. 120–158 — 14 unresolved keys (1.17, 1.44 and new citations) => accept
+- 6.34 (error, codex) Source identifications, pp. 126, 129–130, 136 and 140–141 (1.44, 2.13) => accept
+- 6.35 (clarity, codex) Table 5.4 and box placement, pp. 105–158 — build warnings => accept

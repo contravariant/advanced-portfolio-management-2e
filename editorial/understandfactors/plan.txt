@@ -17,5 +17,7 @@ codex    verify
 you      decide
 claude   revise
 codex    verify
+you      decide
+claude   revise
 gemini   tighten
 you      read
