@@ -253,3 +253,61 @@ Content, not compile:
 
 - The chapter runs from p. 105 to p. 161: 57 pages. By section: 5.1 five pages, 5.2 about fifteen, 5.3 eight, 5.4 eleven, 5.5 twelve, 5.6 and the takeaways five.
 - The takeaway box is alone on p. 161: it does not fit in the half page left on p. 160 under Procedure 5.1 and the heading of Section 5.7, which therefore has nothing under it. The box is a float whose placement is set in `../../newcommands.tex`, not in the chapter file, so I left it.
+
+## Turn 11 - revise
+
+Revision of `chapter_factoradvanced_wiley.tex` on the rulings of Turn 10 (`decisions.md`), for the thirteen items of `notes/t09-verify-codex.md`: twelve accepted, one left blank. Line numbers are those of the file after this turn. Thirteen passages changed and one line was added; nothing else in the file was touched.
+
+- 9.1 done - Section 5.6, line 692. Under Table 5.6: "Three of them are the three largest losses ...; Value lost another \$116,000" replaces "Three of them produce the loss". "They are one event" is deleted. The last sentence says that "the factors still cost the book \$2.99M while the market rose", where it said that the book lost money. The hypothesis of one bet, "to be checked on the stocks of the book", is as it was.
+- 9.2 done - Section 5.5.2, line 639, end of the first paragraph. The description of the tilt stays. "On average the factor has worked against you" is replaced by: a constant positive exposure would have cost money on average over the sample; with an exposure that changes over time, as in your own book, you have to add up the daily contributions (Section 4.2). The wording follows the one already used for Beta in Section 5.2.3.
+- 9.3 done - Section 5.5.2, line 639, opening. First sentence as the verifier wrote it: "The model starts with the stock's return over the last 20 trading days, the month that Medium-Term Momentum leaves out." A second sentence says that the loading is the z-score of that return, in the words of Section 4.2: zero for a stock that has done as well as the average stock, +1 for one that has done better by one standard deviation. The Microsoft numbers are unchanged.
+- 9.4 done - Section 5.5.1, line 582: "the tenth of the stocks in the model's estimation universe ..., 314 stocks on each side". Section 5.6, line 692: "the equally weighted portfolio of Section 5.5.1, long a dollar of the tenth of the stocks in the estimation universe ..., 317 stocks on each side". The two exposures, -\$0.41 and -\$0.83, are unchanged.
+- 9.5 done - Example 5.5, line 600: the momentum portfolio of the model "is built to have no Market Sensitivity exposure. A simple portfolio of winners and losers is not, and it can pick up a large one, as it did at the end of 2017." Insight 5.5, line 635: "which is built to be neutral to them" replaces "which has no such exposures".
+- 9.6 done - Section 5.5.2, line 656, second point on Da, Liu and Schaumburg. They "subtract two estimates" from the return: the return that the stock was expected to earn, and the news about its cash flows inferred from forecast revisions. "The first part tends to continue" is deleted. 1.57\% a month and "another 0.37 points" are kept, and so is the sentence on selling pressure; the remainder is now "what the two estimates do not explain". I also changed the words in italics that open the point: see "Choices to check".
+- 9.7 done - Captions of Figure 5.8 (line 447) and Figure 5.10 (line 488). Each now says that the average subtracted is the one over the 3,395 dates of the series, of which 119 are not trading days, and that -3.2\% and +1.2\% are the annualized means of Table 5.2, computed on the 3,276 trading days. The two PDF charts are not regenerated: they are not in my file list.
+- 9.8 done - Section 5.2.3. Line 201: "the portfolio's raw beta equals the average beta that the model subtracted, and not zero". Line 261: with the index hedge "the book acquires positive dollar beta if the weighted beta of the longs rises, and negative dollar beta if it falls". The KO and BAC sentence that follows is unchanged, and agrees: the weighted beta rose and the book had +\$3.35M.
+- 9.9 done - Section 5.4, lines 375-376. The citation now follows "a minor short-term dependence in returns". "It dissipates after one or two days" is deleted. The conclusion is advice in the first person: "I would not advise a fundamental investor to rely on it." The `%TODO` above the paragraph is now a plain source comment: what the cited section documents, the page the verifier found, and that the advice is the author's.
+- 9.10 not done - left blank by the author. Nothing was needed in the chapter: the owner has added the fourteen keys to `../../bibliography.bib`, and the build has no undefined citation left.
+- 9.11 done - by the owner of the bibliography, not by me; the file is read-only and the chapter did not need a change. I checked the eight records in `../../bibliography.bib` (SHA-1 `fcc1203...`, the guard of this turn): `fama1993` 1992, `chen1988` 1998, `beveratos2014` 2017, `petkova2006` one author (R. Petkova), `asness2013` volume 68, `cowles1937` pages 280-294, `ruenzi2018` Economics Letters, `chincarini2018a` three authors. In the PDF, p. 128 prints "their 1992 paper (Fama and French, 1992)" and p. 135 "Bruno et al. (2018)".
+- 9.12 done - The figures stay out. `\label{fig:crowding_qq}` is back in the caption of Table 5.2 (line 76), next to `tab:factorstatistics`, and `\label{fig:factorregimes}` in the caption of Table 5.7 (line 699), next to `tab:synthesisscenarios`. A comment line above each caption (lines 75 and 698) says that the label is an alias and why. Every label of understandfactors-v2 is in the file again.
+- 9.13 done - `\clearpage` before `\section{Takeaway Messages}` (line 740), kept after looking at both builds. Without it the heading was in the middle of p. 159 with nothing under it, p. 160 held Procedure 5.1 and Insight 5.7, and the box was alone on p. 161. With it p. 159 ends with the text, p. 160 is the same, and p. 161 has the heading directly above its box. Same number of pages. The three pages to recheck are under "Build".
+
+### %TODO lines in the file
+
+Three, all from earlier turns and unchanged: line 367 (the positive average return of the Liquidity factor against the academic evidence), line 437 (no test of the five short-interest metrics on a common sample), line 617 (sector contributions to the momentum loss of February and March 2016). The fourth, on Section 6.3.4, is resolved by 9.9.
+
+### Bibliography entries to add
+
+None. No new key in this turn, and none is missing.
+
+### Numbers recomputed
+
+I ran `notes/t09-verify-codex-check.py` without changing it, from the repository root (exit 0). Every number that this turn prints is in its output or follows from numbers on the page.
+
+- 9.4: December 31, 2015, 3,177 stocks in the estimation universe, 317 on each side, exposure -0.829; December 29, 2017, 3,142 stocks, 314 on each side, -0.413.
+- 9.7: 3,395 dates in the two charts and 3,276 trading days in Table 5.2, a difference of 119. Daily means removed in the charts: -1.2268 and +0.4471 basis points. On the trading days: -1.2714 and +0.4633, which times 252 give the -3.20 and 1.17 of Table 5.2.
+- 9.1: in Table 5.6, -1.174 - 0.668 - 1.172 + 0.140 - 0.116 = -2.990; the Value line is -\$0.116M, that is \$116,000.
+
+### Choices to check
+
+- 9.6, the words in italics. The point opened with "News does not revert; the rest does." The comparison of 1.20\% with 1.57\% does not test the first half, so it now opens with "The reversal is stronger once the news is taken out." Restore the old words if you prefer them.
+- 9.6, what I left alone. Example 5.8 ("news tends to continue") and Insight 5.6 (the same words) are not named by any item and are unchanged. After this turn the list above them no longer says that news continues; the support left in the chapter is the paragraph on earnings in Section 5.5.1 ("a company that beats expectations goes up, and tends to beat them again").
+- 9.1, the last sentence. "Because it is short the stocks that move the most with the market" is as it was. With the amount now in the same sentence it can be read as explaining all of the \$2.99M; the Market Sensitivity line is \$1.17M of it.
+- 9.3 drops "In the model of this chapter" from the opening, since the verifier's sentence starts with "The model".
+- 9.7: the caption of Figure 5.10 says +1.2\%; Table 5.2 prints 1.17.
+- 9.12: a label with the prefix `fig:` now points to a table. `\ref{fig:crowding_qq}` prints 5.2 and `\ref{fig:factorregimes}` prints 5.7. Nothing in the book refers to either.
+- The MSCI datasheet (line 309, "datasheet of March 2015") is still named and not cited. It is not among the items of Turn 10, and there is no `msci2015` key in the bibliography.
+- Reading. I read the files of the task in order and in full up to `chapter_leverage_wiley.tex`. Of the three appendix files I read the first 70 lines of `appendix_thematicfactors_wiley.tex` and searched all three for the terms that these edits use (estimation universe, autocorrelation, dollar beta, hedge drift, reversal, the labels of this chapter): there is no occurrence. The three files have not changed since Turn 7. In `../../bibliography.bib` I read the records named above, and I used no macro that the chapter did not already use.
+
+### Build
+
+`latexmk -pdfxe APC_2nd.tex` from the repository root, after the last edit: exit 0, 409 pages, no errors.
+
+- Undefined citations: none in the book (18 warnings in Turn 8). One undefined reference, `tab:stress_scenarios` on p. 61, in another chapter, as before.
+- In the chapter: no undefined reference, no label defined twice, no overfull box, no underfull horizontal box.
+- Twelve `Underfull \vbox` warnings, on pp. 105, 112, 114, 116, 118, 119, 121, 142, 144, 149, 150 and 151 (fifteen in Turn 8).
+- The pages that 9.13 asks to recheck. P. 112: the gap between the caption of Figure 5.2 and the text is still there. P. 118: the gaps between the three list items are still there. P. 122: the gap under Figure 5.4 is small and the page is no longer in the log. I changed nothing for the first two: the item asks for a check.
+
+Content, not compile:
+
+- The chapter runs from p. 105 to p. 161, 57 pages, as in Turn 8; p. 162 is the blank page before Chapter 6. The book has one page more than in Turn 8 (408). It is not in this chapter; I did not look for it, and my guess is the bibliography, which now prints the entries that were missing.
