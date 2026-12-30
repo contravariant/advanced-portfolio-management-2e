@@ -20,7 +20,7 @@ We have met simple performance attribution\index{Performance Attribution} before
 \end{align*}
 and the factor PnL can be split in the PnL of the individual factors:
 \begin{align*}
-\text{factor PnL}(t) = \sum_{t=1}^T [\text{factor PnL}_1(t)+ \text{factor PnL}_2(t)+\ldots]\end{align*} 
+\text{factor PnL}(T) = \sum_{t=1}^T [\text{factor PnL}_1(t)+ \text{factor PnL}_2(t)+\ldots]\end{align*} 
 %\begin{align*} 
 %\text{total PnL}(T) = & \sum_{t=1}^T \text{idio PnL}(t) + &   & & \\ 
 %      & \sum_{t=1}^T   \text{factor PnL}(t) &   & & \notag\\ %      & \downarrow \qquad  \qquad  \qquad \qquad \searrow &  & & \notag\\  %    &    \sum_{t=1}^T  \text{factor PnL}_1(t)  & +& \sum_{t=1}^T  \text{factor PnL}_2(t) +\ldots & \notag\\ %     &  \downarrow & & & \notag\\  %     &   \sum_{t=1}^T  \text{\$exposure}_1(t-1)\times \text{factor return}_1(t) &  + & \sum_{t=1}^T  \text{factor PnL}_2(t) +\ldots   & \notag\\  %     &  \downarrow   \qquad  \qquad  \qquad  \qquad  \qquad \searrow &  & & \notag\\  %     &  \sum_{t=1}^T  [\beta_{11}(t-1) \times \text{NMV}_1(t-1) +\ldots] \times \text{factor return}_1(t) & + & \sum_{t=1}^T \text{factor PnL}_2(t) +\ldots & \notag%\end{align*} 
@@ -149,10 +149,10 @@ If managing factor risk well was sufficient to be a great fundamental investor, 
 \subsection{Selection, Sizing, Timing} \label{sec:selectionsizingtiming}
 The goal of this section is to decompose idiosyncratic PnL into interpretable terms:
 \begin{align*}
-\text{\emph{PnL(Idio)} =  \text{\emph{(selection PnL)}}+ \text{\emph{(sizing PnL)}}}+  \text{\emph{(timing PnL)}}
+ \emph{PnL(Idio)} =   \emph{(selection PnL)}  +   \emph{(sizing PnL)}  +   \emph{(timing PnL)}
 \end{align*}
 Selection\index{Performance!Stock selection} is about being directionally right; sizing is about being right about the absolute value of returns; timing is about taking on portfolio risk at the right time, i.e., when your theses are more correct than average. We start with selection and sizing.\\
-\textbf{Stock Selection and Stock Sizing}\index{Performance!Sizing}. Your historical strategy is a list of dates, tickers and net market values. The net market value is the end-of-day value for a ticker on a given date. As a toy example, we consider a handful of tickers over two days, as shown in Table \ref{tab:date_ticker_nmv_tall}. However, it is easier to interpret and modify the strategy if it is represented in a ``wide'' tabular format, as shown in Table \ref{tab:date_ticker_nmv_wide}. Here, the dates are columns, the assets are rows, and value in the array is the closing net market value on a date, for an asset.
+\paragraph{Stock Selection and Stock Sizing}\index{Performance!Sizing}. Your historical strategy is a list of dates, tickers and net market values. The net market value is the end-of-day value for a ticker on a given date. As a toy example, we consider a handful of tickers over two days, as shown in Table \ref{tab:date_ticker_nmv_tall}. However, it is easier to interpret and modify the strategy if it is represented in a ``wide'' tabular format, as shown in Table \ref{tab:date_ticker_nmv_wide}. Here, the dates are columns, the assets are rows, and value in the array is the closing net market value on a date, for an asset.
 %library(tidyverse)
 %library(xtable)
 %library(magrittr)

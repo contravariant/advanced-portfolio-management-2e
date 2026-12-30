@@ -3,59 +3,6 @@
 \section{Essential Risk Model Formulas}
 Here we collect the most important equations and identities. 
  
- \subsection{Factor Model}
- We have $n$ assets, $m$ factors. Time is discrete. The master equation of returns according to factor models is
- $$\mathbf r_t= \balpha+\bB_t \mathbf f_t+ \bepsilon_t$$
- where
-\begin{itemize} 
-	\item[$\mathbf r_t$]: $n$-dimensional vector of asset returns in excess of cash;
-	\item[$\balpha$]: $n$-dimensional vector of expected stock-specific returns;
-	\item[$\bepsilon _t$]: $n$-dimensional vector of stock-specific surprises, each with mean zero;
-	\item[$\mathbf f_t$]: $m$-dimensional vector of factor returns;
-	\item[$ \bB_t$]: $n\times m$ matrix of factor loadings.
-\end{itemize}
-In these models there are far fewer factors than assets ($m\ll n$). The stock-specific return is $\mathbf r_t-\bB_t\mathbf f_t=\balpha+\bepsilon_t$. Its expected value is $\balpha$.
-For the risk calculation, take the loadings as given. The factor returns and residuals have covariance matrices\index{Covariance Matrices!Factor and residual components} $\COV_{f,t}$ and $\COV_{\epsilon,t}$. Assume that they are jointly normal and uncorrelated with each other. In applications $\COV_{\epsilon,t}$ is sparse and often diagonal. The asset covariance matrix is
-\begin{align}
-\bOmega_{r,t}= \bB_t{\bOmega}_{f,t}  \bB_t\transpose +\COV_{\epsilon,t}	
-\end{align} 
-
-\subsection{Factor{-\penalty0\hskip0pt\relax}Mimicking Portfolios}\label{ssc:factorestimation}
-In a fundamental model the loadings $\bB$ are given. Suppress the time subscript and take $\balpha$ as given. To estimate the realized factor returns, subtract the expected stock-specific returns and fit $\by=\br-\balpha$ by weighted least squares:
-\begin{align}
- \min_{\bff\in\R^m}\quad (\by-\bB\bff)\transpose\bW(\by-\bB\bff).
-\end{align}
-Here $\bW$ is symmetric positive definite and $\bB$ has full column rank. With an intercept and a complete set of industry indicators, one must first drop a redundant column or impose an identifying constraint. Define
-\begin{align}
- \bV\transpose &= (\bB\transpose\bW\bB)\inv\bB\transpose\bW,\\
- \hat\bff &= \bV\transpose\by,\qquad
- \hat\bepsilon=(\bI-\bB\bV\transpose)\by .
-\end{align}
-Since $\bV\transpose\bB=\bI$, the estimation error is $\bV\transpose\bepsilon$, whose conditional mean given the factors is zero. Regressing the excess returns before subtracting alpha instead adds $\bV\transpose\balpha$ to the estimate. This term vanishes when $\bB\transpose\bW\balpha=0$.
-
-Column $i$ of $\bV$ gives the weights of the \emph{factor-mimicking portfolio}\index{Factor-Mimicking Portfolios} for factor $i$. It has unit exposure to that factor and zero exposure to the others. Its realized excess return is $\bv_i\transpose\br$ and its return after subtracting $\bv_i\transpose\balpha$ estimates $f_i$. Among portfolios with those exposures, the weights obtained with $\bW=\bOmega_\epsilon\inv$ minimize residual variance. Under these weights,
-\begin{align}
- \hat\bff &= \bff+\bV\transpose\bepsilon,\notag\\
- \bOmega_{\hat\bff} &= \bOmega_f+(\bB\transpose\bOmega_\epsilon\inv\bB)\inv .
- \label{eq:factormimickingvariance}
-\end{align}
-In practice the residual covariance is estimated. A common diagonal proxy sets $W_{ii}$ equal to the square root of stock $i$'s market capitalization averaged over, say, 21 trading days.
-%
-\subsection{Percentage Idio Variance} 
- Given a portfolio $\mathbf w\in \R^n$, define the factor exposures $\mathbf b= \bB\transpose \mathbf w$.
- \begin{align}
- \mathbf w\transpose  \COV_r \mathbf w = & \mathbf  b\transpose  \COV_\bff \mathbf b & + & & \mathbf w\transpose \COV_{\bepsilon} \mathbf w\\
-	& {\emph{(factor var)}} & + & &{\emph{(idio var)}}
-\end{align}
-The percentage idio variance is
-\begin{align}
-	\frac{\mathbf w\transpose \COV_\epsilon \mathbf w}{\mathbf b\transpose  \COV_\bff \mathbf b + \mathbf w\transpose \COV_\epsilon \mathbf w}
-\end{align}
-\subsection{Betas}
-Consider a benchmark with weights $\mathbf v\in\R^n$ for its components. The weights are positive and sum to one. The predicted beta of a portfolio $\bw\in\R^n$ to the benchmark is
-\begin{align}
-\beta(\mathbf w, \mathbf v)=\frac{\mathbf w\transpose  \COV_r \mathbf v}{ {\mathbf v\transpose  \COV_r \mathbf v} }	
-\end{align}
 \subsection{Marginal Contribution to Factor Risk}
 The marginal contribution of asset $i$ is the derivative of portfolio factor volatility with respect to its signed holding\index{Marginal Contributions to Factor Risk!Derivatives with respect to holdings} $w_i$. With $\bb=\bB\transpose\bw$ and positive factor volatility, the vector of derivatives is
 \begin{align}
@@ -118,28 +65,6 @@ $k_{0.01}=\log(50)/\sqrt{2}\simeq 2.8$. For Student's $t$ with $\nu>2$
 degrees of freedom, let $t_{\nu,1-p}$ be its upper $p$-tail cutoff. Since
 its variance is $\nu/(\nu-2)$ and its tails are symmetric, the multiplier
 in standard deviation units is $k_p=t_{\nu,1-p}\sqrt{(\nu-2)/\nu}$.
-
-\clearpage
-\section{Sources of Alpha}\label{sec:alpha-appendix}
-The Gordon model links the earnings multiple to growth and the required return.
-Bogle's decomposition then separates the holding-period return into cash-flow
-yield, realized earnings growth, and the change in the multiple
-(Section~\ref{app:gordon-bogle}). Section~\ref{app:linear} derives the
-linear demand schedule that the later sections share, for an investor who is
-charged for risk and whose orders move the price.
-Section~\ref{app:map} writes the price as
-the average of the active investors' valuations less a concession, and a
-manager's alpha as her disagreement with that average plus the concession.
-The sections after it treat the terms in turn. Section~\ref{app:clearing}
-derives the earnings forecast that is already in the entry price, and
-Section~\ref{app:variant} the weight that a manager's own estimate deserves
-against it. Section~\ref{app:beliefs} computes what buyers will pay at exit,
-and Section~\ref{app:flows} the effect of orders from investors who do not
-respond to the price.
-
-\input{chapter_idioreturns_appendix.tex}
-
-\input{chapter_theory_of_alpha_appendix.tex}
 
 \section{Diversification}\label{ssc:diversification}
 Consider a book with signed dollar holdings $w_i$ and daily residual volatilities $\sigma_i$. Stock $i$ contributes a daily PnL of $X_i=S_i a_i |Z_i|$, where $a_i=|w_i|\sigma_i$ and $Z_i$ is standard normal. A correct directional call gives $S_i=+1$ with probability $p$ and an incorrect call gives $S_i=-1$. Assume the sign is independent of the absolute return, bets are independent across stocks and days, and the dollar risk allocations are constant.

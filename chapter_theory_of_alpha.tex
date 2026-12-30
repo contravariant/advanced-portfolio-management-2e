@@ -8,7 +8,7 @@ You can forecast a company's earnings correctly and lose money on its stock. Oth
 \section{Cash Flows and the Market-Clearing Price}
 \label{sec:backbone}
 
-A discounted-cash-flow (DCF)\index{Discounted Cash Flows (DCF)}\index{DCF|see{Discounted Cash Flows (DCF)}} valuation starts with the cash a company will distribute and the return investors require to hold its equity \citep{gordon1956,bogle1991}. The forecast describes the business. To understand the price, you also need to know who will hold its shares and how long they can wait for a distribution.
+A discounted-cash-flow (DCF)\index{Discounted Cash Flows (DCF)}\index{DCF|see{Discounted Cash Flows (DCF)}} valuation starts with the cash a company will distribute and the return investors require to hold its equity \citep{gordon1956, bogle1991}. The forecast describes the business. To understand the price, you also need to know who will hold its shares and how long they can wait for a distribution.
 
 \begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
   \item \textbf{Gordon--Bogle return decomposition.}\index{Gordon-Bogle Return Decomposition} A shareholder receives distributions and a change in the share price. The latter reflects both growth in earnings per share and a change in the price investors pay for a dollar of earnings. This identity holds for any path of prices.
@@ -218,3 +218,25 @@ Table~\ref{tab:synthesis} separates the sources of pre-cost alpha from the imple
 \caption{Sources of pre-cost alpha and the implementation checks a portfolio manager can run before trading.}
 \label{tab:synthesis}
 \end{table}
+
+\clearpage
+\section{\starsection\starsection Appendix: Sources of Alpha}\label{sec:alpha-appendix}
+The Gordon model links the earnings multiple to growth and the required return.
+Bogle's decomposition then separates the holding-period return into cash-flow
+yield, realized earnings growth, and the change in the multiple
+(Section~\ref{app:gordon-bogle}). Section~\ref{app:linear} derives the
+linear demand schedule that the later sections share, for an investor who is
+charged for risk and whose orders move the price.
+Section~\ref{app:map} writes the price as
+the average of the active investors' valuations less a concession, and a
+manager's alpha as her disagreement with that average plus the concession.
+The sections after it treat the terms in turn. Section~\ref{app:clearing}
+derives the earnings forecast that is already in the entry price, and
+Section~\ref{app:variant} the weight that a manager's own estimate deserves
+against it. Section~\ref{app:beliefs} computes what buyers will pay at exit,
+and Section~\ref{app:flows} the effect of orders from investors who do not
+respond to the price.
+
+\input{chapter_idioreturns_appendix.tex}
+
+\input{chapter_theory_of_alpha_appendix.tex}

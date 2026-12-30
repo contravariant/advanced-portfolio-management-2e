@@ -600,7 +600,6 @@ The bracketed sum of squared weights is the \emph{Herfindahl index}\index{Herfin
 \clearpage
 \section{\starsection\starsection Appendix: Formulas, Rotations and Two Conventions}\label{sec:multifactorappendix}
 This appendix is for the quantitative researcher and the risk manager. It collects the formulas behind the chapter, shows when two models are equivalent and when heavy-tailed data distinguish them, and states the assumptions behind two conventions of Section \ref{sec:riskfaq}.
-%TODO: Subsections ``Factor Model'', ``Factor-Mimicking Portfolios'', ``Percentage Idio Variance'' and ``Betas'' below reproduce Sections 1.1--1.4 of appendix_thematicfactors_wiley.tex, as the brief asks. That file is not among the files this unit may modify, so the originals are still there and the material now appears twice. When they are removed from the general appendix, move \label{ssc:factorestimation} (cited in chapter_limits_wiley.tex and twice in the general appendix) to the subsection on factor-mimicking portfolios below, in place of \label{ssc:mf-fmp}.
 \subsection{Factor Model}\label{ssc:mf-factormodel}
  We have $n$ assets, $m$ factors. Time is discrete. The master equation of returns according to factor models is
  $$\mathbf r_t= \balpha+\bB_t \mathbf f_t+ \bepsilon_t$$
@@ -613,13 +612,13 @@ This appendix is for the quantitative researcher and the risk manager. It collec
 	\item[$ \bB_t$]: $n\times m$ matrix of factor loadings.
 \end{itemize}
 Row $i$ of this equation is Equation (\ref{eq:alphabeta2}), with $\beta_{i,j}$ the entry of $\bB_t$ in row $i$ and column $j$. In these models there are far fewer factors than assets ($m\ll n$). The stock-specific return is $\mathbf r_t-\bB_t\mathbf f_t=\balpha+\bepsilon_t$. Its expected value is $\balpha$.
-For the risk calculation, take the loadings as given. The factor returns and residuals have covariance matrices $\COV_{f,t}$ and $\COV_{\epsilon,t}$. Assume that they are jointly normal and uncorrelated with each other. In applications $\COV_{\epsilon,t}$ is sparse and often diagonal; in this chapter it is diagonal, with entries $\sigma_i^2$. The asset covariance matrix is
+For the risk calculation, take the loadings as given. The factor returns and residuals have covariance matrices\index{Covariance Matrices!Factor and residual components} $\COV_{f,t}$ and $\COV_{\epsilon,t}$. Assume that they are jointly normal and uncorrelated with each other. In applications $\COV_{\epsilon,t}$ is sparse and often diagonal; in this chapter it is diagonal, with entries $\sigma_i^2$. The asset covariance matrix is
 \begin{align}
 \bOmega_{r,t}= \bB_t{\bOmega}_{f,t}  \bB_t\transpose +\COV_{\epsilon,t}
 \end{align}
 The expected excess returns are $\balpha+\bB_t\E(\mathbf f_t)$.
 
-\subsection{Factor{-\penalty0\hskip0pt\relax}Mimicking Portfolios}\label{ssc:mf-fmp}
+\subsection{Factor{-\penalty0\hskip0pt\relax}Mimicking Portfolios}\label{ssc:factorestimation}
 In a fundamental model the loadings $\bB$ are given. Suppress the time subscript and take $\balpha$ as given. To estimate the realized factor returns, subtract the expected stock-specific returns and fit $\by=\br-\balpha$ by weighted least squares:
 \begin{align}
  \min_{\bff\in\R^m}\quad (\by-\bB\bff)\transpose\bW(\by-\bB\bff).

@@ -193,6 +193,80 @@ Which one you should adopt depends on the following considerations:
 	\item Resources to implement them. Marginal risk-reducing trades can be implemented in a spreadsheet; single-portfolio optimization is available in commercial software with GUIs for portfolio managers; the last three solutions require dedicated quantitative research with specific expertise.
 	\item Capital utilization\index{Hedging!Capital requirements}. Generating factor-mimicking portfolios consumes more capital, and so does systematic hedging using a broad universe of stocks. Empirically, the increased capital utilization is often not a determining issue, and it is more than compensated by the lower trading costs and better hedging performance; but it should not be ignored in the design phase.
 	\end{itemize}
+\section{Scenario-Based Risk Management}\label{sec:factorsynthesis}
+So far we have examined factors one by one, but your portfolio meets them all at once. We now read an attribution and formulate scenarios on a hypothetical book with the factor returns of the chapter's model.
+
+Take a dollar-neutral book (\$100M long, \$100M short) typical of fundamental managers: long strong businesses whose stocks have done well, short weaker, more volatile ones. The first two columns of Table \ref{tab:synthesisattribution} list its dollar factor exposures. As in Section \ref{sec:loadings}, each factor's PnL equals its dollar exposure times its return. Real attribution applies this daily with each day's exposures; to keep the arithmetic simple, I hold these six exposures fixed on every day and assume zero exposure to all other factors.
+
+\emph{Reading an attribution.} Between February 12 and March 7, 2016, in sixteen trading days, the US market gained about 10\%. The book has no exposure to the country factor, and you might expect a quiet month. Table \ref{tab:synthesisattribution} shows the factor lines of its attribution.
+\begin{table}[!htbp]
+\centering
+\small
+\caption{\label{tab:synthesisattribution}Factor attribution of a hypothetical dollar-neutral book from February 12 to March 7, 2016. The factor returns are the sums of the daily factor returns of the model in the period. The exposures are held fixed for the sixteen days, and the PnL of each line is the exposure times the factor return.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Factor & Exposure (\$M) & Factor return (\%) & PnL (\$M) \\
+\midrule
+Country & $0$ & $+10.31$ & $0.000$ \\
+Market Sensitivity & $-20$ & $+5.87$ & $-1.174$ \\
+Volatility & $-20$ & $+3.34$ & $-0.668$ \\
+Medium-Term Momentum & $+40$ & $-2.93$ & $-1.172$ \\
+Profitability & $+20$ & $+0.70$ & $+0.140$ \\
+Value & $-10$ & $+1.16$ & $-0.116$ \\
+\midrule
+Total & & & $-2.990$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+These six lines lost \$2.99M. Market Sensitivity, Volatility, and Medium-Term Momentum produced the three largest losses, which look like three separate pieces of bad luck; Value lost another \$116,000. Over those weeks, high-beta and volatile stocks led the market up while the prior year's worst losers rebounded (including CHK and SDRL from Section \ref{ssc:mediumtermmomentum}); Beta and Volatility gained, and Momentum lost. The three moves were linked. Beta had returned $-4.3\%$ in 2015, and at year end the losers were high-beta stocks: on December 31, 2015, the equally weighted portfolio of Section \ref{ssc:mediumtermmomentum} (long \$1 of the top tenth of stocks in the estimation universe by momentum loading and short \$1 of the bottom tenth, 317 stocks per side) carried a Market Sensitivity exposure of $-\$0.83$. During 2016 the two factor returns moved inversely, with a correlation of $-0.48$ on raw daily returns (not divided by their volatility), compared with near zero on average (Table \ref{tab:factorcorrelations}). A reasonable hypothesis, to be checked against the book's stocks, is that one bet, that leaders would keep leading and laggards lagging, appeared on three lines. Notice also what dollar neutrality did not prevent: Country exposure is zero, yet the factors still cost the book \$2.99M while the market rose, partly because it is short the stocks that move the most with the market (Insight \ref{ins:threebetas}).
+
+\emph{Formulating a scenario.} In Chapter \ref{ch:risktour} a scenario had one moving part, the market, and a historical replay applied past returns to today's holdings. With a factor model we can replay an episode on today's \emph{exposures}: multiply each exposure by the factor's return in the episode and sum. Table \ref{tab:synthesisscenarios} runs this replay for three regimes from earlier in the chapter, each with its own signature.
+\begin{table}[!htbp]
+\centering
+\small
+% Ruling 9.12: the label fig:factorregimes is kept in this caption as an alias of tab:synthesisscenarios. The figure that carried it was removed in understandfactors-v3; a label is never deleted.
+\caption{\label{tab:synthesisscenarios}\label{fig:factorregimes}Three historical replays applied to the exposures of the hypothetical book: the derisking of September 2 to November 20, 2008, the rebound of March 10 to May 8, 2009, and the crowded unwind of August 6 to 9, 2007. For each episode, the first column is the sum of the daily factor returns, in percent, and the second is the PnL, in millions of dollars: exposure times factor return. Each episode is a separate test.}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Derisking} & \multicolumn{2}{c}{Rebound} & \multicolumn{2}{c}{Crowded unwind} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Factor & Exp.\ (\$M) & Return & PnL & Return & PnL & Return & PnL \\
+\midrule
+Country & $0$ & $-52.05$ & $0.000$ & $+33.01$ & $0.000$ & $+1.43$ & $0.000$ \\
+Market Sensitivity & $-20$ & $-13.61$ & $+2.722$ & $+15.50$ & $-3.100$ & $+2.09$ & $-0.418$ \\
+Volatility & $-20$ & $-12.54$ & $+2.508$ & $+12.34$ & $-2.468$ & $+0.51$ & $-0.102$ \\
+Medium-Term Momentum & $+40$ & $+6.37$ & $+2.548$ & $-11.94$ & $-4.776$ & $-2.51$ & $-1.004$ \\
+Profitability & $+20$ & $+5.13$ & $+1.026$ & $+1.24$ & $+0.248$ & $-1.59$ & $-0.318$ \\
+Value & $-10$ & $-4.76$ & $+0.476$ & $+8.09$ & $-0.809$ & $-1.42$ & $+0.142$ \\
+\midrule
+Total & & & $+9.280$ & & $-10.905$ & & $-1.700$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The table shows how the book reacts across regimes:
+\begin{itemize}
+\item \emph{The book is not afraid of what you would expect.} In the derisking of 2008, with the country factor down 52\%, the factor lines \emph{made} \$9.3M: the book is short the stocks that fall the most. It is the rebound that hurts: $-\$10.9$M, more than the gain of the sell-off, in a shorter time.
+\item \emph{A scenario is a list of factor returns that go together.} If you shock momentum alone by its return in the rebound, $-11.94\%$, you find a loss of \$4.78M. The episode cost more than twice as much, because beta and volatility moved against the book at the same time, for the same reason.
+\item \emph{The crowded unwind is small and fast.} The book loses \$1.7M in four days while the market rises 1.4\%, with a distinct signature: Value and Profitability fall alongside Momentum, unlike in the other two regimes.
+\end{itemize}
+A replay of this kind has limits, and you should state them when you show it. It keeps the exposures fixed, while in a real episode they change: momentum loadings are updated, and betas compress (Section \ref{ssc:beta}). It leaves out the returns specific to your stocks, about which it says nothing. And it replays the past, which will not repeat itself in the same form. Still, a replay gives the order of magnitude and sign of factor PnL, regime by regime. Whether to reduce, hedge, or accept those exposures is the subject of Chapters \ref{ch:managingportfolio} and \ref{ch:managingfactorrisk}.
+
+\begin{procedureenv}{\label{proc:factorreplay}Replay a market episode on your factor exposures}
+\begin{enumerate}
+    \item Take from your risk report the dollar exposure of the portfolio to each factor, today.
+    \item Choose an episode that represents a regime: a derisking, a rebound, a crowded unwind. Fix its first and last day.
+    \item For each factor, add up its daily returns over the episode.
+    \item Multiply each exposure by the factor return of the episode. This is the PnL of the factor in the replay. Add the PnLs of all the factors.
+    \item Read the result by groups of factors that move together, rather than line by line. Ask which single bet of yours explains the largest lines.
+    \item Repeat with other episodes. Each one is a separate test.
+\end{enumerate}
+\end{procedureenv}
+
+\begin{insightenv}{\label{ins:factorbets}Count bets, not lines.}
+An attribution has one line for each factor, and a book often has fewer bets than lines. Beta, Volatility and the market often move as one bet. A book that is long the winners and short the losers is a bet on whatever has been winning, and after a sell-off this can make it a bet against beta. Profitable companies tend to have low betas and low volatility, so that a book that is long quality is often short both. Take these as hypotheses to check on your own book, and not as rules. Before you conclude that several things went wrong at once, check whether one thing went wrong several times.
+\end{insightenv}
+
 \newpage
 \section{Takeaway Messages}
 \begin{takeawayenv}
