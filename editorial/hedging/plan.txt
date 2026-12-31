@@ -13,7 +13,10 @@ codex    critic-math
 gemini   critic-reader    --blind
 grok     critic-skeptic   --blind
 you      decide
+gemini   deputy
 claude   revise
 codex    verify
+you      decide
+claude   revise
 gemini   tighten
 you      read

@@ -9,6 +9,7 @@ Line-edit `{draft}` so that it reads as plain, direct prose written by one perso
 - Add no content: no new claim, example, citation, caveat, or transition that carries new meaning.
 - Leave the mathematics alone: equations, notation, definitions, statements of results, numbers, labels, references and citations, and the order of the argument.
 - Lines ending in `% keep` are the author's. Do not touch them.
+- `\deputy{...}{...}{...}` is a note to the author, not part of the text. Leave each one as it is, after the same sentence.
 - The author's voice outranks every rule below. A sentence that is clear and sounds like a person stays as it is, even where it breaks a rule. Do not sand down an unusual word, a dry aside, or an uneven rhythm that is the author's own.
 - Precision outranks simplicity. Never replace an exact technical term with a simpler word that is less exact.
 - Nothing below is a ban, and none of it is evidence of who wrote a sentence. Every figure in Part 2 is a legitimate device when it does work. The fault is reflex: the same device in every paragraph, spread evenly through the text instead of placed where the argument needs it. Keep the one that earns its place.

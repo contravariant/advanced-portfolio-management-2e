@@ -127,6 +127,12 @@ with `claude draft` as turn 1.
 
 Writers write; critics propose and never edit the text; the author decides.
 
+A plan may contain a `deputy` turn. There an agent rules, in the author's place and
+provisionally, on the items he left blank. Each of those rulings stays visible as a red
+footnote, `\deputy{items}{ruling}{reason}`, until the author has seen it. The footnotes
+are not part of the book: do not comment on them, and do not add, change, move or remove
+one unless your task says so.
+
 ## How turns work
 
 Each turn has one agent, one role, and one task file under

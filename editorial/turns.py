@@ -39,6 +39,13 @@ ITEM_RE = re.compile(
     r"\s*[·|:—–-]*\s*(.*)$", re.I | re.M)
 KEEP_RE = re.compile(r"%\s*keep\s*$", re.I)
 DECISION_RE = re.compile(r"^- (\d+\.\d+) .*?=>[ \t]*(.*)$", re.M)
+# A ruling made by the deputy in the author's place:  => [grok] accept? - the reason
+BY_RE = re.compile(r"^\[([A-Za-z0-9_-]+)\]\s*(accept|reject|modify)\b\s*(\??)\s*(.*)$", re.I)
+STANDING = "### Decided in your place"
+# LaTeX prints no footnote in these, so a \deputy footnote there would not be seen
+NO_FOOTNOTE = ("table", "table*", "figure", "figure*", "tabular", "tabular*", "tabularx", "longtable",
+               "equation", "equation*", "align", "align*", "gather", "gather*", "multline", "multline*",
+               "tikzpicture", "verbatim", "comment")
 
 DEFAULTS = {
     "remote": "origin",
@@ -323,8 +330,8 @@ class Role:
                 elif k.strip() == "summary":
                     self.summary = v.strip()
             self.body = m.group(2).strip()
-        if self.kind not in ("writer", "critic", "author"):
-            die("roles/%s.md needs front matter 'kind: writer | critic | author'." % name)
+        if self.kind not in ("writer", "critic", "author", "deputy"):
+            die("roles/%s.md needs front matter 'kind: writer | critic | author | deputy'." % name)
 
 
 _roles = {}
@@ -384,6 +391,7 @@ def lint(cfg, p, plan):
         for x in stray:
             warns.append("%s is not included by %s - add its \\include there yourself, or the book will not show it" % (x, p.book))
     last_writer, critics_since, decided_since, writers = None, 0, False, 0
+    deputies, carried_out = 0, True
     for t in plan:
         if t.agent not in cfg.agents:
             errs.append("turn %d: unknown agent '%s' (turns.ini knows: %s)" % (
@@ -408,17 +416,31 @@ def lint(cfg, p, plan):
                 warns.append("turn %d: revise with no 'you decide' gate before it - "
                              "the writer will choose which critiques to take" % t.n)
             last_writer, critics_since, decided_since = t, 0, False
+            carried_out = True
         elif k == "critic":
             critics_since += 1
             if last_writer is not None and t.agent == last_writer.agent and t.role != "digest":
                 warns.append("turn %d: %s critiques text it wrote itself in turn %d - "
                              "use a different model family" % (t.n, t.agent, last_writer.n))
+        elif k == "deputy":
+            if critics_since == 0 and not decided_since:
+                warns.append("turn %d: a deputy with no critic notes to rule on" % t.n)
+            if last_writer is not None and t.agent == last_writer.agent:
+                warns.append("turn %d: %s rules on criticism of its own text (turn %d) - "
+                             "use a different agent as deputy" % (t.n, t.agent, last_writer.n))
+            decided_since, carried_out, deputies = True, False, deputies + 1
         elif t.role == "decide":
             decided_since = True
-            if critics_since == 0:
+            if critics_since == 0 and not deputies:
                 warns.append("turn %d: decide gate with no critic notes to decide on" % t.n)
     if plan and role_of(plan[-1].role).kind != "author" and not errs:
         warns.append("the plan does not end with you ('you read') - the last word should be yours")
+    if not carried_out:
+        warns.append("no writer turn follows the last deputy turn, so its rulings are not carried out")
+    if deputies and p.book and (ROOT / p.book).is_file() and \
+            "\\deputy" not in (ROOT / p.book).read_text(encoding="utf-8", errors="replace"):
+        errs.append("the plan has a deputy, but %s does not define its footnote. Add before \\begin{document}:\n"
+                    "    \\newcommand{\\deputy}[3]{\\footnote{\\textcolor{red}{\\textbf{[#1: #2]} #3}}}" % p.book)
     if writers > 3:
         warns.append("%d writer turns: each rewrite costs voice; check 'status' for errors per round "
                      "and stop when critics stop finding any" % writers)
@@ -598,12 +620,17 @@ def window(plan, n, stop_at_decide=False):
 
 
 def gate_since_writer(plan, n):
+    """The turn whose decisions section governs turn n. A deputy completes the author's section;
+    where the author had no turn, the section is the deputy's own."""
+    alone = None
     for t in reversed(plan[:n - 1]):
         if role_of(t.role).kind == "writer":
-            return None
+            break
         if t.role == "decide":
             return t
-    return None
+        if role_of(t.role).kind == "deputy":
+            alone = t
+    return alone
 
 
 def scaffold_items(p, plan, n):
@@ -625,12 +652,237 @@ def write_scaffold(p, plan, t):
              "<!-- After each '=>' write: accept | reject | modify: <what to do instead>.",
              "     Items you leave blank are not implemented. -->"]
     for src, (iid, sev, title) in rows:
-        lines.append("- %s (%s, %s) %s =>" % (iid, sev, src.agent, title))
-    if not rows:
+        lines.append("- %s (%s, %s) %s =>" % (iid, sev, src.agent, title.replace("=>", "->")))
+    standing = standing_rows(p, text) if t.role == "decide" else []
+    if standing:
+        lines += ["", STANDING, "",
+                  "<!-- The deputy took these %d decisions in your place. They are in the text, each with a red" % len(standing),
+                  "     footnote. Write accept | reject | modify: ... only where you disagree: your ruling replaces",
+                  "     the deputy's. What you leave blank stands, and its footnote goes when you close this turn.",
+                  "     The ones the deputy was unsure of, marked with ?, come first. -->"] + standing
+    if not rows and not standing:
         lines.append("(No numbered items were found in this round's notes. Read the notes in %s/ "
                      "and write your decisions here as free text.)" % p.notes)
     path.write_text(text.rstrip("\n") + "\n" + "\n".join(lines) + "\n", encoding="utf-8")
     return len(rows)
+
+
+def section_rows(p, n):
+    """([(id, ruling)] on the critics' items, [(ids, ruling)] on the deputy's standing decisions) of turn n."""
+    path = ROOT / p.decisions
+    marker = "<!-- turns: turn %d -->" % n
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    if marker not in text:
+        return [], []
+    items, _, standing = text.split(marker, 1)[1].split("\n## ", 1)[0].partition("\n" + STANDING)
+    rows = [(m.group(1), m.group(2).strip()) for m in DECISION_RE.finditer(items)]
+    also = []
+    for m in DECISION_RE.finditer(standing):
+        w = re.match(r"- (\d+\.\d+)(?: \(with ([\d., ]+)\))?", m.group(0))
+        also.append(([w.group(1)] + re.findall(r"\d+\.\d+", w.group(2) or ""), m.group(2).strip()))
+    return rows, also
+
+
+def deputy_rulings(p, n):
+    """{item: 'accept' | 'accept?' | 'reject' | ...} for the rulings of the deputy in the section of turn n."""
+    out = {}
+    for iid, ruling in section_rows(p, n)[0]:
+        m = BY_RE.match(ruling)
+        if m:
+            out[iid] = m.group(2).lower() + m.group(3)
+    return out
+
+
+def by_number(ids):
+    return sorted(set(ids), key=lambda x: tuple(int(k) for k in x.split(".")))
+
+
+# --------------------------------------------------------------------------
+# the deputy's footnotes: \deputy{items}{ruling}{what was decided and why}
+# The footnotes in the text are the record of what the author has not seen yet.
+# --------------------------------------------------------------------------
+class Note:
+    pass
+
+
+def group_end(s, i):
+    """s[i] is '{': the position after its matching '}', or -1."""
+    depth = 0
+    while i < len(s):
+        if s[i] == "\\":
+            i += 2
+            continue
+        depth += {"{": 1, "}": -1}.get(s[i], 0)
+        i += 1
+        if depth == 0:
+            return i
+    return -1
+
+
+def swallowed_by(s, pos):
+    """What would keep LaTeX from printing a footnote at this place: an environment, a heading, a formula."""
+    stack, head_ = [], s[:pos]
+    for m in re.finditer(r"\\(begin|end)\s*\{([A-Za-z]+\*?)\}", head_):
+        if m.group(1) == "begin":
+            stack.append(m.group(2))
+        elif m.group(2) in stack:
+            while stack.pop() != m.group(2):
+                pass
+    for env in stack:
+        if env in NO_FOOTNOTE:
+            return env
+    for m in re.finditer(r"\\(chapter|section|subsection|subsubsection|paragraph|caption)\*?\s*(?:\[[^\]]*\])?\s*\{", head_):
+        if group_end(s, m.end() - 1) > pos:
+            return m.group(1)
+    if len(re.findall(r"(?<!\\)\$\$", head_)) % 2:
+        return "displayed formula"
+    marks = re.findall(r"(?<!\\)\\([\[\]])", head_)
+    return "displayed formula" if marks and marks[-1] == "[" else ""
+
+
+def notes_in(raw, f=""):
+    """The deputy footnotes of one file, in order. Commented-out ones do not count."""
+    s = "\n".join(k + " " * (len(l) - len(k)) for l in raw.split("\n") for k in [strip_tex_comment(l)])
+    out = []
+    for m in re.finditer(r"\\deputy\s*(?=\{)", s):
+        i, args = m.end(), []
+        while len(args) < 3 and i < len(s) and s[i] == "{":
+            j = group_end(s, i)
+            if j < 0:
+                break
+            args.append(raw[i + 1:j - 1])
+            i = j
+            while len(args) < 3 and i < len(s) and s[i] in " \t\r\n":
+                i += 1
+        x = Note()
+        x.file, x.start, x.end, x.line = f, m.start(), i, raw.count("\n", 0, m.start()) + 1
+        x.ids = by_number(re.findall(r"\d+\.\d+", args[0])) if args else []
+        x.ruling = args[1].strip() if len(args) > 1 else ""
+        x.text = " ".join(args[2].split()) if len(args) > 2 else ""
+        x.whole = len(args) == 3 and bool(x.ids) and bool(x.text)
+        x.hidden = swallowed_by(s, x.start)
+        out.append(x)
+    return out
+
+
+def footnotes(p, rev=""):
+    """All of them in the unit's .tex files: as they are now, or as they were in a commit."""
+    out = []
+    for f in p.target_files():
+        if f.endswith(".tex"):
+            if rev:
+                r = git("show", "%s:%s" % (rev, f), check=False)
+                out += notes_in(r.stdout, f) if r.returncode == 0 else []
+            else:
+                out += notes_in((ROOT / f).read_bytes().decode("utf-8"), f)
+    return out
+
+
+def drop_footnotes(p, keep=()):
+    """Take the footnotes out of the text, except those about an item in keep. Returns how many went."""
+    gone = 0
+    for f in sorted(set(x.file for x in footnotes(p))):
+        raw = (ROOT / f).read_bytes().decode("utf-8")
+        for x in reversed(notes_in(raw, f)):
+            if set(x.ids) & set(keep):
+                continue
+            a, b = x.start, x.end
+            ls = raw.rfind("\n", 0, a) + 1
+            le = raw.find("\n", b)
+            le = len(raw) if le < 0 else le
+            before, after = raw[ls:a], raw[b:le]
+            if not before.strip() and not after.strip(" \t\r%"):
+                prev = raw[:ls - 1].rstrip(" \t\r") if ls else ""
+                if prev.endswith("%") and not prev.endswith("\\%") and "%" not in after:
+                    a, b = len(prev) - 1, le              # the line break after the footnote was the space
+                else:
+                    a, b = ls, min(le + 1, len(raw))      # no blank line left behind: it would end the paragraph
+            elif (not before or before[-1] in " \t") and after[:1] in (" ", "\t"):
+                b += 1
+            raw = raw[:a] + raw[b:]
+            gone += 1
+        (ROOT / f).write_bytes(raw.encode("utf-8"))
+    return gone
+
+
+def standing_rows(p, decisions):
+    """One line per footnote for the author's next decide turn; the uncertain ones first."""
+    title = {}
+    for m in re.finditer(r"(?m)^- (\d+\.\d+) (.*?) ?=>", decisions):
+        title.setdefault(m.group(1), m.group(2))
+    rows = []
+    for x in footnotes(p):
+        if x.ids:
+            also = " (with %s)" % ", ".join(x.ids[1:]) if x.ids[1:] else ""
+            rows.append(("?" not in x.ruling, "- %s%s %s [%s] %s =>" % (
+                x.ids[0], also, title.get(x.ids[0], ""), x.ruling, x.text.replace("=>", "->"))))
+    return [r for _, r in sorted(rows, key=lambda r: r[0])]
+
+
+def deputy_problems(p, plan, t):
+    """What is missing from a deputy's turn, or from the writer turn that carries its rulings out."""
+    kind, gate, out = role_of(t.role).kind, gate_since_writer(plan, t.n), []
+    if kind == "deputy":
+        n = gate.n if gate else t.n
+        old = git("show", "HEAD:" + p.decisions, check=False).stdout.split("\n")
+        new = (ROOT / p.decisions).read_text(encoding="utf-8").split("\n")
+        for a, b in zip(old, new):
+            if a != b and not (DECISION_RE.match(a) and a.rstrip().endswith("=>") and b.startswith(a.rstrip())):
+                out.append("`%s`: you may only complete lines that end in `=>`. This one was changed: %s" % (p.decisions, a[:90]))
+        if len(old) != len(new):
+            out.append("`%s`: lines were added or removed. Write each ruling on the line of its item." % p.decisions)
+        rows = section_rows(p, n)[0]
+        blank = [i for i, r in rows if not r]
+        # what the author wrote before this turn is his, however he wrote it; the rest must have the deputy's form
+        his = set(m.group(1) for m in DECISION_RE.finditer("\n".join(old)) if m.group(2).strip())
+        odd = [i for i, r in rows if r and i not in his and not (
+            BY_RE.match(r) and BY_RE.match(r).group(1).lower() == t.agent.lower() and BY_RE.match(r).group(4).strip(" :-"))]
+        if blank:
+            out.append("no ruling yet on: " + ", ".join(by_number(blank)))
+        if odd:
+            out.append("write these as `=> [%s] accept - reason`, `reject - reason` or `modify: what to do - reason`: %s" % (
+                t.agent, ", ".join(by_number(odd))))
+    elif kind == "writer":
+        now = footnotes(p)
+        ruled = deputy_rulings(p, gate.n) if gate else {}
+        over = set(i for ids, r in (section_rows(p, gate.n)[1] if gate else []) if r for i in ids)
+        shown = set(i for x in now for i in x.ids)
+        must = (set(i for x in footnotes(p, "HEAD") for i in x.ids) | set(ruled)) - over
+        if must - shown:
+            out.append("no \\deputy footnote in the text for: " + ", ".join(by_number(must - shown)))
+        if over & shown:
+            out.append("the author has overruled these; carry out his ruling and delete the \\deputy footnote: " +
+                       ", ".join(by_number(over & shown)))
+        if shown - must - over:
+            out.append("a \\deputy footnote for an item that the deputy did not rule on: " + ", ".join(by_number(shown - must - over)))
+        text = (ROOT / p.decisions).read_text(encoding="utf-8") if now else ""
+        everything = {}         # every ruling the deputy ever made in this unit
+        for m in DECISION_RE.finditer(text):
+            b = BY_RE.match(m.group(2))
+            if b:
+                everything[m.group(1)] = b.group(2).lower() + b.group(3)
+        for x in now:
+            where = "%s line %d (%s)" % (x.file, x.line, ", ".join(x.ids) or "no item number")
+            if not x.whole:
+                out.append("%s: write \\deputy{items}{ruling}{what was decided and why}" % where)
+            elif not any(everything.get(i) == x.ruling.lower().rstrip(" :") for i in x.ids):
+                out.append("%s: the footnote says `%s`, the ruling is `%s`" % (where, x.ruling, everything.get(x.ids[0], "missing")))
+            elif x.hidden:
+                out.append("%s: LaTeX prints no footnote inside a %s. Move it to the sentence that introduces it" % (where, x.hidden))
+    return out
+
+
+def send_back(cfg, p, t, todo):
+    """The agent's turn is incomplete: say what is missing, and wait for it again."""
+    label = cfg.agents[t.agent]["label"]
+    say("  <- sent back to %s: %s" % (label, "; ".join(todo[:3]) + (" ..." if len(todo) > 3 else "")))
+    task = ROOT / p.task(t)
+    task.write_text(task.read_text(encoding="utf-8") + "\n## Sent back by turns.py\n\nYour turn is not finished yet:\n\n" +
+                    "".join("- %s\n" % x for x in todo) +
+                    "\nFix only this. Then write `%s` again.\n" % p.done(t), encoding="utf-8")
+    (ROOT / p.done(t)).unlink()
+    dispatch(cfg, p, t, "Read the last section of %s, \"Sent back by turns.py\", and do what it says." % p.task(t))
+    wait_for(cfg, p, t)
 
 
 def decisions_tally(p, t):
@@ -641,7 +893,7 @@ def decisions_tally(p, t):
     marker = "<!-- turns: turn %d -->" % t.n
     if marker not in text:
         return {}, 0
-    section = text.split(marker, 1)[1].split("\n## ", 1)[0]
+    section = text.split(marker, 1)[1].split("\n## ", 1)[0].partition("\n" + STANDING)[0]
     tally, blank = {}, 0
     for m in DECISION_RE.finditer(section):
         w = re.match(r"[A-Za-z]+", m.group(2).strip())
@@ -660,7 +912,8 @@ def fill(text, p, t, plan):
     rep = {"{chapter}": p.ch, "{dir}": p.dir, "{draft}": p.targets_text(), "{brief}": p.brief,
            "{decisions}": p.decisions, "{changelog}": p.changelog, "{notes}": p.notes,
            "{note}": p.note(t), "{note_stem}": "%s/%s" % (p.notes, p.stem(t)),
-           "{turn}": str(t.n), "{turns}": str(len(plan)), "{agent}": t.agent, "{role}": t.role}
+           "{turn}": str(t.n), "{turns}": str(len(plan)), "{agent}": t.agent, "{role}": t.role,
+           "{section}": "## Turn %d - your decisions" % (gate_since_writer(plan, t.n) or t).n}
     for k, v in rep.items():
         text = text.replace(k, v)
     return _c(text)
@@ -672,6 +925,8 @@ def allowed_for(p, t, role):
         pats += p.writer_files
     elif role.kind == "critic":
         pats += ["%s/t%02d-*" % (p.notes, t.n)]
+    elif role.kind == "deputy":
+        pats += [p.decisions]
     return pats
 
 
@@ -724,8 +979,14 @@ def compose(cfg, p, plan, t, recs, base=""):
         if gate:
             L.append("%d. `%s`, section `## Turn %d - your decisions` - the author's rulings. They govern this turn." % (
                 k, p.decisions, gate.n)); k += 1
+            if deputy_rulings(p, gate.n):
+                L.append("   A ruling that begins with an agent's name in brackets was made in his place. It governs too,")
+                L.append("   and it needs its `\\deputy` footnote in the text: see your role below.")
         else:
             L.append("%d. There is no author decision for this round: the judgment is yours, within your role's limits." % k); k += 1
+    if role.kind == "deputy":
+        L.append("%d. `%s`, section `## Turn %d - your decisions` - the list you have to complete." % (
+            k, p.decisions, (gate or t).n)); k += 1
     blind = t.blind and role.kind == "critic" and t.role not in RECORD_ROLES
     if blind:
         L += ["%d. Independent review: form your own view from the files above. Until you have finished," % k,
@@ -772,6 +1033,8 @@ def compose(cfg, p, plan, t, recs, base=""):
     L += ["## Files you may write", ""]
     if role.kind == "writer":
         L += ["- `%s`" % x for x in p.writer_files]
+    elif role.kind == "deputy":
+        L += ["- `%s`: only the lines of that section that end in `=>`, and only what comes after the `=>`" % p.decisions]
     else:
         L += ["- `%s` (required)" % p.note(t),
               "- other files beginning `%s/t%02d-` - scripts or data you want kept as evidence" % (p.notes, t.n)]
@@ -811,8 +1074,8 @@ def resolve_send(cfg, agent):
     return shlex.split(spec)
 
 
-def dispatch(cfg, p, t):
-    prompt = "Read %s and do exactly what it says." % p.task(t)
+def dispatch(cfg, p, t, prompt=""):
+    prompt = prompt or "Read %s and do exactly what it says." % p.task(t)
     argv = resolve_send(cfg, t.agent)
     label = cfg.agents[t.agent]["label"]
     if argv is None:
@@ -829,7 +1092,18 @@ def dispatch(cfg, p, t):
         die("Cannot reach %s: '%s' is not on your PATH.\nEdit [agent:%s] send in turns.ini "
             "(or set it to 'manual')." % (label, out[0], t.agent))
     say("  -> %s: %s" % (label, " ".join(shlex.quote(x) for x in out[:4]) + (" ..." if len(out) > 4 else "")))
-    r = subprocess.run(out, cwd=str(ROOT))
+    quick = cfg.agents[t.agent]["wait"] != "exit"     # herdr and hc only hand the prompt over
+    for k in range(13):
+        r = subprocess.run(out, cwd=str(ROOT), text=True, stdout=subprocess.PIPE if quick else None,
+                           stderr=subprocess.STDOUT if quick else None)
+        answer = (r.stdout or "").strip()
+        if r.returncode == 0 or k == 12 or not re.search(r"busy|working", answer, re.I):
+            break
+        if k == 0:
+            say("     (%s is still busy; trying again for two minutes)" % label)
+        time.sleep(10)
+    if answer:
+        say(answer)
     if r.returncode != 0:
         say("\n  ! the send command exited with status %d." % r.returncode)
         say("    If %s did receive the prompt:   python3 turns.py next %s" % (label, p.ch))
@@ -911,6 +1185,7 @@ def check_turn(p, t, role):
 def finish_agent_turn(cfg, p, plan, t, accept_commits=False, accept_outside=False):
     role = role_of(t.role)
     changed, probs = check_turn(p, t, role)
+    probs += deputy_problems(p, plan, t)
     if accept_commits:
         probs = [x for x in probs if not x.startswith("git history moved")]
     if accept_outside:
@@ -937,9 +1212,20 @@ def finish_agent_turn(cfg, p, plan, t, accept_commits=False, accept_outside=Fals
     elif role.kind == "critic":
         c = tally(items_in(p.note(t)))
         extra = "  items: " + (fmt_tally(c) or "none")
+    elif role.kind == "deputy":
+        extra = "  in your place: " + fmt_rulings(deputy_rulings(p, (gate_since_writer(plan, t.n) or t).n))
     say("  ok turn %d committed %s%s" % (t.n, sha[:7], extra))
+    if role.kind == "writer" and footnotes(p):
+        say("  %d decisions made in your place now show as red footnotes in the text" % len(footnotes(p)))
     if push(cfg, p):
         ensure_pr(cfg, p)
+
+
+def fmt_rulings(r):
+    """{item: 'accept?'} -> '31 accept  22 reject  14 modify  (9 marked ?)'"""
+    c = {w: sum(1 for x in r.values() if x.rstrip("?") == w) for w in ("accept", "reject", "modify")}
+    unsure = sum(1 for x in r.values() if x.endswith("?"))
+    return "  ".join("%d %s" % (n, w) for w, n in c.items() if n) + ("  (%d marked ?)" % unsure if unsure else "")
 
 
 def tally(items):
@@ -1036,6 +1322,8 @@ def cmd_next(a):
             if t.role == "decide":
                 k = write_scaffold(p, plan, t)
                 say("  listed %d item(s) for you in %s" % (k, p.decisions))
+                if footnotes(p):
+                    say("  and, at the end of the list, the %d decisions made in your place" % len(footnotes(p)))
         say("  Your turn. Instructions: %s" % p.task(t))
         if t.role == "decide":
             say("  Edit %s, then:   python3 turns.py done %s" % (p.decisions, p.ch))
@@ -1051,6 +1339,16 @@ def cmd_next(a):
             die("Working tree is not clean:\n  %s\nCommit or stash, then run again." % "\n  ".join(dirty))
         task.parent.mkdir(parents=True, exist_ok=True)
         (ROOT / p.notes).mkdir(parents=True, exist_ok=True)
+        if role.kind == "deputy":
+            gate = gate_since_writer(plan, n)
+            if not gate:                      # no turn of the author's before it: the script makes the list
+                k = write_scaffold(p, plan, t)
+                commit("%s · %d item(s) listed for %s to rule on" % (p.ch, k, t.agent), "", [], paths=[p.decisions])
+            if not [i for i, r in section_rows(p, (gate or t).n)[0] if not r]:
+                commit("%s t%02d/%02d · %s · %s" % (p.ch, n, len(plan), t.role, t.agent), "Nothing was left to rule on.",
+                       [("Chapter", p.ch), ("Turn", n), ("Role", t.role), ("Agent", t.agent)])
+                say("  nothing left to rule on; on to the next turn")
+                return "ok"
         task.write_text(compose(cfg, p, plan, t, recs, base=head()), encoding="utf-8")
     done = ROOT / p.done(t)
     if not done.exists():
@@ -1059,6 +1357,11 @@ def cmd_next(a):
         else:
             say("  already sent; waiting for %s  (send again with --resend)" % p.done(t))
         wait_for(cfg, p, t)
+    for _ in range(2):
+        todo = deputy_problems(p, plan, t)
+        if not todo:
+            break
+        send_back(cfg, p, t, todo)
     finish_agent_turn(cfg, p, plan, t, accept_commits=a.accept_commits, accept_outside=a.accept_outside)
     return "ok"
 
@@ -1087,17 +1390,30 @@ def cmd_done(a):
     if role.kind != "author" or not (ROOT / p.task(t)).exists():
         die("No open gate for %s: turn %d is %s · %s.\nRun:  python3 turns.py next %s" % (p.ch, n, t.role, t.agent, p.ch))
     body = a.message or ""
+    over = []
+    deputy_next = n < len(plan) and role_of(plan[n].role).kind == "deputy"
     if t.role == "decide":
         tl, blank = decisions_tally(p, t)
-        if not tl and blank and not a.force:
+        over = [(ids, r) for ids, r in section_rows(p, t.n)[1] if r]
+        if not tl and blank and not a.force and not deputy_next and not over:
             die("No decisions yet in %s (%d item(s) still end in '=>').\n"
                 "Write accept / reject / modify after each, or use --force to close the gate anyway." % (p.decisions, blank))
         summary = ", ".join("%d %s" % (v, k) for k, v in sorted(tl.items()))
         if blank:
-            summary += (", " if summary else "") + "%d undecided (not implemented)" % blank
+            summary += (", " if summary else "") + (
+                "%d left to %s" % (blank, cfg.agents[plan[n].agent]["label"]) if deputy_next else "%d undecided (not implemented)" % blank)
         if summary:
             say("  decisions: " + summary)
             body = (body + "\n\n" if body else "") + "Decisions: " + summary
+    if footnotes(p):    # the author has seen what was decided in his place: what he did not overrule is final
+        gone = drop_footnotes(p, keep=[i for ids, _ in over for i in ids])
+        line = "%d decision(s) made in your place stand; their footnotes are gone from the text" % gone
+        if over:
+            line += ". %d overruled" % len(over)
+            if not any(role_of(x.role).kind == "writer" and x.role != "tighten" for x in plan[n:]):
+                line += ", but no writer turn follows: add 'claude   revise' after this turn in %s" % p.plan
+        say("  " + line)
+        body = (body + "\n\n" if body else "") + line[0].upper() + line[1:]
     draft_changed = any(p.is_target(x) for x in changed_paths())
     sha = commit("%s t%02d/%02d · %s · you" % (p.ch, t.n, len(plan), t.role), body,
                  [("Chapter", p.ch), ("Turn", t.n), ("Role", t.role), ("Agent", "you")])
@@ -1146,6 +1462,8 @@ def cmd_status(a):
             state, res = r.sha[:7], ""
             if kind == "critic":
                 res = fmt_tally(tally(items_in("%s/t%02d-%s-%s.md" % (p.notes, t.n, rname, agent)))) or "no items"
+            elif kind == "deputy":
+                res = "in your place: " + (fmt_rulings(deputy_rulings(p, (gate_since_writer(plan, t.n) or t).n)) or "nothing to rule on")
             elif kind == "writer" or r.sha in tags:
                 add = rem = 0
                 for ln in git("show", "--numstat", "--format=", r.sha, "--", *p.targets, check=False).stdout.splitlines():
@@ -1166,7 +1484,9 @@ def cmd_status(a):
     say("")
     if done_n < 0:
         say("  Not started. Write %s, then:  python3 turns.py run %s" % (p.brief, p.ch))
-    elif done_n >= len(plan):
+    elif footnotes(p):
+        say("  %d decisions made in your place show as red footnotes in the text" % len(footnotes(p)))
+    if done_n >= len(plan):
         say("  Complete. Merge when the chapter is yours:  gh pr ready %s && gh pr merge %s --merge" % (p.branch, p.branch))
     for e in errs:
         say("  error: " + e)
@@ -1307,7 +1627,7 @@ def cmd_doctor(a):
     kinds = {}
     for r in roles:
         kinds.setdefault(role_of(r).kind, []).append(r)
-    for k in ("writer", "critic", "author"):
+    for k in ("writer", "critic", "author", "deputy"):
         say("  %-7s roles: %s" % (k, ", ".join(kinds.get(k, [])) or "-"))
     say("\nHerdr agents must carry the roster names above. In Herdr:  herdr agent list ; herdr agent rename <pane_id> <name>")
 
