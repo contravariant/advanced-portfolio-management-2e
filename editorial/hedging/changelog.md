@@ -740,3 +740,88 @@ Warnings in the last run:
 
 No incident with the `.aux` file this time. After each change I waited for Texifier to
 finish before building.
+
+
+## Turn 11 - tighten
+
+Agent: gemini. Base: `5700a53` (`hedging-v4`). Files changed: `chapter_hedging_wiley.tex`
+(26 lines edited) and `chapter_limits_wiley.tex` (80 lines edited); 106 modified lines
+total, zero lines added or removed. Line numbers below are editor/LF line numbers
+(`grep -n`): H is `chapter_hedging_wiley.tex`, L is `chapter_limits_wiley.tex`. All 7 + 29
+labels, 18 + 100 `\ref`s, 1 + 7 citations, 13 + 38 `\index` entries, 4 `%TODO` comments,
+23 legacy bare carriage returns, and all 153 + 652 numeric tokens are unchanged. All
+jokes, asides, equations, and the four synchronized cutoff-before-formula passages (L241,
+L247--251, L263, L482) are preserved intact.
+
+### Word count
+
+Counted by whitespace-delimited tokens (and excluding `%` comments):
+
+- `chapter_hedging_wiley.tex`: 3,547 -> 2,970 raw words (-577, -16.3%); 3,367 -> 2,790 non-comment words (-577).
+- `chapter_limits_wiley.tex`: 13,558 -> 11,919 raw words (-1,639, -12.1%); 13,333 -> 11,694 non-comment words (-1,639).
+- **Total:** 17,105 -> 14,889 raw words (-2,216, -13.0%); 16,700 -> 14,484 non-comment words (-2,216, -13.3%).
+
+### Signature mannerisms and counts by category
+
+In the newly drafted sections (`§10.4`--`§10.6`), the three recurring habits were
+corrective antithesis (`Not X. Y.`), staccato punch fragments and self-answered
+questions, and redundant staging/recap scaffolding. In the older first-edition prose
+(`§10.1`--`§10.3`), most cuts removed wordy filler phrases and fixed pre-existing typos
+while preserving the author's informal first-person rhythm and jokes.
+
+- **A. Contrast and reveal:** 14 edits (recast `Not X. Y.` / `cannot X. Y.` pairs in L185, L187, L220, L268, L297, L311, L334, L435; replaced self-answered questions in L89, L218, L234, L411; cut teased reveal / invented misconception in L225, L239).
+- **B. Symmetry and number:** 12 edits (smoothed mirror clauses in H17, L306; removed manufactured counts including fixing the miscount "Two inputs need care" -> "A few inputs need special care" in L275, plus L182, L187; merged repeated `"It ..."` openings in L323; folded staccato fragments and slogan closers in L182, L256, L268, L275, L300, L309).
+- **C. Staging and signposting:** 11 edits (cut importance announcements in H25, H35, H81, L95, L113; cut tour-guide transitions and recaps in H131, L119, L142, L437, L439; trimmed prose-list scaffolding in H25, L79, L121).
+- **D. Diction:** 9 edits (replaced moralized/consultancy phrasing in L5, H129, L140; cut mood adverbs and intensifiers in H25, H91, H131, L20, L35, L50, L115; replaced portfolio personification `"afraid"` in L411; simplified wordy verb constructions in H25, L35, L135, L138).
+- **E. Padding and false depth:** 15 edits (cut near-duplicate consecutive restatements in H85, H126, L47, L180, L236, L393; stripped Part 1 dead weight such as `"in order to"`, `"in the majority of cases"`, `"for the fact that"`, `"take into account"`, `"in the course of"` across H6--H149 and L13--L175).
+- **F. Rhythm and layout:** 5 edits (de-staccatoed uniform short-sentence clusters in L268, L275, L300, L323, L435 so sentence length varies naturally).
+- **Part 1 typos and grammar fixes:** 21 fixes across 17 lines, including all five listed under Turn 7/10 `"Noticed and not changed"` (`this columns helps` H81, `to the sized` H131, `for most PM` L113, `we have a learned` L119, `occasionally constraint` L125) plus `live a factor-free world` (H27), `variance of sum` (H79), `percentage ... sum up` (H80), `single-factor exposures` -> `single-factor exposure limits` (H118), `has as a fast recovery` (H126), `On slightly less epic scale` (H128), `managing to the book` (L41), `composed by` / `why do we invest` (L79), `Then break-even value` (L91), `change and investment idea` (L119), `don't have always` (L120), `cast of character` (L125), `larger stocks base` / `subtleties; which` (L135), and `trade single stock` (L138).
+
+### Ten largest changes
+
+1. **L79 (`§10.2.3`, -141 words, 530 -> 389):**
+   - *Before:* `"A portfolio, by definition, is composed by several assets. For a moment, let's pause and consider why do we invest in many assets. ... In the course of a distressing event, you may want to reduce the size of your portfolio; in certain cases, you may have to cut to meet certain limits imposed by the fund administrator..."`
+   - *After:* `"A portfolio, by definition, is composed of several assets. Pause for a moment and ask why we invest in many assets. ... During market stress, you may want to cut portfolio size, or have to cut to meet limits imposed by the fund administrator..."`
+2. **H131 (`§10.1.1`, -103 words, 359 -> 256):**
+   - *Before:* `"The goal of tactical portfolio optimization is to bring a portfolio back to acceptable risk levels, when doing so by trading a few stocks directionally is not sufficient. ... In addition to these constraints, there are two constraints that are necessary to obtain a meaningful solution. ... obvious relationship to the sized of the portfolio."`
+   - *After:* `"Tactical portfolio optimization brings a portfolio back to acceptable risk levels when trading a few stocks directionally is not enough. ... Two further constraints are needed for a meaningful solution: a cap on factor risk and a floor on portfolio 'size'. ... ties directly to the size of the portfolio."`
+3. **L81 (`§10.2.3`, -93 words, 337 -> 244):**
+   - *Before:* `"Their theses are unprofitable in almost 50% of cases. ... Consider the extreme example of a trader whose only skill is to predict (imperfectly) ... One way to quantify the trade-off between concentration and sizing skill is to consider..."`
+   - *After:* `"Their theses lose money in almost 50% of cases. ... Consider a trader whose only skill is predicting (imperfectly) ... To quantify the trade-off between concentration and sizing skill, consider..."`
+4. **H35 (`§10.1`, -62 words, 169 -> 107):**
+   - *Before:* `"The factor dollar exposures drive the systematic performance of your portfolio. Not surprisingly, they also drive its systematic risk. This is expedient, because the set of the dollar exposures of your portfolio is usually small... What is more important is that not all exposures are created equal."`
+   - *After:* `"Factor dollar exposures drive both the systematic performance and the systematic risk of your portfolio. This is handy, because a portfolio has far fewer exposures than positions. ... Moreover, not all exposures matter equally for risk and return"`
+5. **L115 (`§10.2.3`, -56 words, 149 -> 93):**
+   - *Before:* `"In this section we have employed limits on GMV. An alternative, risk-based approach is to use dollars of idiosyncratic volatility, and to take into account the fact that the volatility of stocks varies across one portfolio manager's universe. ... The second objection to developing a complex model is that..."`
+   - *After:* `"This section used limits on GMV. An alternative, risk-based approach uses dollars of idiosyncratic volatility, accounting for varying stock volatilities across a PM's universe. ... Second, while the CPR is measurable..."`
+6. **L135 (`§10.3`, -56 words, 169 -> 113):**
+   - *Before:* `"We propose three approaches that reduce the effort required to manage the portfolio. The first one consists of running an automatic hedging program. In practice, this means that an optimization is run at regular intervals (typically daily). ... Trading a larger stocks base allows the optimization to..."`
+   - *After:* `"Three approaches reduce the effort of managing the portfolio. The first is an automatic hedging program. An optimizer runs regularly (typically daily) to minimize transaction costs... Its tradeable universe covers all liquid stocks, not just the PM's coverage or sector..."`
+7. **H25 (`§10.1`, -51 words, 238 -> 187):**
+   - *Before:* `"There are several reasons for this. First, you don't have any edge in investing in factors. ... Secondly, factor models enable you to put in practice an important design principle used by engineers... Most importantly, these components are investable."`
+   - *After:* `"First, you have no edge in factors. ... Second, factor models let you apply an engineering design principle: separation of concerns. Performance splits into systematic and idiosyncratic components, and both are investable."`
+8. **H149 (`§10.1.1`, -45 words, 163 -> 118):**
+   - *Before:* `"This is of course not the only optimization formulation. At the very least, I believe it would be useful to consider alternatives to the transaction cost minimization. These are especially useful when the transaction costs are low. The single most insightful change to the optimization is to replace the objective function of the optimization with..."`
+   - *After:* `"Other objectives are useful when transaction costs are low. The most useful alternative replaces transaction costs with a 'distance' from the starting portfolio..."`
+9. **L120 (`§10.2.4`, -44 words, 194 -> 150):**
+   - *Before:* `"This seems all that is needed. It controls the volatility of unwanted returns, and it allows for a certain wiggle room for factor exposures to change without having to micro-manage them. There is a problem, however. ... Reality is not stationary, and factors don't have always the same distribution."`
+   - *After:* `"This controls unwanted volatility and leaves wiggle room for exposures to drift without micro-management. The problem is that portfolio managers are not gods... Reality is not stationary, and factors do not always follow the same distribution."`
+10. **H126 (`§10.1.1`, -43 words, 133 -> 90):**
+    - *Before:* `"This happens when certain factors exhibit large drawdowns or run-ups. As a result, the volatilities of the factors are updated to account for the large spikes. Because the factor volatility changes, factor risk changes. ... A 12-month loser stock has as a fast recovery"`
+    - *After:* `"certain factors suffer sharp drawdowns or run-ups, and updated factor volatilities change factor risk. ... a 12-month loser stock has a fast recovery"`
+
+### Passages left for the author
+
+- **L85 (`\alpha_\ell` parenthetical):** Still reads `$\alpha_\ell$ (for ``low conviction''), the expected average return of all the 100 stocks`. As Turn 10 noted, calling the all-100 average `"low conviction"` is awkward since it includes the five high-conviction stocks, but changing the author's label goes beyond line editing.
+- **H65 (`Semi HW` `$Vol = 3.36`):** `%TODO` remains for the author to confirm whether `3.36` should be `0.33`, `0.36`, or stay at `3.36`.
+- **L57, L195, L276 (`%TODO` comments):** Author's variance-share `%TODO` and the two illustrative-data `%TODO`s require data or author decision.
+- **L225, L270, L297 (`Reference added by Claude on December 30, 2026.` footnotes) & missing BibTeX keys:** Kept as instructed by the brief until the author reviews and adds `ederington1979`, `field2001`, and `rock1986` to `../../bibliography.bib`.
+
+### Build
+
+`latexmk -pdfxe APC_2nd.tex`, from the repository root: exit 0, **370 pages** (down from
+374 pages in Turn 10), zero compile errors.
+
+- **Chapter 10 span:** pp. 217--250 (**34 pages** at 10pt, down from 38 pages; zero blank trailing page; Chapter 11 opens on p. 251).
+- **Layout checks:** `introboxenv` and the two-sentence roadmap fit on p. 217; `takeawayenv` fits under its heading on a single page (p. 250).
+- **Warnings in Chapter 10:** zero overfull boxes; 5 underfull boxes (4 `\vbox`, 1 `\hbox` at L460--463, same count as Turn 10); the same 4 pre-existing undefined citation occurrences (`ederington1979`, `field2001` twice, `rock1986`). Outside the unit: the pre-existing undefined `tab:stress_scenarios` in Chapter 3.
