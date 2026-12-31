@@ -584,3 +584,159 @@ Layout, which is content and not a compile issue: the 54 red footnotes add four 
 Three of them are inside boxes (Insight 10.3; Box 10.2, step 5; the Takeaways) and
 print at the foot of their box. None is inside a table, a caption, a heading or a
 displayed formula.
+
+## Turn 10 - revise
+
+Agent: claude. Base: `05a255a` (`hedging-v3`). Files changed: `chapter_hedging_wiley.tex`
+(one line) and `chapter_limits_wiley.tex`. The twelve rulings of turn 9 are all yours, so
+there is no red footnote in this turn. The 54 decisions listed under "Decided in your
+place" are all blank: they stand, and I did nothing about them. Line numbers below are
+those of the revised files (`grep -n`): H is `chapter_hedging_wiley.tex`, L is
+`chapter_limits_wiley.tex`.
+
+One ruling renumbers the tables: the new table of 8.11 is Table 10.4, so the old Tables
+10.4-10.6 (the attribution, the three replays, the twenty-day scenario) are now 10.5-10.7.
+The sections keep their numbers.
+
+### Item by item
+
+- 8.1 not done - ruled `reject`. Table 10.1 and its `%TODO` on Semi HW (H65) are as they were.
+- 8.2 done - H149: the idiosyncratic tracking error was glossed as "the stock-specific risk that the trades themselves add"; it is now "the variance of the difference between your new and your old stock-specific PnL". The comparison of a volatile and a quiet stock stays.
+- 8.3 done - L79, two sentences. "For the same capital, the risk of n independent bets is lower than the risk of any one bet" is now "Split the same capital equally among n independent bets of equal volatility, and the risk falls by a factor of sqrt(n)". And the days to liquidate now show the step: "then at $10M of volume a day we sell at most $400,000 a day, and to trade out of the position will take at least 50 trading days".
+- 8.4 done, as modified - L95: the ratio is defined once, as alpha_h/alpha_l "between the expected return of the high-conviction stocks and the expected average return of all the stocks that you cover" (it said "high-conviction stocks and low-conviction ones"). L98: the caption of Table 10.3 named a second ratio, "between returns for high- vs low-conviction stocks"; it now names the Conviction Profitability Ratio. L478, takeaway 4(c): "the number of stocks in your portfolio" is now "the number of stocks you cover". No 5.5 calculation. Not done, because your ruling replaces the critic's proposal: position returns reversed on the shorts, and "expected dollar PnL" at L81.
+- 8.5 done, as modified - L234, two sentences. The first now says "If you trade together all the factor-mimicking portfolios of your own risk model ... the full hedge is still the best one" (it said "If it is the factor-mimicking portfolio", and "the exact hedge"). The second, "This does not hold for any other basket that contains your stocks", is replaced by "With a single instrument, even one of those portfolios, the best hedge is the regression slope of Insight 10.2". No new example; the 0.33 calculation is as it was.
+- 8.6 done - L245: "This beta is the slope of Insight 10.2 for one dollar of the theme. Measure both the correlation and the beta using the theme return and the return of the instrument after your factor offsets: regress the theme return on that net return." L263, step 5 of Box 10.2: "Measure that beta, and the correlation, using the theme return and the return of the instrument net of those exposures."
+- 8.7 done - the cutoff now comes before the formula in four places. L241: "has a cutoff: if the t-statistic is between -1 and 1, the fraction to hedge is zero. Otherwise," and then Equation (10.2). L245: "Below one, do not hedge" is now "Between -1 and 1, do not hedge". L247-251, Insight 10.3: "If |b-hat| <= s, do not hedge; otherwise, hedge" before the display, and "The cutoff is there because" after it. L263, step 5 of Box 10.2: "If |t| is now one or less, do not hedge. If it is larger, trade". L482, takeaway 6: "hedge a fraction 1-1/t^2 of it" is now "Hedge it only if its size exceeds its standard error, by the fraction of Equation (10.2)".
+- 8.8 done - L306: "the hedge goes from $10M to $13.75M: you sell $3.75M more of the basket" is now "the hedge should be $13.75M. You trade the difference from the short that you have: if that is still $10M, you sell $3.75M more of the basket". L318, step 5 of Box 10.3: one sentence added, "Trade the difference between the new hedge (NMV times beta) and the short that you have, and check the remaining factor exposures again, as in step 4."
+- 8.9 done - L439: "if you gave the new stock loadings ... or a theme beta, the factor lines and the theme line already contain part of its return, and its own line takes only the return that those lines do not explain". To keep the printed $6.3M and $3M, the newly listed stock "has no theme beta in this example". L447, step 4 of Box 10.5: "only the part that the other lines do not explain if you gave the stock loadings or a theme beta".
+- 8.10 not done - ruled `reject`. The three deputy notes it corrects left the text when you closed turn 9.
+- 8.11 done - the note that it asks to reword is gone, so what was left to do was the measurement. At 10pt, which is the size in `APC_2nd.tex` since your commit `3003fb9`, and without review notes, the chapter with the table is 38 pages: under the ceiling of 40. So the table of ruling 3.11 is in: Table 10.4, `tab:managementlevels`, L150-169, with one sentence to introduce it (L170). See "The new table" and "Length" below.
+- 8.12 not done - ruled `reject`. The Turn 7 section of this file is as it was.
+
+### The new table
+
+Table 10.4 has one row for each of the five levels and three columns. Every cell restates
+a sentence of Sections 10.1 and 10.3; nothing in it is new.
+
+- "What is traded": a handful of your stocks (L131); many of your stocks (H131, "when
+  doing so by trading a few stocks directionally is not sufficient"); all liquid stocks,
+  in a separate book (L135); factor-mimicking portfolios (L138); a portfolio built from
+  your ideas (L140).
+- "Your positions": change for the first two levels; stay as they are for the hedging
+  program (L135) and for factor portfolios (L138); set by the optimizer for full
+  automation (L140).
+- "What it takes": a spreadsheet, commercial software, dedicated quantitative research
+  (L174); more capital for levels 3 and 4 (L175).
+
+Gemini also asked for a column on the typical size of the book. I left it out: the text
+says only that "higher number of stocks and of analysts warrants more sophisticated
+approaches", and a size for each level would be mine.
+
+### Removed
+
+- 8.5: "This does not hold for any other basket that contains your stocks."
+- 8.7: "and the rule says zero" at the end of a sentence of Insight 10.3 (the rule now
+  says it before the formula), and "(nothing if |t| is below one)" in step 5 of Box 10.2
+  (now a sentence of its own).
+
+No `\label` and no `\index` entry is gone. One label is new, `tab:managementlevels`.
+
+### Choices of mine within the rulings
+
+1. 8.5: I kept the two conditions that ruling 2.24 put in (the weights of the model, and
+   no limit on the size of the hedge), and "selling it partly unwinds your own positions"
+   became "the trade partly unwinds your own positions", because with several portfolios
+   you sell some and buy others.
+2. 8.6: "for one dollar of the theme" is my way to fix the units that the item points to.
+   Insight 10.2 gives dollars of the instrument for a PnL in dollars; for one dollar of
+   theme exposure it gives the beta of the theme to the instrument.
+3. 8.7: in the text the cutoff is stated twice, once as part of the rule and once, where
+   it already was, with its reason. The takeaway refers to Equation (10.2) and not to
+   Section 10.4.4, as the item suggests, because that subsection has no label.
+4. 8.8: I did not add the item's second case (a short that has moved to $12M, so that you
+   sell $1.75M). The sentence says to trade the difference, and one case shows it.
+5. 8.11: the wording of the cells, the caption ("The five levels of day-to-day portfolio
+   management", from takeaway 2), and the place of the table, right after the list of the
+   five levels.
+
+### Length
+
+- All counts are at 10pt, the size in `APC_2nd.tex`.
+- Before this turn: Chapter 10 was pp. 217-254, 38 pages; the text ended on p. 253 and
+  p. 254 was blank.
+- After this turn: pp. 217-254, 38 pages. The Takeaways moved from p. 253 to p. 254,
+  which is no longer blank. The book has 374 pages, as before.
+- The two files are about 2,100 characters longer (1.9%); half of that is the source of
+  the table.
+- Room left under the ceiling: the next chapter opens on a right-hand page, so one more
+  page of text makes the chapter 40 pages, and two more make it 42. Page 253 has 17
+  lines of text before your `\newpage`, so about half a page can still be added without
+  a new page.
+- At 12pt I have not measured anything in this turn. My estimate of 43 pages in Turn 7
+  was for the text before these additions.
+- The opening box is on the first page of the chapter, and the Takeaways box is on one
+  page under its heading. Takeaway 6 is one line longer.
+
+### TODOs left in the text
+
+None new. As before: H65 (Semi HW, 3.36), L57 (yours), L195 and L276 (the inputs of the
+two examples of turn 1 are illustrative).
+
+### Bibliography entries to add
+
+None new. The three of turn 1 (`ederington1979`, `field2001`, `rock1986`) are still
+missing from `../../bibliography.bib`; their BibTeX is under Turn 1 above.
+
+### Where the new numbers come from
+
+- $400,000 = 4% of $10M; 50 days = $20M / $0.4M. Both inputs were already in the
+  paragraph.
+- sqrt(n): n positions of capital/n each, with the same volatility and independent
+  returns, have a volatility of 1/sqrt(n) times that of one position holding all the
+  capital.
+- $13.75M and $3.75M are unchanged (10 x 1.375, and 13.75 - 10).
+- No number was taken from data in this turn.
+
+### Noticed and not changed
+
+- The typos listed under Turn 7 are still there; no item covers them: "to the sized of
+  the portfolio" (H131), "this columns helps" (H81), "we have a learned" (L119), "can
+  occasionally constraint" (L125), "for most PM" (L113).
+- L85 still introduces alpha_l "(for ``low conviction'')" and then defines it as the
+  average of all the 100 stocks. The definition is the one that ruling 8.4 asks for; the
+  name in parentheses is yours and I left it.
+- Pages 250 and 253 are short (20 and 17 lines of text), because the boxes around them
+  are floats and do not split. This is where the page that the chapter gained went.
+
+### What I did not read in full
+
+Read in full this turn: the task, `AGENTS.md`, the brief, the plan, the two unit files,
+the whole of `## Turn 9 - your decisions` (your twelve rulings and the 54 that stand),
+the verifier's notes and handoff, Gemini's item 3.11, and the Turn 1 and Turn 7 sections
+of this file. **I did not read the rest of the book end to end in this turn**, although
+the task asks for it. I read what the nine changes touch or cite: Appendix 14.5, 14.7 and
+14.8 (lines 179-411 of the appendix), Section 4.7.2 on factor-mimicking portfolios and
+the sentence of Chapter 4 on their noise, Sections 9.5 and 9.6, and the table of Chapter 5
+whose layout the new table follows. I also searched the other eighteen files of the book
+for the terms that the new sentences use (the Conviction Profitability Ratio, the
+t-statistic, "full hedge", "regression slope", theme beta, and references to the labels
+of the passages that changed): the ratio and the labels are used in this chapter only,
+and I found no conflict.
+
+### Build
+
+`latexmk -pdfxe APC_2nd.tex`, from the repository root: four runs, one on the unchanged
+text and three after changes, the last on the final text. Each returned 0.
+
+Errors: none.
+
+Warnings in the last run:
+
+- Undefined citations: `ederington1979` (p. 239), `field2001` (pp. 243, 245),
+  `rock1986` (p. 244). Expected until the entries are in the bibliography.
+- Undefined reference `tab:stress_scenarios` on p. 55 (Chapter 3; not this unit).
+- No overfull box in the whole log. In `chapter_limits_wiley.tex`: one underfull `\hbox`
+  and four underfull `\vbox`. In `chapter_hedging_wiley.tex`: none.
+
+No incident with the `.aux` file this time. After each change I waited for Texifier to
+finish before building.
