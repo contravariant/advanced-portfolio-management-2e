@@ -329,3 +329,258 @@ Layout, which is content rather than a compile issue: every insight and
 procedure box is a float, so a box that does not fit where it is written moves
 to the next page. As built, each new box lands in its own section; Insight 10.3
 and Procedure 10.2 are on pp. 267-268, the last two pages of Section 10.3.
+
+## Turn 7 - revise
+
+Agent: claude. Base: `9f33eca` (`hedging-v1`). Files changed: `chapter_hedging_wiley.tex`
+and `chapter_limits_wiley.tex`. All 67 rulings in `decisions.md` were made by the deputy
+(gemini), so every one has its red `\deputy` footnote: 54 footnotes, because items that
+make the same point share one. A copy of the footnote checks of `turns.py`, run on the
+two files, reports no problem. Line numbers below are those of the revised files
+(`grep -n`): H is `chapter_hedging_wiley.tex`, L is `chapter_limits_wiley.tex`.
+
+Two rulings renumber things, and the critics' references are to the old numbers:
+
+- Sections (3.11): Systematic Hedging was 10.5 and is 10.3. Non-factor risk was 10.3 and
+  is 10.4. IPOs were 10.4 and are 10.5. Scenarios are still 10.6.
+- Tables (3.12): the old Table 10.3 is retired, so the old Tables 10.4-10.7 are now
+  10.3-10.6. Its label `tab:sharpedecay` survives as a second label in the caption of
+  Figure 10.1 (L27-29), because a label is never deleted. Nothing in the book refers to it.
+
+### Item by item
+
+- 2.1 not done - ruled `reject`; Equation (10.1) is as it was. Footnote at H27.
+- 2.2 done - Table 10.1: a row of dots after Semi HW (H67), and one sentence in the caption: the table is an excerpt with the four main technology industries only, and the exposures to the others balance the Country exposure (H39). Footnote at H71.
+- 2.3 done - Table 10.1: `$Vol` of INDUSTRY 392 -> 3.9 (H60). `%TODO` above the Semi HW row, whose 3.36 is unchanged (H65-66). Footnote at H83, shared with 4.1.
+- 2.4 done - "idio and total" -> "idio and factor" (H79). `%Var` of STYLE 7.6 -> 7.3 (H47) and of INDUSTRY 7.4 -> 7.7 (H60). The explanation of the subtotals is rewritten: they are the sums of their rows, because the variance that comes from the correlation between two factors is split equally between them (H80). The footnote on vendors now ends "usually not very sensitive to this choice, but they can differ when factors are highly correlated" (H80). Footnote at H79.
+- 2.5 not done - ruled `reject`. Footnote at H35.
+- 2.6 done - `$Vol` bullet: "(absolute value of factor exposure)" (H83). MCFR bullet: defined as the change in factor risk, in $K, when the exposure increases by $1M; the example is now -$320M to -$310M, -5.76 x 10 = -$57.6K, and is called a first-order estimate (H85). IPO example: "about $7K lower", and its footnote says "first-order approximation" where it said "exact for small changes" (L274). Footnote at H85.
+- 2.7 done - Table 10.2: sign of the six 12-Mo Mo loadings flipped, and `.5` written `-0.5` (H101-106). The five actions and NVDA's DO NOT TRADE are unchanged. A reading of ADBE, IBM and NVDA is added below the table (H112). Footnote at H112, shared with 3.1 and 4.2.
+- 2.8 done - H126: "August 8--11, 2007" -> "August 6--9, 2007"; "October 8-December 1 2018" -> "October 8--November 30 2018"; "February 22--March 19 2020" -> "February 24--March 19 2020". H127: "will grow" -> "tend to grow". No citation added. Footnote at H126.
+- 2.9 done - ESG is "Environmental, Social, and Governance" (H129). Footnote at H129.
+- 2.10 done - the program bounds factor risk above only (H137). The GMV floor can be solved "provided that we fix in advance the side, long or short, of each position", with a pointer to Section 14.7 (H131). The footnote on NP-hardness now says what Pardalos and Vavasis prove: a quadratic objective with one negative eigenvalue and linear constraints (H131). "squared" before "idiosyncratic tracking error" (H149). Footnote at H131, shared with 4.6.
+- 2.11 done - "the factor PnL has zero expected return" is stated (L20). The two sentences that had leverage falling with the Sharpe Ratio are gone; one sentence follows Chapter 13, Formula (13.4): you need more leverage for the same return and can bear less for the same maximum loss (L24). "The rule holds near 100%; farther down, five points cost a little more" (L24). The header of the old Table 10.3 is not renamed, because the table is retired under 3.12. Footnote at L24, shared with 4.9.
+- 2.12 done - "hard to argue against" -> "hard to argue for" (L35). Takeaway 6(b), now 4(b): "Don't go below 75% idio var." (L457). Footnote at L35, shared with 3.4 and 4.3.
+- 2.13 not done - ruled `reject`. Footnote at L20, on the first of the estimates that the item lists.
+- 2.14 done - the second display of the GMV share, which followed the first (L66-68), is deleted. `\sharpe_w` -> `\sharpe_{\textit{port}}` (L70) and `\text{Sharpe}_w` -> `\text{Sharpe}_{\textit{port}}` (L72). "and the total GMV to the sum of the GMV of your market-neutral portfolio and of the GMV of your market position" (L64). The variance-share formula (L89 of v1, now L61) and the first GMV formula are untouched. Footnote at L70, shared with 4.4.
+- 2.15 done - "(zero market beta, which is not the same as zero net dollars)" (L52). "equal-sized positions in" added to the footnote on sigma_port (L72). Footnote at L52.
+- 2.16 done - L79: "ADTC" -> "ADTV"; "will take at least 50 trading days"; "For the same capital, the risk of n independent bets". L115: "An alternative, risk-based approach". Footnote at L79.
+- 2.17 done - "realized" -> "expected" four times (L81 twice, L85, L95). alpha_l is "the expected average return of all the 100 stocks", and "of such low-conviction stocks" became "of such a portfolio" (L85). Footnote at L81.
+- 2.18 done - parenthesis closed in the first formula (L90). The second formula divides by "# stocks in the universe" (L93). "A 100-stock universe", and "When the ratio is one or less, the formula gives no case for concentration" (L113). For the 50% sentence see 4.5. Footnote at L113.
+- 2.19 not done - ruled `reject`. Footnote at L119.
+- 2.20 done - absolute value of r_factworst in the equation, in the display and in the later sentence (L121, L123, L125). One sentence on the move against your exposure: a fall if you are long, a run-up if you are short (L121). "usually kicks in first" (L125). Footnote at L121.
+- 2.21 done - L160: "Whatever the factors of the model do not explain ends up in the idiosyncratic returns". L162: "For the part of these returns that the factors do not explain, a factor basket is of no help". Footnote at L160.
+- 2.22 done - one sentence on why 18.0 is subtracted (L198). "and of the same sign" in the 1/n remark (L200). Footnote at L198.
+- 2.23 done - "Like the correlation, measure it on the return of the instrument net of the factor exposures that you offset" (L225). Box 10.2, step 5: "Measure that beta net of those exposures" (L243). Insight 10.2 is untouched. Footnote at L225.
+- 2.24 done - L214: the exact hedge is the best one for the factor-mimicking portfolio of your own risk model (`ssc:factorestimation`), which weighs the stocks by the inverse of their idiosyncratic variances, if your stocks are among them and nothing limits the size of the hedge. "This does not hold for any other basket that contains your stocks." Footnote at L214.
+- 2.25 done - L216: "This works as long as a later trade does not bring back an exposure that you have already hedged, as with an index future traded last. When it does, or when the list is long, find the trades together". Footnote at L216.
+- 2.26 done - "the residual volatility of the stock (after taking out the theme)", and a new footnote on regressing the idiosyncratic PnL of today's positions on the theme return (L221). Box 10.2, step 3: "if the errors are unrelated across stocks" (L241). Footnote at L221.
+- 2.27 done - the 36%/400-day calculation is introduced by "For one stock" (L221). L234: the 0.15 "is an assumption about how uncertain the betas are; it does not follow from the $13.0M of idiosyncratic volatility of Table 10.1". Footnote at L234.
+- 2.28 done - "below one in absolute value" (L225). The t-statistic is -42.18/24.4 = -1.73, "larger than one in absolute value" (L234). "It has the sign of the exposure; what counts below is its size" (L221). Insight 10.3: one sentence on the floor at zero (L231). Box 10.2, step 5: "nothing if |t| is below one" (L243). Footnote at L225, shared with 3.7.
+- 2.29 done - Insight 10.3: "a mean-zero error" (L227). The rule 1-1/t^2 is called a plug-in rule and written `\hat y`, not `y^\star`, which stays for the optimum (L227, L229). No multivariate derivation. Footnote at L227.
+- 2.30 done - Box 10.2, step 5: "...and repeat steps 3 and 4 on the new positions. Then trade minus (1-1/t^2) times the exposure that is left" (L243). Footnote at L243, inside the box.
+- 2.31 done - L253: the characteristics come "from the prospectus and the offering price (or the opening price)", with the peers as a fallback where history or forecasts do not exist yet. L255 and Box 10.3, step 1 (L295): zero for Short Interest and HF Ownership. L291: "a year for Medium-Term Momentum". Footnote at L253.
+- 2.32 done - L280: the average beta of the peers to their own basket "is one if the basket holds them in equal weights". L286: "If the position is still $10M, the hedge goes from $10M to $13.75M: you sell $3.75M more of the basket". Footnote at L280.
+- 2.33 done - L280: two sentences: sell the basket first, recompute the exposures, then Box 10.1. Box 10.3: step 3 is a cap ("Cap its size: at most...", L296), and step 4 sells the basket first (L297). Footnote at L280, shared with 3.8 and 4.8.
+- 2.34 done - "1,948 US lock-ups, from 1988 to 1997" (L289). The scope is the one that the item and the ruling give; I have not seen the paper. Footnote at L289.
+- 2.35 done - Section 10.3: "The hedge is an overlay in a separate book: the manager's positions stay as they are, but the net holdings of the two books together change, also in the manager's own stocks" (L135). Takeaway 7, now 5: "perfect hedges that you can choose to include in your portfolio" -> "hedges that bring your factor exposures within limits, and you can choose to include them" (L461). Footnote at L135, shared with 4.7.
+- 2.36 done - the opening of Section 10.6 is rewritten: the tools based on volatility rely on the model's forecast of volatilities and correlations; a scenario does without that forecast and still uses the model's exposures (L303). One sentence on fixed dollar exposures and sums of daily returns (L319). Caption of the scenario table, now Table 10.6: "PnL is the factor PnL of the book with its exposures held fixed" (L397). "five end dates" (L415). Footnote at L303, shared with 3.9.
+- 2.37 done - L341: "compared with -0.08 over the whole sample, from 1998 to 2020 (and with 0.02 in Table 5.1, where the returns are divided by their volatility)". L417: "against -0.08 over the whole sample". L403 of v1 is untouched. Footnote at L341.
+- 2.38 done - L415: $0.86M is now what independent days would give; the standard deviation of the 5,680 twenty-day windows of the sample, $1.13M, is added; "about six and a half times" -> "almost five times". Footnote at L415.
+- 2.39 done - L419: count every return once (if the stock has loadings, its own line takes only the return that the factors do not explain); the $6.3M and the $3M are for the technology portfolio, "before any hedge", and cannot be added to the $5.5M of the other book. Box 10.5, step 4 says the same (L427). Footnote at L419.
+- 3.1 done - same change as 2.7.
+- 3.2 done - Table 10.1: units in the header (`$Exp ($M)`, `$Vol ($M)`, `MCFR ($K per $M)`) and the empty third column removed from every row (H39-67). "Chapter 1" -> Chapter 3, by `\ref` (H79). The footnote on the % idio variance cites Sections 9.6 and 10.2.1 (H81). The MCFR of Table 10.2 is said to be per stock, not per factor (H112). Footnote at H79.
+- 3.3 done - "12-Month Momentum (the name that this report gives to the Medium-Term Momentum of Section `ssc:mediumtermmomentum`)" (H81). "Long- and Medium-term Momentum" -> "Medium-Term Momentum" (H127); "long-term momentum" -> "medium-term momentum" (L35). "We need to introduce" -> "We may also want to introduce custom factor loadings" (H131). "in the next chapter" after Section 11.5 (H129). Footnote at H129.
+- 3.4 done - same change as 2.12.
+- 3.5 done - "a healthy slope" -> "a healthy fee" (L48). "percentage idio of a stock 20%" -> "an idiosyncratic volatility of 20% a year for each stock" (L72). "Unless the mandate of your fund settles the question (see the end of this section)" (L52). The rest is 2.14. Footnote at L52.
+- 3.6 done - "a slightly lenient worst-case" -> "a stricter worst-case" (L121). Two sentences of example: 1%/5% = 20% of GMV for a long exposure, 10% for a short one if the worst run-up is 10% (L125). "Hedge Fund Ownership (the Active Manager Holdings of Section `ssc:amh`)" (L125). I did not compare the limit with the rows of Table 10.1, as the item suggests: the page does not give the GMV of that portfolio. Footnote at L121.
+- 3.7 done - same change as 2.28.
+- 3.8 done - same change as 2.33.
+- 3.9 done - same change as 2.36.
+- 3.10 done - Takeaways 1 and 2 are folded into the old 3, with a pointer to Chapter 7 and without the sizing rule (L438). 6(b) is at 75% (2.12). "perfect hedges" is gone (2.35). The one line on the new sections is now takeaways 6, 7 and 8 (L462-464). The box has 31 lines at 10pt and sits under its heading on one page. Footnote at L438, inside the box.
+- 3.11 done - the section "Systematic Hedging and Portfolio Management" is moved whole from after the IPO section to after Section 10.2 (L127-156). In it, only the sentence of 2.35 and this one are new: "Whether such a trade is worth its cost is the subject of Section 9.5" (L138). No five-level table: see Length. Footnote at L128.
+- 3.12 done - Section 10.2.1: the definitions (a list with a displayed formula) and the list of three costs are now running text that cites Section 9.6 (L20, L31). The old Table 10.3 is retired, and Table 9.2 is cited in its place (L24). Kept: Example 10.1, the SR-IR formula, Figure 10.1, Insight 10.1, the six questions, your asides. What is gone is listed under "Removed" below. Footnote at L20.
+- 3.13 done - Box 10.1: steps 1 and 2 are one step that points to Section 7.1 and Procedure 7.1 (H115), and steps 6 and 7 are one (H119), so the box has five steps. Gloss of "NP-hard" in the footnote (H131). Gloss of the idiosyncratic tracking error, and one sentence on when to use each of the three objectives (H149). Footnote at H112.
+- 3.14 done - two sentences on why the book changes and why the subsection starts from an attribution (L317). Lead-in "Formulating a scenario" -> "Replaying historical regimes" (L343). How correlations fill in a scenario (L417). The two books are kept apart (L419, with 2.39). Box 10.5, step 3: "or returns of your own choosing for an event without precedent" (L426). Footnote at L317.
+- 3.15 done - opening box: item 1 opens on the thesis and names the three new topics (H6); item 2 ends "and a plan for what no model sees" (H8); item 3 takes in the scenarios (H10). No item is longer than before, which cost one clause of yours in item 1 (see Removed). `\chaptermark{Manage Portfolio Risk}` (H15). Two sentences of roadmap after it (H17). "wreak" -> "wreck" (H25). No `\chapternotice`. Footnote at H17.
+- 3.16 done - "Each position has a volatility of (GMV/5) x sigma, and the variances of the five positions add up" (L81). "What should" -> "Why should" (L79). The last sentence of the subsection now says that Section 11.4, in the next chapter, measures sizing skill and does not estimate the ratio (L113). The rest is 2.16, 2.17, 2.18 and 4.5. Footnote at L81.
+- 3.17 done - the return of the future and not the change in the yield (L165). Why 18.0 is subtracted (L198, with 2.22). The 1/n remark is moved from a footnote into the text (L200). Where the 0.33 comes from (L214). Intuition for the standard error, and "(both annualized)" (L221). The footnote on the two corrections is reworded: the beta also converts volatilities and can be larger than one (L225). The example goes on with an ETF: beta 0.8 x 12/15 = 0.64, trade 0.665 x 42.18 x 0.64 = $18M (L234). Footnote at L165.
+- 3.18 done - "The wider it is, the less the guess is worth and the more weight goes to the estimate: this is why it is in the numerator" (L284). Two sentences: leave out the jump from the offering price to the first trade, and read the first weeks with caution because the underwriters may be supporting the price (L280). For Short Interest and HF Ownership see 2.31. Footnote at L280.
+- 3.19 not done - ruled `reject?`; no table of the four instruments. Footnote at L203.
+- 4.1 done - same changes as 2.3 and 2.4.
+- 4.2 done - same change as 2.7.
+- 4.3 done - same change as 2.12.
+- 4.4 done - same change as 2.14.
+- 4.5 done - parenthesis closed (L90). "you can put 50% of your capital in a 20-stock portfolio; in a 200-stock portfolio, maybe not" -> "with a ratio of 2, you can put 20% of your GMV in one stock if you cover 20 stocks, and 2% if you cover 200" (L95). Footnote at L95.
+- 4.6 done - same change as 2.10.
+- 4.7 done - same change as 2.35.
+- 4.8 done - same change as 2.33.
+- 4.9 done - same change as 2.11.
+
+### Removed
+
+The brief says "Do not remove material". These rulings remove some, and this is all of it.
+
+- 2.11: "And a lower risk-adjusted performance means, among other things, a lower leverage
+  ratio (I will go over this in detail in a later question)." and "Another way to see
+  this: a lower p means that you can have lower leverage, since your SR is reduced."
+- 2.12: "; and almost never below 50%" in the takeaway on the % idio variance.
+- 2.14: the second displayed formula for GMV_m/GMV_total.
+- 3.10: the takeaway "Turn them into positions using a proportional of vol scaling rule."
+- 3.12: the old Table 10.3 (idio variance 95, 90, 85, 80, 75 against a degradation of
+  2.5, 5.1, 7.8, 10.6, 13.4). The displayed formula that defined the % idio variance
+  (it is now in words). "Beyond the intuition, we should try to understand the
+  relationship between idio variance percentage and risk-adjusted performance. We
+  introduce a few definitions:". From the three costs: "to size the positions so that
+  all sources of systematic risk are neutralized"; "and therefore higher trading costs";
+  "We ignored them in our analysis."; "Otherwise stated: we assumed that idio PnL did not
+  depend on factor PnL, but in reality it does, somewhat."; "We assumed that we have a
+  risk model telling us the ``true'' factor risk of the portfolio."
+- 3.13: Box 10.1, the wording of the old steps 1, 2 and 7 (their content is in the new
+  steps 1 and 5).
+- 3.15: in item 1 of the opening box, "Three things." and "in order to achieve greater
+  execution efficiency and investment productivity" (both yours), to make room for the
+  thesis in the same number of lines. The three sentences that turn 1 had appended to
+  the items are rewritten into them.
+
+No joke, aside or `\index` entry is gone, and no `\label` (7 and 28, as before).
+
+### Choices of mine within the rulings
+
+1. 2.3: I wrote 3.9, not 3.92, because the other group rows have one decimal (STYLE is
+   3.8). sqrt(0.077) x 14.1 = 3.91.
+2. 2.8: December 1, 2018 and February 22, 2020 are Saturdays. I took the last trading
+   day before the first (November 30) and the first trading day after the second
+   (February 24). Trading days are those of `../../factordata/`.
+3. 2.38: the ruling allows either number. I kept $0.86M, labelled as the figure for
+   independent days, and added the realized $1.13M.
+4. 3.10: I folded Takeaways 1-2 and did not drop them. The three new takeaways are
+   short on purpose: see Length.
+5. 3.12: how far to condense is a judgment. I kept your sentences and dropped the ones
+   listed above.
+6. 3.15: to keep the opening box at its length I cut a clause of yours from item 1 and
+   kept the three new topics, because the brief asks the introduction to mention them.
+   The other way round is possible.
+7. 2.26: the regression of the portfolio's idiosyncratic PnL on the theme is a new
+   footnote, not a sentence, as the ruling allows.
+
+### Length
+
+- `APC_2nd.tex` in the working tree says `10pt` where HEAD says `12pt`. The change is not
+  mine: the file was saved at 00:53 on December 31, 2026, while this turn was open, and I
+  have not written it. Every build of this turn used the file as it stands, so **every
+  page count of this turn is at 10pt**.
+- Before this turn, at 10pt: Chapter 10 was pp. 217-252, 36 pages (from the table of
+  contents of a build made at 00:53, before my first change).
+- After this turn, at 10pt, without the red footnotes: pp. 217-253 and a blank left-hand
+  page, 38 pages. (Measured on the second build, on the text without footnotes. After
+  that build I only shortened the opening box and three takeaways and reworded a few
+  sentences.) With the footnotes: pp. 217-257 and a blank page, 42 pages.
+- So the revision adds two pages at 10pt. The text of the two files is about 8% longer
+  (some 8,300 characters, footnotes excluded), net of the cuts that the rulings allow.
+- **At 12pt this breaches the brief's ceiling.** `hedging-v1` filled exactly 40 pages at
+  12pt, with 19 lines to spare. I estimate 43 pages for this revision at 12pt. It is an
+  estimate and not a measurement: a build at 12pt needs a change to `APC_2nd.tex`, which
+  is not mine to make. The 67 rulings ask for many more additions than cuts, and I did
+  not find a way to implement all of them inside 40 pages at 12pt.
+- For the same reason there is no five-level table (3.11) and no table of instruments
+  (3.19).
+- Opening box: on the first page of the chapter. Items 1 and 2 have exactly as many
+  characters as before (340 for item 1), and item 3 has five fewer. It should fit at
+  12pt as it did in v1.
+- Takeaways box: on one page, under its heading, with and without footnotes (10pt). By my
+  count it is one line longer than in v1 at 10pt and about two at 12pt, which is the room
+  that v1 had at 12pt. It is at the limit there.
+- If you need the room back, the largest additions are, roughly: 3.17 (150 words), 2.33
+  with 3.18 (125), 3.14 (115), 2.7 (105), 3.13 (85), 2.20 with 3.6 (75), 2.39 (60),
+  3.15 (55), 2.11 (55).
+
+### TODOs left in the text
+
+- New, H65: `%TODO: the author to confirm the $Vol of Semi HW, 3.36.` On an exposure of
+  -33 it implies a factor volatility of about 10%, against about 1% in every other row.
+  Is it 0.33, or 0.36? (Rulings 2.3 and 4.1.)
+- As before: L57 (yours, on the variance-share formula), L175 and L256 (the inputs of
+  the two examples of turn 1 are illustrative).
+
+### Bibliography entries to add
+
+None new. The three of turn 1 (`ederington1979`, `field2001`, `rock1986`) are still
+missing from `../../bibliography.bib`; their BibTeX is under Turn 1 above.
+
+### Where the new numbers come from
+
+- 3.9 = sqrt(0.077) x 14.1 (3.91). 7.3 and 7.7 are the sums of the `%Var` rows of
+  Table 10.1 (5.05+0.75+0.16+0.13+0.06+0.12+0.23+0.30+0.50 and 0.88+1.32+5.38+0.12).
+- -$57.6K = -5.76 x 10. 60% (footnote 2.14) = (3/15) x (1.5/0.5).
+- 20% and 2% = 2^2/20 and 2^2/200; 3.2 (footnote 4.5) = sqrt(20 x 0.5).
+- 20% of GMV = 1%/5%; 10% = 1%/10%.
+- -1.73 = -42.18/24.4. 0.64 = 0.8 x 12/15. $18M = 0.665 x 42.18 x 0.64 (17.95).
+  The ETF's 15% and 0.8 are the item's illustrative inputs.
+- $3.75M = $13.75M - $10M.
+- From `../../factordata/` (5,699 days, January 2, 1998 to August 25, 2020; the script
+  is outside the repository): the PnL of the 5,680 overlapping twenty-day windows of
+  the hypothetical book, with exposures held fixed, has a standard deviation of
+  $1.126M; the worst window is -$5.533M, 4.9 times that. The daily standard deviation
+  ($0.1914M) and its sqrt(20) multiple ($0.856M) are as in turn 1.
+- From the same files: the correlation of the raw daily returns of Market Sensitivity
+  and Medium-Term Momentum is -0.0835 over the whole sample and -0.4834 in 2016 (252
+  days). With returns divided by a 63-day volatility I get 0.022, which agrees with
+  the 0.02 of Table 5.1.
+- "US" and "1988 to 1997" for Field and Hanka: from item 2.34 and its ruling. Not
+  checked against the paper.
+
+### Noticed and not changed
+
+- `APC_2nd.tex` differs from HEAD (font size, see Length). `turns.py` will probably list
+  it as a file changed outside my lane.
+- `chapter_factoradvanced_wiley.tex`, line 13, still says "Section
+  `\ref{sec:factorsynthesis}` works through an example of both" without "in Chapter 10"
+  (item 3.14 and the deputy's note). Not in this unit.
+- Typos in lines that I edited, which no item covers: "to the sized of the portfolio"
+  (H131), "this columns helps" (H81), "we have a learned" (L119), "can occasionally
+  constraint" (L125), "for most PM" (L113).
+
+### What I did not read in full
+
+Read in full this turn: the task, `AGENTS.md`, the brief, the two unit files, the
+rulings, the three critics' notes, the Turn 1 section of this changelog, and the
+deputy's done-file. **I did not re-read the rest of the book end to end in this turn.**
+I re-read the passages that the changes touch or cite: Sections 9.5 and 9.6, Chapter 13
+around Formulas (13.2)-(13.5), Appendix 14.7 and 14.8, Table 5.1, Procedure 7.1, the
+scenario section of Chapter 3, the openings of Chapters 5, 9, 11 and 13, the
+definitions of the labels I refer to, and the footnote checks of `editorial/turns.py`.
+For everything else I relied on the reading of turn 1, which itself left four files
+outlined only (see "What I did not read in full" under Turn 1).
+
+### Build
+
+`latexmk -pdfxe APC_2nd.tex`, from the repository root. The last run is on the final
+text: exit 0, 378 pages, no errors.
+
+Errors: none in any LaTeX pass of the turn.
+
+One incident, not in the text. In the fourth run `APC_2nd.aux` was found empty right
+after the second XeLaTeX pass. BibTeX then failed on it ("I found no \citation
+commands"), and latexmk stopped with exit 12; a plain rerun stopped in the same way
+("bibtex gave an error in previous invocation"). I do not know what emptied the file.
+Texifier was typesetting the same folder in that minute, so my guess is a collision
+between the two. To recover I ran the same command once with latexmk's own flags, first
+`-g` (which was not enough) and then `-g -f` (force a full run and go on past the BibTeX
+error): exit 0. This is my one departure from "build only with the command in
+AGENTS.md". After it the plain command returns exit 0 again, and I ran it once more on
+the final text.
+
+Warnings in the last run:
+
+- Undefined citations: `ederington1979` (p. 241), `field2001` (pp. 246, 248),
+  `rock1986` (p. 247). Expected until the entries are in the bibliography.
+- Undefined reference `tab:stress_scenarios` on p. 55 (Chapter 3; not this unit).
+- No overfull box in the whole log. In the two unit files: one underfull `\hbox` and
+  six underfull `\vbox` in `chapter_limits_wiley.tex`, one underfull `\vbox` in
+  `chapter_hedging_wiley.tex`.
+
+Layout, which is content and not a compile issue: the 54 red footnotes add four pages.
+Three of them are inside boxes (Insight 10.3; Box 10.2, step 5; the Takeaways) and
+print at the foot of their box. None is inside a table, a caption, a heading or a
+displayed formula.
