@@ -84,6 +84,26 @@ line here, so a plain diff is hard to read). The second walks through the
 changes; `y` takes that one back. You can also just edit the file. A `tighten`
 or `draft` turn has no rulings behind it, so this diff is the only check on it.
 
+## A deputy for your decisions
+
+Put a `deputy` after your turn, and it rules on what you left blank:
+
+    you      decide
+    grok     deputy
+    claude   revise
+
+It learns how you rule from your past `decisions.md` files. Its rulings are written in
+the same list, as `=> [grok] accept - reason`, with a `?` where it was not sure of you.
+The reviser carries them out and marks each one in the text with a red footnote, rejected
+items included. The script sends a turn back when a ruling or a footnote is missing, or
+when a footnote is somewhere LaTeX would not print it.
+
+At your next `decide` turn the same decisions are listed under "Decided in your place".
+Write only where you disagree. When you close that turn, or a `read` turn, the others
+become final and their footnotes disappear; `undo` brings them back. Without a `you
+decide` before it, the deputy rules on every item. Use an agent that did not write the
+text. To print the book without the footnotes, see `\deputy` in `APC_2nd.tex`.
+
 ## Before the first run
 
 The script needs a clean working tree, so that it can tell an agent's changes
